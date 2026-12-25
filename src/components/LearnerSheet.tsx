@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from './Avatar';
@@ -12,6 +12,7 @@ import { useToast } from './ui/Toast';
 import { haptic } from '@/lib/haptics';
 import { blockLearner, REPORT_REASONS, reportLearner, type ReportReason } from '@/lib/moderation';
 import { supabase } from '@/lib/supabase';
+import { sheetIn } from '@/lib/motion';
 import { colors } from '@/theme';
 
 export type LeagueLearner = { user_id: string; display_name: string; week_xp: number; streak: number; outfit: string | null; avatar_url: string | null };
@@ -70,7 +71,7 @@ export function LearnerSheet({ learner, onClose, onBlocked }: { learner: LeagueL
       <Animated.View entering={FadeIn.duration(180)} style={styles.backdrop}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={StyleSheet.absoluteFill} onPress={onClose} />
       </Animated.View>
-      <Animated.View entering={SlideInDown.springify().damping(20)} style={[styles.sheet, { paddingBottom: 20 + insets.bottom }]} accessibilityViewIsModal>
+      <Animated.View entering={sheetIn()} style={[styles.sheet, { paddingBottom: 20 + insets.bottom }]} accessibilityViewIsModal>
         <View style={styles.grabber} />
 
         {step === 'card' ? (

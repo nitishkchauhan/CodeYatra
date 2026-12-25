@@ -53,7 +53,7 @@ export function WebBuildStep({ step, onDone, onMistake }: { step: WebStep; onDon
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)}>
+        <Animated.View>
           <StepHeader kicker={step.kicker} title={step.title} instructions={step.instructions} color={colors.primary} />
         </Animated.View>
 

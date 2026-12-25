@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { SlideInDown, ZoomIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Yatri } from '@/components/Yatri';
@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { FootSteps } from '@/components/ui/Progress';
 import { T } from '@/components/ui/Text';
+import { popIn, sheetIn } from '@/lib/motion';
 import { colors } from '@/theme';
 
 export function LessonTopBar({ steps, index, xp, onClose, onNotes }: { steps: number; index: number; xp: number; onClose: () => void; onNotes?: () => void }) {
@@ -49,7 +50,7 @@ export function ActionBar({ children, tone }: { children: ReactNode; tone?: 'suc
 /** Yatri reacting to an answer: cheering when right, drooping when wrong, with a small tick or cross. */
 export function VerdictYatri({ right }: { right: boolean }) {
   return (
-    <Animated.View entering={ZoomIn.delay(120).springify().damping(12)} style={styles.yatri} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <Animated.View entering={popIn(120)} style={styles.yatri} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Yatri size={48} mood={right ? 'celebrate' : 'sad'} bob />
       <View style={[styles.verdict, styles.badge, { backgroundColor: right ? colors.success : colors.danger }]}>
         <Icon name={right ? 'check' : 'cross'} size={12} color="#FFFFFF" strokeWidth={3} />
@@ -61,7 +62,7 @@ export function VerdictYatri({ right }: { right: boolean }) {
 /** The answer bar every checked exercise shares: verdict, explanation, then Continue or Try again. */
 export function VerdictBar({ right, title, message, onContinue, onRetry }: { right: boolean; title?: string; message: string; onContinue: () => void; onRetry: () => void }) {
   return (
-    <Animated.View entering={SlideInDown.springify().damping(20)}>
+    <Animated.View entering={sheetIn()}>
       <ActionBar tone={right ? 'success' : 'danger'}>
         <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }} accessibilityLiveRegion="polite">
           <VerdictYatri right={right} />

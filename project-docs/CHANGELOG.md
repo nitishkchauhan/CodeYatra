@@ -10,6 +10,12 @@ Newest first. Commit IDs refer to the Git history on GitHub (`nitishkchauhan/Cod
 - **`input()` works** in the Playground, through a “Program input” box.
 - **Anonymous events** `lesson_start`, `lesson_leave`, `lesson_pause`, `editor_run`, `playground_run` and `app_open` show where learners stop. The Help improve CodeYatra switch still turns all of them off. Privacy policy examples updated.
 - **Play Store listing** (`store/listing-en.md`) rewritten to match the app.
+- **Smoother animations.** Shared motion is in `src/lib/motion.tsx`; use its `sheetIn` and `popIn`, never `.springify().damping(n)`.
+  - The answer bar and sheets bounced past their place by about 59% of the distance and shook for 1.6 seconds, because Reanimated 4 changed its spring defaults. They now slide up in 0.3 seconds.
+  - Lesson steps arrive as one piece instead of several overlapping fades. In “Watch it run” the highlighted line glides, and values no longer blink.
+  - The notes' moving pictures keep one height, so the page below doesn't jump.
+  - The background is a small picture (`assets/images/aurora.png`), not three gradients painted again for every screen.
+  - Looping animations (Yatri, the pulse on the path) rest while another screen or tab is in front.
 - **To check on real phones:** open and close the keyboard in a code exercise; no blank area may stay behind.
 
 ## 1–2 Nov 2026 (branch `lesson-v3`): every remaining track in Lesson v5

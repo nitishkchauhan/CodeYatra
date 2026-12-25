@@ -23,7 +23,7 @@ import { colors, fonts } from '@/theme';
 
 type Outcome = { output: string[]; results: TestResult[]; error?: string; noPython?: boolean };
 
-export function ConsoleView({ output, error, pass }: { output: string[]; error?: string; pass?: boolean }) {
+export function ConsoleView({ output, error, pass, minLines = 1 }: { output: string[]; error?: string; pass?: boolean; minLines?: number }) {
   return (
     <View style={styles.console}>
       <View style={styles.consoleHead}>
@@ -36,7 +36,7 @@ export function ConsoleView({ output, error, pass }: { output: string[]; error?:
           </T>
         ) : null}
       </View>
-      <View style={{ padding: 12, gap: 2 }}>
+      <View style={{ padding: 12, gap: 2, minHeight: 24 + minLines * 22 - 2 }}>
         {output.map((line, i) => (
           <T key={i} style={styles.consoleText} selectable>
             {line}
@@ -93,7 +93,7 @@ export function EditorStep({ step, onDone, onMistake }: { step: Step; onDone: ()
   return (
     <View style={{ flex: 1 }}>
       <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Animated.View entering={FadeInDown.duration(320)} style={{ gap: 6 }}>
+        <Animated.View style={{ gap: 6 }}>
           <T variant="kicker" color={LANG_COLOR[step.lang]}>
             {step.kicker}
           </T>

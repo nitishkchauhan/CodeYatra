@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/Button';
 import { GlassBackground } from '@/components/ui/Glass';
 import { T } from '@/components/ui/Text';
 import { ToastProvider } from '@/components/ui/Toast';
+import { ScreenActive } from '@/lib/motion';
 import { reportError } from '@/lib/telemetry';
 import { CodeRunnerProvider } from '@/lib/runner';
 import { AccountProvider } from '@/state/account';
@@ -82,7 +83,7 @@ export default function RootLayout() {
                 screenLayout={({ children }) => (
                   <View style={{ flex: 1, backgroundColor: glass.bg }}>
                     <GlassBackground />
-                    {children}
+                    <ScreenActive>{children}</ScreenActive>
                   </View>
                 )}>
                 <Stack.Screen name="(tabs)" />

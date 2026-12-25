@@ -5,6 +5,7 @@ import Svg, { Circle, Ellipse, G, Path, Polygon, Rect } from 'react-native-svg';
 
 import { BRAND, MARK, markColors, MarkShapes } from './Logo';
 import { haptic } from '@/lib/haptics';
+import { useScreenActive } from '@/lib/motion';
 
 export type Mood = 'happy' | 'focus' | 'sad' | 'celebrate';
 
@@ -182,17 +183,19 @@ export function Yatri({
   useEffect(() => () => clearTimeout(timer.current), []);
   const mood: Mood = cheer || armsUp ? 'celebrate' : moodProp;
   const celebrate = mood === 'celebrate';
-  const moving = (bob || cheer) && !reduce;
+  // Rest while another screen covers this one, so the loops don't slow that screen down.
+  const active = useScreenActive();
+  const moving = (bob || cheer) && !reduce && active;
 
   const y = useSharedValue(0);
   const scale = useSharedValue(1);
   const turn = useSharedValue(mood === 'sad' ? -6 : 0);
 
   useEffect(() => {
-    turn.set(mood === 'sad' ? -6 : 0);
+    turn.set(withTiming(mood === 'sad' ? -6 : 0, { duration: 200 }));
     if (!moving) {
-      y.set(0);
-      scale.set(1);
+      y.set(withTiming(0, { duration: 200 }));
+      scale.set(withTiming(1, { duration: 200 }));
       return;
     }
     const ease = Easing.inOut(Easing.quad);

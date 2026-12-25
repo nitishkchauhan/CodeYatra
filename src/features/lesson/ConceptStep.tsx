@@ -1,7 +1,7 @@
 import * as Speech from 'expo-speech';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { Anim } from './Anim';
 import { ConceptVisual } from './ConceptVisual';
@@ -63,7 +63,7 @@ export function ConceptStep({ step, onDone, onMistake }: { step: Step; onDone: (
   return (
     <View style={{ flex: 1 }}>
       <ScrollView ref={scroller} contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)} style={{ gap: 6 }}>
+        <Animated.View style={{ gap: 6 }}>
           <T variant="kicker">{step.kicker}</T>
           <T variant="display" accessibilityRole="header">
             {step.title}
@@ -74,19 +74,19 @@ export function ConceptStep({ step, onDone, onMistake }: { step: Step; onDone: (
         </Animated.View>
 
         {step.anim ? (
-          <Animated.View entering={FadeInDown.delay(60).duration(320)}>
+          <Animated.View>
             <Anim kind={step.anim} />
           </Animated.View>
         ) : null}
 
         {step.visual ? (
-          <Animated.View entering={FadeInDown.delay(80).duration(320)}>
+          <Animated.View>
             <ConceptVisual kind={step.visual} />
           </Animated.View>
         ) : null}
 
         {sample ? (
-          <Animated.View entering={FadeInDown.delay(160).duration(320)} style={styles.codeCard}>
+          <Animated.View style={styles.codeCard}>
             <View style={styles.codeHead}>
               <T variant="labelSm" color="#B9B5D9">
                 {demo ? 'Watch it run' : 'In real code'}
@@ -154,7 +154,7 @@ export function ConceptStep({ step, onDone, onMistake }: { step: Step; onDone: (
         ) : null}
 
         {step.tip ? (
-          <Animated.View entering={FadeInDown.delay(240).duration(320)} style={styles.tip}>
+          <Animated.View style={styles.tip}>
             <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ marginTop: -4 }}>
               <Yatri size={32} mood="happy" />
             </View>
@@ -165,7 +165,7 @@ export function ConceptStep({ step, onDone, onMistake }: { step: Step; onDone: (
         ) : null}
 
         {step.check ? (
-          <Animated.View entering={FadeInDown.delay(300).duration(320)} style={styles.check}>
+          <Animated.View style={styles.check}>
             <T variant="labelSm" color={colors.primary}>
               QUICK CHECK
             </T>

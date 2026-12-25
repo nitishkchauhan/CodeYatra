@@ -881,7 +881,7 @@ function ConsoleBox({ out, label = 'CONSOLE', waiting = 'Running…' }: { out: R
       ) : (
         <>
           {out.output.map((l, i) => (
-            <Animated.View key={`${i}${l}`} entering={FadeInDown.duration(160).delay(i * 50)}>
+            <Animated.View key={`${i}${l}`} entering={FadeInDown.duration(160).delay(Math.min(i, 5) * 40)}>
               <T style={styles.mono}>{l === '' ? ' ' : l}</T>
             </Animated.View>
           ))}

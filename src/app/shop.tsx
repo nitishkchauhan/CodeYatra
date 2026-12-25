@@ -1,5 +1,5 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Yatri } from '@/components/Yatri';
@@ -12,6 +12,7 @@ import { useToast } from '@/components/ui/Toast';
 import { OUTFITS, STREAK_FREEZE } from '@/content/shop';
 import { haptic } from '@/lib/haptics';
 import { useProgress } from '@/state/progress';
+import { popIn } from '@/lib/motion';
 import { card, colors } from '@/theme';
 
 export default function ShopScreen() {
@@ -24,7 +25,7 @@ export default function ShopScreen() {
       <ScreenHeader title="Shop" subtitle="Earn coins by finishing lessons" right={<CoinChip coins={state.coins} />} />
       <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 4, gap: 14, paddingBottom: 32 }}>
         <Animated.View entering={FadeInDown} style={styles.preview}>
-          <Animated.View key={state.outfit ?? 'none'} entering={ZoomIn.springify().damping(14)}>
+          <Animated.View key={state.outfit ?? 'none'} entering={popIn()}>
             <Yatri size={110} mood="celebrate" outfit={state.outfit} bob dark />
           </Animated.View>
           <View style={{ flex: 1, gap: 4 }}>

@@ -1,7 +1,7 @@
 import * as Sharing from 'expo-sharing';
 import { useRef, useState } from 'react';
 import { Platform, ScrollView, Share, StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/Avatar';
@@ -17,6 +17,7 @@ import { PLAY_URL } from '@/lib/community';
 import { track } from '@/lib/telemetry';
 import { countsAsLesson } from '@/state/model';
 import { useProgress } from '@/state/progress';
+import { popIn } from '@/lib/motion';
 import { colors, fonts } from '@/theme';
 
 /** A story-sized card of the learner's streak and progress, made for WhatsApp and Instagram. */
@@ -53,7 +54,7 @@ export default function ShareProgress() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenHeader title="Share progress" close />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16, alignItems: 'center' }}>
-        <Animated.View entering={ZoomIn.springify().damping(15)}>
+        <Animated.View entering={popIn()}>
           <View ref={shot} collapsable={false} style={styles.card}>
             <View style={[styles.glow, { top: -60, right: -60 }]} />
             <View style={[styles.glow, { bottom: -80, left: -70, backgroundColor: '#FF9F1C22' }]} />

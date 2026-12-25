@@ -3,7 +3,7 @@ import * as Linking from 'expo-linking';
 import { useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Yatri } from '@/components/Yatri';
@@ -19,6 +19,7 @@ import { track } from '@/lib/telemetry';
 import { useAccount } from '@/state/account';
 import { findStage, getLesson } from '@/content';
 import { useProgress } from '@/state/progress';
+import { popIn } from '@/lib/motion';
 import { colors, fonts } from '@/theme';
 
 const longDate = (key: string) => {
@@ -61,7 +62,7 @@ export default function CertificateScreen() {
       <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 4, gap: 16, paddingBottom: 32 }}>
         {cert ? (
           <>
-            <Animated.View entering={ZoomIn.springify().damping(16)}>
+            <Animated.View entering={popIn()}>
               <View ref={shot} collapsable={false}>
                 <View style={styles.paper} accessible accessibilityLabel={`Certificate of completion for ${stage.name}, awarded to ${cert.name} on ${longDate(cert.date)}`}>
                   <View style={[styles.border, { borderColor: stage.color }]}>

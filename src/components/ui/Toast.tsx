@@ -27,7 +27,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toast && (
           <Animated.View
             key={toast.id}
-            entering={FadeInUp.springify().damping(18)}
+            entering={FadeInUp.duration(240)}
             exiting={FadeOutUp.duration(180)}
             accessibilityRole="alert"
             accessibilityLiveRegion="polite"

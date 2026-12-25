@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar, AVATAR_COLORS } from '@/components/Avatar';
@@ -17,6 +17,7 @@ import { haptic } from '@/lib/haptics';
 import { hasBlockedWords } from '@/lib/moderation';
 import { useAccount } from '@/state/account';
 import { BIO_MAX, useProgress, type LearnerLevel } from '@/state/progress';
+import { popIn } from '@/lib/motion';
 import { card, colors, fonts } from '@/theme';
 
 const LEVELS: { id: LearnerLevel; label: string }[] = [
@@ -74,7 +75,7 @@ export default function EditProfileScreen() {
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
           <Animated.View entering={FadeInDown.duration(300)} style={[card, styles.photoCard]}>
-            <Animated.View key={photo ?? state.avatarColor} entering={ZoomIn.springify().damping(14)}>
+            <Animated.View key={photo ?? state.avatarColor} entering={popIn()}>
               <Avatar uri={photo} color={state.avatarColor} outfit={state.outfit} size={112} />
             </Animated.View>
             {busy ? (

@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { KeyboardAvoidingView, KeyboardController } from 'react-native-keyboard-controller';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
@@ -25,6 +25,7 @@ import { V5CodeLang, ArrangeScreen, ChatScreen, CopyScreen, ExploreScreen, LiveS
 import { GroupStep, MatchStep, PageBuildStep, ScenarioStep, TraceStep } from '@/features/lesson/V3Steps';
 import { WebBuildStep } from '@/features/lesson/WebBuildStep';
 import { lessonName, useLessonTracking } from '@/features/lesson/useLessonTracking';
+import { stepIn } from '@/lib/motion';
 import { track } from '@/lib/telemetry';
 import { useConfirmLeave } from '@/lib/useConfirmLeave';
 import { accuracyFor, isReplay, lessonReward } from '@/state/model';
@@ -179,7 +180,7 @@ function LessonPlayer({ lesson, onReplay }: { lesson: Lesson; onReplay: () => vo
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.bg }}>
       <LessonTopBar steps={lesson.steps.length} index={index} xp={reward.xp} onClose={() => router.back()} onNotes={notesFor && v4 ? () => router.push({ pathname: '/notes/[id]', params: { id: lesson.id } }) : undefined} />
-      <Animated.View key={index} entering={FadeIn.duration(220)} style={{ flex: 1 }}>
+      <Animated.View key={index} entering={stepIn()} style={{ flex: 1 }}>
         <View style={{ flex: 1 }}>
           <V5CodeLang.Provider value={v5Lang(lesson.skill)}>
             {step.type === 'concept' && <ConceptStep step={step} onDone={next} onMistake={onMistake} />}

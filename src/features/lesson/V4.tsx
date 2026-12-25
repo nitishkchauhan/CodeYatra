@@ -2,7 +2,7 @@
 // wrong answer shows a hint and the second shows the answer and why. No lives, no Check button.
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withSequence, withTiming, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 
 import { ActionBar, StepHeader } from './Shell';
 import { CodeBlock } from '@/components/Code';
@@ -12,6 +12,7 @@ import { Icon } from '@/components/ui/Icon';
 import { T } from '@/components/ui/Text';
 import { optionOrder, type Ask, type BugStep, type RecallStep as Recall } from '@/content';
 import { haptic } from '@/lib/haptics';
+import { popIn } from '@/lib/motion';
 import { colors, fonts } from '@/theme';
 
 /** How long a right answer stays on screen before the lesson moves on. */
@@ -130,7 +131,7 @@ export function Feedback({ phase, text, title: heading, onContinue }: { phase: E
             <Yatri size={40} mood="focus" />
           </View>
         ) : (
-          <Animated.View entering={ZoomIn.springify().damping(12)} style={[styles.dot, { backgroundColor: good ? colors.success : colors.saffron }]}>
+          <Animated.View entering={popIn()} style={[styles.dot, { backgroundColor: good ? colors.success : colors.saffron }]}>
             <Icon name={good ? 'check' : 'bulb'} size={16} color="#FFFFFF" strokeWidth={3} />
           </Animated.View>
         )}

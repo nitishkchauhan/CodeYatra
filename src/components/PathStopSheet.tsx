@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from './ui/Button';
@@ -12,6 +12,7 @@ import { nextModule, stopStatus, type CareerPath, type PathLink, type PathStop }
 import { findStop, LEVEL_LABEL, needsRevision, nodeState, prerequisites, stopLevel, unlocks, type StopLevel } from '@/content/paths/graph';
 import { haptic } from '@/lib/haptics';
 import { useProgress } from '@/state/progress';
+import { sheetIn } from '@/lib/motion';
 import { colors } from '@/theme';
 
 const KIND: Record<PathLink['kind'], string> = { docs: 'Guide', course: 'Course', video: 'Videos', practice: 'Practice' };
@@ -61,7 +62,7 @@ export function PathStopSheet({ path, stop, onClose, onGo }: { path: CareerPath;
       <Animated.View entering={FadeIn.duration(180)} style={styles.backdrop}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={StyleSheet.absoluteFill} onPress={onClose} />
       </Animated.View>
-      <Animated.View entering={SlideInDown.springify().damping(20)} style={[styles.sheet, { paddingBottom: 16 + insets.bottom }]} accessibilityViewIsModal>
+      <Animated.View entering={sheetIn()} style={[styles.sheet, { paddingBottom: 16 + insets.bottom }]} accessibilityViewIsModal>
         <View style={styles.grabber} />
         <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={{ gap: 14, paddingBottom: 4 }} showsVerticalScrollIndicator={false}>
           <View style={styles.tags}>

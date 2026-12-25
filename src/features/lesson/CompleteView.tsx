@@ -11,6 +11,7 @@ import { useToast } from '@/components/ui/Toast';
 import type { Reading } from '@/content';
 import { useT } from '@/i18n';
 import { sendFeedback, SUPPORT_EMAIL } from '@/lib/feedback';
+import { popIn } from '@/lib/motion';
 import { colors } from '@/theme';
 
 const CONFETTI = [
@@ -102,7 +103,7 @@ export function CompleteView({
               }}
             />
           ))}
-          <Animated.View entering={ZoomIn.delay(v4 ? 900 : 120).springify().damping(12)}>
+          <Animated.View entering={popIn(v4 ? 900 : 120)}>
             <Yatri size={124} mood="celebrate" bob={!v4} />
           </Animated.View>
           {v4
@@ -140,7 +141,7 @@ export function CompleteView({
         </Animated.View>
 
         {badge ? (
-          <Animated.View entering={ZoomIn.delay(500).springify().damping(12)} style={styles.badge} accessibilityLabel={`${badge.name} badge earned, ${badge.stars} of 3 stars`}>
+          <Animated.View entering={popIn(500)} style={styles.badge} accessibilityLabel={`${badge.name} badge earned, ${badge.stars} of 3 stars`}>
             <T style={{ fontSize: 40 }}>{badge.icon}</T>
             <View style={{ flex: 1, gap: 2 }}>
               <T variant="labelSm" color={colors.saffronInk}>
@@ -258,7 +259,7 @@ export function CompleteView({
         ) : null}
 
         <Animated.View entering={FadeInDown.delay(450)} style={styles.streak}>
-          <Animated.View entering={ZoomIn.delay(700).springify()}>
+          <Animated.View entering={popIn(700)}>
             <Glyph name="flame" size={30} color={colors.saffron} />
           </Animated.View>
           <View style={{ flex: 1, gap: 2 }}>
