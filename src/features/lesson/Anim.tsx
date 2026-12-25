@@ -1,27 +1,33 @@
 // Lesson v3 concept animations: small looping scenes that show an idea moving, built from a few
 // shared pieces (boxes, chips, arrows) so they share one look. They hold still for people who
 // turn on "reduce motion", showing the scene's last beat.
-import { useEffect, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, FadeInLeft, FadeInRight, useReducedMotion, ZoomIn } from 'react-native-reanimated';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import Animated, { FadeIn, FadeInDown, FadeInLeft, FadeInRight, LinearTransition, useReducedMotion, ZoomIn } from 'react-native-reanimated';
 
 import { Icon } from '@/components/ui/Icon';
 import { T } from '@/components/ui/Text';
 import type { AnimKey } from '@/content';
+import { glide, Swap, useScreenActive } from '@/lib/motion';
 import { colors, fonts } from '@/theme';
 
 const BEAT_MS = 1100;
 
+/** True for the hidden copy of a scene that only holds the stage open (see Anim). */
+const Still = createContext(false);
+
 /** 0, 1, … beats-1, then round again. With reduced motion, always the last beat. */
 function useBeat(beats: number): number {
   const reduced = useReducedMotion();
+  const active = useScreenActive();
+  const still = useContext(Still);
   const [beat, setBeat] = useState(0);
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || still || !active) return;
     const t = setInterval(() => setBeat((b) => (b + 1) % beats), BEAT_MS);
     return () => clearInterval(t);
-  }, [beats, reduced]);
-  return reduced ? beats - 1 : beat;
+  }, [beats, reduced, still, active]);
+  return reduced || still ? beats - 1 : beat;
 }
 
 // ── Pieces ────────────────────────────────────────────────────────────────────
@@ -29,11 +35,11 @@ function Box({ name, value, hot, tag, k }: { name?: string; value: string; hot?:
   return (
     <View style={{ alignItems: 'center', gap: 3 }}>
       {name ? <T style={styles.boxName}>{name}</T> : null}
-      <View style={[styles.box, hot && styles.boxHot]}>
-        <Animated.View key={`${k ?? value}`} entering={ZoomIn.duration(260)}>
+      <Animated.View style={[styles.box, hot && styles.boxHot, glide]}>
+        <Swap id={k ?? value}>
           <T style={styles.boxValue}>{value}</T>
-        </Animated.View>
-      </View>
+        </Swap>
+      </Animated.View>
       {tag ? <T style={styles.tag}>{tag}</T> : null}
     </View>
   );
@@ -42,8 +48,10 @@ function Chip({ children, tone = 'code', k }: { children: ReactNode; tone?: 'cod
   const bg = { code: colors.code.bg, ok: colors.successSoft, bad: colors.dangerSoft, soft: colors.primarySoft, warm: colors.saffronSoft }[tone];
   const ink = { code: '#FFFFFF', ok: colors.successInk, bad: colors.dangerInk, soft: colors.primary, warm: colors.saffronInk }[tone];
   return (
-    <Animated.View key={k} entering={k === undefined ? undefined : FadeIn.duration(240)} style={[styles.chip, { backgroundColor: bg }]}>
-      <T style={[styles.chipText, { color: ink }]}>{children}</T>
+    <Animated.View entering={k === undefined ? undefined : FadeIn.duration(240)} style={[styles.chip, { backgroundColor: bg }, glide]}>
+      <Swap id={k ?? 'text'}>
+        <T style={[styles.chipText, { color: ink }]}>{children}</T>
+      </Swap>
     </Animated.View>
   );
 }
@@ -102,7 +110,7 @@ function Types() {
     <>
       <Row>
         {items.map(([v, t], i) => (
-          <Box key={t} value={v} tag={t} hot={i === b} k={`${t}${i === b}`} />
+          <Box key={t} value={v} tag={t} hot={i === b} />
         ))}
       </Row>
       <Caption>Every value has a type, and the type decides what you can do with it.</Caption>
@@ -129,7 +137,7 @@ function StringScene() {
     <>
       <Row gap={4}>
         {['P', 'u', 'n', 'e'].map((c, i) => (
-          <Box key={c} value={c} tag={String(i)} hot={i === b} k={`${c}${i === b}`} />
+          <Box key={c} value={c} tag={String(i)} hot={i === b} />
         ))}
       </Row>
       <Caption>{`A string is a row of characters. city[${b}] is "${'Paris'[b]}".`}</Caption>
@@ -208,11 +216,11 @@ function Dict() {
       <View style={{ gap: 4, alignSelf: 'center' }}>
         {rows.map(([k, v], i) => (
           <Row key={k} gap={6}>
-            <Chip tone={i === b ? 'warm' : 'soft'} k={`${k}${i === b}`}>
+            <Chip tone={i === b ? 'warm' : 'soft'}>
               {k}
             </Chip>
             <Arrow />
-            <Box value={v} hot={i === b} k={`${v}${i === b}`} />
+            <Box value={v} hot={i === b} />
           </Row>
         ))}
       </View>
@@ -584,9 +592,9 @@ function Cascade() {
   return (
     <>
       <View style={{ gap: 6, alignSelf: 'center' }}>
-        <View style={b >= 1 ? { opacity: 0.4 } : undefined}>
+        <Animated.View style={[{ opacity: b >= 1 ? 0.4 : 1 }, glide]}>
           <Chip tone="code">{'h1 { color: navy; }'}</Chip>
-        </View>
+        </Animated.View>
         {b >= 1 ? <Chip tone="warm" k="later">{'h1 { color: orange; }'}</Chip> : null}
       </View>
       <View style={[styles.page, { alignSelf: 'center', minWidth: 200 }]}>
@@ -642,9 +650,9 @@ function FlexAxis() {
     <>
       <View style={[styles.page, { width: 240, flexDirection: 'row', justifyContent: mode, alignItems: 'center', paddingVertical: 10, gap: 6 }]}>
         {['A', 'B', 'C'].map((x) => (
-          <View key={x} style={[styles.box, { minWidth: 36, height: 32 }]}>
+          <Animated.View key={x} layout={LinearTransition.duration(260)} style={[styles.box, { minWidth: 36, height: 32 }]}>
             <T style={styles.boxValue}>{x}</T>
-          </View>
+          </Animated.View>
         ))}
       </View>
       <Chip k={mode} tone="code">{`justify-content: ${mode};`}</Chip>
@@ -810,15 +818,31 @@ export const ANIM_KEYS = Object.keys(SCENES) as AnimKey[];
 /** The animation for a concept card. Decorative: screen readers get the card's own text. */
 export function Anim({ kind }: { kind: AnimKey }) {
   const Scene = SCENES[kind];
+  // The stage only ever grows. An unseen copy on the last beat (usually the fullest) opens it to size at the start, so
+  // the lesson below doesn't jump up and down as lines come and go.
+  const [height, setHeight] = useState(0);
+  const grow = (e: LayoutChangeEvent) => {
+    const h = Math.ceil(e.nativeEvent.layout.height);
+    setHeight((was) => Math.max(was, h));
+  };
   return (
-    <View style={styles.stage} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Scene />
+    <View style={[styles.stage, { minHeight: Math.max(150, height + 34) }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <Still.Provider value={true}>
+        <View pointerEvents="none" onLayout={grow} style={[styles.scene, styles.ghost]}>
+          <Scene />
+        </View>
+      </Still.Provider>
+      <View onLayout={grow} style={styles.scene}>
+        <Scene />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  stage: { borderRadius: 18, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, paddingVertical: 16, paddingHorizontal: 12, gap: 10, alignItems: 'center', minHeight: 150, justifyContent: 'center' },
+  stage: { borderRadius: 18, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, paddingVertical: 16, paddingHorizontal: 12, justifyContent: 'center' },
+  scene: { gap: 10, alignItems: 'center' },
+  ghost: { position: 'absolute', top: 16, left: 12, right: 12, opacity: 0 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' },
   box: { minWidth: 46, height: 42, paddingHorizontal: 8, borderRadius: 10, borderWidth: 2, borderColor: colors.primaryMuted, backgroundColor: colors.surfaceTint, alignItems: 'center', justifyContent: 'center' },
   boxHot: { borderColor: colors.saffron, backgroundColor: colors.saffronSoft },

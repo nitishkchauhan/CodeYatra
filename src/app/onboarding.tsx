@@ -12,7 +12,7 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
-import Animated, { FadeIn, FadeInDown, FadeInRight, ZoomIn, useReducedMotion } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeInRight, useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Logo } from '@/components/Logo';
@@ -31,6 +31,7 @@ import { syncReminder } from '@/lib/reminders';
 import { track } from '@/lib/telemetry';
 import { useAccount } from '@/state/account';
 import { useProgress } from '@/state/progress';
+import { popIn } from '@/lib/motion';
 import { colors, fonts } from '@/theme';
 
 
@@ -205,7 +206,7 @@ function Welcome({ accountsEnabled, onStart }: { accountsEnabled: boolean; onSta
         scrollEventThrottle={64}>
         {SLIDES.map((s, i) => (
           <View key={s.title} style={[styles.slide, { width }]} accessible accessibilityLabel={`${s.title}. ${s.body}`}>
-            <Animated.View entering={ZoomIn.springify().damping(14)} style={styles.halo}>
+            <Animated.View entering={popIn()} style={styles.halo}>
               <Yatri size={170} mood={s.mood} bob={i === page} interactive />
             </Animated.View>
             <T variant="display" style={{ textAlign: 'center' }}>
@@ -351,7 +352,7 @@ function PathPreview({ path }: { path: CareerPath }) {
   const { stops, inAppPct } = pathSummary(path, {}, {});
   const topics = path.sections.map((s) => s.title).filter((t) => !/^(before you start|foundations|get hired|pick |ship it|build and ship)/i.test(t));
   return (
-    <Animated.View key={path.id} entering={ZoomIn.springify().damping(16)} style={[styles.preview, { borderColor: path.color }]}>
+    <Animated.View key={path.id} entering={popIn()} style={[styles.preview, { borderColor: path.color }]}>
       <View style={[styles.previewTop, { backgroundColor: path.soft }]}>
         <View style={[styles.previewBadge, { backgroundColor: path.ink }]}>
           <Icon d={path.icon} size={26} color="#FFFFFF" />

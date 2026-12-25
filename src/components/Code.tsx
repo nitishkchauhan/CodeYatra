@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import type { CodeLang, Seg } from '@/content';
 import { haptic } from '@/lib/haptics';
+import { glide } from '@/lib/motion';
 import { colors, fonts } from '@/theme';
 
 const C = colors.code;
@@ -81,11 +84,16 @@ function CodeText({ text, lang }: { text: string; lang: CodeLang }) {
 
 /** Read-only code with line numbers; `highlight` marks one line (e.g. while a loop demo runs). */
 export function CodeBlock({ lines, lang, highlight }: { lines: string[]; lang: CodeLang; highlight?: number | null }) {
+  const [rowHeight, setRowHeight] = useState(24);
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 10, minWidth: '100%' }}>
       <View style={{ minWidth: '100%' }}>
+        {highlight !== null && highlight !== undefined && highlight >= 0 ? (
+          // One bar that glides from line to line, so the eye can follow the run.
+          <Animated.View pointerEvents="none" style={[styles.highlight, { height: rowHeight, transform: [{ translateY: highlight * rowHeight }] }, glide]} />
+        ) : null}
         {lines.map((line, i) => (
-          <View key={i} style={[styles.row, highlight === i && { backgroundColor: '#2A2660' }]}>
+          <View key={i} onLayout={i === 0 ? (e) => setRowHeight(e.nativeEvent.layout.height) : undefined} style={styles.row}>
             <Text style={styles.gutter}>{i + 1}</Text>
             <CodeText text={line} lang={lang} />
           </View>
@@ -150,6 +158,7 @@ export function GapCode({
 }
 
 const styles = StyleSheet.create({
+  highlight: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: '#2A2660' },
   row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, minHeight: 24 },
   gutter: { fontFamily: fonts.mono, fontSize: 12, color: C.gutter, width: 22 },
   code: { fontFamily: fonts.mono, fontSize: 13.5, lineHeight: 22, color: C.text },

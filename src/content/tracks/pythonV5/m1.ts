@@ -72,7 +72,7 @@ export const PY_B_M1: Lesson[] = [
       ['Always text', 'Even if they type 2, you get "2": text.'],
       ['int(input(…))', 'Turn it into a number when you need maths.'],
     ], { mono: true }),
-    run('Say hello', 'Pick what the customer typed.', ['# input() would wait for typing. Pick what was typed:', 'name = {{v}}', 'print("Hello, " + name + "! Welcome to Rosa’s Café.")'], ['"Ava"', '"Reed"', '"Megan"'], { caption: 'In the code editor, input() really waits for you to type.' }),
+    run('Say hello', 'Pick what the customer typed.', ['# input() would wait for typing. Pick what was typed:', 'name = {{v}}', 'print("Hello, " + name + "! Welcome to Rosa’s Café.")'], ['"Ava"', '"Reed"', '"Megan"'], { caption: 'In the Playground, you type the answer in the Program input box.' }),
     toggleRun('Text or number?', [
       ['Text', ['cups = "2"  # what input() gives', 'print(cups * 3)'], 'Text times 3 repeats the text!', ['222']],
       ['Number', ['cups = int("2")', 'print(cups * 3)'], 'int() turns the text into a number.', ['6']],

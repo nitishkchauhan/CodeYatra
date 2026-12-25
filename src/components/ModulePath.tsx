@@ -11,6 +11,7 @@ import { Glyph, Icon } from './ui/Icon';
 import { T } from './ui/Text';
 import { drillId, getLesson, hasDrill, type LessonStatus, type Stage } from '@/content';
 import { haptic } from '@/lib/haptics';
+import { useScreenActive } from '@/lib/motion';
 import { glass } from '@/theme';
 
 const LEVEL_LABEL = { basic: 'BASIC', intermediate: 'INTERMEDIATE', advanced: 'ADVANCED' } as const;
@@ -68,10 +69,12 @@ function footprints(a: Pt, b: Pt, seg: number): Foot[] {
 /** Soft ring that grows and fades around the module to do next. */
 function Pulse({ color }: { color: string }) {
   const reduce = useReducedMotion();
+  const active = useScreenActive();
   const t = useSharedValue(0);
   useEffect(() => {
-    if (!reduce) t.set(withRepeat(withTiming(1, { duration: 1700, easing: Easing.out(Easing.quad) }), -1));
-  }, [reduce, t]);
+    if (reduce || !active) t.set(0);
+    else t.set(withRepeat(withTiming(1, { duration: 1700, easing: Easing.out(Easing.quad) }), -1));
+  }, [reduce, active, t]);
   const style = useAnimatedStyle(() => ({ opacity: 0.55 * (1 - t.value), transform: [{ scale: 1 + t.value * 0.5 }] }));
   return <Animated.View pointerEvents="none" style={[styles.pulse, { borderColor: color }, style]} />;
 }
@@ -193,7 +196,7 @@ export function ModulePath({
             const a11y = `Module ${i + 1}, ${unit.title}: ${lesson.title}, ${status === 'locked' ? `locked, finish module ${i} to unlock` : status === 'current' ? 'up next' : status}`;
             const labelWidth = Math.min(168, labelLeft ? nodeLeft - 14 : width - (nodeLeft + NODE) - 14);
             return (
-              <Animated.View key={unit.id} entering={FadeInDown.delay(80 + i * 45).duration(320)} style={[styles.row, { top: i * ROW }]}>
+              <Animated.View key={unit.id} entering={i < 6 ? FadeInDown.delay(i * 40).duration(260) : undefined} style={[styles.row, { top: i * ROW }]}>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={a11y}

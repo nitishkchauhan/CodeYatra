@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { getLesson, STAGES } from '@/content';
 import { STREAK_FREEZE, type OutfitId } from '@/content/shop';
 import { setHapticsEnabled } from '@/lib/haptics';
-import { setTelemetryEnabled } from '@/lib/telemetry';
+import { setTelemetryEnabled, trackAppOpen } from '@/lib/telemetry';
 import { accuracyFor, applyStreakFreezes, countsAsLesson, INITIAL, isReplay, lessonReward, normalize, type Certificate, type InterviewRating, type LearnerLevel, type LessonKind, type MockResult, type Progress } from './model';
 import type { CheckpointResult } from '@/content/checkpoints';
 import { firstReview, rateCard } from '@/content/review';
@@ -104,7 +104,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
       .then((raw) => {
-        if (raw) setState(applyStreakFreezes(normalize(JSON.parse(raw) as Partial<Progress>), dayKey(new Date())));
+        const saved = raw ? applyStreakFreezes(normalize(JSON.parse(raw) as Partial<Progress>), dayKey(new Date())) : null;
+        // Before any screen opens, so nothing is ever sent for someone who switched reports off.
+        setTelemetryEnabled((saved ?? INITIAL).telemetry);
+        if (saved) setState(saved);
+        trackAppOpen(dayKey(new Date()));
       })
       .catch(() => {})
       .finally(() => setHydrated(true));

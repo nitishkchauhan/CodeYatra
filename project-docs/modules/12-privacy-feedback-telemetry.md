@@ -11,6 +11,22 @@
 
 No ads, no advertising ID, no third-party trackers. All traffic uses HTTPS.
 
+### Events that show where learners stop
+| Event | Sent when | Details |
+|---|---|---|
+| `lesson_start` | A lesson opens | lesson, first lesson ever or not, replay or not |
+| `lesson_leave` | A lesson is closed before it is finished | lesson, step number and type, seconds |
+| `lesson_pause` | The learner switches to another app in a lesson | same as `lesson_leave` |
+| `lesson_complete` | A lesson is finished | lesson, accuracy, mistakes |
+| `editor_run`, `playground_run` | Code is run | language, typed or tapped, passed or not |
+| `app_open` | Once a day | days since the first day (kept on the phone, not an ID) |
+
+They are stored in the `app_events` table. The steps people leave at most often:
+```sql
+select props->>'lesson' as lesson, props->>'step' as step, props->>'type' as type, count(*)
+from app_events where name = 'lesson_leave' group by 1, 2, 3 order by 4 desc limit 20;
+```
+
 ## Public pages (GitHub Pages, `docs/`)
 - Privacy policy: `https://nitishkchauhan.github.io/CodeYatra/privacy.html`
 - Account deletion: `https://nitishkchauhan.github.io/CodeYatra/delete-account.html`

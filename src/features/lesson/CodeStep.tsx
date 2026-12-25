@@ -64,7 +64,7 @@ export function CodeStep({ step, onDone, onMistake }: { step: Step; onDone: () =
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Animated.View entering={FadeInDown.duration(320)} style={{ gap: 6 }}>
+        <Animated.View style={{ gap: 6 }}>
           <T variant="kicker" color={LANG_COLOR[step.lang]}>
             {step.kicker}
           </T>
@@ -82,7 +82,7 @@ export function CodeStep({ step, onDone, onMistake }: { step: Step; onDone: () =
           </Animated.View>
         ) : null}
 
-        <Animated.View entering={FadeInDown.delay(80).duration(320)} style={styles.editor}>
+        <Animated.View style={styles.editor}>
           <View style={styles.editorHead}>
             <View style={[styles.fileDot, { backgroundColor: LANG_COLOR[step.lang] }]} />
             <T style={{ fontFamily: fonts.mono, fontSize: 12, color: '#FFFFFF' }}>{step.file}</T>
@@ -90,7 +90,7 @@ export function CodeStep({ step, onDone, onMistake }: { step: Step; onDone: () =
           <GapCode lines={step.lines} lang={step.lang} gaps={gaps} active={active} onGap={tapGap} />
         </Animated.View>
 
-        <Animated.View entering={FadeInDown.delay(140).duration(320)} style={{ gap: 8 }}>
+        <Animated.View style={{ gap: 8 }}>
           <T variant="labelSm" color={colors.ink2}>
             {active === null ? 'Tap a gap to change it' : `Choose a value for gap ${active + 1}`}
           </T>

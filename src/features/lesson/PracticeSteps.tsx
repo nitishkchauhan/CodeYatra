@@ -84,7 +84,7 @@ export function OrderLinesStep({ step, onDone, onMistake }: Props<OrderStep>) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)}>
+        <Animated.View>
           <StepHeader kicker={step.kicker} title={step.title} instructions={step.instructions} color={LANG_COLOR[step.lang]} />
         </Animated.View>
 
@@ -178,7 +178,7 @@ export function FindBugStep({ step, onDone, onMistake }: Props<BugStep>) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)}>
+        <Animated.View>
           <StepHeader kicker={step.kicker} title={step.title} instructions={step.instructions} color={LANG_COLOR[step.lang]} />
         </Animated.View>
         <CodeCard file="Tap the buggy line" lang={step.lang} lines={step.lines}>
@@ -249,7 +249,7 @@ export function PredictOutputStep({ step, onDone, onMistake }: Props<PredictStep
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)}>
+        <Animated.View>
           <StepHeader kicker={step.kicker} title={step.title} instructions="Run it in your head. What does it print?" color={LANG_COLOR[step.lang]} />
         </Animated.View>
         <View style={[styles.editor, { paddingVertical: 2 }]}>
@@ -321,7 +321,7 @@ export function TapTokenStep({ step, onDone, onMistake }: Props<TapStep>) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)}>
+        <Animated.View>
           <StepHeader kicker={step.kicker} title={step.title} instructions={step.instructions} color={LANG_COLOR[step.lang]} />
         </Animated.View>
         <CodeCard file="Tap a word in the code" lang={step.lang} lines={step.lines}>

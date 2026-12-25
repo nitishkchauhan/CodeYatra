@@ -17,8 +17,10 @@ import { changedVars, parseTrace, traceProgram, type Trace as TraceData } from '
 import { traceProgramJs } from '@/content/traceJs';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/haptics';
+import { storedRun } from '@/content/storedRuns';
 import { useCodeRunner } from '@/lib/runner';
 import { buildPage } from '@/lib/web/page';
+import { glide, Swap } from '@/lib/motion';
 import { colors, fonts } from '@/theme';
 
 type Props<S> = { step: S; onDone: () => void; onMistake: () => void };
@@ -40,8 +42,9 @@ export function TraceStep({ step, onDone, onMistake }: Props<Trace>) {
 
   useEffect(() => {
     let live = true;
+    const stored = step.lang === 'python' ? storedRun('trace', step.code.join('\n')) : null;
     const program = step.lang === 'javascript' ? traceProgramJs(step.code) : traceProgram(step.code);
-    run(step.lang, program).then((r) => {
+    (stored ? Promise.resolve(stored) : run(step.lang, program)).then((r) => {
       if (!live) return;
       const parsed = parseTrace(r.output);
       if (parsed) setTrace(parsed);
@@ -80,6 +83,9 @@ export function TraceStep({ step, onDone, onMistake }: Props<Trace>) {
     };
   }, [isPlaying, at]);
 
+  // Room for the first few lines the program will print, so the controls below don't move as the output grows.
+  const outLines = Math.min(3, (frames[last]?.out ?? '').replace(/\n$/, '').split('\n').length);
+
   const changed = frame ? changedVars(frames[at - 1], frame) : [];
   const ask = step.ask;
   const canContinue = failed !== null || (done && (!ask || verdict === true) && (!stops.length || stopsDone));
@@ -95,7 +101,7 @@ export function TraceStep({ step, onDone, onMistake }: Props<Trace>) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView ref={traceScroll} contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)}>
+        <Animated.View>
           <StepHeader kicker={step.kicker} title={step.title} instructions={step.instructions} color={colors.primary} />
         </Animated.View>
         <View style={styles.codeCard}>
@@ -132,14 +138,14 @@ export function TraceStep({ step, onDone, onMistake }: Props<Trace>) {
                 {Object.entries(frame.vars).map(([k, v]) => {
                   const hot = changed.includes(k);
                   return (
-                    <View key={k} style={{ alignItems: 'center', gap: 2 }}>
+                    <Animated.View key={k} entering={FadeIn.duration(200)} style={{ alignItems: 'center', gap: 2 }}>
                       <T style={styles.varName}>{k}</T>
-                      <View style={[styles.varBox, hot && styles.varHot]}>
-                        <Animated.View key={`${k}=${v}`} entering={hot ? ZoomIn.duration(240) : undefined}>
+                      <Animated.View style={[styles.varBox, hot && styles.varHot, glide]}>
+                        <Swap id={v}>
                           <T style={styles.varValue}>{v}</T>
-                        </Animated.View>
-                      </View>
-                    </View>
+                        </Swap>
+                      </Animated.View>
+                    </Animated.View>
                   );
                 })}
                 {!Object.keys(frame.vars).length ? (
@@ -149,7 +155,7 @@ export function TraceStep({ step, onDone, onMistake }: Props<Trace>) {
                 ) : null}
               </View>
             </View>
-            <ConsoleView output={frame.out ? frame.out.replace(/\n$/, '').split('\n') : []} error={done ? trace?.error : undefined} />
+            <ConsoleView output={frame.out ? frame.out.replace(/\n$/, '').split('\n') : []} error={done ? trace?.error : undefined} minLines={outLines} />
             <View style={styles.controls}>
               <Pressable accessibilityRole="button" accessibilityLabel="Back one step" disabled={at === 0} onPress={() => { haptic.tap(); setPlaying(false); setAt((a) => Math.max(0, a - 1)); }} style={[styles.ctrl, at === 0 && { opacity: 0.4 }]}>
                 <Icon name="back" size={18} color={colors.ink} />
@@ -274,7 +280,7 @@ export function MatchStep({ step, onDone, onMistake }: Props<Match>) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)}>
+        <Animated.View>
           <StepHeader kicker={step.kicker} title={step.title} instructions={step.instructions} color={colors.primary} />
         </Animated.View>
         <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -361,7 +367,7 @@ export function GroupStep({ step, onDone, onMistake }: Props<Group>) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)}>
+        <Animated.View>
           <StepHeader kicker={step.kicker} title={step.title} instructions={step.instructions} color={colors.primary} />
         </Animated.View>
         {next !== undefined ? (
@@ -423,7 +429,7 @@ export function ScenarioStep({ step, onDone }: { step: Scenario; onDone: () => v
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)} style={{ gap: 6 }}>
+        <Animated.View style={{ gap: 6 }}>
           <T variant="kicker" color={colors.saffronShadow}>
             {step.kicker}
           </T>
@@ -431,7 +437,7 @@ export function ScenarioStep({ step, onDone }: { step: Scenario; onDone: () => v
             {step.title}
           </T>
         </Animated.View>
-        <Animated.View entering={FadeInDown.delay(80).duration(320)} style={styles.msgRow}>
+        <Animated.View style={styles.msgRow}>
           <View style={styles.avatar}>
             <T variant="label" color="#FFFFFF">
               {initials}
@@ -447,7 +453,7 @@ export function ScenarioStep({ step, onDone }: { step: Scenario; onDone: () => v
           </View>
         </Animated.View>
         {art ? (
-          <Animated.View entering={FadeInDown.delay(160).duration(320)} style={[styles.artifact, { backgroundColor: ARTIFACT_TONE[art.kind] }, !dark && { borderWidth: 1, borderColor: colors.line }]}>
+          <Animated.View style={[styles.artifact, { backgroundColor: ARTIFACT_TONE[art.kind] }, !dark && { borderWidth: 1, borderColor: colors.line }]}>
             <T variant="labelSm" color={dark ? '#B9B5D9' : colors.ink2}>
               {art.title}
             </T>
@@ -466,7 +472,7 @@ export function ScenarioStep({ step, onDone }: { step: Scenario; onDone: () => v
             ))}
           </Animated.View>
         ) : null}
-        <Animated.View entering={FadeInDown.delay(240).duration(320)} style={styles.task}>
+        <Animated.View style={styles.task}>
           <Icon name="flag" size={18} color={colors.primary} />
           <View style={{ flex: 1, gap: 2 }}>
             <T variant="labelSm" color={colors.primary}>
@@ -501,7 +507,7 @@ export function PageBuildStep({ step, onDone }: { step: PageBuild; onDone: () =>
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)}>
+        <Animated.View>
           <StepHeader kicker={step.kicker} title={step.title} instructions={step.instructions} color={colors.primary} />
         </Animated.View>
         <View style={styles.codeCard}>

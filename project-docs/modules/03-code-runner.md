@@ -17,6 +17,9 @@ Runs learners’ code **on the phone**, so lessons can check real programs.
 3. Time limit: 8 seconds per run; the very first Python run gets 120 seconds to download.
 4. If Python can’t download (no internet), the learner sees *“Could not download Python… check your internet connection and tap Run again”*, and the next Run tries again.
 
+5. The programs written into lessons don't run on the phone at all: their results are stored in `src/content/storedRuns.json`, so lessons work before (or without) the Python download. Only code the learner changes or types runs for real.
+6. `input()` reads the lines typed in the Playground's “Program input” box.
+
 ## Where it lives in the code
 | Part | Files |
 |---|---|
@@ -25,6 +28,7 @@ Runs learners’ code **on the phone**, so lessons can check real programs.
 | Web view / iframe host | `src/lib/runner/RunnerHost.tsx`, `RunnerHost.web.tsx` |
 | Test harness for exercises | `src/lib/runner/harness.ts` |
 | Code editor | `src/components/CodeEditor.tsx` |
+| Stored lesson results | `src/content/storedRuns.ts`, written by `npm run stored-runs` |
 | Playground | `src/app/playground.tsx` |
 
 ## Known limits and fixes
@@ -32,4 +36,4 @@ Runs learners’ code **on the phone**, so lessons can check real programs.
 - The editor follows the phone’s font size up to 1.6×.
 
 ## Next (Plan, Phase 4)
-File tabs for web projects, `input()` support, saved programs, sharing code, starter templates. Running C and Java needs a paid code-running server, so it waits until there is revenue.
+File tabs for web projects, more than one saved program, sharing code, starter templates. Running C and Java needs a paid code-running server, so it waits until there is revenue.

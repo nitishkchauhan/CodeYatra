@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CodeBlock } from '@/components/Code';
@@ -16,6 +16,7 @@ import { haptic } from '@/lib/haptics';
 import { track } from '@/lib/telemetry';
 import { useConfirmLeave } from '@/lib/useConfirmLeave';
 import { useProgress } from '@/state/progress';
+import { popIn } from '@/lib/motion';
 import { card, colors, fonts } from '@/theme';
 
 type Paper = { q: MockQuestion; order: number[] }[];
@@ -96,7 +97,7 @@ function MockTest({ test, onRetake }: { test: (typeof MOCK_TESTS)[number]; onRet
       <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
         <TopBar onClose={exit} />
         <ScrollView contentContainerStyle={{ padding: 20, gap: 16 }}>
-          <Animated.View entering={ZoomIn.springify().damping(16)} style={styles.introCard}>
+          <Animated.View entering={popIn()} style={styles.introCard}>
             <View style={styles.introIcon}>
               <Icon d="M12 8v4l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" size={34} color="#16142B" strokeWidth={2.2} />
             </View>
@@ -276,7 +277,7 @@ function Report({
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 0, gap: 14, paddingBottom: 24 }}>
-        <Animated.View entering={ZoomIn.springify().damping(15)} style={styles.scoreCard}>
+        <Animated.View entering={popIn()} style={styles.scoreCard}>
           <View style={{ alignItems: 'center', justifyContent: 'center' }}>
             <Ring value={percent / 100} size={120} stroke={10} color={percent >= 60 ? colors.tealLight : colors.saffron} track="#FFFFFF22" />
             <View style={{ position: 'absolute', alignItems: 'center' }}>

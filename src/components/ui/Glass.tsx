@@ -1,35 +1,17 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
-import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { Image, Pressable, StyleSheet, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 
 import { glass } from '@/theme';
 
 /**
  * The light aurora behind every screen: a pale lavender base with soft violet, teal and saffron glows.
- * Drawn once with SVG gradients, so it costs nothing while scrolling (no live blur, which is slow on older Android).
+ * It is a small picture, stretched. Drawn as an SVG, every new screen first had to paint three full-screen gradients
+ * into its own bitmap, just as its opening slide began.
  */
 export function GlassBackground() {
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: glass.bg }]} pointerEvents="none">
-      <Svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100">
-        <Defs>
-          <RadialGradient id="g-violet" cx="12" cy="8" r="62" gradientUnits="userSpaceOnUse">
-            <Stop offset="0" stopColor="#7C5CFF" stopOpacity="0.22" />
-            <Stop offset="1" stopColor="#6C4CF5" stopOpacity="0" />
-          </RadialGradient>
-          <RadialGradient id="g-teal" cx="98" cy="42" r="48" gradientUnits="userSpaceOnUse">
-            <Stop offset="0" stopColor="#A594FF" stopOpacity="0.2" />
-            <Stop offset="1" stopColor="#A594FF" stopOpacity="0" />
-          </RadialGradient>
-          <RadialGradient id="g-saffron" cx="6" cy="88" r="52" gradientUnits="userSpaceOnUse">
-            <Stop offset="0" stopColor="#FF9F1C" stopOpacity="0.16" />
-            <Stop offset="1" stopColor="#FF8A00" stopOpacity="0" />
-          </RadialGradient>
-        </Defs>
-        <Rect width="100" height="100" fill="url(#g-violet)" />
-        <Rect width="100" height="100" fill="url(#g-teal)" />
-        <Rect width="100" height="100" fill="url(#g-saffron)" />
-      </Svg>
+      <Image source={require('../../../assets/images/aurora.png')} resizeMode="stretch" fadeDuration={0} accessible={false} style={{ width: '100%', height: '100%' }} />
     </View>
   );
 }

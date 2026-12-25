@@ -112,15 +112,16 @@ export function CodeEditor({
 
   const onChangeText = (next: string) => {
     setForced(undefined);
-    // Auto-indent: a newline typed at the caret keeps the line's indent, plus one level after ":" or "{".
-    if (next.length === value.length + 1 && next[selection.start] === '\n' && selection.start === selection.end) {
-      const before = value.slice(0, selection.start);
-      const line = before.slice(before.lastIndexOf('\n') + 1);
+    // Auto-indent: a new line keeps the indent of the line above, plus one level after ":" or "{".
+    // Phones differ in whether they report the new caret before or after the new text, so look at both places.
+    const at = [selection.start, selection.start - 1].find((i) => next[i] === '\n' && next.slice(0, i) + next.slice(i + 1) === value);
+    if (at !== undefined) {
+      const line = value.slice(0, at).split('\n').at(-1)!;
       const indent = line.match(/^\s*/)?.[0] ?? '';
-      const opens = lang === 'html' ? /<(?!\/|img|br|input|meta|link|hr)[^>]*[^/]>\s*$/.test(line) : /[:{]\s*$/.test(line);
+      const opens = lang === 'html' ? /<(?!\/|img|br|input|meta|link|hr)[^>]*[^/]>\s*$/.test(line) : /[:{]\s*$/.test(line);
       const extra = indent + (opens ? unit : '');
       if (extra) {
-        place(next.slice(0, selection.start + 1) + extra + next.slice(selection.start + 1), selection.start + 1 + extra.length);
+        place(next.slice(0, at + 1) + extra + next.slice(at + 1), at + 1 + extra.length);
         return;
       }
     }
@@ -146,7 +147,12 @@ export function CodeEditor({
           <TextInput
             value={value}
             onChangeText={onChangeText}
-            onSelectionChange={(e: NativeSyntheticEvent<TextInputSelectionChangeEventData>) => setSelection(e.nativeEvent.selection)}
+            onSelectionChange={(e: NativeSyntheticEvent<TextInputSelectionChangeEventData>) => {
+              const s = e.nativeEvent.selection;
+              setSelection(s);
+              // Once the caret is where we put it, let go, so a tap can move it again.
+              if (forced && s.start === forced.start && s.end === forced.end) setForced(undefined);
+            }}
             selection={forced}
             multiline
             scrollEnabled={false}

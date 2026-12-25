@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue, withTiming, ZoomIn } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
@@ -48,14 +48,16 @@ export function Bar({ value, color, track = colors.lineSoft, height = 8 }: {
   track?: string;
   height?: number;
 }) {
+  const [width, setWidth] = useState(0);
   const w = useSharedValue(0);
   useEffect(() => {
     w.set(withTiming(Math.max(0, Math.min(1, value)), { duration: 700 }));
   }, [value, w]);
-  const style = useAnimatedStyle(() => ({ width: `${w.value * 100}%` }));
+  // Slides a full-width fill into view: changing its width would lay the screen out again on every frame.
+  const style = useAnimatedStyle(() => ({ opacity: width ? 1 : 0, transform: [{ translateX: (w.value - 1) * width }] }));
   return (
-    <View style={{ height, borderRadius: height / 2, backgroundColor: track, overflow: 'hidden' }}>
-      <Animated.View style={[{ height: '100%', borderRadius: height / 2, backgroundColor: color }, style]} />
+    <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ height, borderRadius: height / 2, backgroundColor: track, overflow: 'hidden' }}>
+      <Animated.View style={[{ width: '100%', height: '100%', borderRadius: height / 2, backgroundColor: color }, style]} />
     </View>
   );
 }
@@ -97,7 +99,8 @@ export function FootSteps({ count, done }: { count: number; done: number }) {
         const state = i < done ? 'done' : i === done ? 'current' : 'ahead';
         const d = state === 'current' ? 13 : state === 'done' ? 10 : 8;
         return (
-          <View key={i} style={{ flex: 1, alignItems: 'center' }}>
+          // The zig-zag sits outside the dot: ZoomIn takes over the dot's own transform, so it would jump at the end.
+          <View key={i} style={{ flex: 1, alignItems: 'center', transform: [{ translateY: i % 2 ? 2.5 : -2.5 }] }}>
             <Animated.View
               key={`${i}-${state}`}
               entering={state === 'ahead' ? undefined : ZoomIn.duration(220)}
@@ -105,7 +108,6 @@ export function FootSteps({ count, done }: { count: number; done: number }) {
                 width: d,
                 height: d,
                 borderRadius: d / 2,
-                transform: [{ translateY: i % 2 ? 2.5 : -2.5 }],
                 backgroundColor: state === 'done' ? '#FF9F1C' : state === 'current' ? colors.primary : 'rgba(75,63,216,0.18)',
                 boxShadow: state === 'current' ? '0 0 0 3px rgba(75,63,216,0.18)' : undefined,
               }}

@@ -1,5 +1,5 @@
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TrackBadge } from './TrackBadge';
@@ -7,6 +7,7 @@ import { T } from './ui/Text';
 import { SECTIONS, stageProgress, visibleStages } from '@/content';
 import { haptic } from '@/lib/haptics';
 import { useProgress } from '@/state/progress';
+import { sheetIn } from '@/lib/motion';
 import { colors } from '@/theme';
 
 export function StageSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
@@ -18,7 +19,7 @@ export function StageSheet({ visible, onClose }: { visible: boolean; onClose: ()
       <Animated.View entering={FadeIn.duration(180)} style={styles.backdrop}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close stage picker" style={StyleSheet.absoluteFill} onPress={onClose} />
       </Animated.View>
-      <Animated.View entering={SlideInDown.springify().damping(20)} style={[styles.sheet, { paddingBottom: 20 + insets.bottom }]} accessibilityViewIsModal>
+      <Animated.View entering={sheetIn()} style={[styles.sheet, { paddingBottom: 20 + insets.bottom }]} accessibilityViewIsModal>
         <View style={styles.grabber} />
         <View style={{ gap: 2, paddingHorizontal: 2 }}>
           <T variant="title" accessibilityRole="header">

@@ -1,5 +1,5 @@
 // Programs for the playground. Learners tinker with them (tap a value to change it) or build them
-// (tap pieces into gaps), so the playground needs no keyboard. Tests run every change of every program.
+// (tap pieces into gaps); neither needs a keyboard. Tests run every change of every program.
 import { tweakables } from './build';
 import { allLessons } from './index';
 import type { TryStep } from './types';

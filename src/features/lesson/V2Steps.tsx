@@ -2,7 +2,7 @@
 // None of them are checked, so they never count as mistakes.
 import { useDeferredValue, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { ConsoleView } from './EditorStep';
 import { ActionBar } from './Shell';
@@ -20,6 +20,7 @@ import { haptic } from '@/lib/haptics';
 import { useCodeRunner } from '@/lib/runner';
 import { buildPage } from '@/lib/web/page';
 import { buildProgram, runtimeOf } from '@/lib/runner/harness';
+import { popIn } from '@/lib/motion';
 import { colors } from '@/theme';
 
 function CodeCard({ label, lines, lang, tone }: { label: string; lines: string[]; lang: CodeLang; tone?: 'right' | 'wrong' }) {
@@ -43,13 +44,13 @@ export function HookStep({ step, onDone }: { step: Hook; onDone: () => void }) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)} style={{ gap: 6 }}>
+        <Animated.View style={{ gap: 6 }}>
           <T variant="kicker">{step.kicker}</T>
           <T variant="display" accessibilityRole="header">
             {step.title}
           </T>
         </Animated.View>
-        <Animated.View entering={FadeInDown.delay(80).duration(320)} style={styles.story}>
+        <Animated.View style={styles.story}>
           <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             <Yatri size={56} mood="happy" bob />
           </View>
@@ -57,7 +58,7 @@ export function HookStep({ step, onDone }: { step: Hook; onDone: () => void }) {
             {step.story}
           </T>
         </Animated.View>
-        <Animated.View entering={FadeInDown.delay(160).duration(320)} style={styles.goal}>
+        <Animated.View style={styles.goal}>
           <Glyph name="star" size={18} color={colors.primary} />
           <View style={{ flex: 1, gap: 2 }}>
             <T variant="labelSm" color={colors.primary}>
@@ -69,7 +70,7 @@ export function HookStep({ step, onDone }: { step: Hook; onDone: () => void }) {
           </View>
         </Animated.View>
         {step.code ? (
-          <Animated.View entering={FadeInDown.delay(240).duration(320)}>
+          <Animated.View>
             <CodeCard label="You'll write code like this" lines={step.code.lines} lang={step.code.lang} />
           </Animated.View>
         ) : null}
@@ -106,7 +107,7 @@ function WebTry({ step, onDone }: { step: Try; onDone: () => void }) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)} style={{ gap: 6 }}>
+        <Animated.View style={{ gap: 6 }}>
           <T variant="kicker" color={colors.primary}>
             {step.kicker}
           </T>
@@ -199,7 +200,7 @@ function CodeTry({ step, onDone }: { step: Try; onDone: () => void }) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Animated.View entering={FadeInDown.duration(320)} style={{ gap: 6 }}>
+        <Animated.View style={{ gap: 6 }}>
           <T variant="kicker" color={step.lang === 'web' ? colors.primary : LANG_COLOR[step.lang]}>
             {step.kicker}
           </T>
@@ -275,7 +276,7 @@ export function MistakeStep({ step, onDone }: { step: Mistake; onDone: () => voi
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Animated.View entering={FadeInDown.duration(320)} style={{ gap: 6 }}>
+        <Animated.View style={{ gap: 6 }}>
           <T variant="kicker" color={colors.danger}>
             {step.kicker}
           </T>
@@ -283,7 +284,7 @@ export function MistakeStep({ step, onDone }: { step: Mistake; onDone: () => voi
             {step.title}
           </T>
         </Animated.View>
-        <Animated.View entering={FadeInDown.delay(80).duration(320)} style={{ gap: 8 }}>
+        <Animated.View style={{ gap: 8 }}>
           <CodeCard label="A common mistake" lines={step.wrong} lang={step.lang} tone="wrong" />
           {step.note ? (
             <T variant="caption" color={colors.ink2}>
@@ -297,7 +298,7 @@ export function MistakeStep({ step, onDone }: { step: Mistake; onDone: () => voi
           <Animated.View entering={FadeInDown.duration(300)} style={{ gap: 10 }}>
             <CodeCard label="The fix" lines={step.right} lang={step.lang} tone="right" />
             <View style={styles.why}>
-              <Animated.View entering={ZoomIn.springify().damping(12)} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              <Animated.View entering={popIn()} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                 <Yatri size={44} mood="celebrate" />
               </Animated.View>
               <T variant="bodySm" color={colors.successInk} style={{ flex: 1 }}>

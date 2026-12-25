@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { KeyboardAvoidingView, KeyboardController } from 'react-native-keyboard-controller';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
@@ -24,6 +24,8 @@ import { BugStepV4, RecallStep } from '@/features/lesson/V4';
 import { V5CodeLang, ArrangeScreen, ChatScreen, CopyScreen, ExploreScreen, LiveScreen, PlaceScreen, RecapScreen, ResizeScreen, RevealScreen, RunScreen, SwipeScreen, TapPageScreen, TapBugScreen, ToggleScreen, XrayScreen } from '@/features/lesson/V5';
 import { GroupStep, MatchStep, PageBuildStep, ScenarioStep, TraceStep } from '@/features/lesson/V3Steps';
 import { WebBuildStep } from '@/features/lesson/WebBuildStep';
+import { lessonName, useLessonTracking } from '@/features/lesson/useLessonTracking';
+import { stepIn } from '@/lib/motion';
 import { track } from '@/lib/telemetry';
 import { useConfirmLeave } from '@/lib/useConfirmLeave';
 import { accuracyFor, isReplay, lessonReward } from '@/state/model';
@@ -91,6 +93,9 @@ function LessonPlayer({ lesson, onReplay }: { lesson: Lesson; onReplay: () => vo
   // v5 (the HTML track) answers questions the v4 way too.
   const v4 = lesson.format === 'v4' || lesson.format === 'v5';
 
+  const [first] = useState(() => !Object.keys(progress.state.completed).length);
+  useLessonTracking({ lesson: lessonName(lesson.id), step: index + 1, type: finishedAt === null ? step.type : 'complete', steps: lesson.steps.length }, { first, replay }, leaving);
+
   const next = () => {
     if (index < lesson.steps.length - 1) setIndex(index + 1);
     else setFinishedAt(Date.now());
@@ -110,7 +115,7 @@ function LessonPlayer({ lesson, onReplay }: { lesson: Lesson; onReplay: () => vo
       const fixed = lesson.steps.map((_, i) => sourceOf(i)).filter((k) => !missed.has(k));
       const result = progress.completeLesson({ lessonId: lesson.id, kind: lesson.kind, mistakes, reviewed: fixed, claimId });
       if (checkpoint) progress.recordCheckpoint(lesson.id, checkpoint);
-      track('lesson_complete', { lesson: lesson.id.startsWith('daily-') ? 'daily' : lesson.id, accuracy, mistakes, replay });
+      track('lesson_complete', { lesson: lessonName(lesson.id), accuracy, mistakes, replay });
       toast(result.extended ? `Streak: ${result.streak} ${result.streak === 1 ? 'day' : 'days'} · +${result.xp} XP` : `+${result.xp} XP${result.coins ? ` · +${result.coins} coins` : ''}`);
       guard.allow();
       return result;
@@ -175,7 +180,7 @@ function LessonPlayer({ lesson, onReplay }: { lesson: Lesson; onReplay: () => vo
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.bg }}>
       <LessonTopBar steps={lesson.steps.length} index={index} xp={reward.xp} onClose={() => router.back()} onNotes={notesFor && v4 ? () => router.push({ pathname: '/notes/[id]', params: { id: lesson.id } }) : undefined} />
-      <Animated.View key={index} entering={FadeIn.duration(220)} style={{ flex: 1 }}>
+      <Animated.View key={index} entering={stepIn()} style={{ flex: 1 }}>
         <View style={{ flex: 1 }}>
           <V5CodeLang.Provider value={v5Lang(lesson.skill)}>
             {step.type === 'concept' && <ConceptStep step={step} onDone={next} onMistake={onMistake} />}

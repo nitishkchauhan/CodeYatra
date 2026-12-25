@@ -61,6 +61,7 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "stored-runs": "node scripts/stored-runs.js",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
