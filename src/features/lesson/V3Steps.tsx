@@ -17,6 +17,7 @@ import { changedVars, parseTrace, traceProgram, type Trace as TraceData } from '
 import { traceProgramJs } from '@/content/traceJs';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/haptics';
+import { storedRun } from '@/content/storedRuns';
 import { useCodeRunner } from '@/lib/runner';
 import { buildPage } from '@/lib/web/page';
 import { colors, fonts } from '@/theme';
@@ -40,8 +41,9 @@ export function TraceStep({ step, onDone, onMistake }: Props<Trace>) {
 
   useEffect(() => {
     let live = true;
+    const stored = step.lang === 'python' ? storedRun('trace', step.code.join('\n')) : null;
     const program = step.lang === 'javascript' ? traceProgramJs(step.code) : traceProgram(step.code);
-    run(step.lang, program).then((r) => {
+    (stored ? Promise.resolve(stored) : run(step.lang, program)).then((r) => {
       if (!live) return;
       const parsed = parseTrace(r.output);
       if (parsed) setTrace(parsed);

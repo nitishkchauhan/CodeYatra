@@ -4,6 +4,10 @@ Important choices and why they were made. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 25 Dec 2026 | The app is **English only**; no Hindi version or button | Owner's choice |
+| 25 Dec 2026 | Improve the app for **college students preparing for placements** first | A clear reason to choose CodeYatra; owner agreed |
+| 25 Dec 2026 | **Typing code is back**, with tapping as the other choice (changes the 24 Oct decision) | Placement tests need typed code. The keyboard fix (`react-native-keyboard-controller`) must be confirmed on real phones before release |
+| 25 Dec 2026 | Videos are **30 to 60 second animations inside lessons**, not long lectures | Learners code more by doing; long lectures are already free on YouTube |
 | 14 Oct 2026 | Onboarding **recommends** a path from 3 answers but never forces it (“See all paths”, “Decide later”); the daily goal comes from minutes a day | Students should feel understood, while staying in control |
 | 14 Oct 2026 | No paywall or free-trial screens in onboarding (unlike Mimo and Enki) | CodeYatra is free to learn; revenue will come from rewarded ads |
 | 14 Oct 2026 | New features are built on a **separate branch** and merged into `main` after the owner checks them | Keeps store builds stable; work is still backed up on GitHub |

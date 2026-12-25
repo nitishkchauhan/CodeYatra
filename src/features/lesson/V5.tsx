@@ -16,6 +16,7 @@ import { T } from '@/components/ui/Text';
 import type { ArrangeStep, ChatStep, CopyStep, ExploreStep, LiveStep, PagePreview, PlaceStep, RecapStep, ResizeStep, RevealStep, RunStep, Seg, SwipeStep, TapPageStep, TapBugStep, ToggleStep, XrayStep } from '@/content';
 import { haptic } from '@/lib/haptics';
 import { sqlTableProgram } from '@/content/sqlFixture';
+import { storedRun } from '@/content/storedRuns';
 import { useCodeRunner, type RunOutcome } from '@/lib/runner';
 import { pageAtWidth } from '@/lib/web/media';
 import { buildPage, fillSlots } from '@/lib/web/page';
@@ -848,23 +849,27 @@ export function ResizeScreen({ step, onDone }: { step: ResizeStep } & Done) {
 
 // ── Programs: the console ────────────────────────────────────────────────────
 
-/** Runs `code` (when not null) in the app's sandbox, as JavaScript, Python (Python lessons) or SQL; reruns on change. */
+/**
+ * Runs `code` (when not null) as JavaScript, Python (Python lessons) or SQL; reruns on change. The Python and SQL
+ * programs we wrote have stored results, so those lessons work without the 10 MB Python download.
+ */
 function useJsRun(code: string | null) {
   const run = useCodeRunner();
   const codeLang = useContext(V5CodeLang);
   const lang = codeLang === 'python' || codeLang === 'sql' ? 'python' : 'javascript';
+  const stored = useMemo(() => (code !== null && lang === 'python' ? storedRun(codeLang === 'sql' ? 'sql' : 'run', code) : null), [code, lang, codeLang]);
   const [res, setRes] = useState<{ code: string; out: RunOutcome } | null>(null);
   useEffect(() => {
     // C and Java can’t be compiled on the phone: their screens show the stored output instead.
-    if (code === null || codeLang === 'c' || codeLang === 'java') return;
+    if (code === null || stored || codeLang === 'c' || codeLang === 'java') return;
     let live = true;
     // SQL runs as a Python program that loads the sample tables and prints the result.
     run(lang, codeLang === 'sql' ? sqlTableProgram(code) : code).then((out) => live && setRes({ code, out }));
     return () => {
       live = false;
     };
-  }, [code, run, lang, codeLang]);
-  return code !== null && res?.code === code ? res.out : null;
+  }, [code, run, lang, codeLang, stored]);
+  return stored ?? (code !== null && res?.code === code ? res.out : null);
 }
 
 function ConsoleBox({ out, label = 'CONSOLE', waiting = 'Running…' }: { out: RunOutcome | null; label?: string; waiting?: string }) {
@@ -880,7 +885,7 @@ function ConsoleBox({ out, label = 'CONSOLE', waiting = 'Running…' }: { out: R
               <T style={styles.mono}>{l === '' ? ' ' : l}</T>
             </Animated.View>
           ))}
-          {out.error ? <T style={[styles.mono, { color: '#FF8A9B' }]}>{out.error}</T> : null}
+          {out.error ? <T style={[styles.mono, { color: '#FF8A9B' }]}>{out.noPython ? 'Python could not be downloaded, so this can’t run right now. You can carry on with the lesson.' : out.error}</T> : null}
           {!out.output.length && !out.error ? <T style={[styles.mono, { color: '#8E89C4' }]}>(nothing printed)</T> : null}
         </>
       )}
@@ -898,7 +903,8 @@ export function RunScreen({ step, onDone }: { step: RunStep } & Done) {
   const hit = !!step.goal && !!out?.output.includes(step.goal);
   const [reached, setReached] = useState(false);
   if (hit && !reached) setReached(true);
-  const ready = step.goal ? reached : tried.length >= 2;
+  // Without Python nobody can reach the target, so the lesson must not stop here.
+  const ready = !!out?.noPython || (step.goal ? reached : tried.length >= 2);
   return (
     <Screen bar={<Continue ready={ready} hint={step.goal ? 'Reach the target' : 'Try another value'} onDone={onDone} />}>
       <StepHeader kicker={step.kicker} title={step.title} instructions={step.instructions} color={colors.primary} />

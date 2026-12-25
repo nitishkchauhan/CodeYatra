@@ -2,6 +2,16 @@
 
 Newest first. Commit IDs refer to the Git history on GitHub (`nitishkchauhan/CodeYatra`).
 
+## 25 Dec 2026 (branch `claude/phase-1-basics`): fix the basics
+- **Python and SQL lessons no longer need the 10 MB download.** What each lesson program prints is stored in `src/content/storedRuns.json` (815 programs, checked against Python and against Pyodide). Before, the third screen of the first Python lesson could not be passed without internet.
+  - After changing a lesson's code, run `npm run stored-runs`. `storedRuns.test.ts` fails if the file is out of date.
+  - If Python is really needed and can't be downloaded, it is never counted as a mistake, and the learner can continue or choose **Skip for now**.
+- **Typing is back in code exercises,** next to tapping: “Type the code” or “Tap the pieces”, and the app remembers the choice. The Playground has a new **Write** tab that saves the program on the phone.
+- **`input()` works** in the Playground, through a “Program input” box.
+- **Anonymous events** `lesson_start`, `lesson_leave`, `lesson_pause`, `editor_run`, `playground_run` and `app_open` show where learners stop. The Help improve CodeYatra switch still turns all of them off. Privacy policy examples updated.
+- **Play Store listing** (`store/listing-en.md`) rewritten to match the app.
+- **To check on real phones:** open and close the keyboard in a code exercise; no blank area may stay behind.
+
 ## 1–2 Nov 2026 (branch `lesson-v3`): every remaining track in Lesson v5
 The owner chose “all 10 tracks, no drafts”: built straight from W3Schools and the official docs as topic checklists, in our own words. Every track now has modules of short lessons, a Module Challenge per module (5 questions, then 6 tasks), a final project and final tests at each level. Old lesson ids are kept, so progress and practice sets carry over.
 - **Node.js** (`nodeV5/`, 14 modules, train-booking API project, 2 final tests, `df3a157`): a terminal page runtime (`scripts/node-runtime.js`) with an in-memory file system, events, http, a small Express 5, node:test and fetch to the local server.

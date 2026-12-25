@@ -8,9 +8,22 @@ const WORKER_SOURCE = String.raw`
 const PY = '${PYODIDE_URL}';
 let py = null;
 // A failed download must not be cached, or Python stays broken until the app restarts.
+// input() reads the lines typed in the Program input box, and shows each one after its prompt like a terminal does.
+const INPUT = [
+  'import builtins as __cy_b, sys as __cy_s',
+  'def __cy_input(prompt="", /, __s=__cy_s):',
+  '    line = __s.stdin.readline()',
+  '    if not line:',
+  '        raise EOFError("EOF when reading a line")',
+  '    line = line.rstrip("\\n")',
+  '    print(str(prompt) + line)',
+  '    return line',
+  '__cy_b.input = __cy_input',
+].join('\n');
 const getPy = () =>
   (py ??= import(PY + 'pyodide.mjs')
     .then((m) => m.loadPyodide({ indexURL: PY }))
+    .then((p) => (p.runPython(INPUT, { filename: '<input>' }), p))
     .catch(() => {
       py = null;
       throw new Error('NO_PYTHON');
@@ -30,13 +43,15 @@ function pythonError(message) {
 }
 
 self.onmessage = async (event) => {
-  const { id, lang, code } = event.data;
+  const { id, lang, code, input } = event.data;
   const out = [];
   try {
     if (lang === 'python') {
       const p = await getPy();
       p.setStdout({ batched: (s) => out.push(s) });
       p.setStderr({ batched: (s) => out.push(s) });
+      const typed = input ? input.split('\n') : [];
+      p.setStdin({ stdin: () => (typed.length ? typed.shift() : null) });
       await p.runPythonAsync(code);
       self.postMessage({ id, ok: true, output: out, pyReady: true });
     } else {

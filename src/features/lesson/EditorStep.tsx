@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardController } from 'react-native-keyboard-controller';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 
 import { ActionBar } from './Shell';
 import { Yatri } from '@/components/Yatri';
 import { LANG_COLOR } from '@/components/Code';
+import { CodeEditor } from '@/components/CodeEditor';
 import { AskYatri } from '@/components/AskYatri';
 import { BuildBoard, useBuild } from '@/components/TapToBuild';
 import { Button } from '@/components/ui/Button';
@@ -12,12 +14,14 @@ import { Glyph, Icon } from '@/components/ui/Icon';
 import { T } from '@/components/ui/Text';
 import type { EditorStep as Step } from '@/content';
 import { useT } from '@/i18n';
+import { useCodeInput, type CodeInput } from '@/lib/codeInput';
 import { haptic } from '@/lib/haptics';
 import { useCodeRunner } from '@/lib/runner';
 import { buildProgram, readResults, runtimeOf, type TestResult } from '@/lib/runner/harness';
+import { track } from '@/lib/telemetry';
 import { colors, fonts } from '@/theme';
 
-type Outcome = { output: string[]; results: TestResult[]; error?: string };
+type Outcome = { output: string[]; results: TestResult[]; error?: string; noPython?: boolean };
 
 export function ConsoleView({ output, error, pass }: { output: string[]; error?: string; pass?: boolean }) {
   return (
@@ -48,9 +52,14 @@ export function ConsoleView({ output, error, pass }: { output: string[]; error?:
 export function EditorStep({ step, onDone, onMistake }: { step: Step; onDone: () => void; onMistake: () => void }) {
   const t = useT();
   const run = useCodeRunner();
-  // Built by tapping pieces into gaps (no keyboard); the real tests still run on the result.
+  // Typed in the editor, or built by tapping pieces into gaps. The same real tests run on either one.
+  const [input, setInput] = useCodeInput();
+  const typing = input === 'type';
+  const [typed, setTyped] = useState(step.starter);
   const build = useBuild(step.solution, step.lang, `${step.kicker}|${step.title}`, step.starter);
-  const code = build.code;
+  const code = typing ? typed : build.code;
+  const ready = typing ? !!typed.trim() : build.filled;
+  const scroll = useRef<ScrollView>(null);
   const [busy, setBusy] = useState(false);
   const [fails, setFails] = useState(0);
   const [firstPython, setFirstPython] = useState(step.lang !== 'javascript');
@@ -60,25 +69,30 @@ export function EditorStep({ step, onDone, onMistake }: { step: Step; onDone: ()
   const pass = !!outcome && !outcome.error && outcome.results.every((r) => r.ok);
 
   const runTests = async () => {
+    // The tests appear under the code, so make room for them.
+    KeyboardController.dismiss();
     setBusy(true);
     const result = await run(runtimeOf(step.lang), buildProgram(step.lang, code, step.tests));
     setBusy(false);
     setFirstPython(false);
     const read = readResults(step.tests, result.output);
-    const next = { ...read, error: result.ok ? undefined : result.error };
+    const next = { ...read, error: result.ok ? undefined : result.error, noPython: result.noPython };
     setOutcome(next);
+    track('editor_run', { input, lang: step.lang, ok: !next.error && next.results.every((r) => r.ok), python: !next.noPython });
+    // The code never ran, so this is not the learner's mistake.
+    if (next.noPython) return;
     if (!next.error && next.results.every((r) => r.ok)) haptic.success();
     else {
       haptic.error();
       onMistake();
-      build.markWrong();
+      if (!typing) build.markWrong();
       setFails((f) => f + 1);
     }
   };
 
   return (
     <View style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Animated.View entering={FadeInDown.duration(320)} style={{ gap: 6 }}>
           <T variant="kicker" color={LANG_COLOR[step.lang]}>
             {step.kicker}
@@ -91,7 +105,41 @@ export function EditorStep({ step, onDone, onMistake }: { step: Step; onDone: ()
           </T>
         </Animated.View>
 
-        <BuildBoard build={build} lang={step.lang} file={step.file} />
+        <View style={styles.segment} accessibilityRole="tablist">
+          {(['type', 'tap'] as CodeInput[]).map((m) => (
+            <Pressable
+              key={m}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: input === m }}
+              onPress={() => {
+                if (m === input) return;
+                haptic.tap();
+                KeyboardController.dismiss();
+                setInput(m);
+                setOutcome(null);
+              }}
+              style={[styles.segmentBtn, input === m && styles.segmentOn]}>
+              <T variant="labelSm" color={input === m ? colors.ink : colors.ink2}>
+                {m === 'type' ? 'Type the code' : 'Tap the pieces'}
+              </T>
+            </Pressable>
+          ))}
+        </View>
+
+        {typing ? (
+          <CodeEditor
+            value={typed}
+            onChange={(v) => {
+              setTyped(v);
+              setOutcome(null);
+            }}
+            lang={step.lang}
+            file={step.file}
+            minLines={6}
+          />
+        ) : (
+          <BuildBoard build={build} lang={step.lang} file={step.file} />
+        )}
 
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Pressable accessibilityRole="button" onPress={() => setHint(!hint)} style={styles.chip}>
@@ -100,14 +148,14 @@ export function EditorStep({ step, onDone, onMistake }: { step: Step; onDone: ()
               {hint ? 'Hide hint' : 'Hint'}
             </T>
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => { build.reset(); setOutcome(null); }} style={styles.chip}>
+          <Pressable accessibilityRole="button" onPress={() => { if (typing) setTyped(step.starter); else build.reset(); setOutcome(null); }} style={styles.chip}>
             <Icon name="reset" size={16} color={colors.ink2} />
             <T variant="labelSm" color={colors.ink2}>
-              Clear
+              {typing ? 'Start over' : 'Clear'}
             </T>
           </Pressable>
           {fails >= 2 && !pass ? (
-            <Pressable accessibilityRole="button" onPress={() => { build.reveal(); setOutcome(null); }} style={styles.chip}>
+            <Pressable accessibilityRole="button" onPress={() => { if (typing) setTyped(step.solution); else build.reveal(); setOutcome(null); }} style={styles.chip}>
               <Icon name="check" size={16} color={colors.primary} />
               <T variant="labelSm" color={colors.primary}>
                 Show the answer
@@ -133,8 +181,12 @@ export function EditorStep({ step, onDone, onMistake }: { step: Step; onDone: ()
         ) : null}
 
         {outcome ? (
-          <Animated.View entering={FadeInDown.duration(260)} style={{ gap: 10 }} accessibilityLiveRegion="polite">
-            {outcome.results.length ? (
+          <Animated.View
+            entering={FadeInDown.duration(260)}
+            style={{ gap: 10 }}
+            accessibilityLiveRegion="polite"
+            onLayout={(e) => scroll.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 90), animated: true })}>
+            {outcome.results.length && !outcome.noPython ? (
               <View style={styles.tests}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                   <T variant="label" style={{ fontSize: 13 }}>
@@ -159,8 +211,8 @@ export function EditorStep({ step, onDone, onMistake }: { step: Step; onDone: ()
                 ))}
               </View>
             ) : null}
-            <ConsoleView output={outcome.output} error={outcome.error} pass={pass} />
-            {!pass ? (
+            <ConsoleView output={outcome.output} error={outcome.error} pass={outcome.noPython ? undefined : pass} />
+            {!pass && !outcome.noPython ? (
               <AskYatri
                 build={() => ({
                   lang: step.lang,
@@ -186,12 +238,18 @@ export function EditorStep({ step, onDone, onMistake }: { step: Step; onDone: ()
             <Button variant="success" label={`${t('finish')} · all tests pass`} onPress={onDone} />
           </Animated.View>
         ) : (
-          <Button
-            label={busy ? t('running') : !build.filled ? 'Fill every gap first' : outcome ? t('runAgain') : 'Run tests'}
-            icon={busy || !build.filled ? undefined : (c) => <Glyph name="play" size={18} color={c} />}
-            disabled={busy || !build.filled}
-            onPress={runTests}
-          />
+          <View style={{ gap: 8 }}>
+            <Button
+              label={busy ? t('running') : !ready ? (typing ? 'Write some code first' : 'Fill every gap first') : outcome ? t('runAgain') : 'Run tests'}
+              icon={busy || !ready ? undefined : (c) => <Glyph name="play" size={18} color={c} />}
+              disabled={busy || !ready}
+              onPress={runTests}
+            />
+            {outcome?.noPython && !busy ? (
+              // It counts as missed, so it comes back in Review once Python can be downloaded.
+              <Button variant="outline" label="Skip for now" onPress={() => { onMistake(); onDone(); }} />
+            ) : null}
+          </View>
         )}
       </ActionBar>
     </View>
@@ -200,6 +258,9 @@ export function EditorStep({ step, onDone, onMistake }: { step: Step; onDone: ()
 
 const styles = StyleSheet.create({
   content: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24, gap: 14 },
+  segment: { flexDirection: 'row', gap: 2, backgroundColor: colors.lineSoft, borderRadius: 12, padding: 3 },
+  segmentBtn: { flex: 1, minHeight: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  segmentOn: { backgroundColor: '#FFFFFF', boxShadow: '0 1px 2px rgba(22,20,43,0.12)' },
   chip: { minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, borderRadius: 20, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
   hint: { borderRadius: 14, backgroundColor: colors.warnSoft, borderWidth: 1, borderColor: colors.warnLine, padding: 12 },
   loading: { flexDirection: 'row', gap: 10, alignItems: 'center', padding: 12, borderRadius: 14, backgroundColor: colors.primarySoft },
