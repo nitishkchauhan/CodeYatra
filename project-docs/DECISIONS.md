@@ -4,6 +4,9 @@ Important choices and why they were made. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 27 Dec 2026 | The opening is **something you do, not slides and lists**: run a line of code, walk a road, fill a blank, solve puzzles | Owner asked for a more interactive opening and approved the clickable preview |
+| 27 Dec 2026 | The placement goal **always** gives the placements path, and three puzzles set where it starts | Someone who likes websites but wants placements still needs coding rounds and DSA; students who know the basics shouldn't repeat them |
+| 27 Dec 2026 | **C++ will be offered** as a language, but only once its lessons exist | Owner asked for C++; a choice that leads nowhere would let learners down |
 | 25 Dec 2026 | The app is **English only**; no Hindi version or button | Owner's choice |
 | 25 Dec 2026 | Improve the app for **college students preparing for placements** first | A clear reason to choose CodeYatra; owner agreed |
 | 25 Dec 2026 | **Typing code is back**, with tapping as the other choice (changes the 24 Oct decision) | Placement tests need typed code. The keyboard fix (`react-native-keyboard-controller`) must be confirmed on real phones before release |

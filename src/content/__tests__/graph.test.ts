@@ -74,6 +74,11 @@ describe('roadmap graph', () => {
     expect(s.some((x) => x.kind === 'next' && x.stopId === 'r')).toBe(true);
   });
 
+  it('moves on once one language of a “pick one” is known', () => {
+    const next = suggestions(findPath('sde')!, ev({ marks: { 'sde/lang-java': at } })).find((s) => s.kind === 'next');
+    expect(next?.stopId).toBe('classics');
+  });
+
   it.each(PATHS.map((p) => [p.id, p] as const))('%s: every prerequisite is a real stop and nothing depends on itself', (_, path) => {
     const ids = new Set(path.sections.flatMap((s) => s.stops.map((x) => x.id)));
     for (const [to, groups] of prerequisites(path)) for (const id of groups.flat()) expect(ids.has(id) && id !== to).toBe(true);

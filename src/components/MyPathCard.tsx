@@ -5,14 +5,14 @@ import { alpha, GlassButton } from './ui/Glass';
 import { Icon } from './ui/Icon';
 import { Bar } from './ui/Progress';
 import { T } from './ui/Text';
-import { findPath, pathSummary } from '@/content/paths';
+import { findPath, pathSummary, withLanguage } from '@/content/paths';
 import { useProgress } from '@/state/progress';
 import { glass } from '@/theme';
 
 /** Home card: the learner's career path and its next stop, or an invite to pick one. */
 export function MyPathCard({ style }: { style?: StyleProp<ViewStyle> } = {}) {
   const { state } = useProgress();
-  const path = findPath(state.pathId);
+  const path = withLanguage(findPath(state.pathId), state.about?.lang);
 
   if (!path) {
     return (

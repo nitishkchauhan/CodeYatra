@@ -1,11 +1,23 @@
 // Turns the onboarding answers into a suggested career path, starting track and daily goal.
 import { STAGES } from '..';
-import { findPath, PATHS } from '.';
+import { findPath, PATHS, type Lang } from '.';
 
 export type Who = 'school' | 'senior' | 'college' | 'working' | 'other';
 export type Why = 'job' | 'exams' | 'build' | 'switch' | 'fun';
 export type Interest = 'web' | 'mobile' | 'data' | 'ai' | 'automation' | 'unsure';
-export type About = { who: Who; why: Why; interest: Interest };
+/** College year; 4 is the final year. */
+export type Year = 1 | 2 | 3 | 4;
+export type About = {
+  who: Who;
+  why: Why;
+  interest: Interest;
+  /** Only for college students. */
+  year?: Year;
+  /** The language picked for coding rounds (placement goal only). */
+  lang?: Lang;
+  /** Opening puzzles solved, 0 to 3. Missing when the learner skipped them all. */
+  puzzles?: number;
+};
 
 export const MINUTES = [5, 10, 20, 30] as const;
 export type Minutes = (typeof MINUTES)[number];
@@ -22,8 +34,7 @@ const BY_INTEREST: Record<Exclude<Interest, 'unsure'>, string> = {
   automation: 'python',
 };
 
-const WHEN_UNSURE: Record<Why, string> = {
-  job: 'sde',
+const WHEN_UNSURE: Record<Exclude<Why, 'job'>, string> = {
   exams: 'python',
   build: 'frontend',
   switch: 'data-analyst',
@@ -33,6 +44,8 @@ const WHEN_UNSURE: Record<Why, string> = {
 export function recommendPathId({ who, why, interest }: About): string {
   // Class 11–12 students preparing for board exams follow the CBSE syllabus.
   if (why === 'exams' && who === 'senior') return 'cbse';
+  // Placements need coding rounds and DSA, whatever the learner likes to build.
+  if (why === 'job') return 'sde';
   if (interest === 'unsure') return WHEN_UNSURE[why];
   return BY_INTEREST[interest];
 }
@@ -40,13 +53,52 @@ export function recommendPathId({ who, why, interest }: About): string {
 /** Which track holds a lesson. */
 const stageOf = (lessonId: string) => STAGES.find((s) => s.units.some((u) => u.lessons.some((l) => l.id === lessonId)))?.id;
 
-/** The track to start in: logic puzzles for younger students, else the path’s first lesson. */
-export function startingStage(pathId: string, who: Who): string {
-  if (who === 'school') return 'foundations';
-  const first = findPath(pathId)
-    ?.sections.flatMap((s) => s.stops)
-    .find((s) => !s.optional && s.modules?.length);
-  return (first?.modules && stageOf(first.modules[0])) ?? 'foundations';
+/** Where the opening puzzles can start a learner on the placement path: a stop, and the stops before it. */
+function placementStart({ lang = 'python', puzzles = 0 }: About) {
+  const language = `lang-${lang}`;
+  if (puzzles >= 3) return { stopId: 'dsa-core', known: [language, 'classics', 'outputs'] };
+  if (puzzles === 2) return { stopId: 'classics', known: [language] };
+  return { stopId: language, known: [] };
+}
+
+export type StartPoint = {
+  /** The track to open first. */
+  stageId: string;
+  /** The path stop it belongs to; null for the logic puzzles younger students begin with. */
+  stopId: string | null;
+  /** Earlier stops to tick as already known, so the path agrees with the start. */
+  known: string[];
+};
+
+/** Where to start: logic puzzles for younger students, the puzzle score on the placement path, else the path’s first lesson. */
+export function startPoint(pathId: string, about: About): StartPoint {
+  if (about.who === 'school') return { stageId: 'foundations', stopId: null, known: [] };
+  const stops = findPath(pathId)?.sections.flatMap((s) => s.stops) ?? [];
+  const { stopId, known } = pathId === 'sde' ? placementStart(about) : { stopId: null, known: [] };
+  const stop = stops.find((s) => (stopId ? s.id === stopId : !s.optional && s.modules?.length));
+  return { stageId: (stop?.modules && stageOf(stop.modules[0])) ?? 'foundations', stopId: stop?.id ?? null, known };
+}
+
+export const LANG_NAME: Record<Lang, string> = { python: 'Python', c: 'C', java: 'Java' };
+
+export type PlanStop = { title: string; state: 'known' | 'here' | 'later' };
+
+/** The few stops shown on the “your plan is ready” screen, with the starting one marked. */
+export function planStops(pathId: string, about: About): PlanStop[] {
+  const start = startPoint(pathId, about);
+  const sections = findPath(pathId)?.sections ?? [];
+  let titles: string[];
+  let here = 0;
+  if (pathId === 'sde') {
+    titles = [`${LANG_NAME[about.lang ?? 'python']} basics`, 'Classic coding questions', 'Data structures and algorithms', 'CS fundamentals', 'Get hired'];
+    here = start.stopId === 'dsa-core' ? 2 : start.stopId === 'classics' ? 1 : 0;
+  } else {
+    // Sections with nothing to do in the app yet come before the first lesson: start the picture at that lesson.
+    const first = start.stopId ? sections.findIndex((s) => s.stops.some((x) => x.id === start.stopId)) : 0;
+    titles = sections.slice(Math.max(0, first)).map((s) => s.title);
+  }
+  if (!start.stopId) titles = ['Logic puzzles', ...titles];
+  return titles.slice(0, 5).map((title, i) => ({ title, state: i < here ? 'known' : i === here ? 'here' : 'later' }));
 }
 
 export const levelFor = (who: Who) => (who === 'school' || who === 'senior' ? 'school' : who === 'college' ? 'college' : 'curious') as 'school' | 'college' | 'curious';
@@ -69,7 +121,8 @@ const INTEREST_TEXT: Record<Interest, string> = {
 
 /** One line explaining the suggestion, e.g. "Because you want a job in tech and like websites." */
 export function reasonFor({ why, interest }: About): string {
-  return interest === 'unsure' ? `Because ${WHY_TEXT[why]}.` : `Because ${WHY_TEXT[why]} and like ${INTEREST_TEXT[interest]}.`;
+  // A placement plan doesn't depend on what they like to build.
+  return interest === 'unsure' || why === 'job' ? `Because ${WHY_TEXT[why]}.` : `Because ${WHY_TEXT[why]} and like ${INTEREST_TEXT[interest]}.`;
 }
 
 /** The minutes choice that gives a daily goal (the reverse of `goalForMinutes`). */

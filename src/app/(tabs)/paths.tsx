@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Icon } from '@/components/ui/Icon';
 import { Bar, Ring } from '@/components/ui/Progress';
 import { T } from '@/components/ui/Text';
-import { findPath, findPaths, PATHS, pathSummary, type CareerPath, type PathFilter } from '@/content/paths';
+import { findPath, findPaths, PATHS, pathSummary, withLanguage, type CareerPath, type PathFilter } from '@/content/paths';
 import { useProgress } from '@/state/progress';
 import { card, colors, fonts } from '@/theme';
 
@@ -22,7 +22,7 @@ const open = (id: string) => router.push({ pathname: '/path/[id]', params: { id 
 
 export default function PathsScreen() {
   const { state } = useProgress();
-  const mine = findPath(state.pathId);
+  const mine = withLanguage(findPath(state.pathId), state.about?.lang);
   const mySummary = mine ? pathSummary(mine, state.completed, state.pathMarks) : null;
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<PathFilter>('all');

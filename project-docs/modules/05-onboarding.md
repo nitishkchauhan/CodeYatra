@@ -1,31 +1,35 @@
 # 05 · Onboarding
 
-**Status:** 🧪 new version built on branch `paths-feature` (Plan, Phase 1), 14 Oct 2026. Not in a store build yet.
+**Status:** 🧪 third version built on branch `claude/new-opening`, 27 Dec 2026. Not in a store build yet. The owner tried a clickable preview first and approved it.
 
 ## The flow
-Inspired by how Mimo and Enki personalise their first run; all text and drawings are our own.
+The learner does something on every screen instead of reading slides and ticking lists. A trail of dots shows the six steps after the first screen; Back (also Android's back button) goes one step back and keeps the answers.
 
 | # | Screen | What happens |
 |---|---|---|
-| 1 | **Welcome slides** (3, swipe) | Learn to code on your phone · Practise with real code · Follow a path to a job. *Get started* / *I already have an account* |
-| 2 | **Which describes you best?** | Class 8–10 · Class 11–12 · College · Working · Something else |
-| 3 | **Why are you learning to code?** | Job or placements · Exams · Build apps and websites · Switch career · Just for fun |
-| 4 | **What sounds most interesting?** | Websites · Mobile apps · Data · AI · Automating tasks · Not sure yet |
-| 5 | **How much time a day?** | 5 / 10 / 20 / 30 minutes, which sets the daily goal (10 / 20 / 40 / 60 XP) |
-| 6 | **Recommendation** | “*Frontend Developer* is a great fit for you!”, why, a path card (time, stops, % in app, what you’ll learn). *See all paths* lets them pick another, or *Decide later* |
-| 7 | **Name** | Yatri asks “What should I call you?”. Optional; the word filter blocks offensive names |
-| 8 | **Daily reminder** | Any time (−/+ 30 minutes, or Morning / Lunch / Evening / Night). *Yes, remind me* asks for notification permission; *Set later* skips |
-| 9 | **Building your plan…** | Three lines tick: path, daily goal, first lesson. Then Home |
+| 1 | **Run your first line of code** | `print("Hello, …")` with a blank for their name. *Run* shows the output. The name is optional (`Hello, world`); the word filter blocks offensive names. *I already have an account* is here |
+| 2 | **Where are you now?** | A road with five stops: Class 8 to 10 · Class 11 or 12 · College (also asks the year) · Working · Somewhere else. The logo walks to the stop they tap |
+| 3 | **Fill the blank with your goal** | `my_goal = "…"`: crack placements · pass my exams · build my own apps · switch to a tech job · have fun with code |
+| 4a | **Pick your language for coding rounds** (placements only) | The same program in Python, C and Java, side by side |
+| 4b | **What would you love to make?** (other goals) | Six pictures that move when tapped: websites · mobile apps · data · AI · time savers · not sure |
+| 5 | **Three puzzles** | What does this print · tap the line with the mistake · how many checks to find a name. Can be skipped at any point |
+| 6 | **When will you code?** | Morning / Lunch / Evening / Night changes the sky; a slider sets 5 / 10 / 20 / 30 minutes (goal 10 / 20 / 40 / 60 XP). *Remind me at …* asks for notification permission; *Continue without a reminder* skips it |
+| 7 | **Your plan is ready** | The path with *Start here* on the right stop. *Start my first lesson* opens it. *See all paths* lets them pick another, or *Decide later* |
 
-Questions 2–5 move on as soon as an answer is tapped. A progress bar and a Back button are on every question.
+- **C++ is not offered yet:** the app has no C++ lessons. Add it to `LANGS` (`src/content/paths/index.ts`), `LANG_NAME`, `LANG_SAMPLES` and the SDE path when they exist.
+- The first screen does **not** download Python: that line always prints the same text. The output of every other sample and puzzle is checked by really running it in `data.test.ts`.
 
 ## How the recommendation works
 `src/content/paths/recommend.ts`:
 1. Class 11–12 preparing for exams → **CBSE Computer Science**.
-2. Otherwise by interest: Websites → **Frontend** (or **Full-Stack** for career switchers) · Mobile → **Android** · Data → **Data Analyst** · AI → **AI Engineer** · Automation → **Python Developer**.
-3. “Not sure yet” → by reason: job → **Software Engineer (Placements)**, exams → **Python**, build → **Frontend**, switch → **Full-Stack**, fun → **Python**.
+2. Placements → always **Software Engineer (Placements)**.
+3. Otherwise by what they want to make: websites or mobile apps → **Frontend** · data → **Data Analyst** · AI → **AI Engineer** · time savers → **Python Foundations**.
+4. “Not sure yet” → by goal: exams → **Python**, build → **Frontend**, switch → **Data Analyst**, fun → **Python**.
 
-**Starting track:** Class 8–10 start with Logic & Blocks; everyone else starts at the first part of their path taught in the app (e.g. Frontend → HTML, Data Analyst → SQL, Placements → C).
+**Where they start** (`startPoint`):
+- Class 8–10 start with Logic & Blocks.
+- On the placements path the puzzles decide: 0 or 1 solved, or skipped → the basics of their language; 2 → Classic coding questions; 3 → Data structures and algorithms. Earlier stops are ticked as already known, so Home and the path agree. The learner can untick them on the path.
+- Everyone else starts at the first part of their path taught in the app (e.g. Frontend → HTML, Data Analyst → SQL).
 
 **Level** (used elsewhere in the app): Class 8–12 → school, College → college, others → curious.
 
@@ -39,22 +43,22 @@ Questions 2–5 move on as soon as an answer is tapped. A progress bar and a Bac
 | Name, path | Greeting and the daily reminder (“Ananya, Yatri is waiting for you”, “One lesson closer to becoming a Data Analyst”) |
 
 ## Your learning plan (change answers later)
-Profile → **Your learning plan** opens `src/app/plan.tsx`: the same questions, pre-filled. Saving updates the daily goal and level, reschedules the reminder text, and the Home suggestion changes at once. It also shows the path that fits the new answers with **Switch to …**. Learners from the old onboarding start with answers guessed from their level.
+Profile → **Your learning plan** opens `src/app/plan.tsx`: the same questions, pre-filled. Learners with the placement goal can change their language here too; the college year and puzzle score are kept. Saving updates the daily goal and level, reschedules the reminder text, and the Home suggestion changes at once. It also shows the path that fits the new answers with **Switch to …**. Learners from the old onboarding start with answers guessed from their level.
 
 ## What is saved
-`name`, `level`, `stageId` (starting track), `pathId`, `dailyGoal`, `about` (the three answers), `reminder`. All sync with the account. An anonymous `onboarding_done` event records the answers (no name).
+`name`, `level`, `stageId` (starting track), `pathId`, `dailyGoal`, `about` (the answers, with the optional `year`, `lang` and `puzzles`), `pathMarks` (stops ticked by the puzzles), `reminder`. All sync with the account. An anonymous `onboarding_done` event records the answers (no name, and not the college year).
 
 ## Rules
-- Every question is one tap; only the name is typed, and it is optional.
+- Every question is a tap or two; only the name is typed, and it is optional.
 - The recommendation is a suggestion; learners can choose any path or none.
 - No fake numbers (learner counts, reviews).
-- Respects “reduce motion”: the plan screen finishes faster.
+- Respects “reduce motion”: things jump to their place instead of gliding.
 
 ## Where it lives in the code
 | Part | Files |
 |---|---|
-| Screens | `src/app/onboarding.tsx`, `src/app/plan.tsx` |
-| Question options | `src/content/plan.ts` |
+| Screens | `src/app/onboarding.tsx` (flow and saving), `src/features/onboarding/` (one component per screen, words and puzzles in `data.ts`), `src/app/plan.tsx` |
+| Question options on “Your learning plan” | `src/content/plan.ts` |
 | Suggestions, path tracks | `suggestionFor`, `pathStageIds`, `minutesForGoal` in `src/content/paths/recommend.ts`; `src/components/ForYouCard.tsx` |
 | Reminder text | `reminderMessage` in `src/lib/reminders.ts` |
 | Recommendation rules | `src/content/paths/recommend.ts` |
@@ -63,6 +67,7 @@ Profile → **Your learning plan** opens `src/app/plan.tsx`: the same questions,
 | Reminder time in Profile | `src/app/(tabs)/profile.tsx` |
 
 ## Tests
+- `src/features/onboarding/__tests__/`: the whole flow for a placement student and for a beginner who skips; Back keeps answers; rude names; every code sample and puzzle answer is run for real.
 - `recommend.test.ts` also: every answer combination gets a real suggestion; path tracks are real and in order; goal ↔ minutes.
 - `progress.test.tsx`: changing the plan updates goal and level.
 - `src/lib/__tests__/reminders.test.ts`: reminder text with and without name and path.

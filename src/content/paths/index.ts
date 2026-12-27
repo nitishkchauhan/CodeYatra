@@ -27,6 +27,20 @@ export const PAUSED_PATHS: CareerPath[] = [BACKEND, FULLSTACK, DATA_SCIENTIST, A
 
 export const findPath = (id: string | null | undefined) => [...PATHS, ...PAUSED_PATHS].find((p) => p.id === id);
 
+/** Languages a learner can pick for coding rounds. C++ joins this list when its lessons exist. */
+export const LANGS = ['python', 'c', 'java'] as const;
+export type Lang = (typeof LANGS)[number];
+
+/** The same path with the learner's language first in “Pick one language”, so “next stop” points at it. */
+export function withLanguage<P extends CareerPath | undefined>(path: P, lang: Lang | undefined): P {
+  const chosen = `lang-${lang}`;
+  if (!path || !lang || !path.sections.some((s) => s.stops.some((x) => x.id === chosen))) return path;
+  return {
+    ...path,
+    sections: path.sections.map((s) => ({ ...s, stops: [...s.stops].sort((a, b) => Number(b.id === chosen) - Number(a.id === chosen)) })),
+  };
+}
+
 /** Key for a stop the learner marked done themselves. */
 export const markKey = (pathId: string, stopId: string) => `${pathId}/${stopId}`;
 

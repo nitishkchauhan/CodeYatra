@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { STAGES } from '..';
-import { findPath, PATHS } from '../paths';
+import { findStage, stageLessonStatuses, STAGES } from '..';
+import { findPath, LANGS, markKey, PATHS, pathSummary, withLanguage, type Lang } from '../paths';
 import {
   goalForMinutes,
   levelFor,
@@ -9,8 +9,9 @@ import {
   minutesForGoal,
   pathStageIds,
   reasonFor,
+  planStops,
   recommendPathId,
-  startingStage,
+  startPoint,
   suggestionFor,
   type About,
   type Interest,
@@ -30,12 +31,11 @@ describe('path recommendation', () => {
       // Only paths learners can see, never a paused one.
       expect(PATHS.map((p) => p.id)).toContain(id);
       expect(findPath(id)).toBeDefined();
-      expect(STAGES.some((s) => s.id === startingStage(id, a.who))).toBe(true);
+      expect(STAGES.some((s) => s.id === startPoint(id, a).stageId)).toBe(true);
     }
   });
 
   it('follows the learner’s interest', () => {
-    expect(recommendPathId({ who: 'college', why: 'job', interest: 'web' })).toBe('frontend');
     expect(recommendPathId({ who: 'college', why: 'build', interest: 'mobile' })).toBe('frontend');
     expect(recommendPathId({ who: 'working', why: 'switch', interest: 'data' })).toBe('data-analyst');
     expect(recommendPathId({ who: 'college', why: 'fun', interest: 'ai' })).toBe('ai');
@@ -50,10 +50,60 @@ describe('path recommendation', () => {
   });
 
   it('starts younger students with logic puzzles and others at the path’s first lesson', () => {
-    expect(startingStage('frontend', 'school')).toBe('foundations');
-    expect(startingStage('frontend', 'college')).toBe('html');
-    expect(startingStage('cbse', 'senior')).toBe('cbse');
-    expect(startingStage('sde', 'college')).toBe('python');
+    const base = { why: 'build', interest: 'web' } as const;
+    expect(startPoint('frontend', { ...base, who: 'school' })).toEqual({ stageId: 'foundations', stopId: null, known: [] });
+    expect(startPoint('frontend', { ...base, who: 'college' }).stageId).toBe('html');
+    expect(startPoint('cbse', { ...base, who: 'senior' }).stageId).toBe('cbse');
+    expect(startPoint('sde', { ...base, who: 'college' }).stageId).toBe('python');
+  });
+
+  it('gives everyone preparing for placements the placement path, whatever they like to build', () => {
+    for (const a of every.filter((x) => x.why === 'job')) expect(recommendPathId(a)).toBe('sde');
+  });
+
+  it('starts placement learners in their language, or further ahead when they solve the puzzles', () => {
+    const at = (puzzles: number | undefined, lang: Lang, who: Who = 'college') => startPoint('sde', { who, why: 'job', interest: 'unsure', lang, puzzles });
+    for (const lang of LANGS) {
+      for (const few of [undefined, 0, 1]) expect(at(few, lang)).toEqual({ stageId: lang, stopId: `lang-${lang}`, known: [] });
+      expect(at(2, lang)).toEqual({ stageId: 'placement', stopId: 'classics', known: [`lang-${lang}`] });
+      expect(at(3, lang)).toEqual({ stageId: 'dsa', stopId: 'dsa-core', known: [`lang-${lang}`, 'classics', 'outputs'] });
+    }
+    // Class 8 to 10 always begins with logic puzzles, and nothing is ticked for them.
+    expect(at(3, 'c', 'school')).toEqual({ stageId: 'foundations', stopId: null, known: [] });
+    // Puzzles don't move the start on other paths.
+    expect(startPoint('frontend', { who: 'college', why: 'build', interest: 'web', puzzles: 3 }).stageId).toBe('html');
+  });
+
+  it('opens a lesson that is unlocked, and the path card then points at the same place', () => {
+    for (const lang of LANGS) {
+      for (const puzzles of [0, 1, 2, 3]) {
+        const start = startPoint('sde', { who: 'college', why: 'job', interest: 'unsure', lang, puzzles });
+        const path = withLanguage(findPath('sde')!, lang);
+        const stop = path.sections.flatMap((s) => s.stops).find((s) => s.id === start.stopId)!;
+        expect(stageLessonStatuses(findStage(start.stageId), {}).get(stop.modules![0])).toBe('current');
+        const marks = Object.fromEntries(start.known.map((id) => [markKey('sde', id), '2026-12-27']));
+        expect(pathSummary(path, {}, marks).next?.id).toBe(start.stopId);
+      }
+    }
+  });
+
+  it('shows a plan with one starting stop for every answer and path', () => {
+    for (const a of every) {
+      for (const p of PATHS) {
+        const stops = planStops(p.id, a);
+        expect(stops.length).toBeGreaterThanOrEqual(3);
+        expect(stops.length).toBeLessThanOrEqual(5);
+        expect(stops.filter((s) => s.state === 'here')).toHaveLength(1);
+        expect(new Set(stops.map((s) => s.title)).size).toBe(stops.length);
+      }
+    }
+    expect(planStops('sde', { who: 'college', why: 'job', interest: 'unsure', lang: 'java', puzzles: 2 }).slice(0, 3)).toEqual([
+      { title: 'Java basics', state: 'known' },
+      { title: 'Classic coding questions', state: 'here' },
+      { title: 'Data structures and algorithms', state: 'later' },
+    ]);
+    expect(planStops('data-analyst', { who: 'working', why: 'switch', interest: 'data' })[0]).toEqual({ title: 'SQL', state: 'here' });
+    expect(planStops('python', { who: 'school', why: 'fun', interest: 'unsure' })[0]).toEqual({ title: 'Logic puzzles', state: 'here' });
   });
 
   it('maps answers to a level, a daily goal and a reason', () => {
@@ -62,7 +112,8 @@ describe('path recommendation', () => {
     expect(levelFor('working')).toBe('curious');
     expect(goalForMinutes(10)).toBe(20);
     expect(goalForMinutes(30)).toBe(60);
-    expect(reasonFor({ who: 'college', why: 'job', interest: 'web' })).toBe('Because you want a job in tech and like websites.');
+    expect(reasonFor({ who: 'college', why: 'job', interest: 'web' })).toBe('Because you want a job in tech.');
+    expect(reasonFor({ who: 'college', why: 'build', interest: 'web' })).toBe('Because you want to build things and like websites.');
     expect(reasonFor({ who: 'college', why: 'fun', interest: 'unsure' })).toBe('Because you code for fun.');
   });
 });
