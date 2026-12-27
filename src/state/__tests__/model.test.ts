@@ -33,6 +33,21 @@ describe('mergeProgress', () => {
     expect(m.inventory).toEqual(['safa']);
   });
 
+  it('never lets a guest copy blank out the account the first time they meet', () => {
+    const about = { who: 'college', why: 'job', interest: 'unsure' } as const;
+    const guest = p({ coins: 15, dailyGoal: 40, updatedAt: 9 });
+    const account = p({ coins: 320, streakFreezes: 2, about, pathId: 'sde', avatarUrl: 'https://x/a.jpg', outfit: 'safa', bio: 'Hi', dailyGoal: 20, updatedAt: 5 });
+    const m = mergeProgress(guest, account, true);
+    expect(m).toMatchObject({ coins: 320, streakFreezes: 2, about, pathId: 'sde', avatarUrl: 'https://x/a.jpg', outfit: 'safa', bio: 'Hi' });
+    // So does a setting changed in the account, such as sending no usage data.
+    expect(mergeProgress(guest, p({ ...account, telemetry: false, haptics: false }), true)).toMatchObject({ telemetry: false, haptics: false });
+    // An answer they just gave still counts.
+    expect(m.dailyGoal).toBe(40);
+    expect(mergeProgress(p({ ...guest, pathId: 'frontend' }), account, true).pathId).toBe('frontend');
+    // Later, blanks and lower numbers are real: spent coins, a removed photo.
+    expect(mergeProgress(guest, account)).toMatchObject({ coins: 15, avatarUrl: null, pathId: null });
+  });
+
   it('fills fields missing from older saves', () => {
     expect(normalize({ xp: 10 } as Partial<Progress>).reminder).toEqual(INITIAL.reminder);
   });

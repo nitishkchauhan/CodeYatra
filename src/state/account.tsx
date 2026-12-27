@@ -29,6 +29,8 @@ type AccountApi = {
 
 const AccountContext = createContext<AccountApi | null>(null);
 const PUSH_DELAY_MS = 1500;
+const RETRY_MS = 5000;
+const MAX_RETRY_MS = 60000;
 
 async function push(userId: string, state: Progress, today: string) {
   if (!supabase) return;
@@ -57,7 +59,8 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const progress = useProgress();
   const [session, setSession] = useState<Session | null>(null);
   const [sync, setSync] = useState<SyncStatus>('off');
-  const pulledFor = useRef<string | null>(null);
+  /** The account whose cloud copy is already merged into this phone's progress. */
+  const [mergedFor, setMergedFor] = useState<string | null>(null);
   const userId = session?.user.id ?? null;
 
   useEffect(() => {
@@ -67,27 +70,45 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  // On sign-in: pull the cloud copy once, merge it with this phone's progress, save both.
+  // On sign-in: read the cloud copy, then merge it with this phone's progress. Until that has worked, nothing is
+  // pushed: this phone may be new and nearly empty, and would overwrite everything saved in the account.
+  const { replace, hydrated } = progress;
   useEffect(() => {
-    if (!supabase || !userId || !progress.hydrated || pulledFor.current === userId) return;
-    pulledFor.current = userId;
-    setSync('syncing');
+    if (!supabase || !userId || !hydrated) return;
     const client = supabase;
-    (async () => {
-      const { data, error } = await client.from('learner_state').select('state').eq('user_id', userId).maybeSingle();
-      if (error) throw error;
-      const merged = data ? mergeProgress(progress.state, normalize(data.state as Partial<Progress>)) : progress.state;
-      progress.replace(merged);
-      await push(userId, merged, progress.today);
-      setSync('synced');
-    })().catch(() => setSync('error'));
-    // Only re-run when the signed-in user or hydration changes.
+    let stopped = false;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    const pull = async (attempt: number) => {
+      setSync('syncing');
+      try {
+        const { data, error } = await client.from('learner_state').select('state').eq('user_id', userId).maybeSingle();
+        if (error) throw error;
+        if (stopped) return;
+        // Merged with the progress of this moment, which may have changed while the copy was on its way.
+        replace((local) => ({
+          ...(data ? mergeProgress(local, normalize(data.state as Partial<Progress>), local.syncedAs !== userId) : local),
+          syncedAs: userId,
+        }));
+        setMergedFor(userId);
+      } catch {
+        if (stopped) return;
+        setSync('error');
+        retry = setTimeout(() => pull(attempt + 1), Math.min(RETRY_MS * 2 ** attempt, MAX_RETRY_MS));
+      }
+    };
+    pull(0);
+    return () => {
+      stopped = true;
+      clearTimeout(retry);
+      setMergedFor(null);
+    };
+    // `replace` is the same function for the life of the app.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId, progress.hydrated]);
+  }, [userId, hydrated]);
 
-  // Afterwards: push changes shortly after they happen.
+  // Afterwards: push the merged copy, then changes shortly after they happen.
   useEffect(() => {
-    if (!userId || pulledFor.current !== userId) return;
+    if (!userId || mergedFor !== userId) return;
     const t = setTimeout(() => {
       setSync('syncing');
       push(userId, progress.state, progress.today)
@@ -95,7 +116,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         .catch(() => setSync('error'));
     }, PUSH_DELAY_MS);
     return () => clearTimeout(t);
-  }, [userId, progress.state, progress.today]);
+  }, [userId, mergedFor, progress.state, progress.today]);
 
   // Latest progress API for effects that should only re-run when their data changes.
   const latest = useRef(progress);
@@ -161,7 +182,6 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       return exchange.error?.message ?? null;
     },
     signOut: async () => {
-      pulledFor.current = null;
       await supabase?.auth.signOut();
     },
     uploadAvatar: async (uri) => {
@@ -197,7 +217,6 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       }
       const { error } = await supabase.rpc('delete_my_account');
       if (error) return error.message;
-      pulledFor.current = null;
       await supabase.auth.signOut();
       progress.reset();
       return null;

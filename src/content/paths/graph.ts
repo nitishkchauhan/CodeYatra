@@ -151,7 +151,9 @@ export function suggestions(path: CareerPath, ev: Evidence, checkpointFor?: (sec
       if (req.every((s) => nodeState(path, s, ev) === 'done')) out.push({ stopId: req[0].id, kind: 'checkpoint', reason: `Take the ${section.title} checkpoint to show you have mastered it.` });
     });
   }
-  const ready = stops.find((s) => !s.optional && nodeState(path, s, ev) === 'available');
+  // In a "pick one", one finished option is enough: don't send the learner to the others.
+  const settled = (s: PathStop) => !!s.choice && stops.some((o) => o.choice === s.choice && nodeState(path, o, ev) === 'done');
+  const ready = stops.find((s) => !s.optional && !settled(s) && nodeState(path, s, ev) === 'available');
   if (ready && ready.id !== started?.id) {
     const before = (prerequisites(path).get(ready.id) ?? []).flat();
     out.push({

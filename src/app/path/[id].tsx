@@ -13,7 +13,7 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { T } from '@/components/ui/Text';
 import { useToast } from '@/components/ui/Toast';
 import { checkpointId, hasCheckpoint } from '@/content/checkpoints';
-import { findPath, pathSummary, stopProgress, type CareerPath, type PathStop } from '@/content/paths';
+import { findPath, pathSummary, stopProgress, withLanguage, type CareerPath, type PathStop } from '@/content/paths';
 import { findStop, needsRevision, nodeState, searchStops, suggestions, type Evidence, type NodeState } from '@/content/paths/graph';
 import { haptic } from '@/lib/haptics';
 import { useProgress } from '@/state/progress';
@@ -21,7 +21,9 @@ import { card, colors, fonts } from '@/theme';
 
 export default function PathScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const path = findPath(id);
+  const { state } = useProgress();
+  const lang = state.about?.lang;
+  const path = useMemo(() => withLanguage(findPath(id), lang), [id, lang]);
   if (!path) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>

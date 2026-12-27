@@ -9,14 +9,16 @@ import { Icon } from '@/components/ui/Icon';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { T } from '@/components/ui/Text';
 import { useToast } from '@/components/ui/Toast';
-import { findPath } from '@/content/paths';
+import { findPath, LANGS, type Lang } from '@/content/paths';
 import {
   goalForMinutes,
+  LANG_NAME,
   levelFor,
   MINUTES,
   minutesForGoal,
   reasonFor,
   recommendPathId,
+  type About,
   type Interest,
   type Minutes,
   type Who,
@@ -41,10 +43,21 @@ export default function PlanScreen() {
   const [interest, setInterest] = useState<Interest>(state.about?.interest ?? 'unsure');
   const [minutes, setMinutes] = useState<Minutes>(minutesForGoal(state.dailyGoal));
 
-  const about = { who, why, interest };
+  const [lang, setLang] = useState<Lang>(state.about?.lang ?? 'python');
+
+  // Answers only asked in the opening (college year, puzzle score) are kept while they still apply.
+  const { year, puzzles } = state.about ?? {};
+  const about: About = {
+    who,
+    why,
+    interest,
+    ...(year && who === 'college' ? { year } : {}),
+    ...(puzzles === undefined ? {} : { puzzles }),
+    ...(why === 'job' ? { lang } : {}),
+  };
   const suggested = findPath(recommendPathId(about));
   const current = findPath(state.pathId);
-  const changed = who !== state.about?.who || why !== state.about?.why || interest !== state.about?.interest || goalForMinutes(minutes) !== state.dailyGoal;
+  const changed = who !== state.about?.who || why !== state.about?.why || interest !== state.about?.interest || about.lang !== state.about?.lang || goalForMinutes(minutes) !== state.dailyGoal;
 
   const save = async () => {
     haptic.success();
@@ -71,6 +84,29 @@ export default function PlanScreen() {
             <Choice key={o.id} option={o} selected={why === o.id} onPress={() => setWhy(o.id)} />
           ))}
         </Section>
+
+        {why === 'job' ? (
+          <Section title="Language for coding rounds" delay={0}>
+            <View style={styles.minutes}>
+              {LANGS.map((l) => (
+                <Pressable
+                  key={l}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: lang === l }}
+                  accessibilityLabel={LANG_NAME[l]}
+                  onPress={() => {
+                    haptic.tap();
+                    setLang(l);
+                  }}
+                  style={[styles.minute, { minHeight: 48 }, lang === l && styles.minuteOn]}>
+                  <T variant="label" color={lang === l ? '#FFFFFF' : colors.ink}>
+                    {LANG_NAME[l]}
+                  </T>
+                </Pressable>
+              ))}
+            </View>
+          </Section>
+        ) : null}
 
         <Section title="What sounds most interesting?" delay={80}>
           {INTEREST.map((o) => (

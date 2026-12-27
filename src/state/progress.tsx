@@ -7,6 +7,7 @@ import { setHapticsEnabled } from '@/lib/haptics';
 import { setTelemetryEnabled, trackAppOpen } from '@/lib/telemetry';
 import { accuracyFor, applyStreakFreezes, countsAsLesson, INITIAL, isReplay, lessonReward, normalize, type Certificate, type InterviewRating, type LearnerLevel, type LessonKind, type MockResult, type Progress } from './model';
 import type { CheckpointResult } from '@/content/checkpoints';
+import { markKey } from '@/content/paths';
 import { firstReview, rateCard } from '@/content/review';
 import { dayKey, nextStreak, visibleStreak } from './streak';
 
@@ -48,6 +49,8 @@ type ProgressApi = {
     pathId?: string | null;
     dailyGoal?: number;
     about?: Progress['about'];
+    /** Stops of `pathId` the learner already knows. */
+    knownStops?: string[];
     reminder?: Progress['reminder'];
   }) => void;
   completeLesson: (completion: LessonCompletion) => LessonResult;
@@ -82,7 +85,7 @@ type ProgressApi = {
   equipOutfit: (id: OutfitId | null) => void;
   buyStreakFreeze: () => boolean;
   /** Replaces everything, e.g. after merging with the cloud copy. */
-  replace: (next: Progress) => void;
+  replace: (next: (current: Progress) => Progress) => void;
   reset: () => void;
 };
 
@@ -139,7 +142,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     todayXp: state.dailyXp[today] ?? 0,
     streak: visibleStreak(state.streak, state.lastActive, today),
     recommendedStageId: RECOMMENDED_STAGE[state.level],
-    finishOnboarding: ({ name, level, stageId, pathId, dailyGoal, about, reminder }) =>
+    finishOnboarding: ({ name, level, stageId, pathId, dailyGoal, about, knownStops = [], reminder }) =>
       update((s) => ({
         ...s,
         onboarded: true,
@@ -150,6 +153,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         dailyGoal: dailyGoal ?? s.dailyGoal,
         about: about ?? s.about,
         reminder: reminder ?? s.reminder,
+        pathMarks: pathId ? { ...s.pathMarks, ...Object.fromEntries(knownStops.map((id) => [markKey(pathId, id), today])) } : s.pathMarks,
       })),
     completeLesson: ({ lessonId, kind, mistakes, reviewed = [], claimId }) => {
       const claimed = claims.current.get(claimId);
@@ -247,7 +251,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       update((s) => ({ ...s, coins: s.coins - STREAK_FREEZE.price, streakFreezes: s.streakFreezes + 1 }));
       return true;
     },
-    replace: (next) => setState(next),
+    replace: setState,
     reset: () => setState({ ...INITIAL, updatedAt: Date.now() }),
   };
 
