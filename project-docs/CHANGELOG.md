@@ -7,6 +7,7 @@ Newest first. Commit IDs refer to the Git history on GitHub (`nitishkchauhan/Cod
 - **The placement goal always gives the placements path.** Before, liking websites sent a placement student to Frontend.
 - **Puzzles set the start** on the placements path, and earlier stops are ticked as known.
 - The language picked comes first in “Pick one language”, so Home says “Next: Java” to a Java learner. “What to do next” no longer suggests a second language when one is known.
+- **Signing in can no longer wipe saved progress.** Two older bugs: finishing the opening on a new phone and then signing in set the account's coins, streak freezes and photo to zero or blank; and a slow or failed read of the account let the nearly empty phone overwrite it. See [modules/06-accounts-and-sync.md](modules/06-accounts-and-sync.md).
 - **To check on real phones:** the keyboard on the first screen, the minutes slider, and Android's back button.
 
 ## 25 Dec 2026 (branch `claude/phase-1-basics`): fix the basics

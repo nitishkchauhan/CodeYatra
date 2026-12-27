@@ -85,7 +85,7 @@ type ProgressApi = {
   equipOutfit: (id: OutfitId | null) => void;
   buyStreakFreeze: () => boolean;
   /** Replaces everything, e.g. after merging with the cloud copy. */
-  replace: (next: Progress) => void;
+  replace: (next: (current: Progress) => Progress) => void;
   reset: () => void;
 };
 
@@ -251,7 +251,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       update((s) => ({ ...s, coins: s.coins - STREAK_FREEZE.price, streakFreezes: s.streakFreezes + 1 }));
       return true;
     },
-    replace: (next) => setState(next),
+    replace: setState,
     reset: () => setState({ ...INITIAL, updatedAt: Date.now() }),
   };
 

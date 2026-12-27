@@ -70,6 +70,8 @@ export type Progress = {
   reviews: Record<string, ReviewCard>;
   /** Milliseconds; the newer side wins settings when merging phone and cloud copies. */
   updatedAt: number;
+  /** The account this phone's copy was last merged with. Null for a guest: the account may then hold things this copy never had. */
+  syncedAs: string | null;
 };
 
 export const INITIAL: Progress = {
@@ -108,6 +110,7 @@ export const INITIAL: Progress = {
   interview: {},
   reviews: {},
   updatedAt: 0,
+  syncedAs: null,
 };
 
 /** Fills fields added in newer app versions when loading older saves. */
@@ -147,13 +150,24 @@ export const isReplay = (p: Pick<Progress, 'completed'>, lessonId: string) =>
 
 const LEGACY_STAGES: Record<string, string> = { web: 'html', fullstack: 'react' };
 
+/** Settings `newer` still has at their starting value, taken from `older`: a choice made there, like no usage data, stays. */
+function untouched(newer: Progress, older: Progress): Partial<Progress> {
+  const keys = ['avatarColor', 'haptics', 'telemetry', 'reminder'] as const;
+  return Object.fromEntries(keys.filter((k) => JSON.stringify(newer[k]) === JSON.stringify(INITIAL[k])).map((k) => [k, older[k]]));
+}
+
 /**
  * Combines the phone's copy with the cloud copy without losing anything:
  * lessons and items are unioned, per-day XP takes the higher value, the more
  * recent streak wins, and the newer copy decides settings and spendables.
+ *
+ * `firstTime` is for a phone that has never been merged with this account (someone who used the app as a guest,
+ * then signed in). Its zeros and blanks mean "not known here", not "spent" or "removed", so they never replace
+ * what the account has. Later merges can't do this, or spent coins would come back.
  */
-export function mergeProgress(local: Progress, remote: Progress): Progress {
+export function mergeProgress(local: Progress, remote: Progress, firstTime = false): Progress {
   const newer = remote.updatedAt > local.updatedAt ? remote : local;
+  const older = newer === local ? remote : local;
 
   const completed: Record<string, Completion> = { ...remote.completed };
   for (const [id, c] of Object.entries(local.completed)) {
@@ -175,6 +189,18 @@ export function mergeProgress(local: Progress, remote: Progress): Progress {
 
   return {
     ...newer,
+    ...(firstTime
+      ? {
+          coins: Math.max(local.coins, remote.coins),
+          streakFreezes: Math.max(local.streakFreezes, remote.streakFreezes),
+          about: newer.about ?? older.about,
+          pathId: newer.pathId ?? older.pathId,
+          avatarUrl: newer.avatarUrl ?? older.avatarUrl,
+          outfit: newer.outfit ?? older.outfit,
+          bio: newer.bio || older.bio,
+          ...untouched(newer, older),
+        }
+      : null),
     onboarded: local.onboarded || remote.onboarded,
     name: newer.name || local.name || remote.name,
     xp: Math.max(local.xp, remote.xp),
