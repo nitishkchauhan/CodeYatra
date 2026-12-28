@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,32 +10,41 @@ import { Glyph, Icon } from '@/components/ui/Icon';
 import { Bar, Ring } from '@/components/ui/Progress';
 import { T } from '@/components/ui/Text';
 import { findStage } from '@/content';
-import { buildMock, MOCK_TESTS, TOPIC_LABEL, TOPIC_TRACK, type MockKind, type MockQuestion, type MockTopic } from '@/content/mockBank';
+import { buildMock, MOCK_TESTS, shuffle, TOPIC_LABEL, TOPIC_TRACK, type MockQuestion, type MockTest as Test, type MockTopic } from '@/content/mockBank';
+import { buildPlacement, PLACEMENT, placementLang, questionPart } from '@/content/placement';
 import { ActionBar } from '@/features/lesson/Shell';
+import { QuestionSheet } from '@/features/mock/QuestionSheet';
+import { PlacementStart } from '@/features/placement/PlacementStart';
 import { haptic } from '@/lib/haptics';
 import { track } from '@/lib/telemetry';
 import { useConfirmLeave } from '@/lib/useConfirmLeave';
+import { PLACEMENT_KIND } from '@/state/model';
 import { useProgress } from '@/state/progress';
 import { popIn } from '@/lib/motion';
 import { card, colors, fonts } from '@/theme';
 
 type Paper = { q: MockQuestion; order: number[] }[];
 
-const shuffled = () => [0, 1, 2, 3].map((i) => [Math.random(), i] as const).sort((a, b) => a[0] - b[0]).map(([, i]) => i);
+const shuffled = () => shuffle([0, 1, 2, 3]);
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
+/** One topic (`topic`), or the placement test, which has its own start and report around the same questions. */
 export default function MockTestRoute() {
-  const { kind } = useLocalSearchParams<{ kind: MockKind }>();
-  const test = MOCK_TESTS.find((t) => t.kind === kind) ?? MOCK_TESTS[0];
+  const { kind } = useLocalSearchParams<{ kind: string }>();
+  const topic = MOCK_TESTS.find((t) => t.kind === kind) ?? null;
   const [attempt, setAttempt] = useState(0);
   // A new key starts a fresh paper for "Retake".
-  return <MockTest key={attempt} test={test} onRetake={() => setAttempt((a) => a + 1)} />;
+  return <MockTest key={attempt} topic={topic} onRetake={() => setAttempt((a) => a + 1)} />;
 }
 
-function MockTest({ test, onRetake }: { test: (typeof MOCK_TESTS)[number]; onRetake: () => void }) {
+function MockTest({ topic, onRetake }: { topic: Test | null; onRetake: () => void }) {
   const progress = useProgress();
-  const [paper] = useState<Paper>(() => buildMock(test.kind).map((q) => ({ q, order: shuffled() })));
-  const [answers, setAnswers] = useState<(number | null)[]>(() => paper.map(() => null));
+  const test = topic ?? { kind: PLACEMENT_KIND, count: PLACEMENT.count, minutes: PLACEMENT.minutes };
+  const [lang, setLang] = useState(() => placementLang(progress.state));
+  // Written when the test starts, because the placement test's language can still change before that.
+  const [paper, setPaper] = useState<Paper>([]);
+  const [answers, setAnswers] = useState<(number | null)[]>([]);
+  const [listOpen, setListOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -43,12 +52,26 @@ function MockTest({ test, onRetake }: { test: (typeof MOCK_TESTS)[number]; onRet
   const [claimId] = useState(() => `mock:${test.kind}:${Date.now()}:${Math.random().toString(36).slice(2)}`);
   const guard = useConfirmLeave(startedAt !== null && result === null, 'Leave the test?', 'Your answers will not be saved.');
 
+  const done = useRef(false);
+
+  const start = () => {
+    const questions = topic ? buildMock(topic) : buildPlacement(lang, progress.state.mockResults);
+    setPaper(questions.map((q) => ({ q, order: shuffled() })));
+    setAnswers(questions.map(() => null));
+    const t = Date.now();
+    setStartedAt(t);
+    setNow(t);
+    track('mock_start', { kind: test.kind });
+  };
+
   const limit = test.minutes * 60;
   const left = startedAt ? limit - Math.floor((now - startedAt) / 1000) : limit;
 
   const finish = () => {
-    if (result || !startedAt) return;
-    const score = paper.filter((p, i) => answers[i] === 0).length;
+    if (result || !startedAt || done.current) return;
+    done.current = true;
+    setListOpen(false);
+    const score = answers.filter((a) => a === 0).length;
     const seconds = Math.min(limit, Math.round((Date.now() - startedAt) / 1000));
     const topics: Record<string, [number, number]> = {};
     paper.forEach((p, i) => {
@@ -56,11 +79,13 @@ function MockTest({ test, onRetake }: { test: (typeof MOCK_TESTS)[number]; onRet
       t[1]++;
       if (answers[i] === 0) t[0]++;
     });
-    const reward = progress.finishMock({ kind: test.kind, score, total: paper.length, seconds, topics }, claimId);
+    const review = topic ? {} : { asked: paper.map((p) => p.q.id), picks: answers };
+    const reward = progress.finishMock({ kind: test.kind, score, total: paper.length, seconds, topics, ...review }, claimId);
     guard.allow();
     haptic.success();
     track('mock_finish', { kind: test.kind, score, total: paper.length });
-    setResult({ score, seconds, ...reward });
+    if (topic) setResult({ score, seconds, ...reward });
+    else router.replace({ pathname: '/placement', params: { xp: String(reward.xp), coins: String(reward.coins) } });
   };
   // The timer calls the latest finish(), which sees the latest answers.
   const submit = useRef(finish);
@@ -79,39 +104,39 @@ function MockTest({ test, onRetake }: { test: (typeof MOCK_TESTS)[number]; onRet
   }, [startedAt, result, limit]);
 
   // Leaving mid-test asks first (close button and Android Back), via useConfirmLeave.
-  const exit = () => router.back();
+  const exit = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
-  const confirmSubmit = () => {
-    const blank = answers.filter((a) => a === null).length;
-    if (!blank || Platform.OS === 'web') return submit.current();
-    Alert.alert('Submit now?', `${blank} ${blank === 1 ? 'question is' : 'questions are'} unanswered.`, [
-      { text: 'Keep going', style: 'cancel' },
-      { text: 'Submit', onPress: () => submit.current() },
-    ]);
-  };
+  if (topic && result) return <Report test={topic} paper={paper} answers={answers} result={result} onRetake={onRetake} />;
 
-  if (result) return <Report test={test} paper={paper} answers={answers} result={result} onRetake={onRetake} />;
-
-  if (!startedAt) {
+  if (!startedAt && !topic) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
-        <TopBar onClose={exit} />
+        <TopBar onClose={exit} label="Close" />
+        <PlacementStart lang={lang} onLang={setLang} onStart={start} />
+      </SafeAreaView>
+    );
+  }
+
+  if (topic && !startedAt) {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
+        <TopBar onClose={exit} label="Close" />
         <ScrollView contentContainerStyle={{ padding: 20, gap: 16 }}>
           <Animated.View entering={popIn()} style={styles.introCard}>
             <View style={styles.introIcon}>
               <Icon d="M12 8v4l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" size={34} color="#16142B" strokeWidth={2.2} />
             </View>
             <T variant="title" color="#FFFFFF" style={{ textAlign: 'center' }}>
-              {test.title}
+              {topic.title}
             </T>
             <T variant="bodySm" color="#C8C3F5" style={{ textAlign: 'center' }}>
-              {test.sub}
+              {topic.sub}
             </T>
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
               {[
-                [String(paper.length), 'questions'],
+                [String(test.count), 'questions'],
                 [String(test.minutes), 'minutes'],
-                [String(paper.length * 3), 'XP max'],
+                [String(test.count * 3), 'XP max'],
               ].map(([v, l]) => (
                 <View key={l} style={styles.introStat}>
                   <T variant="heading" color="#FFFFFF">
@@ -125,7 +150,7 @@ function MockTest({ test, onRetake }: { test: (typeof MOCK_TESTS)[number]; onRet
             </View>
           </Animated.View>
           <View style={[card, { padding: 14, gap: 8 }]}>
-            {['The timer starts when you tap Start, and the test submits itself at 0:00.', 'Jump between questions with the numbers at the top.', 'No hints or answers until you submit. Then you see every explanation.'].map((r) => (
+            {['The timer starts when you tap Start, and the test submits itself at 0:00.', 'Jump to any question with the All questions button.', 'No hints or answers until you submit. Then you see every explanation.'].map((r) => (
               <View key={r} style={{ flexDirection: 'row', gap: 8 }}>
                 <Icon name="check" size={16} color={colors.success} strokeWidth={2.6} />
                 <T variant="bodySm" style={{ flex: 1 }}>
@@ -139,13 +164,7 @@ function MockTest({ test, onRetake }: { test: (typeof MOCK_TESTS)[number]; onRet
           <Button
             label="Start test"
             icon={(c) => <Glyph name="play" size={18} color={c} />}
-            onPress={() => {
-              haptic.tap();
-              const t = Date.now();
-              setStartedAt(t);
-              setNow(t);
-              track('mock_start', { kind: test.kind });
-            }}
+            onPress={start}
           />
         </ActionBar>
       </SafeAreaView>
@@ -158,35 +177,29 @@ function MockTest({ test, onRetake }: { test: (typeof MOCK_TESTS)[number]; onRet
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
-      <TopBar onClose={exit}>
+      <TopBar onClose={exit} label="Leave test">
+        <Pressable accessibilityRole="button" accessibilityLabel="All questions" onPress={() => setListOpen(true)} style={styles.all}>
+          <T variant="label" color={colors.primary}>
+            All questions
+          </T>
+        </Pressable>
         <View style={[styles.timer, left <= 120 && { backgroundColor: colors.dangerSoft }]} accessibilityLabel={`${clock(left)} left`}>
           <Icon d="M12 8v4l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" size={15} color={left <= 120 ? colors.danger : colors.primary} strokeWidth={2.4} />
           <T style={{ fontFamily: fonts.monoMedium, fontSize: 14, color: left <= 120 ? colors.danger : colors.ink }}>{clock(left)}</T>
         </View>
       </TopBar>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={styles.palette} accessibilityRole="tablist">
-        {paper.map((_, i) => (
-          <Pressable
-            key={i}
-            accessibilityRole="tab"
-            accessibilityLabel={`Question ${i + 1}${answers[i] !== null ? ', answered' : ''}`}
-            accessibilityState={{ selected: i === index }}
-            onPress={() => setIndex(i)}
-            hitSlop={{ top: 7, bottom: 7, left: 3, right: 3 }}
-            style={[styles.dot, answers[i] !== null && styles.dotDone, i === index && styles.dotOn]}>
-            <T variant="labelSm" color={i === index ? '#FFFFFF' : answers[i] !== null ? colors.primary : colors.ink2} style={{ fontSize: 12 }}>
-              {i + 1}
-            </T>
-          </Pressable>
+      <View style={styles.trail} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {answers.map((a, i) => (
+          <View key={i} style={[styles.step, a !== null && { backgroundColor: colors.saffron }, i === index && { backgroundColor: colors.primary }]} />
         ))}
-      </ScrollView>
+      </View>
 
       <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 8, gap: 14 }}>
         <Animated.View key={index} entering={FadeIn.duration(180)} style={{ gap: 14 }}>
-          <T variant="kicker" color={colors.primary}>
-            QUESTION {index + 1} OF {paper.length} · {TOPIC_LABEL[q.topic].toUpperCase()}
+          <T variant="label" color={colors.primary}>
+            Question {index + 1} of {paper.length} · {topic ? TOPIC_LABEL[q.topic] : questionPart(q)}
           </T>
-          <T variant="heading" style={{ fontSize: 18, lineHeight: 25 }}>
+          <T variant="heading" accessibilityRole="header" style={{ fontSize: 19, lineHeight: 26, marginTop: -8 }}>
             {q.prompt}
           </T>
           {q.code && q.lang ? (
@@ -207,12 +220,12 @@ function MockTest({ test, onRetake }: { test: (typeof MOCK_TESTS)[number]; onRet
                     setAnswers((a) => a.map((x, i) => (i === index ? o : x)));
                   }}
                   style={[styles.option, on && styles.optionOn]}>
-                  <View style={[styles.badge, on && { backgroundColor: colors.primary }]}>
-                    <T variant="labelSm" color={on ? '#FFFFFF' : colors.ink2}>
+                  <View style={[styles.badge, on && { backgroundColor: colors.primaryShadow }]}>
+                    <T variant="labelSm" color={on ? '#FFFFFF' : colors.ink}>
                       {'ABCD'[shown]}
                     </T>
                   </View>
-                  <T style={{ flex: 1, fontFamily: q.code ? fonts.mono : fonts.bodySemibold, fontSize: 15, color: colors.ink }}>{q.options[o]}</T>
+                  <T style={{ flex: 1, fontFamily: q.code ? fonts.mono : fonts.bodySemibold, fontSize: 15, color: on ? '#FFFFFF' : colors.ink }}>{q.options[o]}</T>
                 </Pressable>
               );
             })}
@@ -223,21 +236,33 @@ function MockTest({ test, onRetake }: { test: (typeof MOCK_TESTS)[number]; onRet
       <ActionBar>
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <Button variant="outline" label="Back" disabled={index === 0} onPress={() => setIndex(index - 1)} style={{ flex: 1 }} />
-          {last ? (
-            <Button label="Submit" onPress={confirmSubmit} style={{ flex: 2 }} />
-          ) : (
-            <Button label={pick === null ? 'Skip' : 'Next'} onPress={() => setIndex(index + 1)} style={{ flex: 2 }} />
-          )}
+          <Button
+            variant="saffron"
+            label={last ? 'Finish' : pick === null ? 'Skip' : 'Next'}
+            onPress={() => (last ? setListOpen(true) : setIndex(index + 1))}
+            style={{ flex: 2 }}
+          />
         </View>
       </ActionBar>
+      <QuestionSheet
+        visible={listOpen}
+        answers={answers}
+        submitLabel={topic ? 'Submit the test' : 'Submit and see my score'}
+        onPick={(i) => {
+          setIndex(i);
+          setListOpen(false);
+        }}
+        onSubmit={() => submit.current()}
+        onClose={() => setListOpen(false)}
+      />
     </SafeAreaView>
   );
 }
 
-function TopBar({ onClose, children }: { onClose: () => void; children?: React.ReactNode }) {
+function TopBar({ onClose, label, children }: { onClose: () => void; label: string; children?: React.ReactNode }) {
   return (
     <View style={styles.top}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Leave test" onPress={onClose} hitSlop={6} style={styles.close}>
+      <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onClose} hitSlop={6} style={styles.close}>
         <Icon name="close" size={22} color={colors.ink2} strokeWidth={2.2} />
       </Pressable>
       <View style={{ flex: 1 }} />
@@ -253,7 +278,7 @@ function Report({
   result,
   onRetake,
 }: {
-  test: (typeof MOCK_TESTS)[number];
+  test: Test;
   paper: Paper;
   answers: (number | null)[];
   result: { score: number; seconds: number; xp: number; coins: number };
@@ -387,14 +412,13 @@ function Report({
 const styles = StyleSheet.create({
   top: { height: 56, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16 },
   close: { width: 44, height: 44, marginLeft: -10, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  timer: { height: 32, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, borderRadius: 16, backgroundColor: colors.primarySoft },
-  palette: { paddingHorizontal: 16, paddingBottom: 8, gap: 6 },
-  dot: { width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
-  dotDone: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
-  dotOn: { borderColor: colors.primary, backgroundColor: colors.primary },
+  all: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 14, backgroundColor: colors.surface, marginRight: 8 },
+  timer: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, borderRadius: 14, backgroundColor: colors.surface },
+  trail: { flexDirection: 'row', gap: 3, paddingHorizontal: 20, paddingVertical: 6 },
+  step: { flex: 1, height: 8, borderRadius: 4, backgroundColor: '#CBC6EE' },
   code: { borderRadius: 16, backgroundColor: colors.code.bg, overflow: 'hidden', paddingVertical: 4 },
   option: { minHeight: 56, borderRadius: 14, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10 },
-  optionOn: { borderWidth: 2, borderColor: colors.primary, backgroundColor: colors.surfaceTint },
+  optionOn: { borderColor: colors.primary, backgroundColor: colors.primary },
   badge: { width: 28, height: 28, borderRadius: 8, backgroundColor: colors.lineSoft, alignItems: 'center', justifyContent: 'center' },
   introCard: { borderRadius: 24, backgroundColor: colors.hero, padding: 22, alignItems: 'center', gap: 6 },
   introIcon: { width: 64, height: 64, borderRadius: 20, backgroundColor: colors.saffron, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },

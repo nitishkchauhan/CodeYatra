@@ -8,6 +8,7 @@ import { DailyCards } from '@/components/DailyCards';
 import { ForYouCard } from '@/components/ForYouCard';
 import { ModulePath } from '@/components/ModulePath';
 import { MyPathCard } from '@/components/MyPathCard';
+import { PlacementCard } from '@/components/PlacementCard';
 import { ReviewCard, useRevisionCount } from '@/components/ReviewCard';
 import { StageSheet } from '@/components/StageSheet';
 import { TrackBadge } from '@/components/TrackBadge';
@@ -21,6 +22,7 @@ import { T } from '@/components/ui/Text';
 import { useToast } from '@/components/ui/Toast';
 import { findStage, stageLessonStatuses, stageProgress, type LessonStatus } from '@/content';
 import { pathStageIds, suggestionFor } from '@/content/paths/recommend';
+import { wantsPlacement } from '@/content/placement';
 import { greetingKey, useT } from '@/i18n';
 import { useProgress } from '@/state/progress';
 import { glass } from '@/theme';
@@ -41,6 +43,10 @@ export default function LearnScreen() {
   const { pct } = stageProgress(stage, state.completed);
   const currentUnit = stage.units.find((u) => u.lessons.some((l) => statuses.get(l.id) === 'current'));
   const currentLesson = currentUnit?.lessons.find((l) => statuses.get(l.id) === 'current');
+  const placement = wantsPlacement(state);
+  // The placement card already leads to the test, so the same idea isn't suggested twice.
+  const suggestion = suggestionFor(state.about, state.pathId);
+  const forYou = suggestion && !(placement && suggestion.id === 'mock');
   const goal = state.dailyGoal;
   const goalMet = todayXp >= goal;
   const name = state.name || 'Explorer';
@@ -99,6 +105,12 @@ export default function LearnScreen() {
               </T>
             </Pressable>
           </Animated.View>
+
+          {placement ? (
+            <Animated.View entering={FadeInDown.delay(40).duration(320)}>
+              <PlacementCard />
+            </Animated.View>
+          ) : null}
 
           <Animated.View entering={FadeInDown.delay(60).duration(320)} style={{ gap: 10 }}>
             <TrackRail glass first={pathStageIds(state.pathId)} value={stage.id} onChange={setStage} onMore={() => setSheet(true)} />
@@ -188,7 +200,7 @@ export default function LearnScreen() {
                   <ReviewCard style={{ flex: 1 }} />
                 </View>
               ) : null}
-              {suggestionFor(state.about, state.pathId) ? (
+              {forYou ? (
                 <View style={{ width: TODAY_W }}>
                   <ForYouCard style={{ flex: 1 }} />
                 </View>

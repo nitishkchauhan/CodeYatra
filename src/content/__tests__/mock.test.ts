@@ -35,15 +35,10 @@ describe('buildMock', () => {
     let seed = 1;
     const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     for (const t of MOCK_TESTS) {
-      const qs = buildMock(t.kind, random);
+      const qs = buildMock(t, random);
       expect(qs).toHaveLength(t.count);
       expect(new Set(qs.map((q) => q.id)).size).toBe(t.count);
       for (const q of qs) expect(t.topics).toContain(q.topic);
     }
-  });
-
-  it('spreads a full mock across topics', () => {
-    const topics = new Set(buildMock('full').map((q) => q.topic));
-    expect(topics.size).toBeGreaterThanOrEqual(8);
   });
 });

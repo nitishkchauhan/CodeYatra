@@ -9,7 +9,31 @@ export type LearnerLevel = 'school' | 'college' | 'curious';
 export type Completion = { xp: number; accuracy: number; at: string };
 /** verifyId is set once the certificate is registered online, so anyone can verify it. */
 /** One finished mock test. `topics` maps topic → [right, asked]. */
-export type MockResult = { kind: string; score: number; total: number; seconds: number; at: string; topics: Record<string, [number, number]> };
+export type MockResult = {
+  kind: string;
+  score: number;
+  total: number;
+  seconds: number;
+  at: string;
+  topics: Record<string, [number, number]>;
+  /** When it was finished (milliseconds), to order tests of the same day. Missing on older results. */
+  time?: number;
+  /** Placement test only: the question ids, and the option picked for each (0 is right, null is skipped). */
+  asked?: string[];
+  picks?: (number | null)[];
+};
+
+/** The placement test's `kind` in `mockResults`. */
+export const PLACEMENT_KIND = 'placement';
+const MAX_RESULTS = 30;
+
+/** Newest first, at most 30. The first placement score always stays: later scores are compared with it. */
+export function keepResults(results: MockResult[]): MockResult[] {
+  const sorted = [...results].sort((a, b) => (a.at !== b.at ? (a.at < b.at ? 1 : -1) : (b.time ?? 0) - (a.time ?? 0)));
+  const kept = sorted.slice(0, MAX_RESULTS);
+  const first = sorted.filter((r) => r.kind === PLACEMENT_KIND).pop();
+  return first && !kept.includes(first) ? [...kept.slice(0, -1), first] : kept;
+}
 
 /** A checkpoint's latest attempt, plus the best score so far. */
 export type CheckpointRecord = CheckpointResult & { best: number };
@@ -49,8 +73,10 @@ export type Progress = {
   referred: boolean;
   /** Anonymous crash reports and usage events. */
   telemetry: boolean;
-  /** Newest first, at most 30. */
+  /** Newest first, at most 30 (see `keepResults`). */
   mockResults: MockResult[];
+  /** When placements start, as "2027-03". 'unsure' if the learner doesn't know yet, null if never asked. */
+  placementMonth: string | null;
   reminder: { enabled: boolean; hour: number; minute: number };
   /** XP a day the learner aims for (set from minutes a day in onboarding). */
   dailyGoal: number;
@@ -100,6 +126,7 @@ export const INITIAL: Progress = {
   referred: false,
   telemetry: true,
   mockResults: [],
+  placementMonth: null,
   reminder: { enabled: false, hour: 19, minute: 0 },
   dailyGoal: 20,
   about: null,
@@ -195,6 +222,7 @@ export function mergeProgress(local: Progress, remote: Progress, firstTime = fal
           streakFreezes: Math.max(local.streakFreezes, remote.streakFreezes),
           about: newer.about ?? older.about,
           pathId: newer.pathId ?? older.pathId,
+          placementMonth: newer.placementMonth ?? older.placementMonth,
           avatarUrl: newer.avatarUrl ?? older.avatarUrl,
           outfit: newer.outfit ?? older.outfit,
           bio: newer.bio || older.bio,
@@ -235,9 +263,9 @@ export function mergeProgress(local: Progress, remote: Progress, firstTime = fal
     reviews: mergeReviews(local.reviews, remote.reviews),
     referralsCredited: Math.max(local.referralsCredited, remote.referralsCredited),
     referred: local.referred || remote.referred,
-    mockResults: [...new Map([...remote.mockResults, ...local.mockResults].map((r) => [`${r.at}|${r.kind}|${r.score}|${r.seconds}`, r])).values()]
-      .sort((a, b) => (a.at < b.at ? 1 : -1))
-      .slice(0, 30),
+    mockResults: keepResults([
+      ...new Map([...remote.mockResults, ...local.mockResults].map((r) => [`${r.time ?? r.at}|${r.kind}|${r.score}|${r.seconds}`, r])).values(),
+    ]),
     avatar: local.avatar,
     updatedAt: Math.max(local.updatedAt, remote.updatedAt),
   };

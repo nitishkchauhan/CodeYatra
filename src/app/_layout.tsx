@@ -105,6 +105,9 @@ export default function RootLayout() {
                 <Stack.Screen name="revise" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="notes/[id]" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="mock/[kind]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
+                <Stack.Screen name="placement/index" options={{ animation: 'slide_from_bottom' }} />
+                <Stack.Screen name="placement/review" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="placement/share" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
               </Stack>
             </ToastProvider>
             </CodeRunnerProvider>

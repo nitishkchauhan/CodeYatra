@@ -4,6 +4,8 @@ Important choices and why they were made. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 28 Dec 2026 | The **placement score** replaces the Full placement mock; the six topic tests stay | One clear number to improve is a reason to come back. Owner approved the clickable preview |
+| 28 Dec 2026 | The Play Store update waits until the new features are finished | Owner's choice |
 | 27 Dec 2026 | The opening is **something you do, not slides and lists**: run a line of code, walk a road, fill a blank, solve puzzles | Owner asked for a more interactive opening and approved the clickable preview |
 | 27 Dec 2026 | The placement goal **always** gives the placements path, and three puzzles set where it starts | Someone who likes websites but wants placements still needs coding rounds and DSA; students who know the basics shouldn't repeat them |
 | 27 Dec 2026 | **C++ will be offered** as a language, but only once its lessons exist | Owner asked for C++; a choice that leads nowhere would let learners down |

@@ -130,6 +130,60 @@ export const MOCK_BANK: MockQuestion[] = [
   Q({ id: 'dsa19', topic: 'dsa', prompt: 'Best data structure for an "undo" feature?', options: ['Stack', 'Queue', 'Graph', 'Set'], explain: 'The last action is undone first.' }),
   Q({ id: 'dsa20', topic: 'dsa', prompt: 'Time to build a heap from n elements (heapify)?', options: ['O(n)', 'O(n log n)', 'O(log n)', 'O(n²)'], explain: 'Bottom-up heapify is linear.' }),
 
+  /* More DSA. Questions without code suit every language; the Python ones are only given to Python learners in the placement test. */
+  Q({ id: 'dsa21', topic: 'dsa', prompt: 'Binary search on 1,000 sorted items needs at most about how many steps?', options: ['10', '100', '500', '1,000'], explain: 'Each step halves the range, and 2¹⁰ is 1,024.' }),
+  Q({ id: 'dsa22', topic: 'dsa', prompt: 'What is the value of the postfix expression 5 3 + 2 * ?', options: ['16', '11', '13', '10'], explain: '5 + 3 = 8, then 8 × 2 = 16.' }),
+  Q({ id: 'dsa23', topic: 'dsa', prompt: 'What is A + B * C in postfix?', options: ['A B C * +', 'A B + C *', '+ A * B C', 'A B * C +'], explain: '* is done first, so B C * comes before the +.' }),
+  Q({ id: 'dsa24', topic: 'dsa', prompt: 'Push 1, 2, 3 on a stack. Pop twice. Push 4. What is left, bottom to top?', options: ['1, 4', '3, 4', '1, 2, 4', '4, 1'], explain: 'The two pops remove 3 and 2, then 4 goes on top of 1.' }),
+  Q({ id: 'dsa25', topic: 'dsa', prompt: 'Add 5, 6, 7 to a queue. Remove one. Add 8. What is at the front?', options: ['6', '5', '7', '8'], explain: 'A queue removes the oldest item, 5, so 6 is next.' }),
+  Q({ id: 'dsa26', topic: 'dsa', prompt: 'You push 1, 2, 3 in that order and may pop at any time. Which pop order is impossible?', options: ['3, 1, 2', '1, 2, 3', '3, 2, 1', '2, 1, 3'], explain: 'If 3 comes out first, 2 is above 1, so 2 must come out before 1.' }),
+  Q({ id: 'dsa27', topic: 'dsa', prompt: 'A binary tree with 4 levels has at most how many nodes?', options: ['15', '16', '8', '31'], explain: '1 + 2 + 4 + 8 = 15.' }),
+  Q({ id: 'dsa28', topic: 'dsa', prompt: 'In which order does a pre-order traversal visit?', options: ['Root, left, right', 'Left, root, right', 'Left, right, root', 'Right, root, left'], explain: '“Pre” means the root comes before its subtrees.' }),
+  Q({ id: 'dsa29', topic: 'dsa', prompt: 'Worst-case search time in a binary search tree that is not balanced?', options: ['O(n)', 'O(log n)', 'O(1)', 'O(n log n)'], explain: 'Adding sorted values makes one long chain, like a linked list.' }),
+  Q({ id: 'dsa30', topic: 'dsa', prompt: 'Insert 5, 3, 8, 1 into an empty binary search tree. What is the parent of 1?', options: ['3', '5', '8', 'It is the root'], explain: '1 is less than 5, so go left to 3. It is less than 3, so it becomes the left child of 3.' }),
+  Q({ id: 'dsa31', topic: 'dsa', prompt: 'Which traversal visits both children before their parent?', options: ['Post-order', 'Pre-order', 'In-order', 'Level order'], explain: 'Post-order goes left, right, root. It is used to delete a tree safely.' }),
+  Q({ id: 'dsa32', topic: 'dsa', prompt: 'Time and extra space to reverse a singly linked list with a loop?', options: ['O(n) time, O(1) space', 'O(n) time, O(n) space', 'O(n²) time, O(1) space', 'O(1) time, O(1) space'], explain: 'Visit each node once and turn its link around with a few pointers.' }),
+  Q({ id: 'dsa33', topic: 'dsa', prompt: 'Time to reach the middle node of a singly linked list with n nodes?', options: ['O(n)', 'O(1)', 'O(log n)', 'O(n²)'], explain: 'There are no indexes, so you follow the links from the start.' }),
+  Q({ id: 'dsa34', topic: 'dsa', prompt: 'What does a doubly linked list allow that a singly linked list does not?', options: ['Moving backwards from a node', 'Using less memory', 'Reaching any index in O(1)', 'Storing more than one type'], explain: 'Each node also links to the one before it. That costs extra memory.' }),
+  Q({ id: 'dsa35', topic: 'dsa', prompt: 'Two keys get the same slot in a hash table. This is called a…', options: ['Collision', 'Overflow', 'Deadlock', 'Rotation'], explain: 'Every hash table needs a way to handle collisions.' }),
+  Q({ id: 'dsa36', topic: 'dsa', prompt: 'How does chaining handle collisions in a hash table?', options: ['Each slot keeps a list of items', 'The new item replaces the old one', 'It moves to the next free slot', 'The table is sorted again'], explain: 'Moving to the next free slot is another method, called linear probing.' }),
+  Q({ id: 'dsa37', topic: 'dsa', prompt: 'All n keys land in one slot of a chained hash table. What is the lookup time?', options: ['O(n)', 'O(1)', 'O(log n)', 'O(n²)'], explain: 'The slot becomes one long list that must be searched item by item.' }),
+  Q({ id: 'dsa38', topic: 'dsa', prompt: 'Find a pair with a given sum in a sorted array, in O(n) time and O(1) space. Use…', options: ['Two pointers from both ends', 'Two nested loops', 'A hash map of all values', 'Binary search for every item'], explain: 'Move the left pointer up if the sum is too small, or the right one down if it is too big.' }),
+  Q({ id: 'dsa39', topic: 'dsa', prompt: 'Best way to find the largest sum of k items in a row in an array?', options: ['Sliding window, O(n)', 'Nested loops, O(n × k)', 'Sort first, O(n log n)', 'Binary search, O(log n)'], explain: 'Add the new item and subtract the one that leaves the window.' }),
+  Q({ id: 'dsa40', topic: 'dsa', prompt: 'An outer loop runs i from 1 to n. Inside it, j runs from 1 to i. What is the time?', options: ['O(n²)', 'O(n)', 'O(n log n)', 'O(2ⁿ)'], explain: '1 + 2 + … + n = n(n + 1) / 2, which grows like n².' }),
+  Q({ id: 'dsa41', topic: 'dsa', prompt: 'A loop starts at i = 1 and doubles i until it reaches n. What is the time?', options: ['O(log n)', 'O(n)', 'O(√n)', 'O(n log n)'], explain: 'Doubling reaches n in about log₂ n steps.' }),
+  Q({ id: 'dsa42', topic: 'dsa', prompt: 'T(n) = 2T(n/2) + O(n) solves to…', options: ['O(n log n)', 'O(n)', 'O(n²)', 'O(log n)'], explain: 'There are log n levels and each does O(n) work, as in merge sort.' }),
+  Q({ id: 'dsa43', topic: 'dsa', prompt: 'What usually happens when a recursive function has no base case?', options: ['The call stack overflows', 'It returns 0', 'It does not compile', 'It runs once and stops'], explain: 'Every call adds to the stack, and nothing ever returns.' }),
+  Q({ id: 'dsa44', topic: 'dsa', prompt: 'How fast does plain recursive Fibonacci grow, without saving answers?', options: ['Exponentially', 'Linearly', 'Like log n', 'Like n²'], explain: 'Each call makes two more calls and repeats the same work. Saving answers makes it O(n).' }),
+  Q({ id: 'dsa45', topic: 'dsa', prompt: 'Time taken by insertion sort on an array that is already sorted?', options: ['O(n)', 'O(n²)', 'O(n log n)', 'O(1)'], explain: 'Each item is compared once and stays in place.' }),
+  Q({ id: 'dsa46', topic: 'dsa', prompt: 'After the first pass of bubble sort (small to large), what is certain?', options: ['The largest item is at the end', 'The smallest item is at the start', 'The first half is sorted', 'The whole array is sorted'], explain: 'Swapping neighbours carries the largest item to the end.' }),
+  Q({ id: 'dsa47', topic: 'dsa', prompt: 'Worst-case time of merge sort?', options: ['O(n log n)', 'O(n²)', 'O(n)', 'O(log n)'], explain: 'It always splits in half, so the input order does not matter.' }),
+  Q({ id: 'dsa48', topic: 'dsa', prompt: 'Which one finds the shortest path when every edge counts as 1?', options: ['Breadth-first search', 'Depth-first search', 'Topological sort', 'In-order traversal'], explain: 'BFS reaches nodes in order of distance from the start.' }),
+  Q({ id: 'dsa49', topic: 'dsa', prompt: 'Topological sorting needs a graph that is…', options: ['Directed with no cycles', 'Undirected', 'Weighted', 'Fully connected'], explain: 'In a cycle, no item could come first.' }),
+  Q({ id: 'dsa50', topic: 'dsa', prompt: 'Space used by an adjacency matrix for a graph with n nodes?', options: ['O(n²)', 'O(n)', 'O(n log n)', 'O(1)'], explain: 'It has one cell for every pair of nodes, even when there is no edge.' }),
+  Q({ id: 'dsa51', topic: 'dsa', prompt: 'An undirected graph has 5 nodes and every pair is joined. How many edges?', options: ['10', '20', '5', '25'], explain: 'n(n − 1) / 2 = 5 × 4 / 2 = 10.' }),
+  Q({ id: 'dsa52', topic: 'dsa', prompt: 'Which edge does Kruskal’s algorithm add next?', options: ['The cheapest one that makes no cycle', 'The cheapest one from the start node', 'Any edge that is left', 'The most expensive one'], explain: 'It builds a minimum spanning tree from the cheapest safe edges.' }),
+  Q({ id: 'dsa53', topic: 'dsa', prompt: 'You need the 10 largest numbers from a very long stream. What should you keep?', options: ['A min-heap of size 10', 'A max-heap of every number', 'A sorted list of every number', 'A queue of the last 10'], explain: 'The smallest of the ten is on top, ready to be replaced by a larger number.' }),
+  Q({ id: 'dsa54', topic: 'dsa', prompt: 'A binary heap is stored in an array from index 0. Where are the children of index i?', options: ['2i + 1 and 2i + 2', '2i and 2i + 1', 'i + 1 and i + 2', 'i / 2 and i / 2 + 1'], explain: 'The root is at 0 and its children are at 1 and 2.' }),
+  Q({ id: 'dsa55', topic: 'dsa', prompt: 'A trie is a good choice for…', options: ['Finding words that start with some letters', 'Sorting numbers', 'Finding the shortest path', 'Undoing the last action'], explain: 'Words with the same beginning share the same path in the tree.' }),
+  Q({ id: 'dsa56', topic: 'dsa', prompt: 'Which pair builds an LRU cache with O(1) get and put?', options: ['Hash map and doubly linked list', 'Array and binary search', 'Two stacks', 'Heap and queue'], explain: 'The map finds the item, and the list moves it to the front at once.' }),
+  Q({ id: 'dsa57', topic: 'dsa', prompt: 'Coins are 1, 3 and 4. What is the fewest coins that make 6?', options: ['2', '3', '4', '6'], explain: '3 + 3. Taking the biggest coin first gives 4 + 1 + 1, so greedy fails here.' }),
+  Q({ id: 'dsa58', topic: 'dsa', prompt: 'You climb 1 or 2 steps at a time. How many ways are there to climb 4 steps?', options: ['5', '4', '8', '3'], explain: 'ways(4) = ways(3) + ways(2) = 3 + 2.' }),
+  Q({ id: 'dsa59', topic: 'dsa', prompt: 'What is the largest sum of items next to each other in −2, 1, −3, 4, −1, 2, 1, −5, 4?', options: ['6', '7', '4', '11'], explain: '4 − 1 + 2 + 1 = 6. Kadane’s algorithm finds it in one pass.' }),
+  Q({ id: 'dsa60', topic: 'dsa', prompt: 'How many subsets does a set of 4 items have, counting the empty one?', options: ['16', '8', '4', '24'], explain: 'Each item is in or out: 2 × 2 × 2 × 2 = 16.' }),
+  out('dsa61', 'dsa', 'python', ['s = []', 'for x in [1, 2, 3]:', '    s.append(x)', 's.pop()', 's.append(9)', 'print(s)'], ['[1, 2, 9]', '[2, 3, 9]', '[1, 2, 3, 9]', '[9, 1, 2]'], 'pop() removes the last item, 3.'),
+  out('dsa62', 'dsa', 'python', ['nums = [2, 7, 11, 15]', 'seen = {}', 'for i, n in enumerate(nums):', '    if 9 - n in seen:', '        print(seen[9 - n], i)', '    seen[n] = i'], ['0 1', '2 7', '1 2', '1 0'], 'At 7, the map already holds 2 at index 0.'),
+  out('dsa63', 'dsa', 'python', ['a = [1, 3, 5, 7, 9, 11]', 'lo, hi = 0, 5', 'while lo < hi:', '    mid = (lo + hi) // 2', '    if a[mid] < 7:', '        lo = mid + 1', '    else:', '        hi = mid', 'print(lo)'], ['3', '2', '4', '7'], 'This is binary search. It prints the index of 7, not the value.'),
+  out('dsa64', 'dsa', 'python', ['def f(n):', '    if n == 0:', '        return 0', '    return n % 10 + f(n // 10)', 'print(f(472))'], ['13', '274', '472', '3'], 'It adds the digits: 2 + 7 + 4.'),
+  out('dsa65', 'dsa', 'python', ['g = {1: [2, 3], 2: [4], 3: [], 4: []}', 'q, seen = [1], []', 'while q:', '    n = q.pop(0)', '    seen.append(n)', '    q += g[n]', 'print(seen)'], ['[1, 2, 3, 4]', '[1, 2, 4, 3]', '[1, 3, 2, 4]', '[4, 3, 2, 1]'], 'Taking from the front makes it BFS, level by level.'),
+  out('dsa66', 'dsa', 'python', ['count = {}', 'for ch in "banana":', '    count[ch] = count.get(ch, 0) + 1', 'print(count["a"])'], ['3', '2', '1', '6'], 'The map counts each letter, and "a" appears three times.'),
+  out('dsa67', 'dsa', 'python', ['p = [0]', 'for x in [3, 1, 4]:', '    p.append(p[-1] + x)', 'print(p)'], ['[0, 3, 4, 8]', '[0, 3, 1, 4]', '[3, 4, 8]', '[0, 3, 4, 5]'], 'Prefix sums: each value adds x to the total so far.'),
+  out('dsa68', 'dsa', 'python', ['a, b = 48, 18', 'while b:', '    a, b = b, a % b', 'print(a)'], ['6', '0', '18', '12'], 'Euclid’s method for the greatest common divisor.'),
+  out('dsa69', 'dsa', 'python', ['s = list("code")', 'i, j = 0, 3', 'while i < j:', '    s[i], s[j] = s[j], s[i]', '    i, j = i + 1, j - 1', 'print("".join(s))'], ['edoc', 'eodc', 'code', 'ecod'], 'Two pointers swap from the ends, which reverses the word.'),
+  out('dsa70', 'dsa', 'python', ['a, b = 1, 1', 'for _ in range(5):', '    a, b = b, a + b', 'print(a)'], ['8', '5', '13', '6'], 'a becomes 1, 2, 3, 5, then 8.'),
+  out('dsa71', 'dsa', 'python', ['a = [4, 1, 3, 2]', 'for i in range(3):', '    if a[i] > a[i + 1]:', '        a[i], a[i + 1] = a[i + 1], a[i]', 'print(a)'], ['[1, 3, 2, 4]', '[1, 2, 3, 4]', '[1, 4, 3, 2]', '[4, 3, 2, 1]'], 'One bubble sort pass only moves the largest value to the end.'),
+  out('dsa72', 'dsa', 'python', ['seen = set()', 'for x in [3, 5, 7, 5, 3]:', '    if x in seen:', '        print(x)', '        break', '    seen.add(x)'], ['5', '3', '7', 'None'], '5 is the first value that is met a second time.'),
+
   /* ---------------- SQL (on the sample railway database) ---------------- */
   Q({ id: 'sql1', topic: 'sql', prompt: 'On our trains table, what does this return?', lang: 'sql', code: ["SELECT COUNT(*) FROM trains WHERE to_city = 'Dublin';"], options: ['3', '2', '6', '1'], explain: 'Royal, Keystone Express and Harbour Royal go to Dublin.', verify: true }),
   Q({ id: 'sql2', topic: 'sql', prompt: 'On our trains table, what does this return?', lang: 'sql', code: ['SELECT MAX(fare) - MIN(fare) FROM trains;'], options: ['2250', '3100', '850', '1950'], explain: '3100 − 850.', verify: true }),
@@ -184,10 +238,10 @@ export const MOCK_BANK: MockQuestion[] = [
   Q({ id: 'net7', topic: 'networks', prompt: 'Routers work at which OSI layer?', options: ['Network (layer 3)', 'Data link (layer 2)', 'Transport (layer 4)', 'Physical (layer 1)'], explain: 'Routers forward packets by IP address.' }),
 ];
 
-export type MockKind = 'full' | MockTopic;
+/** A timed test on one topic. The mixed test over all topics is the placement score (placement.ts). */
+export type MockTest = { kind: string; title: string; sub: string; count: number; minutes: number; topics: MockTopic[] };
 
-export const MOCK_TESTS: { kind: MockKind; title: string; sub: string; count: number; minutes: number; topics: MockTopic[] }[] = [
-  { kind: 'full', title: 'Full placement mock', sub: 'All topics, like a real campus test', count: 20, minutes: 30, topics: ['python', 'c', 'java', 'dsa', 'sql', 'oop', 'dbms', 'os', 'networks'] },
+export const MOCK_TESTS: MockTest[] = [
   { kind: 'dsa', title: 'DSA round', sub: 'Complexity, structures and algorithms', count: 10, minutes: 15, topics: ['dsa'] },
   { kind: 'c', title: 'C output round', sub: 'The written-test classics', count: 10, minutes: 15, topics: ['c'] },
   { kind: 'python', title: 'Python round', sub: 'Outputs and core concepts', count: 10, minutes: 15, topics: ['python'] },
@@ -196,14 +250,16 @@ export const MOCK_TESTS: { kind: MockKind; title: string; sub: string; count: nu
   { kind: 'os', title: 'CS fundamentals', sub: 'OS and networks', count: 10, minutes: 12, topics: ['os', 'networks'] },
 ];
 
+/** `xs` in random order. */
+export const shuffle = <T,>(xs: readonly T[], random: () => number = Math.random): T[] =>
+  xs.map((x) => [random(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+
 /** Picks a test's questions, spread evenly across its topics, in random order. */
-export function buildMock(kind: MockKind, random: () => number = Math.random): MockQuestion[] {
-  const test = MOCK_TESTS.find((t) => t.kind === kind) ?? MOCK_TESTS[0];
-  const shuffle = <T,>(xs: T[]) => xs.map((x) => [random(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
-  const pools = test.topics.map((t) => shuffle(MOCK_BANK.filter((q) => q.topic === t)));
+export function buildMock(test: MockTest, random: () => number = Math.random): MockQuestion[] {
+  const pools = test.topics.map((t) => shuffle(MOCK_BANK.filter((q) => q.topic === t), random));
   const picked: MockQuestion[] = [];
   for (let round = 0; picked.length < test.count && pools.some((p) => p.length > round); round++) {
     for (const pool of pools) if (pool[round] && picked.length < test.count) picked.push(pool[round]);
   }
-  return shuffle(picked);
+  return shuffle(picked, random);
 }

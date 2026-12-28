@@ -7,9 +7,13 @@ import { Glyph, Icon } from '@/components/ui/Icon';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { T } from '@/components/ui/Text';
 import { MOCK_TESTS } from '@/content/mockBank';
+import { PLACEMENT, placementResults, scoreOf } from '@/content/placement';
 import { haptic } from '@/lib/haptics';
 import { useProgress } from '@/state/progress';
 import { card, colors } from '@/theme';
+
+/** Names of tests that are not topic tests. 'full' was the older mixed test, before the placement score. */
+const MIXED: Record<string, string> = { placement: 'Placement score', full: 'Full placement mock' };
 
 const pct = (score: number, total: number) => Math.round((score / Math.max(1, total)) * 100);
 
@@ -17,6 +21,7 @@ const pct = (score: number, total: number) => Math.round((score / Math.max(1, to
 export default function MockHub() {
   const { state } = useProgress();
   const results = state.mockResults;
+  const latest = placementResults(results)[0];
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -34,6 +39,39 @@ export default function MockHub() {
           </T>
         </Animated.View>
 
+        <Animated.View entering={FadeInDown.delay(40).duration(280)}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Placement score: ${PLACEMENT.count} questions in ${PLACEMENT.minutes} minutes${latest ? `, last score ${scoreOf(latest)} out of 100` : ''}`}
+            onPress={() => {
+              haptic.tap();
+              router.push(latest ? '/placement' : { pathname: '/mock/[kind]', params: { kind: 'placement' } });
+            }}
+            style={({ pressed }) => [styles.test, styles.featured, pressed && { transform: [{ scale: 0.98 }] }]}>
+            <View style={[styles.icon, { backgroundColor: colors.saffron }]}>
+              <Icon name="flag" size={22} strokeWidth={2.2} />
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <T variant="label">Placement score</T>
+              <T variant="caption">
+                {PLACEMENT.count} questions · {PLACEMENT.minutes} min · All topics, with a plan for what to study next
+              </T>
+            </View>
+            {latest ? (
+              <View style={[styles.best, { backgroundColor: colors.saffronSoft }]}>
+                <T variant="labelSm" color={colors.saffronInk}>
+                  {scoreOf(latest)}/100
+                </T>
+              </View>
+            ) : (
+              <Icon name="chevronRight" size={18} color={colors.ink3} />
+            )}
+          </Pressable>
+        </Animated.View>
+
+        <T variant="heading" style={{ marginTop: 6 }}>
+          Practise one topic
+        </T>
         {MOCK_TESTS.map((t, i) => {
           const past = results.filter((r) => r.kind === t.kind);
           const best = past.length ? Math.max(...past.map((r) => pct(r.score, r.total))) : null;
@@ -46,9 +84,9 @@ export default function MockHub() {
                   haptic.tap();
                   router.push({ pathname: '/mock/[kind]', params: { kind: t.kind } });
                 }}
-                style={({ pressed }) => [styles.test, t.kind === 'full' && styles.featured, pressed && { transform: [{ scale: 0.98 }] }]}>
-                <View style={[styles.icon, { backgroundColor: t.kind === 'full' ? colors.saffron : colors.primarySoft }]}>
-                  <Icon d="M12 8v4l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" size={22} color={t.kind === 'full' ? '#16142B' : colors.primary} strokeWidth={2.2} />
+                style={({ pressed }) => [styles.test, pressed && { transform: [{ scale: 0.98 }] }]}>
+                <View style={[styles.icon, { backgroundColor: colors.primarySoft }]}>
+                  <Icon d="M12 8v4l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" size={22} color={colors.primary} strokeWidth={2.2} />
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
                   <T variant="label">{t.title}</T>
@@ -80,11 +118,11 @@ export default function MockHub() {
                 <View key={i} style={styles.row}>
                   <Glyph name="bolt" size={16} color={p >= 70 ? colors.success : colors.saffron} />
                   <T variant="bodySm" style={{ flex: 1 }} numberOfLines={1}>
-                    {t?.title ?? r.kind}
+                    {t?.title ?? MIXED[r.kind] ?? r.kind}
                   </T>
                   <T variant="caption">{r.at}</T>
                   <T variant="labelSm" color={p >= 70 ? colors.success : colors.saffronInk} style={{ width: 64, textAlign: 'right' }}>
-                    {r.score}/{r.total}
+                    {r.kind === 'placement' ? `${scoreOf(r)}/100` : `${r.score}/${r.total}`}
                   </T>
                 </View>
               );
