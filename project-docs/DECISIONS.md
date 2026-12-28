@@ -4,6 +4,8 @@ Important choices and why they were made. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 28 Dec 2026 | The **Sunday challenge** has a ranking, with one try and the same questions for everyone | A fixed day gives a reason to come back. Owner approved the clickable preview with the ranking |
+| 28 Dec 2026 | In the Sunday challenge the **phone marks and keeps the time**; the server only checks the day, the hours and one try | It works on weak internet. The answers are in the app anyway, so marking on the server would not stop cheating |
 | 28 Dec 2026 | The **placement score** replaces the Full placement mock; the six topic tests stay | One clear number to improve is a reason to come back. Owner approved the clickable preview |
 | 28 Dec 2026 | The Play Store update waits until the new features are finished | Owner's choice |
 | 27 Dec 2026 | The opening is **something you do, not slides and lists**: run a line of code, walk a road, fill a blank, solve puzzles | Owner asked for a more interactive opening and approved the clickable preview |

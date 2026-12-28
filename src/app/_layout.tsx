@@ -19,6 +19,7 @@ import { reportError } from '@/lib/telemetry';
 import { CodeRunnerProvider } from '@/lib/runner';
 import { AccountProvider } from '@/state/account';
 import { ProgressProvider, useProgress } from '@/state/progress';
+import { WeeklyKeeper } from '@/state/WeeklyKeeper';
 import { colors, glass } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -74,6 +75,7 @@ export default function RootLayout() {
       <ProgressProvider>
         <Ready fontsReady={loaded || !!error}>
           <AccountProvider>
+            <WeeklyKeeper />
             <CodeRunnerProvider>
             <ToastProvider>
               <StatusBar style="dark" />
@@ -108,6 +110,11 @@ export default function RootLayout() {
                 <Stack.Screen name="placement/index" options={{ animation: 'slide_from_bottom' }} />
                 <Stack.Screen name="placement/review" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="placement/share" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+                <Stack.Screen name="weekly/index" options={{ animation: 'slide_from_bottom' }} />
+                <Stack.Screen name="weekly/take" options={{ animation: 'slide_from_right', gestureEnabled: false }} />
+                <Stack.Screen name="weekly/answers" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="weekly/stones" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="weekly/share" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
               </Stack>
             </ToastProvider>
             </CodeRunnerProvider>

@@ -5,9 +5,10 @@ import { getLesson, STAGES } from '@/content';
 import { STREAK_FREEZE, type OutfitId } from '@/content/shop';
 import { setHapticsEnabled } from '@/lib/haptics';
 import { setTelemetryEnabled, trackAppOpen } from '@/lib/telemetry';
-import { accuracyFor, applyStreakFreezes, countsAsLesson, INITIAL, isReplay, keepResults, lessonReward, normalize, type Certificate, type InterviewRating, type LearnerLevel, type LessonKind, type MockResult, type Progress } from './model';
+import { accuracyFor, applyStreakFreezes, countsAsLesson, INITIAL, isReplay, keepResults, lessonReward, mockReward, normalize, type Certificate, type InterviewRating, type LearnerLevel, type LessonKind, type MockResult, type Progress } from './model';
 import type { CheckpointResult } from '@/content/checkpoints';
 import { markKey } from '@/content/paths';
+import { markRun, WEEKLY, type WeeklyResult } from '@/content/weekly';
 import { firstReview, rateCard } from '@/content/review';
 import { dayKey, nextStreak, visibleStreak } from './streak';
 
@@ -61,6 +62,14 @@ type ProgressApi = {
   setTelemetry: (on: boolean) => void;
   /** Saves a mock test, adds XP and coins, and counts toward the streak. */
   finishMock: (result: Omit<MockResult, 'at' | 'time'>, claimId: string) => { xp: number; coins: number };
+  /** Starts the clock of a Sunday challenge. Does nothing when it was already started or taken. */
+  startWeekly: (day: string) => void;
+  /** Saves the option picked for question `index` of the challenge in progress. */
+  pickWeekly: (index: number, option: number) => void;
+  /** Hands in the challenge in progress: a stone, XP and coins like a mock test, and the day's streak. */
+  finishWeekly: () => void;
+  /** Notes what the ranking knows about a Sunday. */
+  updateWeekly: (day: string, patch: Pick<WeeklyResult, 'sent' | 'place' | 'of'>) => void;
   /** When the learner's placements start ("2027-03"), or 'unsure'. */
   setPlacementMonth: (month: string) => void;
   /** Change the learning plan answered in onboarding: who, why, interest, daily goal (and level from who). */
@@ -196,8 +205,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     finishMock: (result, claimId) => {
       const claimed = claims.current.get(claimId);
       if (claimed) return claimed as { xp: number; coins: number };
-      const xp = result.score * 3;
-      const coins = result.score;
+      const { xp, coins } = mockReward(result.score);
       claims.current.set(claimId, { xp, coins });
       const streakResult = nextStreak(state.streak, state.lastActive, today);
       const saved: MockResult = { ...result, at: today, time: Date.now() };
@@ -212,6 +220,30 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       }));
       return { xp, coins };
     },
+    startWeekly: (day) =>
+      update((s) => (s.weekly[day] || s.weeklyRun?.day === day ? s : { ...s, weeklyRun: { day, startedAt: Date.now(), picks: Array(WEEKLY.count).fill(null) } })),
+    pickWeekly: (index, option) =>
+      update((s) => (s.weeklyRun ? { ...s, weeklyRun: { ...s.weeklyRun, picks: s.weeklyRun.picks.map((p, i) => (i === index ? option : p)) } } : s)),
+    // Everything is worked out from the saved state, so calling it twice hands in once.
+    finishWeekly: () =>
+      update((s) => {
+        const run = s.weeklyRun;
+        if (!run) return s;
+        if (s.weekly[run.day]) return { ...s, weeklyRun: null };
+        const result = markRun(run, Date.now());
+        const { xp, coins } = mockReward(result.score);
+        return {
+          ...s,
+          weeklyRun: null,
+          weekly: { ...s.weekly, [run.day]: result },
+          xp: s.xp + xp,
+          coins: s.coins + coins,
+          streak: nextStreak(s.streak, s.lastActive, today).streak,
+          lastActive: today,
+          dailyXp: { ...s.dailyXp, [today]: (s.dailyXp[today] ?? 0) + xp },
+        };
+      }),
+    updateWeekly: (day, patch) => update((s) => (s.weekly[day] ? { ...s, weekly: { ...s.weekly, [day]: { ...s.weekly[day], ...patch } } } : s)),
     setPlacementMonth: (placementMonth) => update((s) => ({ ...s, placementMonth })),
     updatePlan: ({ about, dailyGoal, level }) => update((s) => ({ ...s, about, dailyGoal, level })),
     setPath: (pathId) => update((s) => ({ ...s, pathId })),

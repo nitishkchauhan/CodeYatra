@@ -15,7 +15,7 @@ import { supabase } from '@/lib/supabase';
 import { sheetIn } from '@/lib/motion';
 import { colors } from '@/theme';
 
-export type LeagueLearner = { user_id: string; display_name: string; week_xp: number; streak: number; outfit: string | null; avatar_url: string | null };
+export type LeagueLearner = { user_id: string; display_name: string; week_xp: number; streak: number; outfit: string | null; avatar_url: string | null; /** Shown in place of the weekly XP. */ note?: string };
 
 type Step = 'card' | 'report' | 'block';
 
@@ -84,7 +84,7 @@ export function LearnerSheet({ learner, onClose, onBlocked }: { learner: LeagueL
                 </T>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                   <T variant="label" color={colors.primary}>
-                    {learner.week_xp} XP this week
+                    {learner.note ?? `${learner.week_xp} XP this week`}
                   </T>
                   {learner.streak > 0 ? (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
@@ -146,7 +146,7 @@ export function LearnerSheet({ learner, onClose, onBlocked }: { learner: LeagueL
               Block {learner.display_name}?
             </T>
             <T variant="bodySm" color={colors.ink2}>
-              They won’t appear in your league any more. They aren’t told. You can unblock them in Account.
+              They won’t appear in your league or rankings any more. They aren’t told. You can unblock them in Account.
             </T>
             <Button variant="danger" label="Block" disabled={busy} onPress={block} />
             <Button variant="ghost" height={44} label="Cancel" onPress={() => setStep('card')} />

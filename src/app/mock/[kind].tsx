@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CodeBlock } from '@/components/Code';
@@ -12,8 +12,11 @@ import { T } from '@/components/ui/Text';
 import { findStage } from '@/content';
 import { buildMock, MOCK_TESTS, shuffle, TOPIC_LABEL, TOPIC_TRACK, type MockQuestion, type MockTest as Test, type MockTopic } from '@/content/mockBank';
 import { buildPlacement, PLACEMENT, placementLang, questionPart } from '@/content/placement';
+import { lastSunday, WEEKLY } from '@/content/weekly';
+import { weeklyPaper } from '@/content/weeklyPaper';
 import { ActionBar } from '@/features/lesson/Shell';
 import { QuestionSheet } from '@/features/mock/QuestionSheet';
+import { QuestionView } from '@/features/mock/QuestionView';
 import { PlacementStart } from '@/features/placement/PlacementStart';
 import { haptic } from '@/lib/haptics';
 import { track } from '@/lib/telemetry';
@@ -28,10 +31,13 @@ type Paper = { q: MockQuestion; order: number[] }[];
 const shuffled = () => shuffle([0, 1, 2, 3]);
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
+/** The questions of the last Sunday challenge, as practice: any number of times, and never ranked. */
+const LAST_SUNDAY: Test = { kind: 'sunday', title: 'Last Sunday’s questions', sub: 'Practice only, so it does not change your stone or the ranking', count: WEEKLY.count, minutes: WEEKLY.minutes, topics: [] };
+
 /** One topic (`topic`), or the placement test, which has its own start and report around the same questions. */
 export default function MockTestRoute() {
   const { kind } = useLocalSearchParams<{ kind: string }>();
-  const topic = MOCK_TESTS.find((t) => t.kind === kind) ?? null;
+  const topic = [...MOCK_TESTS, LAST_SUNDAY].find((t) => t.kind === kind) ?? null;
   const [attempt, setAttempt] = useState(0);
   // A new key starts a fresh paper for "Retake".
   return <MockTest key={attempt} topic={topic} onRetake={() => setAttempt((a) => a + 1)} />;
@@ -55,7 +61,7 @@ function MockTest({ topic, onRetake }: { topic: Test | null; onRetake: () => voi
   const done = useRef(false);
 
   const start = () => {
-    const questions = topic ? buildMock(topic) : buildPlacement(lang, progress.state.mockResults);
+    const questions = topic === LAST_SUNDAY ? weeklyPaper(lastSunday(Date.now())) : topic ? buildMock(topic) : buildPlacement(lang, progress.state.mockResults);
     setPaper(questions.map((q) => ({ q, order: shuffled() })));
     setAnswers(questions.map(() => null));
     const t = Date.now();
@@ -195,42 +201,14 @@ function MockTest({ topic, onRetake }: { topic: Test | null; onRetake: () => voi
       </View>
 
       <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 8, gap: 14 }}>
-        <Animated.View key={index} entering={FadeIn.duration(180)} style={{ gap: 14 }}>
-          <T variant="label" color={colors.primary}>
-            Question {index + 1} of {paper.length} · {topic ? TOPIC_LABEL[q.topic] : questionPart(q)}
-          </T>
-          <T variant="heading" accessibilityRole="header" style={{ fontSize: 19, lineHeight: 26, marginTop: -8 }}>
-            {q.prompt}
-          </T>
-          {q.code && q.lang ? (
-            <View style={styles.code}>
-              <CodeBlock lines={q.code} lang={q.lang} />
-            </View>
-          ) : null}
-          <View style={{ gap: 10 }} accessibilityRole="radiogroup">
-            {order.map((o, shown) => {
-              const on = pick === o;
-              return (
-                <Pressable
-                  key={o}
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: on }}
-                  onPress={() => {
-                    haptic.tap();
-                    setAnswers((a) => a.map((x, i) => (i === index ? o : x)));
-                  }}
-                  style={[styles.option, on && styles.optionOn]}>
-                  <View style={[styles.badge, on && { backgroundColor: colors.primaryShadow }]}>
-                    <T variant="labelSm" color={on ? '#FFFFFF' : colors.ink}>
-                      {'ABCD'[shown]}
-                    </T>
-                  </View>
-                  <T style={{ flex: 1, fontFamily: q.code ? fonts.mono : fonts.bodySemibold, fontSize: 15, color: on ? '#FFFFFF' : colors.ink }}>{q.options[o]}</T>
-                </Pressable>
-              );
-            })}
-          </View>
-        </Animated.View>
+        <QuestionView
+          key={index}
+          kicker={`Question ${index + 1} of ${paper.length} · ${topic ? TOPIC_LABEL[q.topic] : questionPart(q)}`}
+          q={q}
+          order={order}
+          pick={pick}
+          onPick={(o) => setAnswers((a) => a.map((x, i) => (i === index ? o : x)))}
+        />
       </ScrollView>
 
       <ActionBar>
@@ -417,9 +395,6 @@ const styles = StyleSheet.create({
   trail: { flexDirection: 'row', gap: 3, paddingHorizontal: 20, paddingVertical: 6 },
   step: { flex: 1, height: 8, borderRadius: 4, backgroundColor: '#CBC6EE' },
   code: { borderRadius: 16, backgroundColor: colors.code.bg, overflow: 'hidden', paddingVertical: 4 },
-  option: { minHeight: 56, borderRadius: 14, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10 },
-  optionOn: { borderColor: colors.primary, backgroundColor: colors.primary },
-  badge: { width: 28, height: 28, borderRadius: 8, backgroundColor: colors.lineSoft, alignItems: 'center', justifyContent: 'center' },
   introCard: { borderRadius: 24, backgroundColor: colors.hero, padding: 22, alignItems: 'center', gap: 6 },
   introIcon: { width: 64, height: 64, borderRadius: 20, backgroundColor: colors.saffron, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
   introStat: { flex: 1, minWidth: 80, borderRadius: 14, backgroundColor: '#FFFFFF14', paddingVertical: 10, alignItems: 'center' },

@@ -13,7 +13,7 @@ Start here, then open whichever file you need.
 | **Live on Google Play** | Closed test with 12+ testers since 11 Oct 2026. Production access opens about 25 Oct 2026. |
 | **Latest store build** | Build 10 (v1.3.0, versionCode 10), built 17 Oct 2026 on this PC: `C:\Users\Lenovo\Desktop\CodeY\builds\CodeYatra-1.3.0.aab`. Upload it to the closed test. Testers have build 5 (v1.2.0). |
 | **Branch** | `paths-feature` merged into `main` on 15 Oct 2026 (career paths, onboarding v2, new logo, Light Glass design, learning plan, Yatri in lessons). |
-| **Backend** | Supabase schema v1.5 (`supabase/schema.sql`). |
+| **Backend** | Supabase schema v1.6 (`supabase/schema.sql`). |
 | **Tests** | 1060 automated tests, all passing (branch `content-v2`). |
 
 ## Read in this order
@@ -53,5 +53,5 @@ Start here, then open whichever file you need.
 | `README.md` (project root) | Developer setup: Supabase, Ask Yatri, GitHub Pages |
 | `LAUNCH.md` | Launch checklist for steps that need your own accounts |
 | `store/` | Play Store listing text, screenshots, feature graphic, data safety notes |
-| `supabase/schema.sql` | The whole database, versions v1.0 to v1.5, safe to re-run |
+| `supabase/schema.sql` | The whole database, versions v1.0 to v1.6, safe to re-run |
 | `docs/` | The public website on GitHub Pages: privacy policy, account deletion, certificate verification |

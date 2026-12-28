@@ -3,6 +3,7 @@ import { addDays } from './streak';
 import type { CheckpointResult } from '@/content/checkpoints';
 import { mergeReviews, type ReviewCard } from '@/content/review';
 import type { About } from '@/content/paths/recommend';
+import { mergeWeekly, type WeeklyResult, type WeeklyRun } from '@/content/weekly';
 
 export type LearnerLevel = 'school' | 'college' | 'curious';
 
@@ -77,6 +78,10 @@ export type Progress = {
   mockResults: MockResult[];
   /** When placements start, as "2027-03". 'unsure' if the learner doesn't know yet, null if never asked. */
   placementMonth: string | null;
+  /** Sunday challenges taken, by the Sunday's date. Each one is a stone and is never dropped. */
+  weekly: Record<string, WeeklyResult>;
+  /** The Sunday challenge in progress. */
+  weeklyRun: WeeklyRun | null;
   reminder: { enabled: boolean; hour: number; minute: number };
   /** XP a day the learner aims for (set from minutes a day in onboarding). */
   dailyGoal: number;
@@ -127,6 +132,8 @@ export const INITIAL: Progress = {
   telemetry: true,
   mockResults: [],
   placementMonth: null,
+  weekly: {},
+  weeklyRun: null,
   reminder: { enabled: false, hour: 19, minute: 0 },
   dailyGoal: 20,
   about: null,
@@ -171,6 +178,9 @@ export function lessonReward(kind: LessonKind, mistakes: number, alreadyDone: bo
   return { xp, coins };
 }
 
+/** A timed test pays 3 XP and a coin for each right answer. */
+export const mockReward = (score: number) => ({ xp: score * 3, coins: score });
+
 /** Whether finishing this lesson again counts as a replay. */
 export const isReplay = (p: Pick<Progress, 'completed'>, lessonId: string) =>
   (countsAsLesson(lessonId) || lessonId.startsWith('drill-') || lessonId.startsWith('check-')) && !!p.completed[lessonId];
@@ -213,6 +223,9 @@ export function mergeProgress(local: Progress, remote: Progress, firstTime = fal
         : local.streak >= remote.streak
           ? local
           : remote;
+
+  const weekly = mergeWeekly(local.weekly, remote.weekly);
+  const run = local.weeklyRun ?? remote.weeklyRun;
 
   return {
     ...newer,
@@ -266,6 +279,8 @@ export function mergeProgress(local: Progress, remote: Progress, firstTime = fal
     mockResults: keepResults([
       ...new Map([...remote.mockResults, ...local.mockResults].map((r) => [`${r.time ?? r.at}|${r.kind}|${r.score}|${r.seconds}`, r])).values(),
     ]),
+    weekly,
+    weeklyRun: run && !weekly[run.day] ? run : null,
     avatar: local.avatar,
     updatedAt: Math.max(local.updatedAt, remote.updatedAt),
   };
