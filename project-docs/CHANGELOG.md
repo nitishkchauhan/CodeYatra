@@ -2,6 +2,14 @@
 
 Newest first. Commit IDs refer to the Git history on GitHub (`nitishkchauhan/CodeYatra`).
 
+## 28 Dec 2026 (branch `claude/sunday-challenge`): the Sunday challenge
+- **Every Sunday, 7 AM to 9 PM: 10 questions in 8 minutes,** the same for every student. The ranking and the answers open at 9 PM. See [modules/02-practice.md](modules/02-practice.md).
+- **A road stone for each Sunday,** kept in “My Sunday stones” and ready to share as a picture.
+- **50 new questions** (220 in the bank).
+- **Two optional reminders:** Sundays at 10 AM, and when the ranking opens.
+- **Before release:** run `supabase/schema.sql` (v1.6) in the Supabase SQL Editor. Until then the challenge and the stones work, but the ranking can't open.
+- **To check on real phones:** both reminders, sharing the stone, Android's back button during the challenge, and leaving and coming back while the clock runs.
+
 ## 28 Dec 2026 (branch `claude/placement-score`): the placement score
 - **A 12-minute placement test** with 20 questions and a score out of 100. The report shows points by topic, what to study in the weeks left, and every wrong answer with its reason. See [modules/02-practice.md](modules/02-practice.md).
 - **A card on Home** for placement students, with the score, the weeks left and a hill with a flag at 80.

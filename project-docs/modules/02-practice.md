@@ -8,7 +8,8 @@ Extra practice outside the main lessons, mostly on the **Practice** tab.
 | **Daily challenge** | 3 exercises from their track, the same for everyone that day | ✅ |
 | **Review my mistakes** | Every wrong answer comes back until it’s answered right | ✅ |
 | **Placement score** | A 12-minute test with 20 questions and a score out of 100, points by topic, a study plan for the weeks left, and a picture to share. See below | 🧪 `claude/placement-score` |
-| **Topic mock tests** | 6 timed tests (DSA, C, Python, Java, SQL+DBMS, OS+networks; 10 questions in 15 minutes each) from the same 170-question bank, with a score report and weak topics | ✅ |
+| **Sunday challenge** | Every Sunday, 10 questions in 8 minutes, the same for everyone, with a ranking at 9 PM and a road stone to keep. See below | 🧪 `claude/sunday-challenge` |
+| **Topic mock tests** | 6 timed tests (DSA, C, Python, Java, SQL+DBMS, OS+networks; 10 questions in 15 minutes each) from the same 220-question bank, with a score report and weak topics | ✅ |
 | **Guided projects** | Portfolio page, to-do app, quiz game, number guessing game | ✅ |
 | **Practice sets** | 36 extra practice lessons across tracks | ✅ |
 | **Section checkpoints** | Scored test per roadmap section from its modules' practice questions; 70% first-time right = mastered; per-module results | 🧪 `content-v2` |
@@ -36,6 +37,22 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 - Aptitude and reasoning are not in the score, and the report says so.
 - The last 30 results are kept, and the first placement score is never dropped.
 
+## The Sunday challenge
+| When (India time) | What happens |
+|---|---|
+| Sunday, 7 AM to 9 PM | Take it once: 10 questions, 8 minutes. The clock keeps running if the learner leaves, and the answers given count when it ends |
+| Sunday, 9 PM | The ranking and the right answers open. The ranking stays on Home until the end of Tuesday |
+
+- **Same paper for everyone:** 5 DSA, 1 SQL, 1 DBMS, 1 OOP, 1 OS and 1 networks question. None needs one programming language. Only the order of the options differs.
+- **Phones work the paper out without internet** from the lists in `src/content/weeklyPaper.ts`. **Never edit, reorder or extend those lists, or change the meaning of a question in them:** two app versions would then show different papers. For new questions, add a second set of lists that starts on a later Sunday. A question comes back after 14 weeks, in a new combination.
+- **Stones:** one for each Sunday. Orange top = took part, green top = 8 or more right. 1st, 2nd or 3rd is written on it when 5 or more students took part. Missing a Sunday costs nothing.
+- **Ranking:** most right answers first; for the same score, the faster student. Learners in the lower half see their score first, not their place. See [07](07-league-and-safety.md).
+- **Guests** can take it and keep the stone. The ranking needs sign-in before 9 PM. Without internet, the result is sent as soon as there is a connection, if that is before 9 PM.
+- **Home card:** for the same learners as the placement score. Others find it in the mock tests list.
+- **Reminders** are off until the learner turns them on: Sundays at 10 AM, and once at 9 PM for the ranking.
+- **Practise last Sunday's questions** is a normal practice test and changes no stone or ranking.
+- It pays like a mock test: 3 XP and 1 coin for each right answer.
+
 ## Rules
 - Daily challenges and the mistakes review are never “replays”; they pay normal practice XP.
 - A module practice set pays practice XP once; repeating it pays replay XP (5).
@@ -51,6 +68,7 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 | Module practice | `src/content/drills/index.ts`, `src/content/drills/python.ts` |
 | Mock tests | `src/content/mockBank.ts`, `src/app/mock/index.tsx`, `src/app/mock/[kind].tsx` |
 | Placement score | `src/content/placement.ts` (rules, score, study plan), `src/features/placement/`, `src/app/placement/` (report, review, share), `src/components/PlacementCard.tsx` (Home) |
+| Sunday challenge | `src/content/weekly.ts` (rules, clock), `src/content/weeklyPaper.ts` (questions), `src/state/WeeklyKeeper.tsx` (hands in, sends the result), `src/features/weekly/`, `src/app/weekly/`, `src/components/SundayCard.tsx` (Home), `src/lib/weeklyRanking.ts` |
 | Projects | `src/content/projects.ts` |
 | Practice tab | `src/app/(tabs)/practice.tsx` |
 | Checkpoints | `src/content/checkpoints.ts` |
@@ -59,7 +77,7 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 | Daily line | `src/content/quotes.ts` (quotes only with a named source; otherwise labelled "CodeYatra tip") |
 
 ## Tests
-`src/content/__tests__/drills.test.ts`, `mock.test.ts`, `placement.test.ts`, `src/features/placement/__tests__/PlacementTest.test.tsx` (taking the test), and the exercise tests that run every answer.
+`src/content/__tests__/drills.test.ts`, `mock.test.ts`, `placement.test.ts`, `src/features/placement/__tests__/PlacementTest.test.tsx` (taking the test), `weekly.test.ts` and `src/features/weekly/__tests__/Weekly.test.tsx` (the Sunday challenge), and the exercise tests that run every answer.
 
 ## Next
 Module practice for C, DSA, CBSE and Java (~40 exercises each), then the other tracks.

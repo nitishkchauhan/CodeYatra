@@ -20,7 +20,7 @@
 <body>
 <main>
   <h1>CodeYatra Privacy Policy</h1>
-  <p>Last updated: 10 October 2026</p>
+  <p>Last updated: 28 December 2026</p>
 
   <p>CodeYatra (“the app”) teaches coding to students. We collect as little as possible and never sell your data. There are no ads and no third-party trackers in the app.</p>
 
@@ -28,14 +28,15 @@
   <p>You can use every lesson without an account. Your name, progress, settings and profile photo are stored only on your phone and are never sent to us.</p>
 
   <h2>If you sign in</h2>
-  <p>Signing in (with an email code or Google) lets you sync progress across phones and appear on the weekly league. We then store:</p>
+  <p>Signing in (with an email code or Google) lets you sync progress across phones and appear on the weekly league and the Sunday challenge ranking. We then store:</p>
   <table>
     <tr><th>Data</th><th>Why</th></tr>
     <tr><td>Email address</td><td>To sign you in. Never shown to other learners.</td></tr>
-    <tr><td>Display name, bio and profile photo (if you add one)</td><td>Shown on your profile and the weekly league.</td></tr>
+    <tr><td>Display name, bio and profile photo (if you add one)</td><td>Shown on your profile, the weekly league and the Sunday challenge ranking.</td></tr>
+    <tr><td>Sunday challenge result (right answers and time taken)</td><td>Shown with your name and photo in that Sunday’s ranking, from 9 PM. Only if you take the challenge while signed in.</td></tr>
     <tr><td>Learning progress (lessons done, XP, coins, streak, settings)</td><td>To keep your progress safe and in sync.</td></tr>
   </table>
-  <p>This data is stored with our backend provider, Supabase, and sent over encrypted connections (HTTPS). Other learners can see only your display name, profile photo, bio, weekly XP, streak and Yatri outfit.</p>
+  <p>This data is stored with our backend provider, Supabase, and sent over encrypted connections (HTTPS). Other learners can see only your display name, profile photo, bio, weekly XP, streak, Yatri outfit and Sunday challenge results.</p>
 
   <h2>Ask Yatri (AI hints)</h2>
   <p>If you tap “Ask Yatri”, the exercise, your code and the failing checks are sent to our server and then to Anthropic, the company that makes the Claude AI model, to write a hint. We do not send your name or email with it. Anthropic processes it only to return the hint; under its commercial API terms, this data is not used to train its models by default. We only count how many questions you ask each day, to keep the feature free.</p>
@@ -45,7 +46,7 @@
     <li><strong>Certificates</strong>: when a signed-in learner earns a certificate, its display name, track and date are stored so anyone with the link can verify it.</li>
     <li><strong>Invites</strong>: we record which account invited which, so both get their coins. Nobody sees the other’s email.</li>
     <li><strong>Classes</strong>: if you join a class with a code, the teacher who created it can see your display name, photo, lessons completed, streak and weekly XP. Never your email. You can leave a class at any time.</li>
-    <li><strong>Reports and blocks</strong>: if you report or block a learner on the league, we store which account did it and why, so we can review the profile. The learner is never told who reported or blocked them. A profile reported by several learners is hidden (name, photo and bio) until we review it.</li>
+    <li><strong>Reports and blocks</strong>: if you report or block a learner on the league or a ranking, we store which account did it and why, so we can review the profile. The learner is never told who reported or blocked them. A profile reported by several learners is hidden (name, photo and bio) until we review it.</li>
   </ul>
 
   <h2>Crash reports and usage</h2>
@@ -53,7 +54,7 @@
 
   <h2>Permissions</h2>
   <ul>
-    <li><strong>Notifications</strong>: only if you turn on the daily reminder.</li>
+    <li><strong>Notifications</strong>: only if you turn on the daily reminder or a Sunday challenge reminder.</li>
     <li><strong>Camera and photos</strong>: only when you choose a profile picture. We use only the photo you pick.</li>
     <li><strong>Internet</strong>: to run Python code, sign in and sync.</li>
   </ul>

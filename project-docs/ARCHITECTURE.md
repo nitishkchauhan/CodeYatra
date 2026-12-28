@@ -51,6 +51,7 @@ Every section is safe to re-run. Run new sections in the Supabase SQL Editor whe
 | v1.3 | Leaderboard XP limits (trigger) |
 | v1.4 | Server-issued certificates (`claim_certificate`, `track_lessons`) |
 | v1.5 | Reports, blocks, hiding reported profiles |
+| v1.6 | Sunday challenge ranking (`weekly_entries`, `submit_weekly`, `weekly_ranking`); not on the live database yet |
 
 SQL changes are tested in a local Postgres (PGlite) before handing over.
 

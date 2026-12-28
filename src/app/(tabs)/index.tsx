@@ -11,6 +11,7 @@ import { MyPathCard } from '@/components/MyPathCard';
 import { PlacementCard } from '@/components/PlacementCard';
 import { ReviewCard, useRevisionCount } from '@/components/ReviewCard';
 import { StageSheet } from '@/components/StageSheet';
+import { SundayCard } from '@/components/SundayCard';
 import { TrackBadge } from '@/components/TrackBadge';
 import { TrackRail } from '@/components/TrackRail';
 import { Yatri } from '@/components/Yatri';
@@ -23,7 +24,9 @@ import { useToast } from '@/components/ui/Toast';
 import { findStage, stageLessonStatuses, stageProgress, type LessonStatus } from '@/content';
 import { pathStageIds, suggestionFor } from '@/content/paths/recommend';
 import { wantsPlacement } from '@/content/placement';
+import { weeklyPhase } from '@/content/weekly';
 import { greetingKey, useT } from '@/i18n';
+import { useNow } from '@/lib/useNow';
 import { useProgress } from '@/state/progress';
 import { glass } from '@/theme';
 
@@ -44,6 +47,9 @@ export default function LearnScreen() {
   const currentUnit = stage.units.find((u) => u.lessons.some((l) => statuses.get(l.id) === 'current'));
   const currentLesson = currentUnit?.lessons.find((l) => statuses.get(l.id) === 'current');
   const placement = wantsPlacement(state);
+  // The questions are for placement students. The card leads Home while there is something to take or see, and waits lower down on other days.
+  const phase = weeklyPhase(useNow(60_000), state.weekly, state.weeklyRun);
+  const sunday = placement || Object.keys(state.weekly).length > 0 || state.weeklyRun ? (phase.is === 'week' ? 'later' : 'first') : null;
   // The placement card already leads to the test, so the same idea isn't suggested twice.
   const suggestion = suggestionFor(state.about, state.pathId);
   const forYou = suggestion && !(placement && suggestion.id === 'mock');
@@ -105,6 +111,12 @@ export default function LearnScreen() {
               </T>
             </Pressable>
           </Animated.View>
+
+          {sunday === 'first' ? (
+            <Animated.View entering={FadeInDown.delay(30).duration(320)}>
+              <SundayCard />
+            </Animated.View>
+          ) : null}
 
           {placement ? (
             <Animated.View entering={FadeInDown.delay(40).duration(320)}>
@@ -210,6 +222,8 @@ export default function LearnScreen() {
               </View>
             </ScrollView>
           </Animated.View>
+
+          {sunday === 'later' ? <SundayCard /> : null}
 
           <View style={styles.unitHead}>
             <T variant="heading" color={glass.text}>

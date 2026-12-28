@@ -103,3 +103,16 @@ describe('normalize v1 saves', () => {
     expect(n.avatar).toBeNull();
   });
 });
+
+describe('Sunday stones on two phones', () => {
+  const stone = (score: number, at: number) => ({ score, seconds: 300, picks: [], at });
+  const run = { day: '2027-01-10', startedAt: 5, picks: [] };
+
+  it('keeps all stones, and drops a run that was handed in on the other phone', () => {
+    const local = { ...INITIAL, weekly: { '2027-01-03': stone(6, 1) }, weeklyRun: run, updatedAt: 2 };
+    const remote = { ...INITIAL, weekly: { '2027-01-10': stone(8, 9) }, updatedAt: 3 };
+    expect(mergeProgress(local, remote).weekly).toEqual({ '2027-01-03': stone(6, 1), '2027-01-10': stone(8, 9) });
+    expect(mergeProgress(local, remote).weeklyRun).toBeNull();
+    expect(mergeProgress(local, { ...remote, weekly: {} }).weeklyRun).toEqual(run);
+  });
+});

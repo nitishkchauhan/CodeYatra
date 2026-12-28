@@ -12,6 +12,17 @@ XP is counted on the phone, so the server limits how fast a card can rise:
 
 This makes cheating slow, not impossible; fully preventing it would need lessons graded on the server.
 
+## Sunday challenge ranking (schema v1.6)
+- For signed-in learners who took the [Sunday challenge](02-practice.md#the-sunday-challenge). It shows the first 10, the learner and their neighbours, with name, photo, score and time.
+- The server takes one result per account, only on that Sunday between 7 AM and 9 PM India time, and never changes it. Nobody can read results before 9 PM.
+- **The phone marks the answers and keeps the time.** The questions are inside the app, and a slow connection would make a server clock unfair. So a determined cheat can still send a false score. The badge has no money value.
+- Report and block work here too. Blocked and hidden learners are treated as in the league.
+
+To remove a false result, run in the Supabase SQL Editor:
+```sql
+delete from public.weekly_entries where user_id = '…' and day = '2027-01-10';
+```
+
 ## Report and block (schema v1.5)
 - **Report** a learner for: inappropriate photo, offensive name or bio, spam, something else. Reports are anonymous; learners can’t read reports.
 - **3 reports from different learners hide the profile at once** (name shows as “Learner”, no photo or bio). Only the owner can restore it from Supabase.
@@ -34,7 +45,8 @@ Names and bios with abuse (English and Hindi, including disguises like “sh1t�
 | League screen | `src/app/leaderboard.tsx` |
 | Learner card with report/block | `src/components/LearnerSheet.tsx` |
 | Report, block, word filter | `src/lib/moderation.ts` |
-| XP limits, reports, blocks, hiding | `supabase/schema.sql` (v1.3, v1.5) |
+| Sunday ranking | `src/features/weekly/Ranking.tsx`, `src/lib/weeklyRanking.ts` |
+| XP limits, reports, blocks, hiding, Sunday ranking | `supabase/schema.sql` (v1.3, v1.5, v1.6) |
 
 ## Tests
-`src/lib/__tests__/moderation.test.ts`, `src/components/__tests__/LearnerSheet.test.tsx`. The SQL was tested in a local Postgres (PGlite): 13 cases for XP limits, 13 for report/block.
+`src/lib/__tests__/moderation.test.ts`, `src/components/__tests__/LearnerSheet.test.tsx`. The SQL was tested in a local Postgres (PGlite): 13 cases for XP limits, 13 for report/block. The Sunday ranking (v1.6) was tested in a local Postgres 16: 19 checks.

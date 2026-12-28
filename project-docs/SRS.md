@@ -55,8 +55,9 @@ The app is **not for children under 13** (Play target audience 13–15, 16–17,
 |---|---|---|
 | FR-P1 | Daily challenge: 3 exercises from the learner’s track, the same for everyone that day | ✅ |
 | FR-P2 | Review my mistakes: replays wrong answers until answered correctly | ✅ |
-| FR-P3 | Timed topic mock tests (6 kinds, 170-question bank) with a score report and weak topics | ✅ |
+| FR-P3 | Timed topic mock tests (6 kinds, 220-question bank) with a score report and weak topics | ✅ |
 | FR-P3a | Placement score: 20 questions in 12 minutes, a score out of 100, a study plan for the weeks left, and a picture to share | 🧪 |
+| FR-P3b | Sunday challenge: 10 questions in 8 minutes, one try, the same for everyone, a stone to keep and share, ranking at 9 PM | 🧪 |
 | FR-P4 | 4 guided projects (portfolio, to-do, quiz game, guessing game) | ✅ |
 | FR-P5 | Module practice: new exercises for finished modules plus one spaced-review exercise (Python: 40 exercises) | 🧪 |
 | FR-P6 | Module practice for C, DSA, CBSE, Java and the other tracks | 📋 |
@@ -111,6 +112,7 @@ The app is **not for children under 13** (Play target audience 13–15, 16–17,
 | FR-S2 | Server limits XP gains to 2,000 a day so the league can’t be faked quickly | ✅ |
 | FR-S3 | Report a learner (4 reasons) and block a learner; unblock in Account | ✅ (needs schema v1.5) |
 | FR-S4 | A profile reported by 3 different learners is hidden until reviewed | ✅ (needs schema v1.5) |
+| FR-S4a | Sunday ranking: one result per account, sent on the Sunday between 7 AM and 9 PM India time, readable from 9 PM | 🧪 (needs schema v1.6) |
 | FR-S5 | Offensive names and bios are refused (English and Hindi) | ✅ |
 
 ### 2.8 Certificates (see [modules/08](modules/08-certificates.md))

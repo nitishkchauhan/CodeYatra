@@ -505,3 +505,87 @@ $$;
 drop trigger if exists profiles_hidden on public.profiles;
 create trigger profiles_hidden before insert or update on public.profiles
   for each row execute function public.enforce_hidden_profile();
+
+-- ============================================================================
+-- v1.6: The Sunday challenge ranking. Safe to re-run.
+-- One result per learner and Sunday: the number of right answers and the time
+-- taken. The phone marks the answers (they are inside the app, so that the
+-- challenge works without internet), so a determined cheat can send a false
+-- score. The server does make sure that a result is sent on the Sunday itself
+-- between 7 AM and 9 PM India time, only once, and never changed afterwards,
+-- and that nobody can read results before the ranking opens at 9 PM.
+-- To remove a false result:
+--   delete from public.weekly_entries where user_id = '<id>' and day = '<sunday>';
+-- ============================================================================
+
+create table if not exists public.weekly_entries (
+  day date not null,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  score smallint not null check (score between 0 and 10),
+  seconds smallint not null check (seconds between 1 and 480),
+  created_at timestamptz not null default now(),
+  primary key (day, user_id)
+);
+create index if not exists weekly_entries_rank_idx on public.weekly_entries (day, score desc, seconds);
+create index if not exists weekly_entries_user_idx on public.weekly_entries (user_id);
+alter table public.weekly_entries enable row level security;
+revoke all on public.weekly_entries from anon, authenticated;
+-- No policies: learners use the two functions below.
+
+-- Saves today's result. Returns 'ok' (also when one was already saved: the first one counts) or 'closed'.
+create or replace function public.submit_weekly(sunday date, right_answers integer, took integer)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := auth.uid();
+  india constant timestamp := now() at time zone 'Asia/Kolkata';
+begin
+  if uid is null then
+    raise exception 'Sign in to join the ranking';
+  end if;
+  if exists (select 1 from public.weekly_entries where day = sunday and user_id = uid) then
+    return 'ok';
+  end if;
+  if sunday <> india::date or extract(isodow from india) <> 7 or india::time < time '07:00' or india::time >= time '21:00' then
+    return 'closed';
+  end if;
+  insert into public.weekly_entries (day, user_id, score, seconds)
+    values (sunday, uid, right_answers, took)
+    on conflict (day, user_id) do nothing;
+  return 'ok';
+end;
+$$;
+revoke all on function public.submit_weekly(date, integer, integer) from public, anon;
+grant execute on function public.submit_weekly(date, integer, integer) to authenticated;
+
+-- The ranking of a Sunday, from 9 PM: the first 10, the caller and their neighbours.
+-- Most right answers first; for the same score, the faster learner. Learners the caller blocked are left out.
+create or replace function public.weekly_ranking(sunday date)
+returns table (place integer, took_part integer, user_id uuid, display_name text, avatar_url text, outfit text, streak integer, score integer, seconds integer)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with ranked as (
+    select e.user_id, e.score, e.seconds,
+      (rank() over (order by e.score desc, e.seconds))::integer as place,
+      (row_number() over (order by e.score desc, e.seconds, e.created_at, e.user_id))::integer as line,
+      (count(*) over ())::integer as took_part
+    from public.weekly_entries e
+    where e.day = sunday
+      and auth.uid() is not null
+      and now() >= (sunday + time '21:00') at time zone 'Asia/Kolkata'
+  )
+  select r.place, r.took_part, r.user_id, coalesce(p.display_name, 'Explorer'), p.avatar_url, p.outfit, coalesce(p.streak, 0), r.score::integer, r.seconds::integer
+  from ranked r
+  left join public.profiles p on p.user_id = r.user_id
+  where (r.line <= 10 or abs(r.line - (select m.line from ranked m where m.user_id = auth.uid())) <= 1)
+    and not exists (select 1 from public.blocks b where b.blocker = auth.uid() and b.blocked = r.user_id)
+  order by r.line;
+$$;
+revoke all on function public.weekly_ranking(date) from public, anon;
+grant execute on function public.weekly_ranking(date) to authenticated;

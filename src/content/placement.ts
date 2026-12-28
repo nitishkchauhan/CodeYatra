@@ -106,11 +106,11 @@ export function wrongAnswers(r: MockResult): WrongAnswer[] {
 /** Which stop of the placement path teaches a DSA question. */
 const n = (...ids: number[]) => ids.map((i) => `dsa${i}`);
 export const DSA_STOP: Record<string, string[]> = {
-  'dsa-core': n(1, 4, 7, 13, 18, 21, 40, 41, 42, 45, 46, 47, 63, 71),
-  'dsa-structures': n(6, 10, 14, 15, 17, 19, 22, 23, 24, 25, 26, 32, 33, 34, 35, 36, 37, 38, 39, 43, 56, 61, 62, 64, 66, 67, 68, 69, 72),
-  trees: n(5, 9, 11, 16, 20, 27, 28, 29, 30, 31, 53, 54, 55),
-  graphs: n(2, 3, 8, 48, 49, 50, 51, 52, 60, 65),
-  dp: n(12, 44, 57, 58, 59, 70),
+  'dsa-core': n(1, 4, 7, 13, 18, 21, 40, 41, 42, 45, 46, 47, 63, 71, 73, 74, 75, 76, 86),
+  'dsa-structures': n(6, 10, 14, 15, 17, 19, 22, 23, 24, 25, 26, 32, 33, 34, 35, 36, 37, 38, 39, 43, 56, 61, 62, 64, 66, 67, 68, 69, 72, 77, 78),
+  trees: n(5, 9, 11, 16, 20, 27, 28, 29, 30, 31, 53, 54, 55, 79, 80, 81),
+  graphs: n(2, 3, 8, 48, 49, 50, 51, 52, 60, 65, 82, 83, 84),
+  dp: n(12, 44, 57, 58, 59, 70, 85),
 };
 
 export type PlanRow = { when: string; title: string; note: string; gain: number; stopId: string | null; stageId: string | null };

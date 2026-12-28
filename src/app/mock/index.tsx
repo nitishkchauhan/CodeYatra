@@ -8,12 +8,15 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { T } from '@/components/ui/Text';
 import { MOCK_TESTS } from '@/content/mockBank';
 import { PLACEMENT, placementResults, scoreOf } from '@/content/placement';
+import { WEEKLY, weeklyDays, weeklyPhase } from '@/content/weekly';
+import { PlainStone } from '@/features/weekly/Stone';
 import { haptic } from '@/lib/haptics';
+import { useNow } from '@/lib/useNow';
 import { useProgress } from '@/state/progress';
 import { card, colors } from '@/theme';
 
 /** Names of tests that are not topic tests. 'full' was the older mixed test, before the placement score. */
-const MIXED: Record<string, string> = { placement: 'Placement score', full: 'Full placement mock' };
+const MIXED: Record<string, string> = { placement: 'Placement score', full: 'Full placement mock', sunday: 'Last Sunday’s questions' };
 
 const pct = (score: number, total: number) => Math.round((score / Math.max(1, total)) * 100);
 
@@ -22,6 +25,9 @@ export default function MockHub() {
   const { state } = useProgress();
   const results = state.mockResults;
   const latest = placementResults(results)[0];
+  const stones = weeklyDays(state.weekly).length;
+  const phase = weeklyPhase(useNow(60_000), state.weekly, state.weeklyRun);
+  const sunday = { week: `Every Sunday, 7 AM to 9 PM · ${WEEKLY.count} questions, the same for everyone`, open: 'Open now, until 9 PM', wait: 'Done. The ranking opens at 9 PM', after: 'The ranking is open' }[phase.is];
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -66,6 +72,26 @@ export default function MockHub() {
             ) : (
               <Icon name="chevronRight" size={18} color={colors.ink3} />
             )}
+          </Pressable>
+        </Animated.View>
+
+        <Animated.View entering={FadeInDown.delay(50).duration(280)}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Sunday challenge: ${sunday}`}
+            onPress={() => {
+              haptic.tap();
+              router.push(phase.is === 'week' && stones ? '/weekly/stones' : '/weekly');
+            }}
+            style={({ pressed }) => [styles.test, pressed && { transform: [{ scale: 0.98 }] }]}>
+            <View style={[styles.icon, { backgroundColor: colors.primarySoft }]}>
+              <PlainStone width={26} />
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <T variant="label">Sunday challenge</T>
+              <T variant="caption">{sunday}</T>
+            </View>
+            <Icon name="chevronRight" size={18} color={colors.ink3} />
           </Pressable>
         </Animated.View>
 
