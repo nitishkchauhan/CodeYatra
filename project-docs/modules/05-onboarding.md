@@ -37,7 +37,7 @@ The learner does something on every screen instead of reading slides and ticking
 | Answer | Where it shows up |
 |---|---|
 | Who (class / college / working) | Level (Profile caption, recommended track), starting track, CBSE suggestion for school students |
-| Why | **Made for you** card on Home: placements → timed mock test, exams → CBSE track (school) or mock tests, build → guided projects, switch → your path, fun → playground |
+| Why | **Made for you** card on Home: placements → the placement score card at the top instead ([02-practice](02-practice.md)), exams → CBSE track (school) or mock tests, build → guided projects, switch → your path, fun → playground |
 | Interest | The recommended career path; that path’s tracks come first in the Home track rail (saffron dot) |
 | Minutes a day | Daily goal (Home ring), and the reminder text (“20 minutes of code today…”) |
 | Name, path | Greeting and the daily reminder (“Ananya, Yatri is waiting for you”, “One lesson closer to becoming a Data Analyst”) |

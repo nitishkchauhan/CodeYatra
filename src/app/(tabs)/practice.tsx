@@ -12,6 +12,7 @@ import { T } from '@/components/ui/Text';
 import { useToast } from '@/components/ui/Toast';
 import { findStage, hasContent } from '@/content';
 import { INTERVIEW } from '@/content/interview';
+import { placementResults, scoreOf } from '@/content/placement';
 import { quoteOfDay } from '@/content/quotes';
 import { revisionModules } from '@/content/revision';
 import { useT } from '@/i18n';
@@ -44,6 +45,7 @@ export default function PracticeScreen() {
   const t = useT();
   const toast = useToast();
   const { state, today } = useProgress();
+  const placement = placementResults(state.mockResults)[0];
   const [stageId, setStageId] = useState(state.stageId);
   const stage = findStage(stageId);
 
@@ -83,16 +85,16 @@ export default function PracticeScreen() {
         <Animated.View entering={FadeInDown.delay(60).duration(320)}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Placement mock tests: timed tests with a score report"
+            accessibilityLabel="Mock tests: your placement score and timed tests by topic"
             onPress={() => router.push('/mock')}
             style={({ pressed }) => [styles.mock, { transform: [{ scale: pressed ? 0.98 : 1 }] }]}>
             <View style={styles.mockIcon}>
               <Icon d="M12 8v4l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" size={24} color="#16142B" strokeWidth={2.2} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <T variant="heading">Placement mock tests</T>
+              <T variant="heading">Mock tests and placement score</T>
               <T variant="bodySm" color={colors.ink2}>
-                {state.mockResults.length ? `Last score ${state.mockResults[0].score}/${state.mockResults[0].total} · try again` : 'Timed tests on C, Java, Python, DSA, SQL and CS basics'}
+                {placement ? `Placement score ${scoreOf(placement)}/100 · timed tests by topic` : 'A score out of 100, and timed tests by topic'}
               </T>
             </View>
             <Icon name="chevronRight" size={20} color={colors.saffronInk} />

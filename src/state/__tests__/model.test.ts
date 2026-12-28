@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { applyStreakFreezes, INITIAL, mergeProgress, normalize, weekStart, weekXp, type Progress } from '../model';
+import { applyStreakFreezes, INITIAL, keepResults, mergeProgress, normalize, weekStart, weekXp, type MockResult, type Progress } from '../model';
 
 const p = (over: Partial<Progress>): Progress => ({ ...INITIAL, ...over });
 
@@ -50,6 +50,29 @@ describe('mergeProgress', () => {
 
   it('fills fields missing from older saves', () => {
     expect(normalize({ xp: 10 } as Partial<Progress>).reminder).toEqual(INITIAL.reminder);
+  });
+});
+
+describe('mock results', () => {
+  const r = (over: Partial<MockResult>): MockResult => ({ kind: 'dsa', score: 5, total: 10, seconds: 60, at: '2026-12-28', topics: {}, ...over });
+
+  it('keep the newest first when two phones have tests from the same day', () => {
+    const morning = r({ kind: 'placement', score: 11, time: 100 });
+    const evening = r({ kind: 'placement', score: 15, time: 900 });
+    const m = mergeProgress(p({ mockResults: [evening, morning], updatedAt: 2 }), p({ mockResults: [morning], updatedAt: 1 }));
+    expect(m.mockResults.map((x) => x.score)).toEqual([15, 11]);
+  });
+
+  it('never drop the first placement score', () => {
+    const first = r({ kind: 'placement', score: 11, at: '2026-10-01' });
+    const kept = keepResults([...Array.from({ length: 40 }, (_, i) => r({ time: i })), first]);
+    expect(kept).toHaveLength(30);
+    expect(kept[29]).toBe(first);
+  });
+
+  it('keep the placement month when a guest signs in', () => {
+    const m = mergeProgress(p({ updatedAt: 9 }), p({ placementMonth: '2027-03', updatedAt: 1 }), true);
+    expect(m.placementMonth).toBe('2027-03');
   });
 });
 

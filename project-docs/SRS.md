@@ -55,7 +55,8 @@ The app is **not for children under 13** (Play target audience 13–15, 16–17,
 |---|---|---|
 | FR-P1 | Daily challenge: 3 exercises from the learner’s track, the same for everyone that day | ✅ |
 | FR-P2 | Review my mistakes: replays wrong answers until answered correctly | ✅ |
-| FR-P3 | Timed placement mock tests (7 kinds, 118-question bank) with a score report and weak topics | ✅ |
+| FR-P3 | Timed topic mock tests (6 kinds, 170-question bank) with a score report and weak topics | ✅ |
+| FR-P3a | Placement score: 20 questions in 12 minutes, a score out of 100, a study plan for the weeks left, and a picture to share | 🧪 |
 | FR-P4 | 4 guided projects (portfolio, to-do, quiz game, guessing game) | ✅ |
 | FR-P5 | Module practice: new exercises for finished modules plus one spaced-review exercise (Python: 40 exercises) | 🧪 |
 | FR-P6 | Module practice for C, DSA, CBSE, Java and the other tracks | 📋 |

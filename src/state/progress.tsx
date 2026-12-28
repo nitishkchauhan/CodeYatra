@@ -5,7 +5,7 @@ import { getLesson, STAGES } from '@/content';
 import { STREAK_FREEZE, type OutfitId } from '@/content/shop';
 import { setHapticsEnabled } from '@/lib/haptics';
 import { setTelemetryEnabled, trackAppOpen } from '@/lib/telemetry';
-import { accuracyFor, applyStreakFreezes, countsAsLesson, INITIAL, isReplay, lessonReward, normalize, type Certificate, type InterviewRating, type LearnerLevel, type LessonKind, type MockResult, type Progress } from './model';
+import { accuracyFor, applyStreakFreezes, countsAsLesson, INITIAL, isReplay, keepResults, lessonReward, normalize, type Certificate, type InterviewRating, type LearnerLevel, type LessonKind, type MockResult, type Progress } from './model';
 import type { CheckpointResult } from '@/content/checkpoints';
 import { markKey } from '@/content/paths';
 import { firstReview, rateCard } from '@/content/review';
@@ -60,7 +60,9 @@ type ProgressApi = {
   setCertificateVerifyId: (stageId: string, verifyId: string) => void;
   setTelemetry: (on: boolean) => void;
   /** Saves a mock test, adds XP and coins, and counts toward the streak. */
-  finishMock: (result: Omit<MockResult, 'at'>, claimId: string) => { xp: number; coins: number };
+  finishMock: (result: Omit<MockResult, 'at' | 'time'>, claimId: string) => { xp: number; coins: number };
+  /** When the learner's placements start ("2027-03"), or 'unsure'. */
+  setPlacementMonth: (month: string) => void;
   /** Change the learning plan answered in onboarding: who, why, interest, daily goal (and level from who). */
   updatePlan: (plan: { about: NonNullable<Progress['about']>; dailyGoal: number; level: LearnerLevel }) => void;
   /** Follow a career path (null to stop following). */
@@ -198,6 +200,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       const coins = result.score;
       claims.current.set(claimId, { xp, coins });
       const streakResult = nextStreak(state.streak, state.lastActive, today);
+      const saved: MockResult = { ...result, at: today, time: Date.now() };
       update((s) => ({
         ...s,
         xp: s.xp + xp,
@@ -205,10 +208,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         streak: streakResult.streak,
         lastActive: today,
         dailyXp: { ...s.dailyXp, [today]: (s.dailyXp[today] ?? 0) + xp },
-        mockResults: [{ ...result, at: today }, ...s.mockResults].slice(0, 30),
+        mockResults: keepResults([saved, ...s.mockResults]),
       }));
       return { xp, coins };
     },
+    setPlacementMonth: (placementMonth) => update((s) => ({ ...s, placementMonth })),
     updatePlan: ({ about, dailyGoal, level }) => update((s) => ({ ...s, about, dailyGoal, level })),
     setPath: (pathId) => update((s) => ({ ...s, pathId })),
     togglePathMark: (pathId, stopId) =>

@@ -2,6 +2,14 @@
 
 Newest first. Commit IDs refer to the Git history on GitHub (`nitishkchauhan/CodeYatra`).
 
+## 28 Dec 2026 (branch `claude/placement-score`): the placement score
+- **A 12-minute placement test** with 20 questions and a score out of 100. The report shows points by topic, what to study in the weeks left, and every wrong answer with its reason. See [modules/02-practice.md](modules/02-practice.md).
+- **A card on Home** for placement students, with the score, the weeks left and a hill with a flag at 80.
+- **A picture to share** with the score or the growth. It never shows weak topics.
+- It replaces the “Full placement mock”. The six topic tests stay and use the same new question screen.
+- **52 new DSA questions** (72 now, 170 in the bank). Every Python snippet in them was run to check its answer.
+- **To check on real phones:** sharing the picture, the logo walking up the hill, and Android's back button during the test.
+
 ## 27 Dec 2026 (branch `claude/new-opening`): a new opening
 - **The first screens are new** (`src/features/onboarding/`): run a first line of code, a road, a fill-the-blank goal, a language or something to make, three puzzles, a time, and a plan that opens the first lesson. See [modules/05-onboarding.md](modules/05-onboarding.md).
 - **The placement goal always gives the placements path.** Before, liking websites sent a placement student to Frontend.
