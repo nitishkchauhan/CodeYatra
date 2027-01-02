@@ -44,7 +44,7 @@ describe('the placement paper', () => {
     expect(qs).toHaveLength(PLACEMENT.count);
     expect(new Set(qs.map((q) => q.id)).size).toBe(PLACEMENT.count);
     const count = (part: string) => qs.filter((q) => questionPart(q) === part).length;
-    expect([count({ python: 'Python', c: 'C', java: 'Java' }[lang]), count('DSA'), count('SQL and DBMS'), count('CS basics')]).toEqual([6, 6, 4, 4]);
+    expect([count({ python: 'Python', c: 'C', cpp: 'C++', java: 'Java' }[lang]), count('DSA'), count('SQL and DBMS'), count('CS basics'), count('Aptitude and reasoning')]).toEqual([5, 5, 3, 3, 4]);
     // Only code in the learner's own language, and nothing about a table they can't see.
     for (const q of qs) expect(q.code ? q.lang : lang).toBe(lang);
   });
@@ -53,8 +53,8 @@ describe('the placement paper', () => {
     const past: MockResult[] = [];
     for (let i = 0; i < 5; i++) past.unshift(finished('python', () => true, past, i + 1));
     const dsa = past.flatMap((r) => r.asked!).filter((id) => id.startsWith('dsa'));
-    expect(new Set(dsa).size).toBe(30);
-    // Two papers of Python questions fit in the bank of 20; the fourth paper may repeat, but not from the one just before.
+    expect(new Set(dsa).size).toBe(25);
+    // Four papers of Python questions fit in the bank of 20; the fifth may repeat, but not from the one just before.
     const lang = past.map((r) => r.asked!.filter((id) => id.startsWith('py')));
     expect(lang[0].filter((id) => lang[1].includes(id))).toEqual([]);
   });
@@ -67,14 +67,15 @@ describe('the placement paper', () => {
 describe('the report', () => {
   it('turns answers into points by part', () => {
     const r = finished('java', (_, topic) => topic !== 'dsa');
-    expect(scoreOf(r)).toBe(70);
+    expect(scoreOf(r)).toBe(75);
     expect(partScores(r).map((p) => [p.label, p.got, p.max])).toEqual([
-      ['Java', 30, 30],
-      ['DSA', 0, 30],
-      ['SQL and DBMS', 20, 20],
-      ['CS basics', 20, 20],
+      ['Java', 25, 25],
+      ['DSA', 0, 25],
+      ['SQL and DBMS', 15, 15],
+      ['CS basics', 15, 15],
+      ['Aptitude and reasoning', 20, 20],
     ]);
-    expect(wrongAnswers(r)).toHaveLength(6);
+    expect(wrongAnswers(r)).toHaveLength(5);
     expect(wrongAnswers(r).every((w) => w.pick === 1)).toBe(true);
   });
 
@@ -82,14 +83,26 @@ describe('the report', () => {
     const r = finished('python', (_, topic) => topic === 'python');
     const plan = studyPlan(r, 9, learner);
     expect(plan.map((p) => [p.when, p.gain])).toEqual([
-      ['Weeks 1 to 2', 30],
+      ['Weeks 1 to 2', 25],
       ['Weeks 3 to 4', 20],
-      ['Weeks 5 to 6', 20],
+      ['Weeks 5 to 6', 15],
       ['Last 2 weeks', 0],
     ]);
     expect(plan[0].stageId).toMatch(/^dsa/);
     expect(studyPlan(r, 4, learner)[0].when).toBe('Start here');
     expect(studyPlan(r, null, learner).at(-1)!.when).toBe('Before your placements');
+  });
+
+  it('opens the next aptitude practice set from the plan', () => {
+    const r = finished('python', (_, topic) => topic !== 'quant' && topic !== 'reasoning');
+    const row = (completed: Record<string, unknown>) => studyPlan(r, null, { ...learner, completed })[0];
+    expect(row({})).toMatchObject({ title: 'Aptitude and reasoning', note: '6 practice sets', gain: 20, stageId: null, lessonId: 'apt-percent' });
+    expect(row({ 'apt-percent': {} }).lessonId).toBe('apt-average');
+  });
+
+  it('shows a test from before aptitude was added with its own four parts', () => {
+    const r = { kind: 'placement', score: 15, total: 20, seconds: 600, at: '2026-12-28', topics: { java: [6, 6], dsa: [1, 6], sql: [2, 2], dbms: [2, 2], os: [4, 4] } } as MockResult;
+    expect(partScores(r).map((p) => [p.label, p.got, p.max])).toEqual([['Java', 30, 30], ['DSA', 5, 30], ['SQL and DBMS', 20, 20], ['CS basics', 20, 20]]);
   });
 
   it('has only mock tests left after a full score', () => {

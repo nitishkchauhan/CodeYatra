@@ -22,6 +22,9 @@ const KEYWORDS = new Set([
   'PRIMARY', 'KEY', 'COUNT', 'SUM', 'AVG', 'INNER', 'LEFT', 'NULL', 'DISTINCT',
 ]);
 const BUILTINS = new Set(['range', 'print', 'len', 'list', 'console', 'log', 'Math', 'printf', 'scanf', 'System', 'out', 'println', 'git', 'append', 'pop']);
+// Words that mean something only in C++ (map and set are ordinary names elsewhere).
+const CPP_KEYWORDS = new Set(['auto', 'namespace', 'using', 'delete', 'virtual', 'override', 'template', 'typename', 'protected', 'throw', 'nullptr', 'operator']);
+const CPP_BUILTINS = new Set(['cout', 'cin', 'endl', 'string', 'vector', 'map', 'set', 'stack', 'queue', 'sort']);
 
 /** Accent colour per language, used for kickers and file dots. */
 export const LANG_COLOR: Record<CodeLang, string> = {
@@ -31,6 +34,7 @@ export const LANG_COLOR: Record<CodeLang, string> = {
   css: '#7C3AED',
   jsx: '#0F766E',
   c: '#3949AB',
+  cpp: '#00599C',
   java: '#B45309',
   sql: '#0369A1',
   bash: '#15803D',
@@ -60,8 +64,8 @@ export function tokenize(line: string, lang: CodeLang): Token[] {
     else if (num) color = C.number;
     else if (word) {
       const rest = line.slice(re.lastIndex).trimStart();
-      if (KEYWORDS.has(word)) color = C.keyword;
-      else if (BUILTINS.has(word)) color = C.builtin;
+      if (KEYWORDS.has(word) || (lang === 'cpp' && CPP_KEYWORDS.has(word))) color = C.keyword;
+      else if (BUILTINS.has(word) || (lang === 'cpp' && CPP_BUILTINS.has(word))) color = C.builtin;
       else if (rest.startsWith('(')) color = C.func;
       else if (markup && rest.startsWith('=')) color = C.keyword;
     }

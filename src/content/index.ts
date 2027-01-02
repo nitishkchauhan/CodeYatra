@@ -5,6 +5,7 @@ import { countSeats, styleButton } from './web2';
 import { trainCardProps } from './fullstack';
 import { trainFare } from './python';
 import { dailyLesson, reviewLesson } from './daily';
+import { CPP_BUGS, CPP_OUTPUT } from './drills/cpp';
 import { drillBase, drillLesson, DRILL_PREFIX } from './drills';
 import type { Lesson, LessonRef, SkillKey, Stage, Step } from './types';
 import { ticketHtml } from './web';
@@ -17,7 +18,7 @@ import { HTML_I_UNITS, HTML_I_V5 } from './tracks/htmlV5i';
 import { cheapTickets } from './js';
 import { JS_UNITS, JS_V5 } from './tracks/jsV5';
 import { JS_I_UNITS, JS_I_V5 } from './tracks/jsV5i';
-import { CSS_B_TEST, CSS_I_TEST, FINAL_TESTS, HTML_B_TEST, HTML_I_TEST, JS_B_TEST, JS_I_TEST, PY_A_TEST, PY_B_TEST, PY_I_TEST, REACT_B_TEST, REACT_I_TEST, NEXT_B_TEST, NEXT_I_TEST, NEXT_A_TEST, NODE_B_TEST, NODE_I_TEST, SQL_B_TEST, SQL_I_TEST, GIT_B_TEST, GIT_I_TEST, DSA_B_TEST, DSA_I_TEST, DSA2_I_TEST, DSA2_A_TEST, C_B_TEST, C_I_TEST, JAVA_B_TEST, JAVA_I_TEST, PL_B_TEST, PL_I_TEST, CBSE_B_TEST, CBSE_I_TEST, F_B_TEST, F_I_TEST, testUnit } from './tracks/finalTests';
+import { CSS_B_TEST, CSS_I_TEST, FINAL_TESTS, HTML_B_TEST, HTML_I_TEST, JS_B_TEST, JS_I_TEST, PY_A_TEST, PY_B_TEST, PY_I_TEST, REACT_B_TEST, REACT_I_TEST, NEXT_B_TEST, NEXT_I_TEST, NEXT_A_TEST, NODE_B_TEST, NODE_I_TEST, SQL_B_TEST, SQL_I_TEST, GIT_B_TEST, GIT_I_TEST, DSA_B_TEST, DSA_I_TEST, DSA2_I_TEST, DSA2_A_TEST, C_B_TEST, C_I_TEST, CPP_B_TEST, CPP_I_TEST, JAVA_B_TEST, JAVA_I_TEST, PL_B_TEST, PL_I_TEST, CBSE_B_TEST, CBSE_I_TEST, F_B_TEST, F_I_TEST, testUnit } from './tracks/finalTests';
 import { dynamicRoute, routeHandler } from './next';
 import { expressRoute } from './node';
 import { NODE_UNITS, NODE_V5 } from './tracks/nodeV5';
@@ -27,8 +28,10 @@ import { REACT_UNITS, REACT_V5 } from './tracks/reactV5';
 import { PROJECTS } from './projects';
 import { buildCheckpoint, CHECKPOINT_PREFIX } from './checkpoints';
 import { findPath } from './paths';
+import { APTITUDE, APTITUDE_REFS } from './tracks/aptitude';
 import { C_LESSONS } from './tracks/c';
 import { C_UNITS, C_V5 } from './tracks/cV5';
+import { CPP_UNITS, CPP_V5 } from './tracks/cppV5';
 import { CBSE_LESSONS } from './tracks/cbse';
 import { F_UNITS, F_V5 } from './tracks/foundationsV5';
 import { CBSE_UNITS, CBSE_V5 } from './tracks/cbseV5';
@@ -217,6 +220,8 @@ const sqlJoin = SQL_LESSONS.find((l) => l.id === 'sql-join')!.steps.find((s) => 
 const NEW_TRACK_PRACTICE: Lesson[] = [
   drill('x-c-output', 'Output drill', 'c', C_LESSONS, ['predict'], ['Traced C programs line by line']),
   drill('x-c-bugs', 'Bug hunt', 'c', C_LESSONS, ['bug', 'quiz'], ['Spotted classic C bugs']),
+  { id: 'x-cpp-output', title: 'Output drill', kind: 'practice', minutes: 10, skill: 'cpp', learned: ['Traced C++ programs line by line'], steps: CPP_OUTPUT },
+  { id: 'x-cpp-bugs', title: 'Bug hunt', kind: 'practice', minutes: 10, skill: 'cpp', learned: ['Spotted classic C++ bugs'], steps: CPP_BUGS },
   drill('x-java-output', 'Output drill', 'java', JAVA_LESSONS, ['predict'], ['Traced Java programs line by line']),
   drill('x-java-fix', 'Fix the code', 'java', JAVA_LESSONS, ['bug', 'quiz'], ['Spotted Java mistakes']),
   practice('x-dsa-binary', 'Binary search', 'dsa', 6, ['Halve the range each step'], binarySearch),
@@ -251,6 +256,7 @@ const ALL: Lesson[] = [
   ...NEXT_V5,
   ...PYTHON_MORE_2,
   ...C_V5,
+  ...CPP_V5,
   ...JAVA_V5,
   ...DSA_V5,
   ...SQL_V5,
@@ -261,6 +267,7 @@ const ALL: Lesson[] = [
   ...PRACTICE_LESSONS,
   ...TRACK_PRACTICE,
   ...NEW_TRACK_PRACTICE,
+  ...APTITUDE,
   ...PROJECTS,
 ];
 const BY_ID = new Map(ALL.map((l) => [l.id, l]));
@@ -481,6 +488,32 @@ export const STAGES: Stage[] = [
     practice: [
       { id: 'x-c-output', title: 'Output drill', kind: 'Predict the output', difficulty: 'Medium', xp: 15 },
       { id: 'x-c-bugs', title: 'Bug hunt', kind: 'Bug + quiz', difficulty: 'Medium', xp: 15 },
+    ],
+  },
+  {
+    id: 'cpp',
+    section: 'Programming',
+    badge: 'C++',
+    badgeBg: '#00599C',
+    badgeInk: '#FFFFFF',
+    name: 'C++ Programming',
+    short: 'C++',
+    sub: 'Fast code for coding rounds',
+    audience: 'B.Tech · BCA',
+    blurb: '12 modules of short lessons with real g++ output: types, operators, decisions, loops, functions, vectors, strings, pointers, classes, inheritance and the STL. A ticket-desk project and two final tests.',
+    color: '#00599C',
+    soft: '#E3EFF8',
+    accent: '#8CC4EC',
+    icon: 'M12 7a6 6 0 1 0 0 10 M16 10v4 M14 12h4 M21 10v4 M19 12h4',
+    units: [
+      ...CPP_UNITS.slice(0, 6),
+      testUnit(CPP_B_TEST),
+      ...CPP_UNITS.slice(6),
+      testUnit(CPP_I_TEST),
+    ],
+    practice: [
+      { id: 'x-cpp-output', title: 'Output drill', kind: 'Predict the output', difficulty: 'Medium', xp: 15 },
+      { id: 'x-cpp-bugs', title: 'Bug hunt', kind: 'Bug + quiz', difficulty: 'Medium', xp: 15 },
     ],
   },
   {
@@ -715,6 +748,7 @@ export const STAGES: Stage[] = [
     practice: [
       { id: 'x-pl-output', title: 'Output round', kind: 'Predict the output', difficulty: 'Hard', xp: 15 },
       { id: 'x-pl-code', title: 'Coding round', kind: 'Code editor', difficulty: 'Hard', xp: 15 },
+      ...APTITUDE_REFS,
     ],
   },
 ];

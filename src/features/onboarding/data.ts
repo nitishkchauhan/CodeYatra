@@ -38,6 +38,11 @@ export const LANG_SAMPLES: Record<Lang, { code: CodeLang; why: string; lines: st
     why: 'Common in written tests and “find the output” questions.',
     lines: ['#include <stdio.h>', 'int main() {', '  int total = 0;', '  for (int i = 1; i <= 5; i++)', '    total = total + i;', '  printf("%d", total);', '  return 0;', '}'],
   },
+  cpp: {
+    code: 'cpp',
+    why: 'Fast, with sorting and maps ready to use. Loved in coding rounds.',
+    lines: ['#include <iostream>', 'using namespace std;', 'int main() {', '  int total = 0;', '  for (int i = 1; i <= 5; i++)', '    total = total + i;', '  cout << total;', '  return 0;', '}'],
+  },
   java: {
     code: 'java',
     why: 'A popular interview language at Indian IT companies.',

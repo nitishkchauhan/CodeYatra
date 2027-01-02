@@ -1,4 +1,4 @@
-// Builders for the compiled tracks in Lesson v5 (C and Java). The app can’t compile C or Java on a phone, so code
+// Builders for the compiled tracks in Lesson v5 (C, C++ and Java). The app can’t compile them on a phone, so code
 // screens show the real output stored with the lesson: switch-between views, arrange (the output appears once the
 // order is right) and X-ray of a terminal. Tests compile and run every program (gcc, Java) and compare.
 // Topics follow W3Schools’ C and Java tutorials as a checklist, in our own words.
@@ -9,8 +9,8 @@ import * as J from '../jsV5/kit';
 export { bugTask, chat, explore, mcq, pairs, recap, reveal, swipe, tapbug } from '../htmlV5/kit';
 export { matchUp, truth } from '../cssV5/kit';
 
-/** Builders for one compiled track (skill c or java). */
-export const track = (skill: Extract<SkillKey, 'c' | 'java' | 'placement'>, lang: 'c' | 'java') => {
+/** Builders for one compiled track (skill c, cpp or java). */
+export const track = (skill: Extract<SkillKey, 'c' | 'cpp' | 'java' | 'placement'>, lang: 'c' | 'cpp' | 'java') => {
   const tag = <T extends QuizStep>(q: T): T => (q.code ? { ...q, lang } : q);
   return {
     lesson: (id: string, title: string, minutes: number, s: Step[]): Lesson => ({ ...K.lesson(id, title, minutes, s), skill }),

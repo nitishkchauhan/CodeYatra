@@ -55,7 +55,8 @@ describe('the opening', () => {
 
     await press('radio', 'crack placements');
     await press('button', 'Continue');
-    expect(screen.queryByRole('radio', { name: 'C++' })).toBeNull();
+    await press('radio', 'C++');
+    expect(screen.getByRole('button', { name: 'Use C++' })).toBeTruthy();
     await press('radio', 'Java');
     await press('button', 'Use Java');
 

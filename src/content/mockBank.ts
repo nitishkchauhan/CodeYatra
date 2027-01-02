@@ -1,9 +1,10 @@
 // Placement question bank for timed mock tests. The first option is always the
 // right one (the app shuffles them). Questions with `verify` have code whose real
 // output must equal the first option: the test suite runs them to prove it.
+import { QUANT, REASONING } from './aptitudeBank';
 import type { CodeLang } from './types';
 
-export type MockTopic = 'python' | 'c' | 'java' | 'dsa' | 'sql' | 'oop' | 'dbms' | 'os' | 'networks';
+export type MockTopic = 'python' | 'c' | 'cpp' | 'java' | 'dsa' | 'sql' | 'oop' | 'dbms' | 'os' | 'networks' | 'quant' | 'reasoning';
 
 export type MockQuestion = {
   id: string;
@@ -13,13 +14,14 @@ export type MockQuestion = {
   code?: string[];
   options: [string, string, string, string];
   explain: string;
-  /** The code's printed output equals options[0]. C snippets without main() are wrapped in one. */
+  /** The code's printed output equals options[0]. C and C++ snippets without main() are wrapped in one. */
   verify?: boolean;
 };
 
 export const TOPIC_LABEL: Record<MockTopic, string> = {
   python: 'Python',
   c: 'C',
+  cpp: 'C++',
   java: 'Java',
   dsa: 'DSA',
   sql: 'SQL',
@@ -27,12 +29,15 @@ export const TOPIC_LABEL: Record<MockTopic, string> = {
   dbms: 'DBMS',
   os: 'Operating systems',
   networks: 'Networks',
+  quant: 'Aptitude',
+  reasoning: 'Reasoning',
 };
 
 /** Which track to practise when a topic is weak. */
 export const TOPIC_TRACK: Record<MockTopic, string> = {
   python: 'python',
   c: 'c',
+  cpp: 'cpp',
   java: 'java',
   dsa: 'dsa',
   sql: 'sql',
@@ -40,7 +45,12 @@ export const TOPIC_TRACK: Record<MockTopic, string> = {
   dbms: 'sql',
   os: 'placement',
   networks: 'placement',
+  quant: 'placement',
+  reasoning: 'placement',
 };
+
+/** Weak topics that open a practice set instead of a track. */
+export const TOPIC_PRACTICE: Partial<Record<MockTopic, string>> = { quant: 'apt-percent', reasoning: 'apt-series' };
 
 const Q = (q: MockQuestion) => q;
 const out = (id: string, topic: MockTopic, lang: CodeLang, code: string[], options: MockQuestion['options'], explain: string) =>
@@ -90,6 +100,32 @@ export const MOCK_BANK: MockQuestion[] = [
   out('c18', 'c', 'c', ['#include <stdio.h>', 'void count() {', '    static int c = 0;', '    c++;', '    printf("%d ", c);', '}', 'int main() {', '    count(); count(); count();', '    return 0;', '}'], ['1 2 3', '1 1 1', '0 1 2', '3 3 3'], 'A static local keeps its value between calls.'),
   out('c19', 'c', 'c', ['int x = 10, y = 20;', 'x = x + y;', 'y = x - y;', 'x = x - y;', 'printf("%d %d", x, y);'], ['20 10', '10 20', '30 10', '20 20'], 'The classic swap without a temporary variable.'),
   out('c20', 'c', 'c', ['int m[2][2] = {{1, 2}, {3, 4}};', 'printf("%d", m[1][0]);'], ['3', '2', '4', '1'], 'Row 1, column 0.'),
+
+  /* ---------------- C++ ---------------- */
+  out('cpp1', 'cpp', 'cpp', ['cout << 7 / 2 << " " << 7 % 2 << endl;'], ['3 1', '3.5 1', '3 0', '4 1'], 'Both are ints, so the decimals are dropped. % is the remainder.'),
+  out('cpp2', 'cpp', 'cpp', ['int x = 5;', 'int y = x++;', 'cout << x << " " << y << endl;'], ['6 5', '6 6', '5 5', '5 6'], 'x++ gives the old value and then adds 1.'),
+  out('cpp3', 'cpp', 'cpp', ['int a = 10;', 'int &b = a;', 'b = 20;', 'cout << a << endl;'], ['20', '10', '0', 'Error'], 'b is another name for a.'),
+  out('cpp4', 'cpp', 'cpp', ['string s = "code";', 'cout << s + s.substr(1, 2) << endl;'], ['codeod', 'codecod', 'codeode', 'codeco'], 'substr(1, 2) takes 2 letters from index 1.'),
+  out('cpp5', 'cpp', 'cpp', ['vector<int> v = {1, 2, 3};', 'v.push_back(4);', 'v.pop_back();', 'v.pop_back();', 'cout << v.size() << endl;'], ['2', '3', '4', '1'], 'One is added and two are removed.'),
+  out('cpp6', 'cpp', 'cpp', ['set<int> s = {5, 1, 5, 3, 1};', 'cout << s.size() << " " << *s.begin() << endl;'], ['3 1', '5 5', '3 5', '5 1'], 'A set drops repeats and keeps its values in order.'),
+  out('cpp7', 'cpp', 'cpp', ['map<string, int> m;', 'm["a"] = 1;', 'if (m["b"] == 0) cout << m.size() << endl;'], ['2', '1', '0', 'Error'], 'Reading m["b"] adds the key with the value 0.'),
+  out('cpp8', 'cpp', 'cpp', ['struct A { virtual void f() { cout << "A"; } };', 'struct B : A { void f() override { cout << "B"; } };', 'int main() {', '    B b;', '    A *p = &b;', '    p->f();', '}'], ['B', 'A', 'AB', 'Error'], 'f is virtual, so the real object decides.'),
+  out('cpp9', 'cpp', 'cpp', ['struct A { void f() { cout << "A"; } };', 'struct B : A { void f() { cout << "B"; } };', 'int main() {', '    B b;', '    A *p = &b;', '    p->f();', '}'], ['A', 'B', 'AB', 'Error'], 'f is not virtual, so the type of the pointer decides.'),
+  out('cpp10', 'cpp', 'cpp', ['struct A { A() { cout << "1"; } ~A() { cout << "4"; } };', 'struct B : A { B() { cout << "2"; } ~B() { cout << "3"; } };', 'int main() {', '    B b;', '}'], ['1234', '2143', '1243', '2134'], 'The base is made first and ends last.'),
+  out('cpp11', 'cpp', 'cpp', ['void f(int a, int &b) { a++; b++; }', 'int main() {', '    int x = 1, y = 1;', '    f(x, y);', '    cout << x << y << endl;', '}'], ['12', '22', '11', '21'], 'a is a copy of x. b is y itself.'),
+  out('cpp12', 'cpp', 'cpp', ['int f(int a, int b = 2) { return a * b; }', 'int main() {', '    cout << f(3) + f(3, 3) << endl;', '}'], ['15', '12', '18', 'Error'], 'f(3) uses the default 2 and gives 6. f(3, 3) gives 9.'),
+  out('cpp13', 'cpp', 'cpp', ['int a[] = {10, 20, 30};', 'int *p = a;', 'p++;', 'cout << *p + 1 << endl;'], ['21', '30', '20', '11'], 'p moves to 20, and then 1 is added to the value.'),
+  out('cpp14', 'cpp', 'cpp', ['priority_queue<int> q;', 'q.push(3); q.push(9); q.push(5);', 'q.pop();', 'cout << q.top() << endl;'], ['5', '9', '3', 'Error'], 'The largest, 9, is removed first.'),
+  out('cpp15', 'cpp', 'cpp', ['vector<int> v = {4, 1, 3};', 'sort(v.begin(), v.end(), greater<int>());', 'cout << v[0] << v[2] << endl;'], ['41', '14', '43', '31'], 'greater<int>() sorts from large to small: 4 3 1.'),
+  out('cpp16', 'cpp', 'cpp', ['int n = 0;', 'for (int i = 0; i < 5; i++) {', '    if (i == 3) break;', '    n += i;', '}', 'cout << n << endl;'], ['3', '6', '10', '4'], 'It adds 0, 1 and 2, and then leaves the loop.'),
+  out('cpp17', 'cpp', 'cpp', ["char c = 'A';", 'c += 2;', 'cout << c << endl;'], ['C', '67', 'A2', 'Error'], 'A char is a small number, and it is printed as a letter.'),
+  out('cpp18', 'cpp', 'cpp', ['auto a = make_shared<int>(7);', 'auto b = a;', 'cout << a.use_count() << endl;'], ['2', '1', '7', '0'], 'Two smart pointers own the same number.'),
+  Q({ id: 'cpp19', topic: 'cpp', prompt: 'Which pointer frees its object by itself and has only one owner?', options: ['unique_ptr', 'shared_ptr', 'A raw pointer', 'nullptr'], explain: 'A unique_ptr can be moved, but not copied.' }),
+  Q({ id: 'cpp20', topic: 'cpp', prompt: 'By default, members of a class are…', options: ['private', 'public', 'protected', 'static'], explain: 'In a struct they are public.' }),
+  Q({ id: 'cpp21', topic: 'cpp', prompt: 'What makes a C++ class abstract?', options: ['A pure virtual function', 'A private constructor', 'The word abstract', 'A static member'], explain: 'virtual void f() = 0; has no body, so you can’t make objects of the class.' }),
+  Q({ id: 'cpp22', topic: 'cpp', prompt: 'What must you use to give back int *a = new int[20];?', options: ['delete[] a;', 'delete a;', 'free(a);', 'Nothing'], explain: 'new[] goes with delete[].' }),
+  Q({ id: 'cpp23', topic: 'cpp', prompt: 'What is the average time to find a key in an unordered_map?', options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], explain: 'It uses hashing. A map keeps its keys in order and needs O(log n).' }),
+  Q({ id: 'cpp24', topic: 'cpp', prompt: 'Why should a base class have a virtual destructor?', options: ['So that deleting through a base pointer also cleans up the derived part', 'So that the class can’t be deleted', 'To make objects smaller', 'C++ needs one in every class'], explain: 'Without it, the destructor of the derived class may never run.' }),
 
   /* ---------------- Java (traced by hand: no Java compiler in CI) ---------------- */
   Q({ id: 'jv1', topic: 'java', prompt: 'What is the output?', lang: 'java', code: ['System.out.println(10 / 3 * 3);'], options: ['9', '10', '9.99', '10.0'], explain: '10 / 3 is 3 (int division), then 3 × 3 = 9.' }),
@@ -286,6 +322,10 @@ export const MOCK_BANK: MockQuestion[] = [
   Q({ id: 'net12', topic: 'networks', prompt: 'Why do live video calls often use UDP and not TCP?', options: ['A late packet is no use, so it is not sent again', 'UDP never loses packets', 'UDP puts packets in order', 'TCP cannot carry video'], explain: 'A tiny gap is better than a call that stops and waits.' }),
   Q({ id: 'net13', topic: 'networks', prompt: 'How many devices can have an address in a /24 network?', options: ['254', '256', '128', '24'], explain: '8 bits give 256 addresses, minus the network and broadcast addresses.' }),
   Q({ id: 'net14', topic: 'networks', prompt: 'What does HTTPS add to HTTP?', options: ['Encryption with TLS', 'Faster servers', 'Bigger pages', 'A new IP address'], explain: 'Nobody between you and the website can read what you send.' }),
+
+  /* ---------------- Aptitude and reasoning ---------------- */
+  ...QUANT,
+  ...REASONING,
 ];
 
 /** A timed test on one topic. The mixed test over all topics is the placement score (placement.ts). */
@@ -294,10 +334,13 @@ export type MockTest = { kind: string; title: string; sub: string; count: number
 export const MOCK_TESTS: MockTest[] = [
   { kind: 'dsa', title: 'DSA round', sub: 'Complexity, structures and algorithms', count: 10, minutes: 15, topics: ['dsa'] },
   { kind: 'c', title: 'C output round', sub: 'The written-test classics', count: 10, minutes: 15, topics: ['c'] },
+  { kind: 'cpp', title: 'C++ round', sub: 'Outputs, classes and the STL', count: 10, minutes: 15, topics: ['cpp'] },
   { kind: 'python', title: 'Python round', sub: 'Outputs and core concepts', count: 10, minutes: 15, topics: ['python'] },
   { kind: 'java', title: 'Java round', sub: 'Outputs, OOP and collections', count: 10, minutes: 15, topics: ['java', 'oop'] },
   { kind: 'sql', title: 'SQL and DBMS round', sub: 'Queries, keys and transactions', count: 10, minutes: 15, topics: ['sql', 'dbms'] },
   { kind: 'os', title: 'CS fundamentals', sub: 'OS and networks', count: 10, minutes: 12, topics: ['os', 'networks'] },
+  { kind: 'quant', title: 'Aptitude round', sub: 'Percentages, work, speed and chance', count: 10, minutes: 15, topics: ['quant'] },
+  { kind: 'reasoning', title: 'Reasoning round', sub: 'Series, codes, seating and logic', count: 10, minutes: 12, topics: ['reasoning'] },
 ];
 
 /** `xs` in random order. */

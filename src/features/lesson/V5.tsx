@@ -23,7 +23,7 @@ import { buildPage, fillSlots } from '@/lib/web/page';
 import { colors, fonts } from '@/theme';
 
 /** 'python' for Python lessons (code shown as Python, programs run in the Python runner); 'jsx' for React lessons. */
-export const V5CodeLang = createContext<'python' | 'sql' | 'jsx' | 'c' | 'java' | null>(null);
+export const V5CodeLang = createContext<'python' | 'sql' | 'jsx' | 'c' | 'cpp' | 'java' | null>(null);
 
 /** A code block in the lesson's language (Python lessons override the web default). */
 function Code(p: ComponentProps<typeof CodeBlock>) {
@@ -187,6 +187,8 @@ export function ExploreScreen({ step, onDone }: { step: ExploreStep } & Done) {
   const [at, setAt] = useState<number | null>(null);
   const need = step.minTaps ?? Math.min(3, step.notes.length);
   const note = step.notes.find((n) => n.line === at);
+  // Only HTML has a page to show. A C, C++, Java or Python program would appear as a line of plain text.
+  const hasPage = !!step.page || step.code.some((l) => /^\s*<[a-z!]/i.test(l));
   const doc = useMemo(() => page(step.page ?? { html: step.code.join('\n') }, note?.select ? `${note.select}{${HIGHLIGHT}}` : ''), [step, note]);
   return (
     <Screen bar={<Continue ready={seen.length >= need} hint={`Tap ${need - seen.length} more line${need - seen.length === 1 ? '' : 's'}`} onDone={onDone} />}>
@@ -220,7 +222,7 @@ export function ExploreScreen({ step, onDone }: { step: ExploreStep } & Done) {
           </T>
         </Animated.View>
       ) : null}
-      <WebPreview doc={doc} height={190} />
+      {hasPage ? <WebPreview doc={doc} height={190} /> : null}
     </Screen>
   );
 }
@@ -677,7 +679,7 @@ export function ArrangeScreen({ step, onDone, onMistake }: { step: ArrangeStep }
   const built = placed.map((i) => step.blocks[i]).join('\n');
   const doc = useMemo(() => (step.run ? '' : step.next ? buildPage({ html: '', css: step.css, js: built, next: step.next }) : step.node ? buildPage({ html: '', js: built, node: step.node }) : step.git ? buildPage({ html: '', git: { ...step.git, before: [...(step.git.before ?? []), ...placed.map((i) => step.blocks[i])] } }) : step.react ? buildPage({ html: step.html ?? '<div id="root"></div>', css: step.css, js: built, react: true }) : codePage(built, step.css, step.html)), [built, step, placed]);
   const codeLang = useContext(V5CodeLang);
-  const compiled = codeLang === 'c' || codeLang === 'java';
+  const compiled = codeLang === 'c' || codeLang === 'cpp' || codeLang === 'java';
   const live = useJsRun(step.run && placed.length && !compiled ? built : null);
   // A compiled program shows its real output (checked in tests) once the order is right.
   const ran = compiled ? (phase === 'right' || phase === 'shown' ? { ok: true, output: step.expect ?? [] } : null) : live;
@@ -860,8 +862,8 @@ function useJsRun(code: string | null) {
   const stored = useMemo(() => (code !== null && lang === 'python' ? storedRun(codeLang === 'sql' ? 'sql' : 'run', code) : null), [code, lang, codeLang]);
   const [res, setRes] = useState<{ code: string; out: RunOutcome } | null>(null);
   useEffect(() => {
-    // C and Java can’t be compiled on the phone: their screens show the stored output instead.
-    if (code === null || stored || codeLang === 'c' || codeLang === 'java') return;
+    // C, C++ and Java can’t be compiled on the phone: their screens show the stored output instead.
+    if (code === null || stored || codeLang === 'c' || codeLang === 'cpp' || codeLang === 'java') return;
     let live = true;
     // SQL runs as a Python program that loads the sample tables and prints the result.
     run(lang, codeLang === 'sql' ? sqlTableProgram(code) : code).then((out) => live && setRes({ code, out }));

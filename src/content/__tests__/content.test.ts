@@ -38,7 +38,7 @@ describe('lesson content', () => {
 
 describe('stages', () => {
   it('has a track per language, each with at least 10 playable modules', () => {
-    expect(STAGES.map((s) => s.id)).toEqual(['foundations', 'cbse', 'html', 'css', 'js', 'python', 'c', 'java', 'react', 'node', 'next', 'dsa', 'dsa2', 'sql', 'git', 'placement']);
+    expect(STAGES.map((s) => s.id)).toEqual(['foundations', 'cbse', 'html', 'css', 'js', 'python', 'c', 'cpp', 'java', 'react', 'node', 'next', 'dsa', 'dsa2', 'sql', 'git', 'placement']);
     for (const stage of STAGES) {
       // Lesson v5 tracks group several short lessons into each module.
       expect(stage.units.length >= 10 || stage.units.flatMap((u) => u.lessons).length >= 10).toBe(true);

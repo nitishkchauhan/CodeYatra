@@ -79,7 +79,7 @@ export function startPoint(pathId: string, about: About): StartPoint {
   return { stageId: (stop?.modules && stageOf(stop.modules[0])) ?? 'foundations', stopId: stop?.id ?? null, known };
 }
 
-export const LANG_NAME: Record<Lang, string> = { python: 'Python', c: 'C', java: 'Java' };
+export const LANG_NAME: Record<Lang, string> = { python: 'Python', c: 'C', cpp: 'C++', java: 'Java' };
 
 export type PlanStop = { title: string; state: 'known' | 'here' | 'later' };
 
@@ -168,7 +168,7 @@ export function suggestionFor(about: About | null, pathId: string | null): Sugge
             id: 'mock',
             kicker: 'FOR YOUR EXAMS',
             title: 'Test yourself under time',
-            body: 'Timed rounds on C, Java, Python, DSA, SQL and CS basics.',
+            body: 'Timed rounds on coding, DSA, SQL, CS basics and aptitude.',
             cta: 'Start a mock test',
           };
     case 'build':

@@ -5,18 +5,19 @@ import { findPath, LANGS, nextModule, stopStatus, type Lang, type PathStop } fro
 import { LANG_NAME, type About } from './paths/recommend';
 import { PLACEMENT_KIND, type MockResult } from '@/state/model';
 
-export const PLACEMENT = { count: 20, minutes: 12, points: 5, goal: 80 } as const;
+export const PLACEMENT = { count: 20, minutes: 15, points: 5, goal: 80 } as const;
 
-type PartId = 'lang' | 'dsa' | 'data' | 'cs';
-/** The four parts of the score. `count` questions of 5 points each. */
+type PartId = 'lang' | 'dsa' | 'data' | 'cs' | 'apt';
+/** The five parts of the score. `count` questions of 5 points each. */
 export const PARTS: { id: PartId; count: number; color: string }[] = [
-  { id: 'lang', count: 6, color: '#4B3FD8' },
-  { id: 'dsa', count: 6, color: '#0B7F7B' },
-  { id: 'data', count: 4, color: '#C26A00' },
-  { id: 'cs', count: 4, color: '#A9A2F0' },
+  { id: 'lang', count: 5, color: '#4B3FD8' },
+  { id: 'dsa', count: 5, color: '#0B7F7B' },
+  { id: 'data', count: 3, color: '#C26A00' },
+  { id: 'cs', count: 3, color: '#A9A2F0' },
+  { id: 'apt', count: 4, color: '#C2437B' },
 ];
-const PART_OF: Record<MockTopic, PartId> = { python: 'lang', c: 'lang', java: 'lang', dsa: 'dsa', sql: 'data', dbms: 'data', oop: 'cs', os: 'cs', networks: 'cs' };
-const PART_LABEL: Record<Exclude<PartId, 'lang'>, string> = { dsa: 'DSA', data: 'SQL and DBMS', cs: 'CS basics' };
+const PART_OF: Record<MockTopic, PartId> = { python: 'lang', c: 'lang', cpp: 'lang', java: 'lang', dsa: 'dsa', sql: 'data', dbms: 'data', oop: 'cs', os: 'cs', networks: 'cs', quant: 'apt', reasoning: 'apt' };
+const PART_LABEL: Record<Exclude<PartId, 'lang'>, string> = { dsa: 'DSA', data: 'SQL and DBMS', cs: 'CS basics', apt: 'Aptitude and reasoning' };
 export const partLabel = (id: PartId, lang: Lang) => (id === 'lang' ? LANG_NAME[lang] : PART_LABEL[id]);
 
 /** The part's name shown above a question. */
@@ -82,7 +83,8 @@ export function partScores(r: MockResult): PartScore[] {
     const mine = Object.entries(r.topics).filter(([t]) => PART_OF[t as MockTopic] === id);
     const sum = (i: 0 | 1) => mine.reduce((n, [, v]) => n + v[i], 0) * PLACEMENT.points;
     return { id, label: partLabel(id, lang), color, got: sum(0), max: sum(1) };
-  });
+    // A test from before a part was added has no points for it.
+  }).filter((p) => p.max > 0);
 }
 
 export function verdict(score: number, first: number | null): { title: string; sub: string } {
@@ -113,7 +115,7 @@ export const DSA_STOP: Record<string, string[]> = {
   dp: n(12, 44, 57, 58, 59, 70, 85),
 };
 
-export type PlanRow = { when: string; title: string; note: string; gain: number; stopId: string | null; stageId: string | null };
+export type PlanRow = { when: string; title: string; note: string; gain: number; stopId: string | null; stageId: string | null; lessonId?: string };
 
 const SDE_STOPS = () => findPath('sde')!.sections.flatMap((s) => s.stops);
 const stageOfModule = (id: string | null) => (id && getLesson(id) ? (STAGES.find((s) => s.units.some((u) => u.lessons.some((l) => l.id === id)))?.id ?? null) : null);
@@ -124,8 +126,9 @@ function stopFor(id: PartId, r: MockResult, part: PartScore, learner: Learner): 
   const find = (stopId: string) => stops.find((s) => s.id === stopId)!;
   const lang = resultLang(r);
   // The "find the output" stop covers C and Python; below half, the language itself comes first.
-  if (id === 'lang') return find(lang === 'java' || part.got < part.max / 2 ? `lang-${lang}` : 'outputs');
+  if (id === 'lang') return find(lang === 'java' || lang === 'cpp' || part.got < part.max / 2 ? `lang-${lang}` : 'outputs');
   if (id === 'data') return find('dbms');
+  if (id === 'apt') return find('aptitude');
   const missed = wrongAnswers(r).map((w) => w.q);
   const options =
     id === 'cs'
@@ -153,13 +156,17 @@ export function studyPlan(r: MockResult, weeks: number | null, learner: Learner)
   const rows = parts.map((p, i): PlanRow => {
     const stop = stopFor(p.id, r, p, learner);
     const size = stop.modules?.length;
+    const next = nextModule(stop, learner.completed);
+    const stageId = stageOfModule(next);
     return {
       when: timed ? (per === 1 ? `Week ${i + 1}` : `Weeks ${i * per + 1} to ${(i + 1) * per}`) : ['Start here', 'Then', 'After that'][i],
       title: stop.title,
-      note: `${p.label}, ${size ? `${size} modules` : 'free videos and notes'}`,
+      note: `${p.label === stop.title ? '' : `${p.label}, `}${size ? `${size} ${stageId ? 'modules' : 'practice sets'}` : 'free videos and notes'}`,
       gain: p.max - p.got,
       stopId: stop.id,
-      stageId: stageOfModule(nextModule(stop, learner.completed)),
+      stageId,
+      // Practice sets belong to no module, so the plan opens the next one itself.
+      lessonId: !stageId && next ? next : undefined,
     };
   });
   return [...rows, { when: timed ? 'Last 2 weeks' : 'Before your placements', title: 'Mock tests', note: 'Timed rounds for each topic', gain: 0, stopId: null, stageId: null }];

@@ -163,7 +163,7 @@ export function LangStep({ lang, onLang, onNext }: { lang: Lang; onLang: (l: Lan
   return (
     <Frame
       title="Pick your language for coding rounds"
-      sub="Same program, three languages. Tap to compare."
+      sub="Same program, four languages. Tap to compare."
       footer={
         <>
           <T variant="bodySm" color={colors.ink2} style={{ textAlign: 'center', fontSize: 14 }}>

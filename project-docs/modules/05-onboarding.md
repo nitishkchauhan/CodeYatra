@@ -10,13 +10,13 @@ The learner does something on every screen instead of reading slides and ticking
 | 1 | **Run your first line of code** | `print("Hello, …")` with a blank for their name. *Run* shows the output. The name is optional (`Hello, world`); the word filter blocks offensive names. *I already have an account* is here |
 | 2 | **Where are you now?** | A road with five stops: Class 8 to 10 · Class 11 or 12 · College (also asks the year) · Working · Somewhere else. The logo walks to the stop they tap |
 | 3 | **Fill the blank with your goal** | `my_goal = "…"`: crack placements · pass my exams · build my own apps · switch to a tech job · have fun with code |
-| 4a | **Pick your language for coding rounds** (placements only) | The same program in Python, C and Java, side by side |
+| 4a | **Pick your language for coding rounds** (placements only) | The same program in Python, C, C++ and Java |
 | 4b | **What would you love to make?** (other goals) | Six pictures that move when tapped: websites · mobile apps · data · AI · time savers · not sure |
 | 5 | **Three puzzles** | What does this print · tap the line with the mistake · how many checks to find a name. Can be skipped at any point |
 | 6 | **When will you code?** | Morning / Lunch / Evening / Night changes the sky; a slider sets 5 / 10 / 20 / 30 minutes (goal 10 / 20 / 40 / 60 XP). *Remind me at …* asks for notification permission; *Continue without a reminder* skips it |
 | 7 | **Your plan is ready** | The path with *Start here* on the right stop. *Start my first lesson* opens it. *See all paths* lets them pick another, or *Decide later* |
 
-- **C++ is not offered yet:** the app has no C++ lessons. Add it to `LANGS` (`src/content/paths/index.ts`), `LANG_NAME`, `LANG_SAMPLES` and the SDE path when they exist.
+- **Languages** come from `LANGS` (`src/content/paths/index.ts`). A new one also needs `LANG_NAME`, `LANG_SAMPLES`, a stop on the SDE path, and mock questions. C++ was added on 2 Jan 2027.
 - The first screen does **not** download Python: that line always prints the same text. The output of every other sample and puzzle is checked by really running it in `data.test.ts`.
 
 ## How the recommendation works

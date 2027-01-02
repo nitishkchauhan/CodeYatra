@@ -1,11 +1,11 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { runC, runJava, runPy } from '@/content/testing/run';
+import { runC, runCpp, runJava, runPy } from '@/content/testing/run';
 import { LANGS } from '@/content/paths';
 
 import { fmtTime, LANG_SAMPLES, PUZZLES, SAMPLE_OUTPUT, TIMES } from '../data';
 
-const RUN = { python: runPy, c: runC, java: (code: string) => [runJava(code).output.trim()] };
+const RUN = { python: runPy, c: runC, cpp: runCpp, java: (code: string) => [runJava(code).output.trim()] };
 
 // Everything the opening claims about code is run for real.
 describe('opening screens tell the truth about code', () => {

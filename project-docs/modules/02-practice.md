@@ -7,11 +7,11 @@ Extra practice outside the main lessons, mostly on the **Practice** tab.
 |---|---|---|
 | **Daily challenge** | 3 exercises from their track, the same for everyone that day | ✅ |
 | **Review my mistakes** | Every wrong answer comes back until it’s answered right | ✅ |
-| **Placement score** | A 12-minute test with 20 questions and a score out of 100, points by topic, a study plan for the weeks left, and a picture to share. See below | 🧪 `claude/placement-score` |
+| **Placement score** | A 15-minute test with 20 questions and a score out of 100, points by topic, a study plan for the weeks left, and a picture to share. See below | 🧪 `claude/placement-score` |
 | **Sunday challenge** | Every Sunday, 10 questions in 8 minutes, the same for everyone, with a ranking at 9 PM and a road stone to keep. See below | 🧪 `claude/sunday-challenge` |
-| **Topic mock tests** | 6 timed tests (DSA, C, Python, Java, SQL+DBMS, OS+networks; 10 questions in 15 minutes each) from the same 220-question bank, with a score report and weak topics | ✅ |
+| **Topic mock tests** | 9 timed tests (DSA, C, C++, Python, Java, SQL+DBMS, OS+networks, aptitude, reasoning; 10 questions in 12 to 15 minutes each) from the same 325-question bank, with a score report and weak topics | ✅ |
 | **Guided projects** | Portfolio page, to-do app, quiz game, number guessing game | ✅ |
-| **Practice sets** | 36 extra practice lessons across tracks | ✅ |
+| **Practice sets** | 44 extra practice lessons across tracks, 6 of them for aptitude and reasoning (`src/content/tracks/aptitude.ts`) | ✅ |
 | **Section checkpoints** | Scored test per roadmap section from its modules' practice questions; 70% first-time right = mastered; per-module results | 🧪 `content-v2` |
 | **Interview practice** | 26 questions with model answers, reasoning, follow-ups; reveal and self-rate; optional timer; weak topics | 🧪 `content-v2` |
 | **Spaced review** | Finished modules return after 1, 3, 7, 14, 30 days; remembered moves up, forgotten restarts; Home card when due | 🧪 `content-v2` (`src/content/review.ts`) |
@@ -23,10 +23,11 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 
 | Part | Questions | Points |
 |---|---|---|
-| The learner's language (Python, Java or C) | 6 | 30 |
-| DSA | 6 | 30 |
-| SQL and DBMS | 4 | 20 |
-| CS basics (OS, networks, OOP) | 4 | 20 |
+| The learner's language (Python, C, C++ or Java) | 5 | 25 |
+| DSA | 5 | 25 |
+| SQL and DBMS | 3 | 15 |
+| CS basics (OS, networks, OOP) | 3 | 15 |
+| Aptitude and reasoning | 4 | 20 |
 
 - 5 points for each right answer, nothing lost for a wrong one. The flag on the hill is at 80.
 - **Placement month:** asked once before the first test (“I don't know yet” is fine) and changed from the start screen. It gives the weeks left and splits the study plan; the last 2 weeks are for mock tests.
@@ -34,7 +35,8 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 - **Retakes** show questions the learner hasn't seen first. SQL questions about tables that aren't shown are left out, and DSA questions with Python code go only to Python learners.
 - **Home card:** for learners whose goal is placements, who follow the placements path, or who already have a score.
 - **Sharing:** the picture shows the score or the growth since the first test, and the first name only if the switch is on. It never shows weak topics. The picture and the app link are two buttons, because sending both together needs another native library.
-- Aptitude and reasoning are not in the score, and the report says so.
+- English and interviews are not in the score, and the report says so. A score from before 2 Jan 2027 has no aptitude part, and its report shows its own four parts.
+- Aptitude and reasoning questions are in `src/content/aptitudeBank.ts`. `aptitude.test.ts` works out the answers again, so a new aptitude question needs its calculation there.
 - The last 30 results are kept, and the first placement score is never dropped.
 
 ## The Sunday challenge
@@ -66,7 +68,7 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 |---|---|
 | Daily challenge and review | `src/content/daily.ts` |
 | Module practice | `src/content/drills/index.ts`, `src/content/drills/python.ts` |
-| Mock tests | `src/content/mockBank.ts`, `src/app/mock/index.tsx`, `src/app/mock/[kind].tsx` |
+| Mock tests | `src/content/mockBank.ts`, `src/content/aptitudeBank.ts`, `src/app/mock/index.tsx`, `src/app/mock/[kind].tsx` |
 | Placement score | `src/content/placement.ts` (rules, score, study plan), `src/features/placement/`, `src/app/placement/` (report, review, share), `src/components/PlacementCard.tsx` (Home) |
 | Sunday challenge | `src/content/weekly.ts` (rules, clock), `src/content/weeklyPaper.ts` (questions), `src/state/WeeklyKeeper.tsx` (hands in, sends the result), `src/features/weekly/`, `src/app/weekly/`, `src/components/SundayCard.tsx` (Home), `src/lib/weeklyRanking.ts` |
 | Projects | `src/content/projects.ts` |
@@ -77,7 +79,7 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 | Daily line | `src/content/quotes.ts` (quotes only with a named source; otherwise labelled "CodeYatra tip") |
 
 ## Tests
-`src/content/__tests__/drills.test.ts`, `mock.test.ts`, `placement.test.ts`, `src/features/placement/__tests__/PlacementTest.test.tsx` (taking the test), `weekly.test.ts` and `src/features/weekly/__tests__/Weekly.test.tsx` (the Sunday challenge), and the exercise tests that run every answer.
+`src/content/__tests__/drills.test.ts`, `mock.test.ts`, `aptitude.test.ts`, `placement.test.ts`, `src/features/placement/__tests__/PlacementTest.test.tsx` (taking the test), `weekly.test.ts` and `src/features/weekly/__tests__/Weekly.test.tsx` (the Sunday challenge), and the exercise tests that run every answer.
 
 ## Next
 Module practice for C, DSA, CBSE and Java (~40 exercises each), then the other tracks.

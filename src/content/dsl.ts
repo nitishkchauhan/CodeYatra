@@ -9,6 +9,7 @@ const LABEL: Record<CodeLang, string> = {
   css: 'CSS',
   jsx: 'JSX',
   c: 'C',
+  cpp: 'C++',
   java: 'Java',
   sql: 'SQL',
   bash: 'Terminal',

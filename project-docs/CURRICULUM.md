@@ -112,6 +112,7 @@ hook (a real situation) → three cards, each with an animation → try it (tap 
 - **Logical**: series, coding-decoding, blood relations, directions, seating arrangement, syllogisms, data interpretation.
 - **Verbal**: reading comprehension, sentence correction, para-jumbles, vocabulary in context.
 - Timed sections and mock rounds, reusing the existing mock-test system.
+- ✅ 2 Jan 2027: quantitative and logical are in the app (6 practice sets, 81 questions, two topic tests, part of the placement score). Verbal and data interpretation are not written yet.
 
 ### AI Basics · AI Engineer path · runs in the app (NumPy and scikit-learn in the app’s Python); LLM parts as models
 - **Basic**: what AI and ML are, data and features, NumPy arrays, a first model (linear regression), training versus testing.
