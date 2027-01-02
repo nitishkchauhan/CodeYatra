@@ -67,6 +67,7 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 | Daily challenge and review | `src/content/daily.ts` |
 | Module practice | `src/content/drills/index.ts`, `src/content/drills/python.ts` |
 | Mock tests | `src/content/mockBank.ts`, `src/app/mock/index.tsx`, `src/app/mock/[kind].tsx` |
+| Sample tables beside SQL questions | `src/features/mock/SampleTables.tsx`, `tablesIn` in `src/content/sqlFixture.ts` |
 | Placement score | `src/content/placement.ts` (rules, score, study plan), `src/features/placement/`, `src/app/placement/` (report, review, share), `src/components/PlacementCard.tsx` (Home) |
 | Sunday challenge | `src/content/weekly.ts` (rules, clock), `src/content/weeklyPaper.ts` (questions), `src/state/WeeklyKeeper.tsx` (hands in, sends the result), `src/features/weekly/`, `src/app/weekly/`, `src/components/SundayCard.tsx` (Home), `src/lib/weeklyRanking.ts` |
 | Projects | `src/content/projects.ts` |

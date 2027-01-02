@@ -15,7 +15,7 @@ export function SampleTables({ q }: { q: MockQuestion }) {
           <T variant="labelSm" color={colors.primary} style={styles.name}>
             {t.name}
           </T>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 6 }}>
             {/* Column by column, so every column is as wide as its longest cell. */}
             {t.head.map((h, c) => (
               <View key={h}>
@@ -38,9 +38,9 @@ export function SampleTables({ q }: { q: MockQuestion }) {
 const styles = StyleSheet.create({
   card: { paddingVertical: 10, paddingHorizontal: 0, gap: 6, overflow: 'hidden' },
   name: { fontFamily: fonts.monoMedium, fontSize: 13, paddingHorizontal: 12 },
-  cell: { height: 24, justifyContent: 'center', paddingHorizontal: 5 },
+  cell: { height: 24, justifyContent: 'center', paddingHorizontal: 3.5 },
   head: { backgroundColor: colors.primarySoft },
   even: { backgroundColor: colors.surfaceTint },
-  text: { fontSize: 11.5, lineHeight: 16 },
+  text: { fontSize: 11, lineHeight: 16 },
   headText: { fontFamily: fonts.bodySemibold },
 });

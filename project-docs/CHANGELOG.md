@@ -2,6 +2,17 @@
 
 Newest first. Commit IDs refer to the Git history on GitHub (`nitishkchauhan/CodeYatra`).
 
+## 2 Jan 2027 (branch `claude/refine-lessons`): every lesson refined, with animations
+- **72 short animations** (“Watch it”) in 95 lessons on the hard topics: loops, recursion, pointers, sorting, trees, graphs, joins, the event loop and more. They play by themselves, can be stepped one frame at a time, and stand still when the phone asks for less motion. Each one is data in `src/content/films/`, drawn by `src/features/lesson/WatchStep.tsx`.
+- **A hint for every quiz.** The first wrong tap used to show the same line almost everywhere. All 1,573 challenge and “watch it run” questions and all 702 final test questions now have a hint about that question, and fuller reasons.
+- **226 new final test questions** in place of ones that repeated a question from the lessons.
+- **Answers are harder to guess.** In about 450 questions the right answer was clearly the longest one. Their wrong answers are now as long, and sound possible. `hints.test.ts` keeps it that way.
+- **30 coding tasks** at the end of the Module Challenges in DSA, DSA Advanced and SQL (`src/content/codeTasks.ts`), with the questions placement tests ask often: Kadane, Two Sum, next greater element, a cycle in a linked list, level order, Dijkstra, LCS, second highest fare and more.
+- **The SQL topic test shows its sample tables.** Before, six of its questions could not be answered without knowing the tables from the lessons. The same tables show in the placement test and in both reviews. No question in `mockBank.ts` was changed.
+- **Small mistakes fixed:** the string picture that said “Paris” but showed other letters, a merge sort that was slower than the lesson said, three “tap the bug” tasks, and an unclear question about `%.1f`.
+- **To know:** a lesson that someone had half finished may open one screen earlier or later than where they left it.
+- **To check on real phones:** the animations on a slow phone, and the coding tasks with the keyboard open.
+
 ## 28 Dec 2026 (branch `claude/sunday-challenge`): the Sunday challenge
 - **Every Sunday, 7 AM to 9 PM: 10 questions in 8 minutes,** the same for every student. The ranking and the answers open at 9 PM. See [modules/02-practice.md](modules/02-practice.md).
 - **A road stone for each Sunday,** kept in “My Sunday stones” and ready to share as a picture.
