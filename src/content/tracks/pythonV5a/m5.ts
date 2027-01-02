@@ -17,7 +17,7 @@ export const PY_A_M5: Lesson[] = [
       ['small(450)', 'Called later: 470.'],
       ['Why it matters', 'Decorators are built from exactly this.'],
     ], { mono: true }),
-    check('What does print(with_fee) show, without brackets?', ['The function itself, not a result', '470', 'An error', 'None'], 'Without brackets, you mention the function; with them, you call it.', 'No brackets, no call.'),
+    check('What does print(with_fee) show, without brackets?', ['The function itself, not a result', '470, the price with the fee', 'An error about the brackets', 'None, as it has not run yet'], 'Without brackets, you mention the function; with them, you call it.', 'No brackets, no call.'),
     tapbug("TypeError: 'int' object is not callable", ['print(apply_all(with_fee(450), fares))'], [[1, 'with_fee(450)', 'with_fee']], 'Pass the function itself, not its result.'),
     recap([
       ['📦', 'Functions are values you can pass around'],
@@ -57,7 +57,7 @@ export const PY_A_M5: Lesson[] = [
       ['Only for pure functions', 'Same input, same output, no side effects. Never cache the current time or a random number.'],
       ['route_fare.cache_clear()', 'Forget everything, for example after the fares change.'],
     ], { mono: true }),
-    check('Which function is safe to cache?', ['route_fare(route): same route, same fare', 'now(): the current time', 'roll_dice()', 'next_ticket_number()'], 'Only when the same input always gives the same answer.', 'Would the answer ever change?'),
+    check('Which function is safe to cache?', ['route_fare(route): same route, same fare', 'now(): gives the current time', 'roll_dice(): a number from 1 to 6', 'next_ticket_number(): one more each time'], 'Only when the same input always gives the same answer.', 'Would the answer ever change?'),
     truth([
       ['A cache trades memory for speed', true, 'It stores answers to save work.'],
       ['lru_cache forgets the oldest answers when full', true, 'Least recently used.'],

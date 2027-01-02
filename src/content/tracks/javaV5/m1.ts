@@ -271,7 +271,7 @@ export const JAVA_M1: Lesson[] = [
       ['Return it', ['public class Main {', '    static int addOne(int n) {', '        return n + 1;', '    }', '', '    public static void main(String[] args) {', '        int seats = 5;', '        seats = addOne(seats);', '        System.out.println(seats);', '    }', '}'], 'Return the new value and store it.', ['6']],
     ]),
     tapbug('error: missing return statement', ['static int square(int n) {', '    int s = n * n;', '}'], [[2, 'int s = n * n;', 'return n * n;']], 'A method with a return type must return a value.'),
-    check('What does void mean?', ['The method returns nothing', 'It returns 0', 'It returns null', 'It is empty'], 'No value back.', 'What comes back?', { mono: false }),
+    check('What does void mean?', ['The method returns nothing', 'It always returns 0', 'It always returns null', 'It has no code inside'], 'No value back.', 'What comes back?', { mono: false }),
     recap([
       ['🧩', 'static type name(params) { … return …; }'],
       ['🔀', 'Overloading: same name, different parameters'],

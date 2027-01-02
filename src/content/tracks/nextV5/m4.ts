@@ -185,7 +185,7 @@ export const NX_M4: Lesson[] = [
       ['Parallel', ['const [menu, students] = await Promise.all([', '  getMenu(),', '  db.student.findMany(),', ']);'], 'Both start at once: about 0.6 seconds.'],
     ]),
     tapbug('The page shows “Dishes today: undefined”', ['async function getMenu() {', '  const res = await fetch("https://cafe.example.com/api/menu");', '  return res;', '}'], [[3, 'return res;', 'return res.json();']], 'res is the response. res.json() reads the data from it.'),
-    check('Why use Promise.all here?', ['The requests don’t depend on each other, so they can run at once', 'It caches the data', 'It makes the page dynamic', 'fetch needs it on the server'], 'Parallel is faster.', 'Does the second request need the first?'),
+    check('Why use Promise.all here?', ['The requests don’t depend on each other, so they can run at once', 'It saves the answers, so the next visit is faster', 'It makes the page dynamic, so it is always new', 'On the server, fetch works only inside Promise.all'], 'Parallel is faster.', 'Does the second request need the first?'),
     recap([
       ['⏳', 'async Server Components await data before sending'],
       ['🌐', 'fetch other APIs, or use the database directly'],
@@ -211,7 +211,7 @@ export const NX_M4: Lesson[] = [
       [10, 'Check res.ok and show an error if it failed.'],
     ], { page: app({ ...CAFE, 'app/batches/page.js': SEARCH }, '/batches'), minTaps: 2 }),
     matchUp('Pick the way', [['Reviews on a dish page', 'Streaming'], ['Live search results while typing', 'Client fetch'], ['The menu', 'Server fetch']], 'Server first; stream slow parts; fetch in the browser for what changes after taps.'),
-    check('What does <Suspense fallback> do in a Server Component page?', ['Shows the fallback while that part loads, then streams it in', 'Fetches data in the browser', 'Makes the page static', 'Hides errors'], 'The rest of the page is not held up.', 'What shows first?'),
+    check('What does <Suspense fallback> do in a Server Component page?', ['Shows the fallback while that part loads, then streams it in', 'Loads the data in the browser, after the page has opened', 'Makes the whole page static when you build it', 'Hides the errors, so that the user sees nothing'], 'The rest of the page is not held up.', 'What shows first?'),
     recap([
       ['🌊', 'Suspense streams slow parts; the rest shows at once'],
       ['📱', 'Client Components can fetch in the browser with useEffect'],

@@ -276,7 +276,7 @@ export const NODE_M11: Lesson[] = [
       ['A database', ['const booking = await db.booking.create({', '  data: { name, seats },', '});'], 'With an ORM like Prisma: one line, safe with many users.'],
     ]),
     matchUp('Which store?', [['A learning project', 'A JSON file'], ['A busy booking site', 'A database'], ['Settings read once at start', 'A config file'], ['Thousands of searches a minute', 'A database with indexes']], 'Files for small things; databases for real data.'),
-    check('Why is a JSON file risky for a busy API?', ['Two requests can save at the same time and lose data', 'JSON can’t store bookings', 'Files are always slow', 'Node.js can’t write files'], 'No safe sharing.', 'What happens with two writes at once?'),
+    check('Why is a JSON file risky for a busy API?', ['Two requests can save at the same time and lose data', 'JSON can’t store a list of bookings in one file', 'Reading a file is always slower than the network', 'Node.js can read files, but never write them'], 'No safe sharing.', 'What happens with two writes at once?'),
     truth([
       ['MongoDB stores documents that look like JSON', true, 'A document database.'],
       ['SQL databases can’t be used from Node.js', false, 'PostgreSQL and MySQL are common with Node.js.'],

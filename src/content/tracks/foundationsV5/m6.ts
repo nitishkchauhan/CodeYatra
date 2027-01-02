@@ -59,7 +59,7 @@ export const F_M6: Lesson[] = [
       [4, 'What is printed?', ['27', '9', '20'], '9 is still under 20, so it goes to 27, and then the loop stops.', { out: true }, 'Write down n: 1, 3, 9 … Is 9 under 20?'],
     ]),
     tapbug('The program never stops', ['n = 5', 'while n > 0:', '    print(n)'], [[3, '    print(n)', '    print(n); n = n - 1']], 'Change n inside the loop, or the condition stays True forever.'),
-    check('When does a while loop stop?', ['When its condition becomes False', 'After 10 rounds', 'Never', 'When it prints'], 'Checked each round.', 'The condition.'),
+    check('When does a while loop stop?', ['When its condition becomes False', 'After it has run 10 times', 'Never, unless you close it', 'When it reaches a print'], 'Checked each round.', 'The condition.'),
     recap([
       ['🔁', 'while repeats while a condition is True'],
       ['🎯', 'Use it when you don’t know how many rounds'],

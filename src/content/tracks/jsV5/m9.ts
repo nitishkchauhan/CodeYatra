@@ -124,7 +124,7 @@ export const JS_M9: Lesson[] = [
     predict('A token generator', ['function* tokens() {', '  yield 1;', '  yield 2;', '}', 'const gen = tokens();', 'const a = gen.next().value;', 'const b = gen.next().value;', 'console.log(a, b);'], [
       [8, 'Each next() runs the generator up to the next yield. What will it print?', ['1 2', '1 1', '2 2'], 'The first next() gives 1, and the second gives 2.', { out: true }, 'yield gives a value, and then waits for the next call.'],
     ]),
-    check('Which of these can for…of NOT loop over directly?', ['A plain object { a: 1 }', 'An array', 'A string', 'A Set'], 'Plain objects aren’t iterable. Use Object.entries(obj).', 'Which one has keys, not order?'),
+    check('Which of these can for…of NOT loop over directly?', ['A plain object { a: 1 }', 'An array [1, 2]', 'A string "Tea"', 'A Set of two numbers'], 'Plain objects aren’t iterable. Use Object.entries(obj).', 'Which one has keys, not order?'),
     tapbug('TypeError: order is not iterable', ['const order = { dish: "Tea", cups: 2 };', 'for (const part of order) {', '  console.log(part);', '}'], [[2, 'order', 'Object.entries(order)']], 'A plain object isn’t iterable. Loop over Object.entries(order) instead.'),
     recap([
       ['🚶', 'Arrays, strings, Sets and Maps are iterable'],

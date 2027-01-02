@@ -48,7 +48,7 @@ export const NX_M1: Lesson[] = [
       ['Fast by default', 'Pages can be made ahead of time, and images and fonts are optimised.', '⚡'],
     ]),
     tapPage('A real Next.js site, on your phone', 'This is Rosa’s Café, built with Next.js. Type /menu in the address bar and go.', app(CAFE), 'GET /menu 200', go('/menu'), 'The line “GET /menu 200” is what the Next.js server prints: it got a request for /menu and answered 200 (OK).'),
-    check('What is Next.js?', ['A React framework for building full websites', 'A replacement for JavaScript', 'A database', 'A phone app builder only'], 'It is React plus routing, a server, data loading and more.', 'Think of what it adds to React.'),
+    check('What is Next.js?', ['A React framework for building full websites', 'A new language in place of JavaScript', 'A database that comes with React', 'A tool that makes only phone apps'], 'It is React plus routing, a server, data loading and more.', 'Think of what it adds to React.'),
     truth([
       ['You still write React components in Next.js', true, 'Pages and layouts are React components.'],
       ['Next.js only works for tiny sites', false, 'Shops, dashboards and news sites use it.'],
@@ -149,7 +149,7 @@ export const NX_M1: Lesson[] = [
       ['Set-up', 'create-next-app can add it for you; the styles come from @import "tailwindcss" in globals.css.'],
       ['In this app', 'Tailwind needs a build step, so these practice pages use plain CSS.'],
     ]),
-    check('Where should globals.css be imported?', ['In the root layout, app/layout.js', 'In every page', 'In next.config.js', 'In public/'], 'Once, so it applies everywhere.', 'Which file wraps every page?', { mono: false }),
+    check('Where should globals.css be imported?', ['In the root layout, app/layout.js', 'In every page that uses it', 'In next.config.js, as a path', 'In public/, as a link tag'], 'Once, so it applies everywhere.', 'Which file wraps every page?', { mono: false }),
     tapbug('The price class does nothing', ['import styles from "./page.module.css";', '<p className="price">Lemon Tea · ₹40</p>'], [[2, 'className="price"', 'className={styles.price}']], 'Module class names are renamed. Use them through the imported styles object.'),
     recap([
       ['🌍', 'globals.css in the root layout styles every page'],

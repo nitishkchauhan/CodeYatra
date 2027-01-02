@@ -132,11 +132,11 @@ function MathScene() {
   );
 }
 function StringScene() {
-  const b = useBeat(4);
+  const b = useBeat(5);
   return (
     <>
       <Row gap={4}>
-        {['P', 'u', 'n', 'e'].map((c, i) => (
+        {[...'Paris'].map((c, i) => (
           <Box key={c} value={c} tag={String(i)} hot={i === b} />
         ))}
       </Row>

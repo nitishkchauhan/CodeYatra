@@ -116,7 +116,7 @@ export const JS_I_M5: Lesson[] = [
       ['Move focus', 'Put the cursor in the first wrong field.', '🎯'],
     ]),
     tapPage('An error that is heard', 'Leave the number empty and tap Send. Then type 10 digits and send again.', { html: SAY_HTML, css: DESK, js: SAY_JS }, 'Read out:', [{ submit: '#f' }], 'The grey line shows what a screen reader would say. Without the ARIA parts it would only say “Mobile number”.'),
-    check('Which makes an error message read out as soon as it appears?', ['role="alert" on the message', 'class="error"', 'color: red', 'title="error"'], 'An alert is announced the moment its text changes.', 'Which one is for screen readers?', { mono: true }),
+    check('Which makes an error message read out as soon as it appears?', ['role="alert" on the message', 'class="error" on the form', 'color: red in the CSS', 'title="error" on the input'], 'An alert is announced the moment its text changes.', 'Which one is for screen readers?', { mono: true }),
     tapbug('The message isn’t read with the field', ['<input id="phone" aria-describedby="phone-error">', '<p id="phone-err" role="alert"></p>'], [[1, '"phone-error"', '"phone-err"']], 'aria-describedby must match the message’s id exactly.'),
     truth([
       ['Red text alone is enough for everyone', false, 'Screen readers don’t see colour.'],

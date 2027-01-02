@@ -293,7 +293,7 @@ export const SQL_M1: Lesson[] = [
       ['Seats per passenger', ['SELECT passenger, SUM(seats) AS seats', 'FROM bookings', 'GROUP BY passenger;'], 'Ava booked twice: 2 + 2.', ['passenger | seats', 'Ava | 4', 'Kaden | 3', 'Megan | 1', 'Reed | 1']],
     ]),
     tapbug('Error: the name column isn’t grouped', ['SELECT from_city, name, COUNT(*)', 'FROM trains GROUP BY from_city;'], [[1, 'from_city, name, COUNT(*)', 'from_city, COUNT(*)']], 'Every column you show must be grouped or aggregated. Many databases refuse; SQLite picks a random name.'),
-    check('What does GROUP BY passenger give with SUM(seats)?', ['One row per passenger with their total seats', 'One row in total', 'Every booking', 'Passengers sorted by seats'], 'Groups, then totals.', 'How many rows?'),
+    check('What does GROUP BY passenger give with SUM(seats)?', ['One row per passenger with their total seats', 'One row with the total of all passengers', 'Every booking, next to its passenger', 'The passengers, sorted by their seats'], 'Groups, then totals.', 'How many rows?'),
     recap([
       ['🗂', 'GROUP BY makes groups of rows'],
       ['🔢', 'Aggregates answer per group'],

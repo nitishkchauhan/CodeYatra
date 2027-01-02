@@ -128,7 +128,7 @@ export const NX_M3: Lesson[] = [
       [11, 'Each built page shows its dish.', 'h1'],
     ], { page: app({ ...CAFE, 'app/menu/[id]/page.js': PARAMS_PAGE }, '/menu/2'), minTaps: 3 }),
     tapPage('Only the built pages', 'Dishes 1 to 3 were built. Open /menu/3, then /menu/9.', app({ ...CAFE, 'app/menu/[id]/page.js': PARAMS_PAGE }), 'GET /menu/9 404', [...go('/menu/3'), ...go('/menu/9')], 'With dynamicParams = false, ids not in the list are 404.'),
-    check('What does generateStaticParams do?', ['Lists the dynamic pages to build ahead of time', 'Reads the URL on each visit', 'Makes the page dynamic', 'Fetches data in the browser'], 'They are made at build time.', 'When are those pages made?'),
+    check('What does generateStaticParams do?', ['Lists the dynamic pages to build ahead of time', 'Reads the id from the URL at each visit', 'Makes the page new on every request', 'Loads the data in the user’s browser'], 'They are made at build time.', 'When are those pages made?'),
     matchUp('Made when?', [['An About page', 'Build time'], ['A page reading cookies()', 'Each request'], ['/menu/[id] with generateStaticParams', 'Build time, one page per listed id']], 'Static unless something differs per visit.'),
     recap([
       ['📦', 'SSG: pages made once, at build time'],
@@ -151,7 +151,7 @@ export const NX_M3: Lesson[] = [
       [12, 'On-demand: remake /menu now that the data changed.'],
     ]),
     tapbug('The new dish never shows on the static menu', ['async function addDish() {', '  "use server";', '  await db.dish.create({ data: { name: "Mint Tea", price: 50 } });', '}'], [[3, 'price: 50 } });', 'price: 50 } }); revalidatePath("/menu");']], 'The saved data changed but the static page didn’t. Call revalidatePath("/menu").'),
-    check('With revalidate = 60, what does a visitor get 2 minutes after a change?', ['The old page, while a fresh one is made for the next visit', 'An error', 'A blank page while it rebuilds', 'The whole site is rebuilt first'], 'Stale-while-revalidate: always fast.', 'Visitors never wait.'),
+    check('With revalidate = 60, what does a visitor get 2 minutes after a change?', ['The old page, while a fresh one is made for the next visit', 'An error, because the saved page is now too old', 'A blank page, until the new one has been made', 'The new page, after the whole site is rebuilt'], 'Stale-while-revalidate: always fast.', 'Visitors never wait.'),
     recap([
       ['⏱', 'revalidate = 60: remake after a time'],
       ['🎯', 'revalidatePath / revalidateTag: remake on demand'],

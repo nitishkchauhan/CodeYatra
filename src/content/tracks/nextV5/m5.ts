@@ -192,7 +192,7 @@ export const NX_M5: Lesson[] = [
       ['new Response(null, { status: 204 })', 'No body at all.'],
     ], { mono: true }),
     tapbug('A bad body crashes the API with a 500', ['export async function POST(request) {', '  const body = await request.json();'], [[2, 'const body = await request.json();', 'const body = await request.json().catch(() => null); if (!body) return Response.json({ error: "Send JSON" }, { status: 400 });']], 'request.json() throws on bad JSON. Catch it and answer 400.'),
-    check('How do you read ?q=tea in a Route Handler?', ['request.nextUrl.searchParams.get("q")', 'request.query.q', 'params.q', 'request.json().q'], 'searchParams holds the query.', 'Which part of the URL is it in?', { mono: true }),
+    check('How do you read ?q=tea in a Route Handler?', ['request.nextUrl.searchParams.get("q")', 'request.query.get("q")', 'await request.json("q")', 'params.searchParams.q'], 'searchParams holds the query.', 'Which part of the URL is it in?', { mono: true }),
     recap([
       ['🔎', 'searchParams, json(), headers, cookies: what came in'],
       ['🧱', 'Response.json(data, { status, headers }): what goes out'],

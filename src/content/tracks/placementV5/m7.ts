@@ -28,7 +28,7 @@ export const PL_M7: Lesson[] = [
       [3, 'What is printed?', ['[[0, 7, 0], [0, 0, 0]]', '[[0, 7, 0], [0, 7, 0]]', '[[7, 0, 0], [0, 0, 0]]'], 'The comprehension makes a new list for each row, so only the first one changes.', { out: true }, 'Were the two rows made separately, or is it one row used twice?'],
     ]),
     tapbug('Changing one cell changes every row', ['grid = [[0] * 3] * 2', 'grid[0][0] = 1'], [[1, '[[0] * 3] * 2', '[[0] * 3 for _ in range(2)]']], '* 2 copies the same row list twice. Build each row separately.'),
-    check('What does zip(*m) do to a matrix?', ['Groups the columns together (transpose)', 'Flattens it', 'Sorts it', 'Reverses it'], 'Columns become rows.', 'Think pairs.'),
+    check('What does zip(*m) do to a matrix?', ['Groups the columns together (transpose)', 'Puts all values in one flat list', 'Sorts the values in each row', 'Turns the order of the rows around'], 'Columns become rows.', 'Think pairs.'),
     recap([
       ['🧊', 'm[r][c]; transpose with zip(*m)'],
       ['🔄', 'Rotate clockwise: transpose, reverse rows'],
@@ -70,7 +70,7 @@ export const PL_M7: Lesson[] = [
     predict('Slices', ['s = "placement"', 'print(s[2:5], s[-3:], s[::3])'], [
       [2, 'What is printed?', ['ace ent pce', 'lac ent pce', 'ace men pct'], 'Positions 2 to 4, then the last three letters, then every third letter.', { out: true }, 'The end is left out: s[2:5] has 3 letters.'],
     ]),
-    tapbug('Every call keeps the old items', ['def add(x, items=[]):', '    items.append(x)', '    return items'], [[1, 'items=[]', 'items=None'], [2, '    items.append(x)', '    items = items or []; items.append(x)']], 'Use None as the default and make a new list inside.'),
+    tapbug('Every call keeps the old items', ['def add(x, items=[]):', '    items.append(x)', '    return items'], [[1, 'items=[]', 'items=None'], [2, '    items.append(x)', '    items = [] if items is None else items; items.append(x)']], 'Use None as the default and make a new list inside.'),
     check('a = [1]; b = a[:]; b.append(2). What is a?', ['[1]', '[1, 2]', '[2]', 'An error'], 'a[:] is a copy.', 'Copy, not alias.', { mono: true }),
     recap([
       ['🔗', 'b = a shares; a[:] or list(a) copies'],
@@ -159,7 +159,7 @@ export const PL_M7: Lesson[] = [
     ]),
     matchUp('Pillar to meaning', [['Encapsulation', 'Hide data behind methods'], ['Inheritance', 'Build on a parent class'], ['Polymorphism', 'Same call, different behaviour'], ['Abstraction', 'Show what, hide how']], 'The four pillars.'),
     tapbug('AttributeError: ’Express’ object has no attribute ’name’', ['class Express(Train):', '    def __init__(self, name, stops):', '        self.stops = stops'], [[3, '        self.stops = stops', '        super().__init__(name); self.stops = stops']], 'Call the parent’s __init__ so its fields are set too.'),
-    check('Overloading vs overriding?', ['Overloading: same name, different parameters; overriding: a child replaces a parent method', 'They are the same', 'Overriding is for operators only', 'Overloading needs inheritance'], 'Python doesn’t really overload; Java does.', 'Same class or child class?'),
+    check('Overloading vs overriding?', ['Overloading: same name, other parameters; overriding: a child’s own version', 'They are the same thing, with two different names', 'Overloading: a child’s own version; overriding: same name, other parameters', 'Overloading needs inheritance; overriding does not'], 'Python doesn’t really overload; Java does.', 'Same class or child class?'),
     recap([
       ['🏛', 'Encapsulation, inheritance, polymorphism, abstraction'],
       ['🧬', 'Override in a child; super() for the parent'],

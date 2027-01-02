@@ -41,7 +41,7 @@ export const PY_B_M1: Lesson[] = [
       ['An error message tells you the line number', true, 'Look there first.'],
       ['print and Print are the same', false, 'Capitals matter.'],
     ]),
-    check('What does Python do with # Prices in rupees?', ['Skips it: it is a comment', 'Prints it', 'Shows an error', 'Saves it'], 'Comments are for people.', 'Look at the first character.'),
+    check('What does Python do with # Prices in rupees?', ['Skips it: it is a comment', 'Prints it on the screen', 'Shows an error and stops', 'Saves it in a variable'], 'Comments are for people.', 'Look at the first character.'),
     recap([
       ['💬', '# starts a comment'],
       ['🧭', 'Errors name the problem and the line'],

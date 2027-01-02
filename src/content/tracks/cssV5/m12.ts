@@ -28,7 +28,7 @@ export const CSS_M12: Lesson[] = [
       ['Missing', 'Added'],
     ),
     resize('Phone first', 'Tap each width. One column on a phone; two side by side from 700px.', { html: LAYOUT, css: `${LAYOUT_CSS}\n@media (min-width: 700px) {\n  .wrap {\n    display: grid;\n    grid-template-columns: 2fr 1fr;\n    gap: 8px;\n  }\n}` }, 'The phone layout needs no special rules. The media query only adds the wider layout.'),
-    check('What does “mobile first” mean?', ['Write the phone layout first, then add rules for bigger screens', 'Build a separate phone website', 'Hide content on phones', 'Only support phones'], 'Phone styles are the default; min-width queries add more.', 'Which screen is the starting point?', { mono: false }),
+    check('What does “mobile first” mean?', ['Write the phone layout first, then add rules for bigger screens', 'Build a second website that is only for phones', 'Hide the long texts when the screen is small', 'Show the page only to people on phones'], 'Phone styles are the default; min-width queries add more.', 'Which screen is the starting point?', { mono: false }),
     recap([
       ['📱', 'Add the viewport meta tag'],
       ['🧩', 'Use flexible layouts'],

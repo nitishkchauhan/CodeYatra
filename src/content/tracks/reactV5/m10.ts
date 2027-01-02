@@ -95,7 +95,7 @@ export const R_M10: Lesson[] = [
       ['2 · Pass the value down', 'The parent passes it as a prop, like count={cart.length}.'],
       ['3 · Pass a handler down', 'And a function to change it, like onAdd={add}.'],
     ]),
-    check('Menu and CartBadge both need the cart. Where should it live?', ['In App, their closest shared parent', 'In Menu', 'In CartBadge', 'In both, as copies'], 'Then both read the same data.', 'Which component is above both?', { mono: false }),
+    check('Menu and CartBadge both need the cart. Where should it live?', ['In App, their closest shared parent', 'In Menu, where you tap', 'In CartBadge, where it shows', 'In both, as two copies'], 'Then both read the same data.', 'Which component is above both?', { mono: false }),
     recap([
       ['⬆️', 'Shared state moves up to the closest parent'],
       ['⬇️', 'The value goes down as a prop'],
@@ -109,7 +109,7 @@ export const R_M10: Lesson[] = [
       ['Worked out', ['const [cart, setCart] = useState([]);', 'const total = cart.reduce(…);'], 'One piece of state. The total is worked out on every draw, so it is always right.'],
     ]),
     tapPage('A total that is always right', 'Add a tea and a toast.', app(TOTAL), 'Total: ₹120', [{ click: '#tea' }, { click: '#toast' }], 'total is not state. App works it out from cart every time it draws.'),
-    check('Which should NOT be state?', ['How many items are in the cart, when you already have the cart', 'The list of dishes in the cart', 'What is typed in a search box', 'Whether a panel is open'], 'Work it out from the cart: cart.length.', 'Can you calculate it from other state?', { mono: false }),
+    check('Which should NOT be state?', ['How many items are in the cart, when you already have the cart', 'The list of dishes that are in the cart at the moment', 'The text that the user types in a search box', 'Whether a panel on the page is open or closed'], 'Work it out from the cart: cart.length.', 'Can you calculate it from other state?', { mono: false }),
     tapbug('The price changes, but the tag still shows the old one', ['function PriceTag({ price }) {', '  const [shown] = useState(price);', '  return <p>₹{shown}</p>;', '}'], [[3, '{shown}', '{price}']], 'useState only uses its first value. Copying a prop into state freezes it, so use the prop.'),
     truth([
       ['A value you can work out from state should be state too', false, 'Work it out while drawing.'],

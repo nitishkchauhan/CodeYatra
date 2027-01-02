@@ -15,7 +15,7 @@ export const CSS_I_M1: Lesson[] = [
       [3, 'minmax(160px, 1fr): never narrower than 160px, and share the leftover space equally.', '.c'],
     ], { page: { html: cards(4), css: `${BASE} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}` }, minTaps: 2 }),
     live('Change the smallest width', 'Tap a minimum width for each card.', ['.grid { grid-template-columns: repeat(auto-fit, minmax({{v}}, 1fr)); }'], ['160px', '100px', '240px', '320px'], { html: cards(6), css: `${BASE} .grid{display:grid;gap:10px}`, caption: 'Smaller minimums fit more columns; bigger ones fewer.' }),
-    check('What does auto-fit do when there are only 2 cards on a wide screen?', ['Stretches the 2 cards to fill the row', 'Leaves empty columns', 'Shows 1 card', 'Breaks the grid'], 'auto-fit folds empty tracks away (auto-fill would keep them).', 'fit = fit the cards to the space.', { mono: false }),
+    check('What does auto-fit do when there are only 2 cards on a wide screen?', ['Stretches the 2 cards to fill the row', 'Leaves empty columns at the end', 'Shows only the first card', 'Puts the cards under each other'], 'auto-fit folds empty tracks away (auto-fill would keep them).', 'fit = fit the cards to the space.', { mono: false }),
     recap([
       ['🧱', 'repeat(auto-fit, minmax(160px, 1fr))'],
       ['📱', 'One column on phones, more on big screens'],
@@ -34,7 +34,7 @@ export const CSS_I_M1: Lesson[] = [
     copy('Match Arden’s layout', 'Pick the map that matches the design.', PAGE, `${PAGE_CSS}\n.page { display: grid; gap: 6px; grid-template-columns: 1fr 140px; }\nheader { grid-area: head; } nav { grid-area: side; } main { grid-area: main; } footer { grid-area: foot; }\n.page {\n  grid-template-areas: {{0}};\n}`, [
       ['grid-template-areas', ['"head head" "side main" "foot foot"', '"head head" "main side" "foot foot"', '"head side" "main side" "foot foot"'], '"head head" "main side" "foot foot"'],
     ]),
-    check('How do you make the header span both columns?', ['Write its name twice: "head head"', 'grid-column: all', 'width: 200%', 'span="2"'], 'Repeat the area name across the row.', 'Look at the map.'),
+    check('How do you make the header span both columns?', ['Write its name twice: "head head"', 'Use grid-column: all in it', 'Make its width 200%', 'Add span="2" in the HTML'], 'Repeat the area name across the row.', 'Look at the map.'),
     tapbug('The layout falls apart', ['.page {', '  grid-template-areas: "head head" "side main" "foot";', '}'], [[2, '"foot"', '"foot foot"']], 'Every row of the map needs the same number of columns. The footer row needs two names.'),
     recap([
       ['🗺', 'grid-template-areas draws the page'],

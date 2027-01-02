@@ -56,7 +56,7 @@ export const NX_M7: Lesson[] = [
       [16, 'Go to the account page.'],
     ]),
     matchUp('Match the idea', [['Signing in with a password', 'Authentication'], ['Only owners may change prices', 'Authorization'], ['A random token in a cookie', 'Session'], ['bcrypt or argon2', 'Password hashing']], 'Who you are, what you may do, and how the server remembers you.'),
-    check('Why is “Wrong email or password” better than “No such email”?', ['It doesn’t tell an attacker which emails have accounts', 'It is shorter', 'It is faster', 'It hides the password'], 'Give away as little as possible.', 'What could an attacker learn?'),
+    check('Why is “Wrong email or password” better than “No such email”?', ['It doesn’t tell an attacker which emails have accounts', 'It is shorter, so it fits on a small screen', 'It is faster, as the server checks only one thing', 'It hides the password in the network tab'], 'Give away as little as possible.', 'What could an attacker learn?'),
     recap([
       ['🪪', 'Authentication: who you are'],
       ['🔐', 'Authorization: what you may do'],
@@ -84,7 +84,7 @@ export const NX_M7: Lesson[] = [
       ['maxAge', 'How long the session lasts, in seconds.'],
     ], { mono: true }),
     tapbug('Any script on the page can steal the session', ['store.set("session", token, {', '  secure: true,', '  sameSite: "lax",', '});'], [[2, 'secure: true,', 'httpOnly: true, secure: true,']], 'Add httpOnly so page JavaScript can’t read the cookie.'),
-    check('What should the session cookie hold?', ['A long random token the server looks up', 'The password', 'The user’s email and role', 'The whole user record'], 'Nothing useful to an attacker on its own.', 'If someone saw it, what should they learn?'),
+    check('What should the session cookie hold?', ['A long random token the server looks up', 'The password, so the user stays signed in', 'The user’s email and role, as text', 'The whole user record from the table'], 'Nothing useful to an attacker on its own.', 'If someone saw it, what should they learn?'),
     recap([
       ['🍪', 'A session cookie holds a random token'],
       ['🛡', 'httpOnly, secure, sameSite, maxAge'],
@@ -110,7 +110,7 @@ export const NX_M7: Lesson[] = [
       ['Check the user close to the data: in pages, actions and Route Handlers', true, 'That is where it counts.'],
       ['A layout check protects every Server Action', false, 'Actions can be called directly. Check inside each one.'],
     ]),
-    check('Where must you check the user before changing data?', ['Inside the Server Action itself', 'Only in proxy.js', 'Only in the layout', 'Only in the browser'], 'Actions are public endpoints.', 'Who can call an action?'),
+    check('Where must you check the user before changing data?', ['Inside the Server Action itself', 'Only in proxy.js, for all pages', 'Only in the layout of the page', 'Only in the browser, in the form'], 'Actions are public endpoints.', 'Who can call an action?'),
     recap([
       ['🚧', 'proxy.js: a quick, early redirect'],
       ['🔍', 'Pages, actions and APIs check the real user'],

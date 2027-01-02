@@ -39,7 +39,7 @@ export const PY_I_M4: Lesson[] = [
       ['csv.writer(f).writerow([…])', 'Writes a row, adding quotes where needed.'],
       ['int(row["seats"])', 'Everything is text, so convert numbers yourself.'],
     ], { mono: true }),
-    check('csv.DictReader gives each row as…', ['A dictionary keyed by the header', 'A list of numbers', 'One long string', 'A tuple'], 'Read values by column name.', 'Think of the header line.'),
+    check('csv.DictReader gives each row as…', ['A dictionary keyed by the header', 'A list of whole numbers', 'One long string with commas', 'A tuple without any names'], 'Read values by column name.', 'Think of the header line.'),
     tapbug('TypeError: can only concatenate str (not "int") to str', ['extra = row["seats"] + 1'], [[1, 'row["seats"]', 'int(row["seats"])']], 'CSV values are text. Convert before doing maths.'),
     recap([
       ['📄', 'csv.DictReader reads rows as dictionaries'],

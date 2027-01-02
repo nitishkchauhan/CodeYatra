@@ -21,7 +21,7 @@ export const DSA_M7: Lesson[] = [
       ['Order', 'Python dicts keep insertion order.'],
     ]),
     tapbug('TypeError: unhashable type: ’list’', ['seen = set()', 'seen.add(["Ava", 15])'], [[2, '["Ava", 15]', '("Ava", 15)']], 'Lists can change, so they can’t be keys. Use a tuple.'),
-    check('Why is x in a_set faster than x in a_list?', ['A set jumps to the slot by hashing x', 'Sets are sorted', 'Sets are smaller', 'It isn’t'], 'O(1) on average.', 'How does it find x?'),
+    check('Why is x in a_set faster than x in a_list?', ['A set jumps to the slot by hashing x', 'A set keeps its items sorted', 'A set holds fewer items', 'It isn’t, both take as long'], 'O(1) on average.', 'How does it find x?'),
     recap([
       ['#', 'Hash tables: O(1) average lookups'],
       ['🐍', 'dict and set are hash tables'],
@@ -62,7 +62,7 @@ export const DSA_M7: Lesson[] = [
       ['In-place changes', 'Reverse, remove, partition.'],
       ['Palindromes', 'Compare from both ends.'],
     ]),
-    check('Why does two pointers need a sorted list for pair sums?', ['So moving a pointer makes the sum predictably bigger or smaller', 'To use less memory', 'Python requires it', 'It doesn’t'], 'Order tells you which way to move.', 'Which way does the sum go?'),
+    check('Why does two pointers need a sorted list for pair sums?', ['So moving a pointer makes the sum predictably bigger or smaller', 'So that the two pointers need less memory than one', 'Because Python compares only sorted lists', 'It doesn’t, any order of the numbers works'], 'Order tells you which way to move.', 'Which way does the sum go?'),
     recap([
       ['👉👈', 'Two pointers move towards each other'],
       ['⚡', 'O(n) instead of checking every pair'],
@@ -82,7 +82,7 @@ export const DSA_M7: Lesson[] = [
       ['Always O(n)', 'Each item enters and leaves once.'],
     ]),
     tapbug('The window sum keeps growing', ['for i in range(k, len(cups)):', '    window += cups[i]'], [[2, '    window += cups[i]', '    window += cups[i] - cups[i - k]']], 'Remove the item leaving the window.'),
-    check('Why is a sliding window O(n)?', ['Each item is added once and removed once', 'It skips items', 'It sorts first', 'It uses a set'], 'No re-summing.', 'How often is each item touched?'),
+    check('Why is a sliding window O(n)?', ['Each item is added once and removed once', 'The window skips most of the items', 'The list has been sorted before', 'The window has always the same size'], 'No re-summing.', 'How often is each item touched?'),
     recap([
       ['🪟', 'Add the new item, remove the old one'],
       ['⚡', 'O(n) instead of O(n·k)'],
@@ -195,8 +195,8 @@ export const DSA_M7: Lesson[] = [
       ['Reverse it', ['class Node:', '    def __init__(self, value, next=None):', '        self.value, self.next = value, next', '', 'head = Node(1, Node(2, Node(3)))', 'prev = None', 'while head:', '    head.next, prev, head = prev, head, head.next', 'print(prev.value, prev.next.value, prev.next.next.value)'], 'Turn every arrow around: a classic interview question.', ['3 2 1']],
     ]),
     matchUp('Array or linked list?', [['Read item 1000 quickly', 'Array: O(1)'], ['Add at the front often', 'Linked list: O(1)'], ['Use little extra memory', 'Array: no pointers'], ['Insert next to a node you have', 'Linked list: relink two nodes']], 'Different strengths.'),
-    tapbug('AttributeError: ’NoneType’ object has no attribute ’value’', ['node = head', 'while node.next:', '    node = node.next.next'], [[3, 'node.next.next', 'node.next']], 'Step one node at a time, and check for None.'),
-    check('Reading the 500th item of a linked list is…', ['O(n): follow 500 links', 'O(1)', 'O(log n)', 'Impossible'], 'No jumping.', 'How do you reach it?'),
+    tapbug('AttributeError: ’NoneType’ object has no attribute ’next’', ['node = head', 'while node.next:', '    node = node.next.next'], [[3, 'node.next.next', 'node.next']], 'Step one node at a time, and check for None.'),
+    check('Reading the 500th item of a linked list is…', ['O(n): follow 500 links', 'O(1): jump straight to it', 'O(log n): halve the list', 'It can’t be done at all'], 'No jumping.', 'How do you reach it?'),
     recap([
       ['🔗', 'Nodes point to the next node'],
       ['⚡', 'Front changes O(1); reaching item i O(i)'],

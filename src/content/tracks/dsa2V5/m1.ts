@@ -80,7 +80,7 @@ export const DSA2_M1: Lesson[] = [
       ['Self-balancing', 'AVL and red-black trees rotate nodes to stay balanced.'],
       ['In-order', 'Visits a BST’s values in sorted order.'],
     ]),
-    check('Inserting 1, 2, 3, 4, 5 into an empty BST gives…', ['A long line to the right: O(n) search', 'A balanced tree', 'An error', 'A heap'], 'Each new value is bigger.', 'Where does each go?'),
+    check('Inserting 1, 2, 3, 4, 5 into an empty BST gives…', ['A long line to the right: O(n) search', 'A flat, balanced tree: O(log n) search', 'An error, as the values are sorted', 'A heap with 5 at the top'], 'Each new value is bigger.', 'Where does each go?'),
     recap([
       ['⚖', 'Left smaller, right bigger, at every node'],
       ['🔍', 'Search halves the tree: O(log n) when balanced'],
@@ -175,7 +175,7 @@ export const DSA2_M1: Lesson[] = [
     ]),
     run('Count islands of stations', 'Two separate networks: count the connected parts.', ['lines = {"A": ["B"], "B": ["A"], "C": ["D"], "D": ["C"], "E": []}', 'seen, parts = set(), 0', 'def dfs(n):', '    seen.add(n)', '    for m in lines[n]:', '        if m not in seen: dfs(m)', 'for n in {{v}}:', '    if n not in seen:', '        parts += 1', '        dfs(n)', 'print("parts:", parts)'], ['["A"]', '["A", "C"]', 'lines'], { goal: 'parts: 3', caption: 'Start a DFS from every unseen node; each new start is a new part.' }),
     matchUp('BFS or DFS?', [['Fewest metro stops', 'BFS'], ['Is there any route at all?', 'Either'], ['Explore a maze to the end of each corridor', 'DFS'], ['Count connected parts', 'DFS (or BFS)']], 'Same O(V + E), different order.'),
-    check('What does DFS use to remember where to go back to?', ['A stack (or the call stack, with recursion)', 'A queue', 'A heap', 'Nothing'], 'Last in, first out.', 'Deep first, then back up.'),
+    check('What does DFS use to remember where to go back to?', ['A stack (or the call stack, with recursion)', 'A queue (first in, first out)', 'A heap with the nearest on top', 'Nothing, it starts again each time'], 'Last in, first out.', 'Deep first, then back up.'),
     recap([
       ['⛏', 'DFS goes deep, then backs up'],
       ['🪆', 'Recursion or a stack'],
@@ -194,7 +194,7 @@ export const DSA2_M1: Lesson[] = [
       ['Repeat', 'Take one, then lower the count of what it unlocks; queue any that reach 0.'],
       ['Cycle check', 'If not every task came out, there is a cycle: no valid order.'],
     ]),
-    tapbug('Some courses never appear in the order', ['needs = {"A": ["B"], "B": ["A"]}'], [[1, '"A": ["B"], "B": ["A"]', '"A": [], "B": ["A"]']], 'A cycle: A waits for B, B waits for A. Nothing can start.'),
+    tapbug('React is placed before JS, which it needs', ['for nxt in unlocks[c]:', '    indeg[nxt] -= 1', '    if indeg[nxt] == 1:', '        q.append(nxt)'], [[3, 'indeg[nxt] == 1', 'indeg[nxt] == 0']], 'A course is ready only when it waits for nothing. With 1 left, it still needs another course.'),
     check('Topological order exists only if the graph…', ['Has no cycles', 'Is a tree', 'Has one root', 'Is undirected'], 'A DAG.', 'What if two tasks wait for each other?'),
     recap([
       ['📋', 'Order tasks so each comes after what it needs'],

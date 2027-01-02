@@ -105,7 +105,7 @@ export const R_STYLE: Lesson[] = [
       ['The style prop', 'For values worked out in code.'],
       ['Libraries', 'Teams also use tools such as Tailwind CSS, which gives ready-made classes.'],
     ]),
-    check('In a CSS module, what is styles.title?', ['A unique class name made from .title', 'The CSS text of .title', 'The colour teal', 'An error'], 'Use it as className={styles.title}.', 'The build tool renames the class.', { mono: false }),
+    check('In a CSS module, what is styles.title?', ['A unique class name made from .title', 'The CSS text inside .title', 'The colour that .title uses', 'An error, as CSS is not JavaScript'], 'Use it as className={styles.title}.', 'The build tool renames the class.', { mono: false }),
     matchUp('Which way?', [['A colour worked out from a price', 'The style prop'], ['Rules for the whole page', 'A plain .css file'], ['Classes that must not clash', 'A CSS module'], ['Showing a card as sold out', 'A different className']], 'Pick the simplest way that works.'),
     truth([
       ['Plain CSS rules apply to the whole page', true, 'Even when imported by one component.'],

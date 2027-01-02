@@ -18,7 +18,7 @@ export const CSS_M8: Lesson[] = [
       [4, 'gap: the space between cells, both ways.', '.grid'],
     ], { page: { html: SIX, css: `${SIX_CSS} .grid { grid-template-columns: 1fr 1fr 1fr; }` }, minTaps: 3 }),
     place('Make a two-column menu', 'Fill the gaps for two equal columns.', [['.grid {'], ['  display: ', { gap: 0 }, ';'], ['  grid-template-columns: ', { gap: 1 }, ';'], ['}']], ['grid', '1fr 1fr', 'flex', '2', 'two'], ['grid', '1fr 1fr'], 'display: grid, then one value per column.', { html: SIX, css: SIX_CSS }),
-    check('What does 1fr mean?', ['One share of the free space', 'One pixel', 'One row', 'One font size'], 'fr is a fraction of the leftover room.', 'Think “fraction”.', { mono: false }),
+    check('What does 1fr mean?', ['One share of the free space', 'One pixel of the screen', 'One row of the grid', 'The size of one letter'], 'fr is a fraction of the leftover room.', 'Think “fraction”.', { mono: false }),
     recap([
       ['🔲', 'display: grid on the parent'],
       ['📊', 'grid-template-columns sets the columns'],

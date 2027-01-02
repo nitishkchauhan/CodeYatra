@@ -6,6 +6,7 @@ import { trainCardProps } from './fullstack';
 import { trainFare } from './python';
 import { dailyLesson, reviewLesson } from './daily';
 import { withFilms } from './films';
+import { withCodeTask } from './codeTasks';
 import { drillBase, drillLesson, DRILL_PREFIX } from './drills';
 import type { Lesson, LessonRef, SkillKey, Stage, Step } from './types';
 import { ticketHtml } from './web';
@@ -264,7 +265,7 @@ const WRITTEN: Lesson[] = [
   ...NEW_TRACK_PRACTICE,
   ...PROJECTS,
 ];
-const ALL = WRITTEN.map(withFilms);
+const ALL = WRITTEN.map(withFilms).map(withCodeTask);
 const BY_ID = new Map(ALL.map((l) => [l.id, l]));
 
 const DAILY_ID = /^daily-(\d{4}-\d{2}-\d{2})-(.+)$/;

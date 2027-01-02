@@ -80,7 +80,7 @@ export const R_M7: Lesson[] = [
       [9, 'value={name} shows the state; onChange saves each change.', '#who'],
       [10, 'Anything else can use the same state straight away.', 'p'],
     ], { page: app(NAME.join('\n')), minTaps: 2 }),
-    check('An input has value={name} but no onChange. What happens when you type?', ['Nothing changes: React keeps showing name', 'It works normally', 'The page reloads', 'name updates by itself'], 'Without onChange, nothing updates the state.', 'Who changes name?'),
+    check('An input has value={name} but no onChange. What happens when you type?', ['Nothing changes: React keeps showing name', 'It works: the new text is shown', 'The page reloads on every letter', 'name changes by itself as you type'], 'Without onChange, nothing updates the state.', 'Who changes name?'),
     tapbug('You can’t type in the box', ['<input value={name} />'], [[1, '<input value={name} />', '<input value={name} onChange={(e) => setName(e.target.value)} />']], 'A controlled input needs onChange to save what is typed.'),
     recap([
       ['🎛', 'value={state} shows the state'],
@@ -96,7 +96,7 @@ export const R_M7: Lesson[] = [
       ['name="cups"', 'Each input’s name matches a key in the object.'],
       ['{ ...form, [e.target.name]: e.target.value }', 'Copy the form, and replace only the field that changed.'],
     ], { mono: true }),
-    check('Why { ...form, … } instead of changing form.cups?', ['React needs a new object to notice the change', 'It is shorter', 'Objects can’t be changed', 'It saves memory'], 'Copy, then change the copy.', 'How does React know something changed?'),
+    check('Why { ...form, … } instead of changing form.cups?', ['React needs a new object to notice the change', 'React draws only the objects that are short', 'An object can never be changed in JavaScript', 'It needs less memory than one object'], 'Copy, then change the copy.', 'How does React know something changed?'),
     tapbug('Typing in Cups wipes the name', ['setForm({ [e.target.name]: e.target.value });'], [[1, '{ [e.target.name]', '{ ...form, [e.target.name]']], 'Without ...form, the new object has only the field you typed in.'),
     truth([
       ['Input values are text, even for type="number"', true, 'Convert with Number() when you need maths.'],

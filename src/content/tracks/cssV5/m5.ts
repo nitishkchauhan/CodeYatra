@@ -51,7 +51,7 @@ export const CSS_M5: Lesson[] = [
       undefined,
       ['Expect', 'Really'],
     ),
-    check('What does padding: 10px 20px; set?', ['10px top and bottom, 20px left and right', '10px left, 20px right', '10px on all sides', '20px top, 10px bottom'], 'Two values: vertical first, then horizontal.', 'The first value is for top and bottom.', { mono: false }),
+    check('What does padding: 10px 20px; set?', ['10px top and bottom, 20px left and right', '10px on the left, 20px on the right', '10px on all sides, 20px in the middle', '20px top and bottom, 10px left and right'], 'Two values: vertical first, then horizontal.', 'The first value is for top and bottom.', { mono: false }),
     tapbug('The box won’t centre', ['.card {', '  width: 200px;', '  margin: auto 0;', '}'], [[3, 'auto 0', '0 auto']], 'The first value is top and bottom; the second is left and right. Centring needs auto on the left and right.'),
     recap([
       ['🧭', 'Four values go clockwise: top, right, bottom, left'],

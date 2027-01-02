@@ -17,7 +17,7 @@ export const PY_A_M1: Lesson[] = [
       [3, 'What will checks be?', ['[True, False, True]', '[True, True, True]', '[False, False, True]'], 'with_fee(0) is 20 and not 0, so the second check fails.', { var: 'checks' }, 'The function always adds 20, even to 0.'],
       [5, 'What will it print?', ['Check 2 failed', 'Check 1 failed', 'Check 3 failed'], 'The first False is at position 1, and 1 + 1 = 2.', { out: true }, 'index counts from 0, and then 1 is added.'],
     ]),
-    check('What does assert x == 5 do when x is 5?', ['Nothing; the program carries on', 'Prints True', 'Stops with an error', 'Sets x to 5'], 'assert only speaks up when something is wrong.', 'A silent check.'),
+    check('What does assert x == 5 do when x is 5?', ['Nothing; the program carries on', 'Prints True on the screen', 'Stops the program with an error', 'Changes the value of x to 5'], 'assert only speaks up when something is wrong.', 'A silent check.'),
     tapbug('The test never fails, even when fare is wrong', ['def test_fare():', '    fare(2, 450) == 900'], [[2, 'fare(2, 450) == 900', 'assert fare(2, 450) == 900']], 'A comparison on its own works something out and throws it away. assert turns it into a check.'),
     recap([
       ['✅', 'assert stops loudly when a check is false'],

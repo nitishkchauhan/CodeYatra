@@ -144,7 +144,7 @@ export const NX_M10: Lesson[] = [
       [8, 'Bigger uploads for Server Actions (1 MB by default).'],
     ]),
     tapbug('The new support email never shows on the live site', ['# changed on the host, no new build', 'NEXT_PUBLIC_SUPPORT_EMAIL=help@rosascafe.example'], [[1, '# changed on the host, no new build', '# changed on the host, then built and deployed again']], 'NEXT_PUBLIC_ values are fixed at build time. Build again after changing them.'),
-    check('Where should the production database password be set?', ['In the host’s environment variable settings', 'In .env committed to Git', 'In next.config.js', 'In a NEXT_PUBLIC_ variable'], 'Never in the code or the repository.', 'Who should be able to read it?'),
+    check('Where should the production database password be set?', ['In the host’s environment variable settings', 'In .env, which is committed to Git', 'In next.config.js, as plain text', 'In a NEXT_PUBLIC_ variable'], 'Never in the code or the repository.', 'Who should be able to read it?'),
     recap([
       ['🌍', 'Development, preview, production'],
       ['🗂', '.env files locally; real secrets on the host'],
@@ -192,7 +192,7 @@ export const NX_M10: Lesson[] = [
       [2, 'A hook from Next.js.'],
       [6, 'The three numbers Google uses to judge speed.'],
     ]),
-    check('Which file runs code for every error on the server?', ['instrumentation.js with onRequestError', 'error.js', 'not-found.js', 'next.config.js'], 'error.js only shows the browser side.', 'Which one runs on the server?', { mono: true }),
+    check('Which file runs code for every error on the server?', ['instrumentation.js with onRequestError', 'error.js next to the root layout', 'not-found.js with a try block', 'next.config.js with onError'], 'error.js only shows the browser side.', 'Which one runs on the server?', { mono: true }),
     recap([
       ['🚨', 'Report errors to a service, show visitors a kind message'],
       ['🔧', 'instrumentation.js: register and onRequestError'],

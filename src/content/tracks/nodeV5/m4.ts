@@ -116,7 +116,7 @@ export const NODE_M4: Lesson[] = [
       [12, 'In ES modules you can await at the top level.'],
     ]),
     tapbug('It prints Promise { <pending> } instead of the menu', ['const text = readFile("menu.txt", "utf8");', 'console.log(text);'], [[1, '= readFile(', '= await readFile(']], 'readFile from fs/promises gives a promise. await it to get the text.'),
-    check('Why doesn’t Node.js wait for slow jobs?', ['So it can keep serving others while the job finishes', 'Because it can’t read files', 'To save memory', 'It always waits'], 'Non-blocking is the point.', 'What would a waiting server do to everyone else?'),
+    check('Why doesn’t Node.js wait for slow jobs?', ['So it can keep serving others while the job finishes', 'It can’t know when a file has been read', 'So that it needs less memory for each job', 'It does wait, for every job it starts'], 'Non-blocking is the point.', 'What would a waiting server do to everyone else?'),
     recap([
       ['⏳', 'Slow jobs run in the background'],
       ['🔁', 'Callbacks, promises, async/await'],

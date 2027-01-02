@@ -83,7 +83,7 @@ export const CSS_M6: Lesson[] = [
       ['Later on top', 'With no z-index, the element written later in the HTML is drawn on top.'],
       ['Stacks inside stacks', 'A child can never rise above its parent’s whole stack, however big its number.'],
     ]),
-    check('Two absolute boxes overlap, neither has a z-index. Which is on top?', ['The one later in the HTML', 'The first one', 'The bigger one', 'Neither shows'], 'Later in the source paints on top.', 'Think about drawing order.', { mono: false }),
+    check('Two absolute boxes overlap, neither has a z-index. Which is on top?', ['The one later in the HTML', 'The one earlier in the HTML', 'The one that is bigger', 'Neither, both are hidden'], 'Later in the source paints on top.', 'Think about drawing order.', { mono: false }),
     tapbug('z-index does nothing', ['.badge {', '  z-index: 10;', '}'], [[2, 'z-index: 10;', 'position: relative; z-index: 10;']], 'A normal (static) element ignores z-index. Give it a position first.'),
     truth([
       ['z-index works on a static element', false, 'It needs a position (or a flex or grid parent).'],

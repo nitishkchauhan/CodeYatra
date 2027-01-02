@@ -117,7 +117,7 @@ export const JS_I_M3: Lesson[] = [
       [4, 'Any other failure goes to catch.'],
       [6, 'No internet and server errors land here: a calm message.'],
     ], { page: { html: CHECK_HTML, css: DESK }, minTaps: 3 }),
-    check('The server replies 404 for a train number. What should the page say?', ['How to fix it: “No train 90999. Check the number.”', '“Server error, try later”', 'Nothing', 'Only “Error 404”'], 'A 404 usually means a wrong number, which the user can fix.', 'Whose mistake is it, usually?', { mono: false }),
+    check('The server replies 404 for a train number. What should the page say?', ['How to fix it: “No train 90999. Check the number.”', 'That it is the server’s fault: “Server error, try later”', 'Nothing, as the user will see an empty page', 'Only the number: “Error 404”'], 'A 404 usually means a wrong number, which the user can fix.', 'Whose mistake is it, usually?', { mono: false }),
     tapbug('The traveller sees nothing when it fails', ['try {', '  const res = await fetch(url);', '  if (!res.ok) throw new Error(res.status);', '} catch (err) {', '  console.log(err);', '}'], [[5, 'console.log(err);', 'out.textContent = "Couldn’t check. Try again.";']], 'The console is for developers. Travellers need a message on the screen.'),
     recap([
       ['⏳', 'Show loading straight away'],

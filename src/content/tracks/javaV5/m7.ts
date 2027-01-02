@@ -111,7 +111,7 @@ export const JAVA_M7: Lesson[] = [
       ['record', ['public class Main {', '    public static void main(String[] args) {', '        Stop s = new Stop("Central", 4);', '        System.out.println(s + " " + s.platform());', '    }', '}', '', 'record Stop(String name, int platform) {}'], 'Java 16+: a record makes the constructor, getters and toString for plain data.', ['Stop[name=Central, platform=4] 4']],
     ]),
     tapbug('The name is always null', ['Train(String name) {', '    name = name;', '}'], [[2, 'name = name;', 'this.name = name;']], 'Without this, the parameter is assigned to itself.'),
-    check('What does new Train("Harbour Express", 40) do?', ['Makes a Train object and runs its constructor', 'Defines the Train class', 'Copies a train', 'Calls a static method'], 'An object from the blueprint.', 'What does new make?', { mono: false }),
+    check('What does new Train("Harbour Express", 40) do?', ['Makes a Train object and runs its constructor', 'Defines the class Train for later use', 'Copies a Train object that exists', 'Calls a static method called Train'], 'An object from the blueprint.', 'What does new make?', { mono: false }),
     recap([
       ['🏗', 'class = blueprint; new makes objects'],
       ['🔧', 'Constructor sets fields; this.field'],
@@ -159,7 +159,7 @@ export const JAVA_M7: Lesson[] = [
       ['Abstraction', 'Show what, hide how (interface, abstract).'],
     ]),
     tapbug('error: method does not override or implement a method from a supertype', ['class ACCoach extends Coach {', '    @Override', '    int seat() { return 64; }', '}'], [[3, 'seat()', 'seats()']], '@Override caught a typo: the name must match the parent’s method.'),
-    check('Can a Java class extend two classes?', ['No, but it can implement many interfaces', 'Yes', 'Only abstract ones', 'Only with super'], 'One parent class.', 'Single inheritance.', { mono: false }),
+    check('Can a Java class extend two classes?', ['No, but it can implement many interfaces', 'Yes, as many as you need', 'Yes, if one of them is abstract', 'Yes, if you call super() twice'], 'One parent class.', 'Single inheritance.', { mono: false }),
     recap([
       ['🧬', 'extends reuses; @Override changes'],
       ['🔁', 'A parent variable can hold any child'],
@@ -250,7 +250,7 @@ export const JAVA_M7: Lesson[] = [
       ['Order', 'Catch specific exceptions before general ones.'],
     ], { mono: true }),
     tapbug('The program stops: NumberFormatException', ['int age = Integer.parseInt(typed);'], [[1, 'int age = Integer.parseInt(typed);', 'int age; try { age = Integer.parseInt(typed); } catch (NumberFormatException e) { age = 0; }']], 'Typed text may not be a number: catch the exception.'),
-    check('When does a finally block run?', ['Always, whether or not an exception happened', 'Only after an exception', 'Only without one', 'Never'], 'Clean-up.', 'Either way.', { mono: false }),
+    check('When does a finally block run?', ['Always, whether or not an exception happened', 'Only after an exception has happened', 'Only when there was no exception', 'Never, unless you call it yourself'], 'Clean-up.', 'Either way.', { mono: false }),
     truth([
       ['An uncaught exception stops the program', true, 'With a stack trace.'],
       ['catch (Exception e) also catches ArithmeticException', true, 'It is a kind of Exception.'],

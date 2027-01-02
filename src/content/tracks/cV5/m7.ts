@@ -159,7 +159,7 @@ export const C_M7: Lesson[] = [
       ['A pointer and ->', ['#include <stdio.h>', '', 'typedef struct { int marks; } Student;', '', 'void bonus(Student *s) {', '    s->marks += 5;', '}', '', 'int main(void) {', '    Student s = {80};', '    bonus(&s);', '    printf("%d\\n", s.marks);', '    return 0;', '}'], 's->marks means (*s).marks.', ['85']],
     ]),
     tapbug('error: ’s’ is a pointer; did you mean to use ’->’?', ['void bonus(Student *s) {', '    s.marks += 5;', '}'], [[2, 's.marks', 's->marks']], 'Through a pointer, use -> to reach a member.'),
-    check('What does p->fare mean?', ['(*p).fare: the fare of the struct p points to', 'p minus fare', 'The address of fare', 'A new struct'], 'The arrow.', 'Pointer to struct.', { mono: false }),
+    check('What does p->fare mean?', ['(*p).fare: the fare of the struct p points to', 'p minus fare: the two are subtracted', 'The address of fare, not its value', 'A new struct with only one field'], 'The arrow.', 'Pointer to struct.', { mono: false }),
     recap([
       ['🧾', 'struct groups members of different types'],
       ['•', 's.member, or p->member through a pointer'],

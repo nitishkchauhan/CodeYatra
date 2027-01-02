@@ -19,7 +19,7 @@ export const HTML_I_M2: Lesson[] = [
       [5, 'sizes says how wide the image will show: half the screen on wide screens, the full width otherwise.'],
       [7, 'width and height stop the page jumping while it loads (lesson 2.3).'],
     ], { page: { html: '<div class="frame"><img src="banner.svg" alt="The school hall on prize day" width="600" height="240"></div><p>The browser does the maths and downloads only one file.</p>', css: IMG_CSS }, minTaps: 3 }),
-    check('A phone shows the image 400 pixels wide. Which file is the browser most likely to pick?', ['hall-400.jpg (or 800 on a sharp screen)', 'hall-1600.jpg always', 'All three', 'None: it needs JavaScript'], 'It picks the smallest file that still looks sharp. Phones with sharper screens may take the next size up.', 'Smallest that still looks good.', { mono: false }),
+    check('A phone shows the image 400 pixels wide. Which file is the browser most likely to pick?', ['hall-400.jpg (or 800 on a sharp screen)', 'hall-1600.jpg, always the biggest', 'All three, and then it picks one', 'None, this needs JavaScript'], 'It picks the smallest file that still looks sharp. Phones with sharper screens may take the next size up.', 'Smallest that still looks good.', { mono: false }),
     tapbug('The browser ignores the list', ['<img srcset="hall-400.jpg 400, hall-800.jpg 800"', '     alt="The school hall">'], [[1, 'hall-400.jpg 400, hall-800.jpg 800', 'hall-400.jpg 400w, hall-800.jpg 800w']], 'Each width in srcset needs a w after the number.'),
     recap([
       ['🖼', 'srcset lists files with their widths (400w)'],
@@ -68,7 +68,7 @@ export const HTML_I_M2: Lesson[] = [
       ['Layout shift annoys users and hurts search ranking', true, 'It is one of the Core Web Vitals.'],
     ]),
     place('Reserve the space', 'Give the 800×500 photo its size.', [['<img src="hall.jpg" alt="The school hall"'], ['     ', { gap: 0 }, ' ', { gap: 1 }, '>']], ['width="800"', 'height="500"', 'size="800x500"', 'style="big"'], ['width="800"', 'height="500"'], 'With both set, the page keeps the right space.', { css: IMG_CSS }),
-    check('An image is 1200 × 800 pixels. Which attributes should it have?', ['width="1200" height="800"', 'width="100%"', 'height="auto"', 'size="1200x800"'], 'Use the real pixel size; CSS makes it fit the screen.', 'The real numbers, no units.'),
+    check('An image is 1200 × 800 pixels. Which attributes should it have?', ['width="1200" height="800"', 'width="100%" height="100%"', 'height="auto" width="auto"', 'size="1200x800" type="px"'], 'Use the real pixel size; CSS makes it fit the screen.', 'The real numbers, no units.'),
     recap([
       ['📐', 'Set width and height on every image'],
       ['🧱', 'The page keeps space before the image loads'],

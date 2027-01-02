@@ -10,7 +10,7 @@ export const PY_B_M3: Lesson[] = [
       [3, 'What will dish be?', ["'Lemon Tea'", "'LemonTea'", "'Lemon + Tea'"], 'The string in the middle is a space, so there is a gap between the words.', { var: 'dish' }, '" " is a string as well. What is in it?'],
       [4, 'What will size be?', ['9', '8', '2'], '5 letters, 1 space and 3 letters make 9.', { var: 'size' }, 'Count the letters, and also the space.'],
     ]),
-    check('Which quotes make a string?', ['Both "Tea" and \'Tea\'', 'Only "Tea"', 'Only \'Tea\'', 'Neither'], 'Single or double quotes both work; use the same at both ends.', 'Python isn’t fussy about which.'),
+    check('Which quotes make a string?', ['Both "Tea" and \'Tea\'', 'Only the double ones, "Tea"', 'Only the single ones, \'Tea\'', 'Neither, it needs brackets'], 'Single or double quotes both work; use the same at both ends.', 'Python isn’t fussy about which.'),
     tapbug('TypeError: can only concatenate str (not "int") to str', ['print("Price: " + 40)'], [[1, '+ 40', '+ str(40)']], 'Text and numbers can’t be joined with +. Turn the number into text first.'),
     recap([
       ['🔤', 'Strings are text in quotes'],

@@ -92,7 +92,7 @@ export const R_M12: Lesson[] = [
       ['Breaks the rules', ['function Dish({ name }) {', '  if (!name) return null;', '  const [likes, setLikes] = useState(0);', '}'], 'When name is empty, the hook is skipped, and React’s list of hooks gets out of order.'],
       ['Follows the rules', ['function Dish({ name }) {', '  const [likes, setLikes] = useState(0);', '  if (!name) return null;', '}'], 'The hook runs on every draw. The early return comes after it.'],
     ]),
-    check('Where may you call useState?', ['At the top level of a component or custom hook', 'Inside an if', 'Inside a loop', 'Inside a click handler'], 'Same hooks, same order, every draw.', 'Which place runs on every draw, in the same order?', { mono: false }),
+    check('Where may you call useState?', ['At the top level of a component or custom hook', 'Inside an if, when it is needed', 'Inside a loop, once for each item', 'Inside a click handler of a button'], 'Same hooks, same order, every draw.', 'Which place runs on every draw, in the same order?', { mono: false }),
     tapbug('React says the hooks changed order', ['function Dish({ name }) {', '  if (!name) return null;', '  const [likes, setLikes] = useState(0);', '  return <p>{name}: {likes} likes</p>;', '}'], [[2, 'if (!name) return null;', 'const [likes, setLikes] = useState(0);'], [3, 'const [likes, setLikes] = useState(0);', 'if (!name) return null;']], 'Swap them: the early return skips the hook on some draws. Call hooks first.'),
     truth([
       ['Hook names start with use', true, 'useState, useEffect, useCounter.'],

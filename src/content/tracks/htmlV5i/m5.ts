@@ -20,7 +20,7 @@ export const HTML_I_M5: Lesson[] = [
       ['CLS is about how fast the server is', false, 'It’s about things jumping around.'],
       ['Heavy JavaScript can make taps feel slow (INP)', true, 'The page is busy and can’t respond.'],
     ]),
-    check('Which fix helps CLS most?', ['Setting width and height on images', 'A bigger hero photo', 'More fonts', 'Removing the alt text'], 'Reserved space means nothing jumps.', 'Remember Module 2.'),
+    check('Which fix helps CLS most?', ['Setting width and height on images', 'Using a bigger photo at the top', 'Loading more fonts at the start', 'Taking out the alt text'], 'Reserved space means nothing jumps.', 'Remember Module 2.'),
     recap([
       ['🖼', 'LCP: the main content shows fast'],
       ['👆', 'INP: taps respond fast'],

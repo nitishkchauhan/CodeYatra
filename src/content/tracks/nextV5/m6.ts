@@ -168,7 +168,7 @@ export const NX_M6: Lesson[] = [
       ['Treat as public', 'Anyone can call it. Check the input and the user inside it.'],
     ]),
     tapbug('The order is saved but the list never changes', ['async function placeOrder(formData) {', '  "use server";', '  await db.order.create({ data: { dish: formData.get("dish") } });', '}'], [[3, 'formData.get("dish") } });', 'formData.get("dish") } }); revalidatePath("/orders");']], 'After changing data, refresh the page with revalidatePath.'),
-    check('What does "use server" mark?', ['A function that runs on the server and can be called from the page', 'A Server Component', 'A page that is static', 'A file that can’t be imported'], 'It makes a Server Action.', 'Which runs on the server, but is called from a form?'),
+    check('What does "use server" mark?', ['A function that runs on the server and can be called from the page', 'A component that is drawn on the server and has no state', 'A page that is made once, at build time', 'A file that no other file may import'], 'It makes a Server Action.', 'Which runs on the server, but is called from a form?'),
     recap([
       ['⚙', '"use server" makes a Server Action'],
       ['📝', '<form action={fn}>: the form data goes to the server'],
@@ -198,7 +198,7 @@ export const NX_M6: Lesson[] = [
       ['Libraries', 'Teams often describe the rules once with Zod, then reuse them.'],
     ]),
     tapbug('Anyone can save an enquiry with no name', ['export async function saveEnquiry(previous, formData) {', '  const name = formData.get("name");', '  await db.enquiry.create({ data: { name } });'], [[2, 'const name = formData.get("name");', 'const name = String(formData.get("name") ?? "").trim(); if (!name) return { error: "Please enter your name." };']], 'Check on the server, every time.'),
-    check('Why check again on the server when the browser already checks?', ['Anyone can call the action directly, skipping the browser', 'The browser is slow', 'Server checks are free', 'React needs it'], 'Never trust what arrives.', 'Who else can send data?'),
+    check('Why check again on the server when the browser already checks?', ['Anyone can call the action directly, skipping the browser', 'The browser is too slow to check long forms', 'React does not run an action without a check', 'The two checks together load the page faster'], 'Never trust what arrives.', 'Who else can send data?'),
     recap([
       ['🔁', 'useActionState: the action’s answer goes back to the form'],
       ['⏳', 'useFormStatus: pending while sending'],

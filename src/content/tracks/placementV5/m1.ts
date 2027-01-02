@@ -30,7 +30,7 @@ export const PL_M1: Lesson[] = [
       ['Output', 'Print exactly what is asked: no extra words like “Answer:”.'],
     ], { mono: true }),
     tapbug('Hidden test fails: expected 30, got “The answer is 30”', ['total = a + b', 'print("The answer is", total)'], [[2, 'print("The answer is", total)', 'print(total)']], 'Automatic judges compare output exactly. Print only what is asked.'),
-    check('Which edge case should FizzBuzz handle first?', ['Numbers divisible by both 3 and 5', 'Negative numbers', 'Strings', 'Very long lists'], 'Most specific first.', 'Which branch is hidden?'),
+    check('Which edge case should FizzBuzz handle first?', ['Numbers divisible by both 3 and 5', 'Numbers that are below zero', 'Strings in place of numbers', 'Very long lists of numbers'], 'Most specific first.', 'Which branch is hidden?'),
     recap([
       ['🧭', 'Understand, examples, edge cases, code, test'],
       ['🎯', 'Most specific condition first'],
@@ -121,7 +121,7 @@ export const PL_M1: Lesson[] = [
       ['Fibonacci', '0, 1, 1, 2, 3, 5, 8: each is the sum of the two before.'],
     ]),
     tapbug('is_prime(1) returns True', ['def is_prime(n):', '    if n < 1:', '        return False', '    for d in range(2, n):', '        if n % d == 0:', '            return False', '    return True'], [[2, 'n < 1', 'n < 2']], '1 is not prime either. Primes start at 2.'),
-    check('Why stop the prime test at √n?', ['A bigger factor pairs with a smaller one already checked', 'Python is slow', 'Primes are small', 'It is a rule of thumb only'], 'Factors come in pairs.', 'Think 36 = 4 × 9.'),
+    check('Why stop the prime test at √n?', ['A bigger factor pairs with a smaller one already checked', 'Python is too slow for numbers above √n', 'Prime numbers are never bigger than √n', 'It is only a rule of thumb, with no reason'], 'Factors come in pairs.', 'Think 36 = 4 × 9.'),
     recap([
       ['🔢', 'Primes: check divisors up to √n'],
       ['➗', '% 10 and // 10 for digits'],

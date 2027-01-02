@@ -28,7 +28,7 @@ export const NODE_M1: Lesson[] = [
       [3, '…arrays and functions, the same as in the browser.'],
       [4, 'console.log prints to the terminal instead of the browser console.'],
     ], { page: prog(HELLO), intro: 'The terminal below ran node app.js.' }),
-    check('What does Node.js do?', ['Runs JavaScript outside the browser', 'Styles web pages', 'Is a database', 'Replaces JavaScript'], 'Same language, new places.', 'Where did JavaScript run before?'),
+    check('What does Node.js do?', ['Runs JavaScript outside the browser', 'Gives web pages their styles', 'Stores data in tables', 'Replaces JavaScript with C'], 'Same language, new places.', 'Where did JavaScript run before?'),
     truth([
       ['Node.js programs can read and write files', true, 'Browsers can’t do that freely.'],
       ['Node.js has document and window', false, 'There is no page: no DOM.'],
@@ -248,7 +248,7 @@ export const NODE_M1: Lesson[] = [
       ['Fewer is better', 'Every package is code you trust. Check it is maintained.'],
     ], { mono: true }),
     tapbug('An update broke the app overnight', ['"dependencies": {', '  "express": "*"', '}'], [[2, '"*"', '"^5.1.0"']], '"*" allows any version, even a new major one. Use ^ with a known version.'),
-    check('With "^5.1.0", can npm install 6.0.0?', ['No: ^ stays within major version 5', 'Yes, it is newer', 'Only with npm update', 'Only on Fridays'], 'Major changes may break code.', 'What does ^ allow?'),
+    check('With "^5.1.0", can npm install 6.0.0?', ['No: ^ stays within major version 5', 'Yes: it takes the newest version', 'Yes, but only with npm update', 'No: it installs only 5.1.0'], 'Major changes may break code.', 'What does ^ allow?'),
     recap([
       ['🔢', 'MAJOR.MINOR.PATCH'],
       ['^', '^ allows minor and patch updates; ~ only patches'],

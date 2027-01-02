@@ -91,7 +91,7 @@ export const R_PERF: Lesson[] = [
       ['Measure first', 'Most drawing is fast. Use memo for parts that are really slow.'],
     ]),
     tapPage('Like it, without redrawing the menu', 'Like twice.', app(MEMO), 'Likes: 2, Menu drawn 1 time', [{ click: '#like' }, { click: '#like' }], 'App drew again twice, but memo skipped Menu: its dishes prop never changed.'),
-    check('App draws again. When does a memo child skip drawing?', ['When all its props are the same as last time', 'Always', 'Never', 'When it has no state'], 'memo compares the old and new props.', 'What does memo compare?', { mono: false }),
+    check('App draws again. When does a memo child skip drawing?', ['When all its props are the same as last time', 'Always, memo means it is drawn only once', 'Never, a child is drawn with its parent', 'When it has no state of its own'], 'memo compares the old and new props.', 'What does memo compare?', { mono: false }),
     truth([
       ['By default, children draw again when their parent does', true, 'Even if their props didn’t change.'],
       ['memo makes everything faster, so use it everywhere', false, 'Comparing props is work too. Use it where drawing is slow.'],
@@ -134,7 +134,7 @@ export const R_PERF: Lesson[] = [
       ['Without', ['const order = () => setCups((c) => c + 1);'], 'A new function on every draw, so OrderButton draws every time.'],
       ['With', ['const order = useCallback(', '  () => setCups((c) => c + 1),', '  []', ');'], 'The same function, so memo can skip OrderButton.'],
     ]),
-    check('Why is useCallback useful with memo?', ['It keeps a function prop the same, so memo can skip drawing', 'It makes the function run faster', 'It runs the function only once', 'It replaces useState'], 'Same function, same prop.', 'What does memo compare?', { mono: false }),
+    check('Why is useCallback useful with memo?', ['It keeps a function prop the same, so memo can skip drawing', 'It makes the code inside the function run faster', 'It lets the function run only one time', 'It replaces useState in the child'], 'Same function, same prop.', 'What does memo compare?', { mono: false }),
     tapbug('OrderButton draws on every like', ['const order = useCallback(() => setCups((c) => c + 1));'], [[1, '(c) => c + 1));', '(c) => c + 1), []);']], 'Without a list, useCallback gives a new function every time.'),
     recap([
       ['🆕', 'Functions are new on every draw'],

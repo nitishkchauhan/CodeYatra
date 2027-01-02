@@ -39,7 +39,7 @@ export const DSA2_M7: Lesson[] = [
       ['No negative edges', 'Use Bellman–Ford if some weights are negative.'],
     ]),
     tapbug('Distances come out too big', ['if d + w > best.get(nxt, float("inf")):'], [[1, 'd + w > best', 'd + w < best']], 'Update only when the new route is shorter.'),
-    check('When does Dijkstra give wrong answers?', ['When some edge weights are negative', 'When the graph is large', 'When there are cycles', 'Never'], 'It assumes settling is final.', 'What could make a settled distance shorter later?'),
+    check('When does Dijkstra give wrong answers?', ['When some edge weights are negative', 'When the graph has very many nodes', 'When the graph has a cycle in it', 'Never, it is always right'], 'It assumes settling is final.', 'What could make a settled distance shorter later?'),
     recap([
       ['🛣', 'Dijkstra: shortest weighted paths'],
       ['🔝', 'A min-heap picks the nearest place next'],
@@ -98,7 +98,7 @@ export const DSA2_M7: Lesson[] = [
       ['Un-choose', 'Remove it, and try the next option.'],
       ['Prune', 'Stop early when a partial answer can’t work (over budget, two queens attacking).'],
     ]),
-    check('Why is pruning important in backtracking?', ['It skips branches that can’t lead to an answer', 'It sorts the answers', 'It makes recursion unnecessary', 'It finds duplicates'], 'Less to explore.', 'What happens to dead ends?'),
+    check('Why is pruning important in backtracking?', ['It skips branches that can’t lead to an answer', 'It puts the answers in sorted order', 'It makes recursion unnecessary here', 'It finds answers that appear twice'], 'Less to explore.', 'What happens to dead ends?'),
     recap([
       ['🧭', 'Choose, explore, un-choose'],
       ['✂', 'Prune hopeless branches early'],
@@ -138,7 +138,7 @@ export const DSA2_M7: Lesson[] = [
       ['Top-down', 'Recursion + memoization (this lesson).'],
       ['Bottom-up', 'Fill a table from the smallest case (next lesson).'],
     ]),
-    check('What does memoization store?', ['The answer to each subproblem, the first time it is solved', 'Every function call', 'The input list', 'The call stack'], 'Solve once, reuse.', 'What gets reused?'),
+    check('What does memoization store?', ['The answer to each subproblem, the first time it is solved', 'Every call, also when the answer is known already', 'The input, so that it can be read again', 'The order in which the calls were made'], 'Solve once, reuse.', 'What gets reused?'),
     recap([
       ['🧠', 'Memoization: remember answers to subproblems'],
       ['⚡', 'Exponential becomes polynomial'],
@@ -176,7 +176,7 @@ export const DSA2_M7: Lesson[] = [
       [6, 'How many right/down paths cross a 3 × 3 grid?', ['6', '9', '4'], 'The boxes are 1 1 1, then 1 2 3, then 1 3 6.', { out: true }, 'Fill in the grid. Each box is the one above plus the one to its left.'],
     ]),
     tapbug('The knapsack uses the same item twice', ['for c in range(w, cap + 1):'], [[1, 'range(w, cap + 1)', 'range(cap, w - 1, -1)']], 'Go downwards so each item is counted once (0/1 knapsack).'),
-    check('In LCS, what does t[i][j] mean?', ['The LCS length of the first i letters of a and the first j of b', 'The letters at i and j', 'The number of matches so far in a', 'The edit distance'], 'Two prefixes.', 'What two things does each cell look at?'),
+    check('In LCS, what does t[i][j] mean?', ['The LCS length of the first i letters of a and the first j of b', 'The two letters that stand at place i and place j', 'How often letter i of a is in the text b', 'How many changes turn a into b'], 'Two prefixes.', 'What two things does each cell look at?'),
     recap([
       ['🧮', '2-D tables: answers for pairs of sizes'],
       ['🔤', 'LCS compares two sequences'],
@@ -213,7 +213,7 @@ export const DSA2_M7: Lesson[] = [
       ['Coins [1, 5, 7]', ['coins, amount, used = [7, 5, 1], 10, []', 'for c in coins:', '    while amount >= c:', '        amount -= c', '        used.append(c)', 'print(used)'], 'Greedy uses 4 coins; 5 + 5 needs only 2. Use DP here.', ['[7, 1, 1, 1]']],
     ]),
     matchUp('Greedy or not?', [['Activity selection (earliest end first)', 'Greedy is proven correct'], ['Coins [1, 5, 7]', 'Greedy fails: use DP'], ['Dijkstra’s nearest-first', 'Greedy, with non-negative weights'], ['0/1 knapsack', 'Needs a DP table']], 'Greedy needs proof.'),
-    check('What does a greedy algorithm never do?', ['Go back and change an earlier choice', 'Make a choice', 'Sort', 'Finish'], 'One pass of best-now choices.', 'Does it back up?'),
+    check('What does a greedy algorithm never do?', ['Go back and change an earlier choice', 'Make a choice before it has seen all', 'Sort the items before it starts', 'Finish with the best answer'], 'One pass of best-now choices.', 'Does it back up?'),
     recap([
       ['🤑', 'Greedy: best choice now, no going back'],
       ['✅', 'Works for activity selection, Dijkstra, Huffman coding'],

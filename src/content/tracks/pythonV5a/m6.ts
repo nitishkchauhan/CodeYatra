@@ -110,7 +110,7 @@ export const PY_A_M6: Lesson[] = [
       ['except: pass', ['def parse_seats(text):', '    try:', '        return int(text)', '    except:', '        pass', 'print(parse_seats("two"))'], 'The mistake disappears: None, and nobody knows why.', ['None']],
       ['Specific', ['def parse_seats(text):', '    try:', '        return int(text)', '    except ValueError as err:', '        raise ValueError(f"seats must be a number, got {text!r}") from err', 'print(parse_seats("two"))'], 'A clear message, and the original cause is kept.', ["ValueError: seats must be a number, got 'two'"]],
     ]),
-    check('Why catch SoldOutError before BookingError?', ['SoldOutError is a kind of BookingError, so the general one would catch it first', 'Alphabetical order', 'Python requires it', 'It is faster'], 'The first matching except wins.', 'Which one matches first?', { mono: false }),
+    check('Why catch SoldOutError before BookingError?', ['SoldOutError is a kind of BookingError, so the general one would catch it first', 'Python wants the names of errors in alphabetical order', 'The shorter block must always come first in the code', 'Checking SoldOutError takes less time'], 'The first matching except wins.', 'Which one matches first?', { mono: false }),
     tapbug('A typo in the code is silently ignored', ['try:', '    book(seats, free)', 'except:', '    pass'], [[3, 'except:', 'except BookingError as e:'], [4, 'pass', 'show(e)']], 'A bare except hides every error, even bugs. Catch only what you expect, and tell the user.'),
     recap([
       ['👪', 'Your own exceptions, in a family'],
@@ -132,7 +132,7 @@ export const PY_A_M6: Lesson[] = [
       [7, 'Use it just like open().'],
     ], { minTaps: 3 }),
     run('with and files', 'Pick one.', ['import io', 'with io.StringIO("90101,2\\n90102,3\\n") as f:', '    rows = f.read().splitlines()', 'print({{v}})'], ['rows', 'len(rows)', 'f.closed', 'rows[1].split(",")'], { caption: 'After the with block, the file is closed for you: f.closed is True.' }),
-    check('When does __exit__ run?', ['At the end of the with block, even after an error', 'Only if there was no error', 'Before __enter__', 'Never; you call it yourself'], 'That is the whole point of with.', 'Even after an error?'),
+    check('When does __exit__ run?', ['At the end of the with block, even after an error', 'Only if the block had no error', 'Just before the __enter__ method runs', 'Never, you have to call it yourself'], 'That is the whole point of with.', 'Even after an error?'),
     tapbug('ValueError: I/O operation on closed file', ['with open("bookings.csv") as f:', '    header = f.readline()', 'rows = f.read()'], [[3, 'rows = f.read()', '    rows = f.read()']], 'The file closes when the with block ends. Read inside the block.'),
     recap([
       ['🚪', 'with always runs the clean-up'],

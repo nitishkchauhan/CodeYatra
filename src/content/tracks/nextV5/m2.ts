@@ -169,7 +169,7 @@ export const NX_M2: Lesson[] = [
       [9, 'The page goes here, inside the card.', 'section'],
     ], { page: app(LAYOUT_APP, '/menu'), minTaps: 2 }),
     tapbug('Every page is blank', ['export default function RootLayout({ children }) {', '  return (', '    <html lang="en">', '      <body><header>Rosa’s Café</header></body>', '    </html>', '  );', '}'], [[4, '</header></body>', '</header>{children}</body>']], 'A layout must show {children}, or the pages never appear.'),
-    check('Which layouts wrap /menu/2?', ['app/layout.js, then app/menu/layout.js', 'Only app/menu/layout.js', 'Only app/layout.js', 'None'], 'Layouts nest from the root down.', 'Follow the folders from app/ to the page.'),
+    check('Which layouts wrap /menu/2?', ['app/layout.js, then app/menu/layout.js', 'Only the nearest one, app/menu/layout.js', 'Only the root one, app/layout.js', 'None, as /menu/2 is a dynamic page'], 'Layouts nest from the root down.', 'Follow the folders from app/ to the page.'),
     recap([
       ['🖼', 'A layout wraps its pages through {children}'],
       ['🌳', 'The root layout has <html> and <body>; others nest inside'],

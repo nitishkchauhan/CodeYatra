@@ -103,7 +103,7 @@ export const JS_M3: Lesson[] = [
       ['"false" is falsy', false, 'It is a non-empty string, so truthy.'],
       ['An empty array [] is truthy', true, 'Only the short falsy list is false-ish.'],
     ]),
-    check('A customer leaves the name box empty: name is "". What does if (name) do?', ['Skips the block, because "" is falsy', 'Runs the block', 'Crashes'], 'An empty string is falsy, so the if is skipped. A neat way to check “did they type anything?”', 'Is "" on the falsy list?', { mono: false }),
+    check('A customer leaves the name box empty: name is "". What does if (name) do?', ['Skips the block, because "" is falsy', 'Runs the block, because name exists', 'Crashes, because "" has no value'], 'An empty string is falsy, so the if is skipped. A neat way to check “did they type anything?”', 'Is "" on the falsy list?', { mono: false }),
     recap([
       ['❌', 'Falsy: false, 0, "", null, undefined, NaN'],
       ['✅', 'Everything else is truthy'],

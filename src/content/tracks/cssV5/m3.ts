@@ -46,7 +46,7 @@ export const CSS_M3: Lesson[] = [
       ['opacity', 'alpha colour'],
     ),
     live('How faded?', 'Tap an opacity.', ['.sold-out { opacity: {{v}}; }'], ['1', '0.6', '0.3', '0'], { html: `${CARD}<div class="card sold-out"><h2>Iced Coffee</h2><p class="price">Sold out</p></div>`, css: `${BASE} .card { background: #FFF1D6; padding: 10px; border-radius: 10px; margin: 6px 0; } .card h2 { margin: 0; font-size: 18px; }`, caption: 'At 0 it is invisible but still takes up space.' }),
-    check('Rosa wants a see-through banner background but sharp text. Which?', ['background: rgb(0 0 0 / 0.4);', 'opacity: 0.4;'], 'Alpha on the background colour only fades the background.', 'opacity fades the text too.'),
+    check('Rosa wants a see-through banner background but sharp text. Which?', ['background: rgb(0 0 0 / 0.4);', 'opacity: 0.4; background: black;'], 'Alpha on the background colour only fades the background.', 'opacity fades the text too.'),
     truth([
       ['opacity: 0 removes the element from the layout', false, 'It is invisible but still takes up its space.'],
       ['opacity goes from 0 to 1', true, '1 is fully visible.'],

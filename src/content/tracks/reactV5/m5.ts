@@ -83,7 +83,7 @@ export const R_M5: Lesson[] = [
       [8, 'Empty: it worked, but there is nothing. Be friendly.'],
       [9, 'Error: say what to do next.'],
     ], { page: app(SCREENS.join('\n')), minTaps: 3 }),
-    check('The menu loaded fine but has no dishes. Which screen?', ['An empty message, like “No dishes today”', 'The loading message', 'An error', 'A blank page'], 'It worked; there is just nothing to show.', 'Did anything fail?'),
+    check('The menu loaded fine but has no dishes. Which screen?', ['An empty message, like “No dishes today”', 'The loading message, for a bit longer', 'An error, like “Something went wrong”', 'A blank page, as there is nothing'], 'It worked; there is just nothing to show.', 'Did anything fail?'),
     truth([
       ['A blank screen is fine while data loads', false, 'Show a loading message.'],
       ['Empty and error are different states', true, 'One worked, one failed.'],

@@ -52,7 +52,7 @@ export const GIT_M1: Lesson[] = [
       ['You must set your name again for every commit', false, 'Once is enough.'],
       ['Git for Windows includes a terminal called Git Bash', true, 'Use it for these commands.'],
     ]),
-    check('What does --global do in git config?', ['Applies the setting to every repository on this computer', 'Shares it on GitHub', 'Makes it secret', 'Applies to one file'], 'Without it: only this repository.', 'How far does it reach?', { mono: false }),
+    check('What does --global do in git config?', ['Applies the setting to every repository on this computer', 'Shares the setting with everybody on GitHub', 'Keeps the setting secret from other people', 'Applies the setting to one repository'], 'Without it: only this repository.', 'How far does it reach?', { mono: false }),
     recap([
       ['⬇', 'Install from git-scm.com (Windows) or the system tools'],
       ['🙋', 'Set user.name and user.email once, with --global'],
@@ -91,7 +91,7 @@ export const GIT_M1: Lesson[] = [
       ['Working tree', 'The files as they are on your disk now.'],
     ], { mono: true }),
     tapbug('fatal: not a git repository', ['$ mkdir cafe-site', '$ cd cafe-site', '$ git status'], [[3, 'git status', 'git init']], 'Run git init first in a new folder.'),
-    check('What does git init make?', ['A hidden .git folder that holds the history', 'A GitHub repository', 'A first commit', 'A branch called init'], 'Only on your computer.', 'Where does history live?'),
+    check('What does git init make?', ['A hidden .git folder that holds the history', 'A new repository on GitHub', 'A first commit with all your files', 'A new branch that is called init'], 'Only on your computer.', 'Where does history live?'),
     recap([
       ['🆕', 'git init starts a repository'],
       ['📁', '.git holds the history'],
@@ -110,7 +110,7 @@ export const GIT_M1: Lesson[] = [
       ['A commit saves files that were never added', false, 'Only staged changes.'],
       ['git status -s shows two columns: staged and not staged', true, 'Left and right.'],
     ]),
-    check('What does “nothing to commit, working tree clean” mean?', ['Every change is saved in a commit', 'The folder is empty', 'Git is broken', 'Files were deleted'], 'Nothing new since the last commit.', 'What is left to save?'),
+    check('What does “nothing to commit, working tree clean” mean?', ['Every change is saved in a commit', 'The folder has no files in it', 'Git has stopped working here', 'The changed files were deleted'], 'Nothing new since the last commit.', 'What is left to save?'),
     recap([
       ['📍', 'Working tree → staging area → history'],
       ['🔍', 'git status (and -s for short)'],
@@ -157,7 +157,7 @@ export const GIT_M1: Lesson[] = [
       ['One change', 'One idea per commit.'],
     ]),
     tapbug('error: no message given', ['git add menu.txt', 'git commit'], [[2, 'git commit', 'git commit -m "Add the menu"']], 'Give a message with -m (or Git opens an editor for one).'),
-    check('Why stage before committing?', ['To choose exactly which changes go into the commit', 'Git needs a backup', 'To upload them', 'To delete old versions'], 'Commit only what belongs together.', 'What if two unrelated changes are waiting?'),
+    check('Why stage before committing?', ['To choose exactly which changes go into the commit', 'To make a backup in case the commit fails', 'To send the files to GitHub first', 'To delete the old versions of a file'], 'Commit only what belongs together.', 'What if two unrelated changes are waiting?'),
     recap([
       ['➕', 'git add chooses changes'],
       ['💾', 'git commit -m "why" saves them'],
@@ -241,7 +241,7 @@ export const GIT_M1: Lesson[] = [
       ['Sharing', 'git push origin v1.0, or --tags for all.'],
       ['Versions', 'Often semantic: v1.4.0.'],
     ], { mono: true }),
-    check('What is the difference between a tag and a branch?', ['A tag stays on one commit; a branch moves forward', 'They are the same', 'Tags can be edited', 'Branches are only on GitHub'], 'Tags mark points.', 'What happens when you commit?'),
+    check('What is the difference between a tag and a branch?', ['A tag stays on one commit; a branch moves forward', 'They are the same, with two different names', 'A tag can be changed; a branch never can', 'A tag is on your laptop; a branch is on GitHub'], 'Tags mark points.', 'What happens when you commit?'),
     truth([
       ['Tags are pushed automatically with git push', false, 'Push them on their own or with --tags.'],
       ['Annotated tags store a message', true, '-a and -m.'],
@@ -292,7 +292,7 @@ export const GIT_M1: Lesson[] = [
       ['One branch per task', 'feature/offers-page, fix/menu-typo.'],
       ['Cheap', 'A branch is just a pointer to a commit.'],
     ]),
-    check('What does git switch -c offers do?', ['Makes a branch called offers and moves to it', 'Deletes offers', 'Merges offers', 'Lists branches'], '-c means create.', 'Two jobs in one.', { mono: false }),
+    check('What does git switch -c offers do?', ['Makes a branch called offers and moves to it', 'Deletes the branch called offers', 'Merges offers into your branch', 'Shows a list of all the branches'], '-c means create.', 'Two jobs in one.', { mono: false }),
     recap([
       ['🌿', 'A branch is a separate line of work'],
       ['🔀', 'git switch name; -c to create'],
@@ -352,7 +352,7 @@ export const GIT_M1: Lesson[] = [
       ['Already up to date', 'Nothing new to merge.'],
       ['--no-ff', 'Always make a merge commit, to keep the branch visible in history.'],
     ], { mono: true }),
-    check('When does Git fast-forward?', ['When main has no commits the branch doesn’t have', 'Always', 'When there are conflicts', 'Never'], 'It just moves the pointer.', 'Did main move on?'),
+    check('When does Git fast-forward?', ['When main has no commits the branch doesn’t have', 'Always, for every merge that you do', 'When both branches have new commits', 'When there is a conflict in a file'], 'It just moves the pointer.', 'Did main move on?'),
     recap([
       ['🔀', 'git merge branch brings its work in'],
       ['⏩', 'Fast-forward when main hasn’t moved'],
@@ -377,7 +377,7 @@ export const GIT_M1: Lesson[] = [
       ['Or give up', 'git merge --abort goes back to before the merge.'],
     ]),
     tapbug('error: Committing is not possible because you have unmerged files', ['<<<<<<< HEAD', 'Lemon Tea 50', '=======', 'Lemon Tea 45', '>>>>>>> prices'], [[1, '<<<<<<< HEAD', '(removed)'], [3, '=======', '(removed)'], [5, '>>>>>>> prices', '(removed)']], 'Remove every conflict marker before staging the file.'),
-    check('What does git merge --abort do?', ['Goes back to how things were before the merge', 'Keeps your side', 'Deletes the branch', 'Commits the conflict'], 'A safe way out.', 'Undo, or finish?', { mono: false }),
+    check('What does git merge --abort do?', ['Goes back to how things were before the merge', 'Keeps your side of each conflict', 'Deletes the branch that you merged', 'Commits the file with the conflict'], 'A safe way out.', 'Undo, or finish?', { mono: false }),
     recap([
       ['⚔', 'Conflicts: both changed the same lines'],
       ['✂', 'Edit, remove the markers, git add, git commit'],

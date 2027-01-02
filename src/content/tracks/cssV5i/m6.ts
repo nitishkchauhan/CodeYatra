@@ -93,7 +93,7 @@ export const CSS_I_M6: Lesson[] = [
       [3, 'The open class shows the links.'],
       [4, 'On wide screens the button hides and the links always show.'],
     ], { page: { html: NAV, css: NAV_CSS }, minTaps: 3 }),
-    check('Why use a <button> for the menu, not a <div>?', ['It works with the keyboard and screen readers', 'It looks nicer', 'divs can’t have text', 'It loads faster'], 'Buttons can be focused and pressed with Enter or Space.', 'Think about keyboards.', { mono: false }),
+    check('Why use a <button> for the menu, not a <div>?', ['It works with the keyboard and screen readers', 'It always looks nicer than a div', 'A div can’t have any text in it', 'It loads faster on a slow phone'], 'Buttons can be focused and pressed with Enter or Space.', 'Think about keyboards.', { mono: false }),
     recap([
       ['📱', 'A Menu button on phones, a row on laptops'],
       ['🔘', 'A real <button> with aria-expanded'],

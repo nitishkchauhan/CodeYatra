@@ -58,7 +58,7 @@ export const R_M3: Lesson[] = [
       [6, 'Call the setter to change it. React then draws again.'],
       [11, 'Show the current value in the JSX.', 'h3'],
     ], { page: app(COUNTER.join('\n')), minTaps: 3 }),
-    check('Why not just use let cups = 0 and cups++?', ['React wouldn’t draw again, and the value would reset each draw', 'It is too slow', 'let isn’t allowed in React', 'It works the same'], 'Only state remembers between draws and asks React to draw again.', 'What makes React draw again?'),
+    check('Why not just use let cups = 0 and cups++?', ['React wouldn’t draw again, and the value would reset each draw', 'It works the same way, but useState is shorter to write', 'let is not allowed inside a React component', 'cups++ is too slow when there are many taps'], 'Only state remembers between draws and asks React to draw again.', 'What makes React draw again?'),
     tapbug('Tapping does nothing', ['const [cups, setCups] = useState(0);', 'function add() {', '  cups = cups + 1;', '}'], [[3, 'cups = cups + 1;', 'setCups(cups + 1);']], 'Change state with its setter, never by assigning.'),
     recap([
       ['🧠', 'State is a component’s own memory'],
@@ -96,7 +96,7 @@ export const R_M3: Lesson[] = [
       ['Work out the rest', 'summary comes from state, so it is never out of date.'],
       ['Flip true and false', 'setSugar(!sugar) turns it on or off.'],
     ], { mono: true }),
-    check('Should summary have its own useState?', ['No: work it out from size and sugar', 'Yes, always', 'Only if it is long', 'Only for numbers'], 'Stored copies can drift out of date.', 'Can you work it out?'),
+    check('Should summary have its own useState?', ['No: work it out from size and sugar', 'Yes, every value needs its own', 'Only if the text is very long', 'Only if it holds a number'], 'Stored copies can drift out of date.', 'Can you work it out?'),
     tapbug('Sugar never turns off', ['<button onClick={() => setSugar(true)}>Sugar</button>'], [[1, 'setSugar(true)', 'setSugar(!sugar)']], 'Flip the value instead of always setting true.'),
     recap([
       ['🧩', 'One useState for each changing value'],

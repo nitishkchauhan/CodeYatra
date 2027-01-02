@@ -23,7 +23,7 @@ export const GIT_M7: Lesson[] = [
       ['git pull', 'Fetch and merge new commits from origin.'],
       ['git fetch', 'Download new commits without merging yet.'],
     ], { mono: true }),
-    check('What is origin?', ['The usual name for the main remote', 'The first commit', 'The main branch', 'A GitHub user'], 'Set by clone, or remote add.', 'Where do push and pull go?'),
+    check('What is origin?', ['The usual name for the main remote', 'The very first commit in the repo', 'The name of the main branch', 'The GitHub user who made it'], 'Set by clone, or remote add.', 'Where do push and pull go?'),
     recap([
       ['☁', 'A remote is a copy elsewhere, usually origin on GitHub'],
       ['⬆', 'git push sends commits; -u the first time'],
@@ -45,7 +45,7 @@ export const GIT_M7: Lesson[] = [
       ['fetch to look first', 'git fetch, then git log origin/main, then decide.'],
     ]),
     tapbug('A teammate’s commits disappear from GitHub', ['git push --force'], [[1, 'git push --force', 'git pull && git push']], 'Force-pushing overwrites the remote. Pull and merge instead.'),
-    check('What does git pull do?', ['git fetch, then merges origin’s branch into yours', 'Uploads your commits', 'Deletes local changes', 'Clones the repository again'], 'Fetch plus merge.', 'Two steps in one.'),
+    check('What does git pull do?', ['git fetch, then merges origin’s branch into yours', 'Sends your commits to the branch on origin', 'Deletes your changes, and starts again', 'Clones the whole repository once more'], 'Fetch plus merge.', 'Two steps in one.'),
     recap([
       ['⛔', 'A push is rejected if the remote has commits you don’t'],
       ['🔄', 'git pull, then push again'],
@@ -92,7 +92,7 @@ export const GIT_M7: Lesson[] = [
       ['Stay updated', 'Add their repository as a second remote, often called upstream.'],
     ]),
     matchUp('Who does what?', [['Opens the pull request', 'The author'], ['Leaves comments and approves', 'The reviewer'], ['Runs tests on every push', 'Automatic checks (CI)'], ['Your own copy of someone’s repo', 'A fork']], 'Teamwork on GitHub.'),
-    check('Why use pull requests instead of pushing to main?', ['So changes are reviewed and tested before they reach main', 'Git can’t push to main', 'They are faster', 'To hide changes'], 'Two pairs of eyes.', 'What happens before merging?'),
+    check('Why use pull requests instead of pushing to main?', ['So changes are reviewed and tested before they reach main', 'Git does not let anybody push to main', 'They send the files to GitHub much faster', 'So that others can’t see what you changed'], 'Two pairs of eyes.', 'What happens before merging?'),
     recap([
       ['🔍', 'A PR asks for review before merging'],
       ['🌿', 'Branch, push, open the PR, review, merge'],
@@ -117,7 +117,7 @@ export const GIT_M7: Lesson[] = [
       ['You can push more commits to a PR after review', true, 'Same branch.'],
       ['A PR description should say how to test it', true, 'Helps the reviewer.'],
     ]),
-    check('A reviewer asks for a change. What do you do?', ['Commit the change on the same branch and push', 'Open a new pull request', 'Merge it anyway', 'Delete the branch'], 'The PR updates itself.', 'Which branch is the PR for?'),
+    check('A reviewer asks for a change. What do you do?', ['Commit the change on the same branch and push', 'Open a second pull request with the change', 'Merge it anyway, and change it later', 'Delete the branch, and start again'], 'The PR updates itself.', 'Which branch is the PR for?'),
     recap([
       ['📝', 'Title, what, why and how to test'],
       ['📏', 'Keep pull requests small'],
@@ -223,7 +223,7 @@ export const GIT_M7: Lesson[] = [
       ['git branch rescue id', 'Put a branch on a lost commit.'],
       ['Commit often', 'Committed work is much easier to recover than unsaved edits.'],
     ], { mono: true }),
-    check('What does git reflog show?', ['Where HEAD has pointed, even after resets', 'Only pushed commits', 'GitHub activity', 'Deleted files'], 'Your local trail.', 'What does it remember?'),
+    check('What does git reflog show?', ['Where HEAD has pointed, even after resets', 'Only the commits that you have pushed', 'What others did on GitHub', 'The files that you deleted'], 'Your local trail.', 'What does it remember?'),
     truth([
       ['Commits removed by reset can often be found again', true, 'With reflog.'],
       ['Uncommitted edits thrown away by restore can be found with reflog', false, 'They were never saved.'],
@@ -268,7 +268,7 @@ export const GIT_M7: Lesson[] = [
       [5, 'Bring it back, but keep it in the list.'],
       [6, 'Throw the latest away.'],
     ]),
-    check('What does git stash pop do?', ['Brings back the latest stash and removes it from the list', 'Deletes every stash', 'Commits the stash', 'Pushes the stash'], 'apply keeps it.', 'Back, and gone from the list.'),
+    check('What does git stash pop do?', ['Brings back the latest stash and removes it from the list', 'Deletes every stash that you have made', 'Makes a commit from the latest stash', 'Sends the latest stash to GitHub'], 'apply keeps it.', 'Back, and gone from the list.'),
     truth([
       ['Untracked new files are stashed by default', false, 'Add -u to include them.'],
       ['Stash is local: it isn’t pushed', true, 'Only on your computer.'],

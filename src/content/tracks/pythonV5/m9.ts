@@ -55,7 +55,7 @@ export const PY_B_M9: Lesson[] = [
     predict('Small functions', ['def double(n):', '    return n * 2', 'def add_one(n):', '    return n + 1', 'result = add_one(double(5))', 'print(result)'], [
       [6, 'What will it print?', ['11', '12', '10'], 'double(5) is 10, and add_one(10) is 11.', { out: true }, 'Start with the call on the inside.'],
     ]),
-    check('Why split a program into small functions?', ['Each is easy to read, test and reuse', 'It runs faster', 'Python needs it', 'To use more lines'], 'Small parts are easier to understand.', 'Think about reading it later.'),
+    check('Why split a program into small functions?', ['Each is easy to read, test and reuse', 'The program runs much faster', 'Python can’t run long programs', 'It makes the file look longer'], 'Small parts are easier to understand.', 'Think about reading it later.'),
     tapbug("NameError: name 'subtotl' is not defined", ['def subtotal(price, qty):', '    return price * qty', 'print(subtotl(80, 2))'], [[3, 'subtotl', 'subtotal']], 'A typo in the name. It must match the def exactly.'),
     recap([
       ['🧩', 'Small functions, each with one job'],

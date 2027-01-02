@@ -92,7 +92,7 @@ export const R_M8: Lesson[] = [
       [3, 'Give back a changed copy of it.'],
       [4, 'Keep every other item as it is.'],
     ], { minTaps: 3 }),
-    check('Which removes the tea (id 1)?', ['cart.filter((i) => i.id !== 1)', 'cart.splice(0, 1)', 'delete cart[0]', 'cart.pop()'], 'filter makes a new array; the others change the old one.', 'Which makes a new array?', { mono: true }),
+    check('Which removes the tea (id 1)?', ['cart.filter((i) => i.id !== 1)', 'cart.filter((i) => i.id === 1)', 'cart.splice(0, 1)', 'cart.find((i) => i.id !== 1)'], 'filter makes a new array; the others change the old one.', 'Which makes a new array?', { mono: true }),
     tapbug('The new item doesn’t appear', ['cart.push(toast);', 'setCart(cart);'], [[1, 'cart.push(toast);', 'const next = [...cart, toast];'], [2, 'setCart(cart);', 'setCart(next);']], 'push changes the old array. Make a new one.'),
     recap([
       ['➕', 'Add: [...list, item]'],
@@ -108,7 +108,7 @@ export const R_M8: Lesson[] = [
       ['{ ...order.deliver, floor: 3 }', '…with a new deliver object inside.'],
       ['Keep it flat', 'Deeply nested state is hard to update. Keep it shallow where you can.'],
     ], { mono: true }),
-    check('What does { ...order, deliver: { ...order.deliver, floor: 3 } } keep?', ['Everything else in order and in deliver', 'Only the floor', 'Only the dish', 'Nothing'], 'Only floor changes.', 'Two spreads.', { mono: true }),
+    check('What does { ...order, deliver: { ...order.deliver, floor: 3 } } keep?', ['Everything else in order and in deliver', 'Only the new floor, nothing else', 'Only the dish, without an address', 'Nothing, it is a completely new order'], 'Only floor changes.', 'Two spreads.', { mono: true }),
     tapbug('The area disappears', ['setOrder({ ...order, deliver: { floor: 3 } });'], [[1, '{ floor: 3 }', '{ ...order.deliver, floor: 3 }']], 'Copy the inner object too, or its other fields are lost.'),
     truth([
       ['A spread copies only one level', true, 'Inner objects are shared.'],

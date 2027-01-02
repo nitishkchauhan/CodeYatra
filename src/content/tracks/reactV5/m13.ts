@@ -144,7 +144,7 @@ export const R_M13: Lesson[] = [
       [15, 'useReducer gives you the state and dispatch.'],
       [19, 'A tap sends an action.', '#tea'],
     ], { page: app(REDUCER.join('\n')), minTaps: 3 }),
-    check('What does dispatch({ type: "clear" }) do?', ['Calls the reducer with that action and draws what it gives back', 'Clears the cart directly', 'Deletes the reducer', 'Nothing until the page reloads'], 'React runs your reducer, then draws.', 'Who decides the new state?', { mono: false }),
+    check('What does dispatch({ type: "clear" }) do?', ['Calls the reducer with that action and draws what it gives back', 'Clears the cart itself, without the reducer', 'Takes the reducer out of the component', 'Nothing, until the page has been reloaded'], 'React runs your reducer, then draws.', 'Who decides the new state?', { mono: false }),
     tapbug('Tapping Add changes nothing on screen', ['case "add":', '  cart.push(action.dish);', '  return cart;'], [[2, 'cart.push(action.dish);', 'const next = [...cart, action.dish];'], [3, 'return cart;', 'return next;']], 'A reducer must give back a new array, not change the old one.'),
     recap([
       ['🎛', 'A reducer holds every change in one place'],
@@ -162,7 +162,7 @@ export const R_M13: Lesson[] = [
       [12, 'AddButton takes dispatch from context.', '#tea'],
       [17, 'CartBadge takes the cart from context.', '.ok'],
     ], { page: app(BOTH.join('\n')), minTaps: 3 }),
-    check('Why put dispatch in context?', ['So deep components can change state without props passed down', 'It makes reducers faster', 'dispatch only works in context', 'To hide the cart from App'], 'Any component below can send an action.', 'Who needs to change the cart?', { mono: false }),
+    check('Why put dispatch in context?', ['So deep components can change state without props passed down', 'So that the reducer gives its answer faster', 'Because dispatch works only inside a context', 'So that App can no longer see the cart'], 'Any component below can send an action.', 'Who needs to change the cart?', { mono: false }),
     truth([
       ['Context shares a value; a reducer manages its changes', true, 'They do different jobs.'],
       ['Every app needs context and a reducer', false, 'Start with useState and props. Add these as the app grows.'],

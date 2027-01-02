@@ -162,7 +162,7 @@ export const NX_M11: Lesson[] = [
       [5, 'Each slot can have its own loading.js and error.js.'],
       [6, 'default.js: what to show when a slot has no page for the current URL.'],
     ]),
-    check('What does a folder named @stats make?', ['A slot passed to the layout as the stats prop', 'A page at /@stats', 'A private folder', 'A Route Handler'], 'Slots are not part of the URL.', 'Where does it appear?', { mono: false }),
+    check('What does a folder named @stats make?', ['A slot passed to the layout as the stats prop', 'A page with the address /@stats', 'A private folder that has no page', 'A Route Handler for the stats'], 'Slots are not part of the URL.', 'Where does it appear?', { mono: false }),
     truth([
       ['Each slot can show its own loading state', true, 'With its own loading.js.'],
       ['@orders adds /orders to the URL', false, 'Slots don’t change the URL.'],

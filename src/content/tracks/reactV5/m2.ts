@@ -48,7 +48,7 @@ export const R_M2: Lesson[] = [
       [2, 'The component takes name and price straight out of its props.'],
       [6, '{...dish} passes every field as a prop.', '.card'],
     ], { page: app(SPREAD.join('\n')), minTaps: 2 }),
-    check('What does { veg = false } in the props mean?', ['If veg isn’t passed, it is false', 'veg is always false', 'veg must be passed', 'It hides veg dishes'], 'A default value.', 'What happens when it is missing?'),
+    check('What does { veg = false } in the props mean?', ['If veg isn’t passed, it is false', 'veg is false and can’t change', 'You always have to pass veg', 'Dishes that are veg are hidden'], 'A default value.', 'What happens when it is missing?'),
     tapbug('name and price are undefined', ['function MenuCard(name, price) {'], [[1, '(name, price)', '({ name, price })']], 'Props arrive as one object. Use braces to take fields out of it.'),
     recap([
       ['🎯', '{ name, price } takes props by name'],

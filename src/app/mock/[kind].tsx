@@ -17,6 +17,7 @@ import { weeklyPaper } from '@/content/weeklyPaper';
 import { ActionBar } from '@/features/lesson/Shell';
 import { QuestionSheet } from '@/features/mock/QuestionSheet';
 import { QuestionView } from '@/features/mock/QuestionView';
+import { SampleTables } from '@/features/mock/SampleTables';
 import { PlacementStart } from '@/features/placement/PlacementStart';
 import { haptic } from '@/lib/haptics';
 import { track } from '@/lib/telemetry';
@@ -362,6 +363,7 @@ function Report({
                   <CodeBlock lines={q.code} lang={q.lang} />
                 </View>
               ) : null}
+              <SampleTables q={q} />
               {!right ? (
                 <T variant="bodySm" color={colors.dangerInk}>
                   {a === null ? 'Not answered' : `Your answer: ${q.options[a]}`}

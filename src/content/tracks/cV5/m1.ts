@@ -27,7 +27,7 @@ export const C_M1: Lesson[] = [
       ['Two lines', prog(['printf("Rosa’s Café\\n");', 'printf("Open 8 to 9\\n");']), 'Each \\n ends a line.', ['Rosa’s Café', 'Open 8 to 9']],
       ['No \\n', prog(['printf("Rosa’s Café");', 'printf("Open 8 to 9\\n");']), 'printf never adds a new line by itself.', ['Rosa’s CaféOpen 8 to 9']],
     ]),
-    tapbug('error: expected ’;’ before ’return’', ['printf("Hello")', 'return 0;'], [[1, 'printf("Hello")', 'printf("Hello\\n");']], 'Every statement ends with a semicolon.'),
+    tapbug('error: expected ’;’ before ’return’', ['printf("Hello")', 'return 0;'], [[1, 'printf("Hello")', 'printf("Hello");']], 'Every statement ends with a semicolon.'),
     check('Where does a C program start running?', ['In main', 'On the first line', 'In printf', 'In stdio.h'], 'Always main.', 'Which function is special?'),
     recap([
       ['🧱', 'C is fast and close to the hardware'],
@@ -49,7 +49,7 @@ export const C_M1: Lesson[] = [
     ]),
     matchUp('Which placeholder?', [['An int', '%d'], ['Text (a string)', '%s'], ['A decimal number', '%f'], ['One character', '%c']], 'printf formats.'),
     tapbug('It prints a strange number instead of the price', ['printf("%d\\n", 4.5);'], [[1, '%d', '%.1f']], 'Use %f (or %.1f) for decimal numbers; %d is for whole numbers.'),
-    check('What does printf("%.1f\\n", 2.25) print?', ['2.2 or 2.3, rounded to one decimal', '2.25', '2', '%.1f'], 'One digit after the point.', 'What does .1 mean?', { mono: false }),
+    check('What does printf("%.1f\\n", 2.58) print?', ['2.6', '2.58', '2.5', '2'], 'One digit after the point, and it is rounded: 2.58 becomes 2.6.', 'What does .1 mean?', { mono: false }),
     recap([
       ['🔤', '%d int, %s text, %f decimal, %c character'],
       ['🎯', '%.2f for two decimals; %% for %'],

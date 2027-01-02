@@ -78,7 +78,7 @@ export const JS_M10: Lesson[] = [
       ['class', ['class Order {', '  constructor(dish) { this.dish = dish; }', '  hello() { return "One " + this.dish; }', '}', 'console.log(new Order("Tea").hello());'], 'Modern.', ['One Tea']],
       ['prototype', ['function Order(dish) { this.dish = dish; }', 'Order.prototype.hello = function () {', '  return "One " + this.dish;', '};', 'console.log(new Order("Tea").hello());'], 'The older way. Same object, same method.', ['One Tea']],
     ]),
-    check('Where do class methods actually live?', ['On the prototype, shared by all objects', 'Copied into every object', 'In a separate file', 'On the page'], 'One copy, shared through the prototype chain.', 'Shared, not copied.'),
+    check('Where do class methods actually live?', ['On the prototype, shared by all objects', 'In every object, as its own copy', 'In a separate file for the class', 'In the HTML of the page'], 'One copy, shared through the prototype chain.', 'Shared, not copied.'),
     truth([
       ['Classes are built on prototypes', true, 'They are friendlier writing for the same thing.'],
       ['Every object gets its own copy of each method', false, 'Methods are shared on the prototype.'],

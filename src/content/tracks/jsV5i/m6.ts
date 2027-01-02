@@ -272,7 +272,7 @@ export const JS_I_M6: Lesson[] = [
       ['Only what you need', 'Saved train numbers, not whole pages of server data.'],
       ['Never secrets', 'No passwords or tokens: any script on the page can read localStorage.'],
     ], { mono: true }),
-    check('Why spread the loaded data over defaults, as in { saved: [], ...loaded }?', ['So fields missing from old saves still have a value', 'To make it faster', 'Because JSON.parse needs it', 'To hide the data'], 'Old saves may not have every field yet.', 'What if the save is from an older version?', { mono: false }),
+    check('Why spread the loaded data over defaults, as in { saved: [], ...loaded }?', ['So fields missing from old saves still have a value', 'So the page can load the saved data much faster', 'Because JSON.parse only works with defaults', 'So that nobody else can read the saved data'], 'Old saves may not have every field yet.', 'What if the save is from an older version?', { mono: false }),
     tapbug('First visit: “Cannot read properties of null”', ['let state = { saved: [] };', 'try {', '  state = JSON.parse(localStorage.getItem(KEY));', '} catch {}', 'render(state.saved);'], [[3, 'JSON.parse(localStorage.getItem(KEY))', '{ saved: [], ...JSON.parse(localStorage.getItem(KEY)) }']], 'Nothing is saved yet, so getItem gives null, and JSON.parse(null) is null. Spread it over the defaults.'),
     recap([
       ['💾', 'Save state as JSON under one versioned key'],

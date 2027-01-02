@@ -104,7 +104,7 @@ export const JS_I_M4: Lesson[] = [
       [1, 'Promise.all waits until every one is done, then gives all the answers.', '#all'],
       [4, 'In the same order you asked, even if 90103 answered first.'],
     ], { page: { html: ALL_HTML, css: DESK }, minTaps: 3 }),
-    check('Promise.all asks for 3 trains. One request fails. What happens?', ['The whole Promise.all fails; you get none of the answers', 'You get 2 answers and one undefined', 'It waits forever', 'It tries the failed one again'], 'All or nothing. The next lesson keeps what worked.', 'Think “all”.', { mono: false }),
+    check('Promise.all asks for 3 trains. One request fails. What happens?', ['The whole Promise.all fails; you get none of the answers', 'You get the two that worked, and undefined for the third', 'It waits for ever, as one answer never comes', 'It tries the failed one again until it works'], 'All or nothing. The next lesson keeps what worked.', 'Think “all”.', { mono: false }),
     tapbug('Every train is undefined', ['const trains = await Promise.all(saved.map((no) => { getTrain(no) }));'], [[1, '{ getTrain(no) }', 'getTrain(no)']], 'With curly braces, an arrow function needs return. Without them, it gives back the Promise.'),
     truth([
       ['Promise.all keeps the answers in the order you asked', true, 'Even if a later one finishes first.'],

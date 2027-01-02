@@ -14,7 +14,7 @@ export const PY_A_M2: Lesson[] = [
     ], { minTaps: 3 }),
     run('Make it crash, then read it', 'Pick an input.', ['def average(rows):', '    total = sum(r["seats"] for r in rows)', '    return total / len(rows)', 'print(average({{v}}))'], ['[{"seats": 2}, {"seats": 4}]', '[]', '[{"seats": "2"}]', '[{"seat": 2}]'], { caption: 'Each crash names a different problem: ZeroDivisionError, TypeError, KeyError.' }),
     matchUp('Common errors', [['KeyError', 'A missing dictionary key'], ['TypeError', 'The wrong type, like "2" + 2'], ['IndexError', 'A position past the end of a list'], ['AttributeError', 'A name the object doesn’t have']], 'The error’s name is the first clue.'),
-    check('Where should you start reading a traceback?', ['The last line: the error and its message', 'The first line', 'The middle', 'The file name'], 'Then work upwards to the line that failed.', 'Bottom up.'),
+    check('Where should you start reading a traceback?', ['The last line: the error and its message', 'The first line: where the program began', 'The middle: the longest line of it', 'The name of the file, and nothing else'], 'Then work upwards to the line that failed.', 'Bottom up.'),
     tapbug('ZeroDivisionError when there are no rows', ['def average(rows):', '    return sum(rows) / len(rows)'], [[2, 'return sum(rows) / len(rows)', 'return sum(rows) / len(rows) if rows else 0']], 'An empty list has length 0. Decide what “no rows” should give.'),
     recap([
       ['⬆️', 'Read a traceback from the bottom up'],

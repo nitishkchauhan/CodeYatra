@@ -150,7 +150,7 @@ export const HTML_M9: Lesson[] = [
     ]),
     beforeAfter('Links that make sense', [['<a href="fees.pdf">Click here</a> for fees.'], 'A screen reader listing the links hears “Click here, click here”: no idea where each goes.'], [['<a href="fees.pdf">Download the fee list (PDF)</a>'], 'The link text alone says where it goes.']),
     tapbug('A picture nobody can hear', ['<img src="plate.jpg">'], [[1, '<img src="plate.jpg">', '<img src="plate.jpg" alt="A plate of rice and vegetables">']], 'Without alt, a screen reader just says “image”, and nothing shows if it fails to load.'),
-    check('What does <html lang="en"> help with?', ['Screen readers pronounce the page correctly', 'The page loads faster', 'It translates the page'], 'lang tells screen readers which language voice to use.', 'Think about who reads the page aloud.', { mono: false }),
+    check('What does <html lang="en"> help with?', ['Screen readers pronounce the page correctly', 'The browser translates the page for the reader', 'The page loads faster in English'], 'lang tells screen readers which language voice to use.', 'Think about who reads the page aloud.', { mono: false }),
     recap([
       ['♿', 'Accessible pages work for everyone'],
       ['🖼', 'alt on images, labels on inputs'],

@@ -13,7 +13,7 @@ export const PY_A_M4: Lesson[] = [
       [9, 'What will it print?', ['3 [2, 1] []', '3 [2, 1] [2, 1]', '3 [3, 2, 1] []'], 'next takes 3, list takes 2 and 1, and after that the generator is empty.', { out: true }, 'next takes one value. What is left for the first list, and what for the second?'],
     ]),
     run('A million lines, lazily', 'Pick what to do with the log.', ['def log_lines():', '    for i in range(1, 1_000_001):', '        yield f"line {i}: ERROR" if i % 3 == 0 else f"line {i}: booked"', 'lines = log_lines()', 'print({{v}})'], ['next(lines)', 'next(line for line in lines if "ERROR" in line)', 'sum(1 for line in lines if "ERROR" in line)'], { caption: 'A million lines go past, but only one is in memory at a time.' }),
-    check('What does calling a function that contains yield give back?', ['A generator; nothing runs until you ask for a value', 'A list', 'The first value', 'None'], 'The body only runs when next() asks.', 'It is lazy.'),
+    check('What does calling a function that contains yield give back?', ['A generator; nothing runs until you ask for a value', 'The first value, and the function then ends', 'A list with all of the values in it', 'None, because there is no return'], 'The body only runs when next() asks.', 'It is lazy.'),
     tapbug('ValueError: max() arg is an empty sequence', ['gen = (f for f in fares)', 'print(sum(gen))', 'print(max(gen))'], [[1, '(f for f in fares)', '[f for f in fares]']], 'A generator can be used up only once. Keep a list if you need the values twice.'),
     recap([
       ['🚰', 'yield hands out one value at a time'],

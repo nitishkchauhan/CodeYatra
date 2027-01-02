@@ -43,7 +43,7 @@ export const R_M6: Lesson[] = [
       ['(dish) => (<li>…</li>)', 'Round brackets give the JSX straight back.'],
       ['(dish) => { return <li>…</li>; }', 'With curly braces, you must write return.'],
     ], { mono: true }),
-    check('What does MENU.map((d) => <li>{d.name}</li>) give?', ['An array of <li> elements, one per dish', 'One <li> with every name', 'A string of names', 'Nothing'], 'One new item for each old one.', 'map changes each item.', { mono: true }),
+    check('What does MENU.map((d) => <li>{d.name}</li>) give?', ['An array of <li> elements, one per dish', 'One <li> element with every name in it', 'A string with all the names', 'Nothing, map only runs the code'], 'One new item for each old one.', 'map changes each item.', { mono: true }),
     tapbug('The list is empty', ['{MENU.map((d) => { <li>{d.name}</li> })}'], [[1, '{ <li>{d.name}</li> }', '<li>{d.name}</li>']], 'With curly braces an arrow function needs return. Leave them out to give the JSX back.'),
     recap([
       ['🗂', 'Keep list data in an array'],
@@ -84,7 +84,7 @@ export const R_M6: Lesson[] = [
       [2, 'Copy before sorting: sort changes the array it is called on.'],
       [3, 'Show whatever is left.'],
     ], { minTaps: 3 }),
-    check('Why [...shown].sort(…) instead of shown.sort(…)?', ['sort changes the array; the copy keeps the original menu safe', 'It is faster', 'sort needs a copy to work', 'It removes repeats'], 'Never change data you didn’t make.', 'What does sort do to its array?'),
+    check('Why [...shown].sort(…) instead of shown.sort(…)?', ['sort changes the array; the copy keeps the original menu safe', 'A copy is sorted faster than the original menu', 'sort works only on an array with no name', 'The three dots also remove the repeats'], 'Never change data you didn’t make.', 'What does sort do to its array?'),
     tapbug('Sorting changes the menu for every screen', ['const shown = MENU.sort((a, b) => a.price - b.price);'], [[1, 'MENU.sort(', '[...MENU].sort(']], 'Sort a copy, not the shared menu.'),
     chat(['Filters and sort orders are usually state; the shown list is worked out from them.', 'That way the list is never out of step with the buttons.']),
     recap([

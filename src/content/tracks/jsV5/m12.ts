@@ -114,7 +114,7 @@ export const JS_M12: Lesson[] = [
       ['The server checks too', 'Page checks can be skipped; the server must never trust them.'],
     ], { mono: true }),
     tapbug('The page reloads and the message vanishes', ['form.addEventListener("submit", (e) => {', '  showMessage();', '});'], [[2, 'showMessage();', 'e.preventDefault(); showMessage();']], 'Without preventDefault, the browser sends the form and reloads the page.'),
-    check('Why listen to submit instead of the button’s click?', ['It also catches Enter on the keyboard', 'Buttons can’t be clicked', 'click is slower', 'It skips validation'], 'submit fires however the form is sent.', 'How else can a form be sent?'),
+    check('Why listen to submit instead of the button’s click?', ['It also catches Enter on the keyboard', 'A button can’t have a click event', 'A click is slower than a submit', 'It turns off the browser’s checks'], 'submit fires however the form is sent.', 'How else can a form be sent?'),
     recap([
       ['📨', 'Listen for submit on the form'],
       ['✋', 'e.preventDefault() stops the reload'],

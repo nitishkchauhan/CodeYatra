@@ -224,7 +224,7 @@ export const JS_M13: Lesson[] = [
       [5, 'Always tell the user something friendly.'],
     ], { page: { html: '<p>Three states to show: loading, data, error.</p>', css: UI }, minTaps: 3 }),
     matchUp('Server replies', [['200', 'OK, here is your data'], ['404', 'Not found'], ['500', 'The server broke'], ['No reply', 'No internet: fetch throws']], 'Status codes say how it went.'),
-    check('The server replies 500. What does fetch do?', ['Gives a reply with ok false; it does not throw', 'Throws an error', 'Waits forever', 'Returns the menu'], 'Check res.ok to catch server errors.', 'A reply is still a reply.', { mono: false }),
+    check('The server replies 500. What does fetch do?', ['Gives a reply with ok false; it does not throw', 'Throws an error that you have to catch', 'Waits until the server works again', 'Gives back the menu it loaded last time'], 'Check res.ok to catch server errors.', 'A reply is still a reply.', { mono: false }),
     tapbug('A broken server shows “undefined”', ['const res = await fetch(url);', 'const menu = await res.json();', 'show(menu.length);'], [[1, 'const res = await fetch(url);', 'const res = await fetch(url); if (!res.ok) throw new Error(res.status);']], 'Check res.ok before reading the data, so a server error is handled instead of shown as nonsense.'),
     recap([
       ['🌐', 'fetch(url) asks a server'],
@@ -270,7 +270,7 @@ export const JS_M13: Lesson[] = [
       ['Canvas draws with JavaScript', true, 'Shapes, charts and games.'],
       ['jQuery is required for modern sites', false, 'Plain JavaScript does the same today.'],
     ]),
-    check('Why use a Web Worker?', ['To run heavy work without freezing the page', 'To get the location', 'To store data', 'To draw shapes'], 'Workers run in the background.', 'Think “background”.'),
+    check('Why use a Web Worker?', ['To run heavy work without freezing the page', 'To find out where the user is', 'To save data for the next visit', 'To draw shapes on a canvas'], 'Workers run in the background.', 'Think “background”.'),
     tapbug('The location never appears', ['navigator.geolocation.getCurrentPosition();'], [[1, 'getCurrentPosition()', 'getCurrentPosition((pos) => show(pos.coords))']], 'The position arrives later, after the user says yes, so pass a callback to receive it.'),
     recap([
       ['📍', 'Geolocation asks before it shares'],

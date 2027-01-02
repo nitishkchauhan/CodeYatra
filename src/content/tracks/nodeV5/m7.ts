@@ -198,7 +198,7 @@ export const NODE_M7: Lesson[] = [
       ['500 Server Error', 'The server broke.'],
     ], { mono: true }),
     tapbug('The browser keeps loading forever', ['http.createServer((req, res) => {', '  res.writeHead(200, { "Content-Type": "text/plain" });', '  res.write("Hello");', '});'], [[3, 'res.write("Hello");', 'res.end("Hello");']], 'Every response must end, with res.end().'),
-    check('What must every handler do?', ['End the response with res.end()', 'Call next()', 'Log the request', 'Return a promise'], 'Or the client waits forever.', 'What finishes a response?'),
+    check('What must every handler do?', ['End the response with res.end()', 'Call next() as the last line', 'Print the request in the log', 'Return a promise to Node.js'], 'Or the client waits forever.', 'What finishes a response?'),
     recap([
       ['🖥', 'http.createServer((req, res) => …)'],
       ['📨', 'req: method, url, headers'],
@@ -292,7 +292,7 @@ export const NODE_M7: Lesson[] = [
     ]),
     tapbug('Error: Cannot set headers after they are sent to the client', ['if (!train) res.status(404).json({ error: "No such train" });', 'res.json(train);'], [[1, 'if (!train) res.status', 'if (!train) return res.status']], 'Return after sending, or the next line sends a second response.'),
     matchUp('Pick the response', [['A new booking was saved', 'res.status(201).json(b)'], ['A booking was cancelled', 'res.sendStatus(204)'], ['The train id doesn’t exist', 'res.status(404).json(e)'], ['Here is the list', 'res.json(list)']], 'Status codes tell apps what happened.'),
-    check('What does res.status(404) do on its own?', ['Sets the status; you still have to send something', 'Sends a 404 response', 'Ends the response', 'Throws an error'], 'Chain .json() or .send().', 'Does it send?'),
+    check('What does res.status(404) do on its own?', ['Sets the status; you still have to send something', 'Sends the whole 404 page to the browser', 'Ends the response, so nothing can follow', 'Throws an error that you have to catch'], 'Chain .json() or .send().', 'Does it send?'),
     recap([
       ['📤', 'res.json, res.send, res.sendStatus, res.redirect'],
       ['🔢', 'res.status(code) before sending'],

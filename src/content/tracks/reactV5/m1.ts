@@ -55,7 +55,7 @@ export const R_M1: Lesson[] = [
       ['Once', card(1), 'The App uses MenuCard once.', app(card(1).join('\n'))],
       ['Three times', card(3), 'The same component, three times. Change it in one place and all three change.', app(card(3).join('\n'))],
     ]),
-    check('What does a React component return?', ['JSX: a description of what to show', 'A number', 'A CSS file', 'Nothing'], 'React turns the JSX into real elements on the page.', 'Look at the return line.'),
+    check('What does a React component return?', ['JSX: a description of what to show', 'A number for each element', 'A file with its styles', 'Nothing, it only runs code'], 'React turns the JSX into real elements on the page.', 'Look at the return line.'),
     tapbug('Nothing appears for <menuCard />', ['function menuCard() {', '  return <h3>Lemon Tea</h3>;', '}'], [[1, 'menuCard', 'MenuCard']], 'Component names start with a capital letter. Small letters mean a plain HTML tag.'),
     recap([
       ['🧩', 'A component is a function that returns JSX'],
@@ -101,7 +101,7 @@ export const R_M1: Lesson[] = [
       [20, 'Footer draws the opening hours.', 'footer'],
     ], { page: app(PAGE.join('\n')), minTaps: 3 }),
     matchUp('Who draws what?', [['App', 'The whole page'], ['Header', 'The top bar'], ['Menu', 'The list of dishes'], ['Footer', 'The opening hours']], 'Each component has one job.'),
-    check('Why split a page into components?', ['Each part is small, reusable and easy to change', 'React needs exactly three', 'It makes the page slower', 'To avoid writing HTML'], 'Small parts are easier to read, test and reuse.', 'Think about changing one part.'),
+    check('Why split a page into components?', ['Each part is small, reusable and easy to change', 'React needs at least three of them', 'It makes the page load more slowly', 'You don’t have to write any HTML'], 'Small parts are easier to read, test and reuse.', 'Think about changing one part.'),
     tapbug('MenuItem is not defined', ['function Menu() {', '  return <MenuItem />;', '}', 'function Menuitem() {'], [[4, 'Menuitem', 'MenuItem']], 'The name must match exactly, capitals included.'),
     recap([
       ['🌳', 'A page is a tree of components'],

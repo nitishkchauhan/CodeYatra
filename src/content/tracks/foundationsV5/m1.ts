@@ -28,7 +28,7 @@ export const F_M1: Lesson[] = [
       [5, 'Two moves: Yatri goes forward two squares.'],
     ]),
     puzzle('first-steps', 'Walk Yatri to the flag'),
-    check('Which of these is an algorithm?', ['The steps to tie your shoelaces', 'A photo of a shoe', 'The colour blue', 'The word “shoe”'], 'A list of steps that gets something done.', 'Look for steps.'),
+    check('Which of these is an algorithm?', ['The steps to tie your shoelaces', 'A photo of your favourite shoe', 'The colour of your shoes', 'The word “shoelaces”'], 'A list of steps that gets something done.', 'Look for steps.'),
     recap([
       ['🧭', 'An algorithm is a list of clear steps'],
       ['🔢', 'Computers follow steps exactly, in order'],

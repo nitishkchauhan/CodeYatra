@@ -32,7 +32,7 @@ export const CSS_I_M4: Lesson[] = [
     ], { page: { html: CARD, css: UI }, minTaps: 3 }),
     live('Rebrand in one place', 'Change only the brand token.', [':root { --color-brand: {{v}}; }'], ['#4B3FD8', '#C2410C', '#15803D', '#BE185D'], { html: `${CARD}<p><button>Contact me</button></p>`, css: UI, caption: 'Every border, heading and button follows, because they all read the token.' }),
     matchUp('Good token names', [['--color-brand', 'The main brand colour'], ['--color-text', 'Normal text'], ['--space-4', 'A step on the spacing scale'], ['--radius', 'Corner roundness']], 'Name by job, not by look (not --purple).'),
-    check('Why name a token --color-brand instead of --purple?', ['A theme can change its colour without renaming it', 'Purple is not allowed', 'It is shorter', 'Browsers need it'], 'In dark mode the brand might be a lighter purple, or not purple at all.', 'Think about themes.', { mono: false }),
+    check('Why name a token --color-brand instead of --purple?', ['A theme can change its colour without renaming it', 'The word purple is not allowed in CSS', 'Browsers load a shorter name faster', 'Every token must begin with --color'], 'In dark mode the brand might be a lighter purple, or not purple at all.', 'Think about themes.', { mono: false }),
     recap([
       ['🎨', 'Tokens: named values defined once'],
       ['🏷', 'Name them by job, not by look'],

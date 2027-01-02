@@ -150,7 +150,7 @@ export const NX_M9: Lesson[] = [
       [1, 'Inter, from Google Fonts, served from your site.'],
       [7, 'On <html>, so every page uses it.'],
     ]),
-    check('Why give next/image a width and height?', ['So the browser keeps space for it and the page doesn’t jump', 'To stretch it', 'To make it load first', 'They are optional and do nothing'], 'It prevents layout shift.', 'What happens while it loads?'),
+    check('Why give next/image a width and height?', ['So the browser keeps space for it and the page doesn’t jump', 'So that the photo is stretched over the whole screen', 'So that the photo loads before everything else', 'They do nothing, but the checker asks for them'], 'It prevents layout shift.', 'What happens while it loads?'),
     recap([
       ['🖼', 'next/image: right size, modern format, lazy'],
       ['📐', 'alt, width and height (or fill) are required'],

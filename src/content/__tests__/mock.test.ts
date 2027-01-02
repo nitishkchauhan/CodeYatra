@@ -2,6 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { buildMock, MOCK_BANK, MOCK_TESTS, type MockQuestion } from '../mockBank';
 import { normalizeOutput } from '../helpers';
+import { tablesIn } from '../sqlFixture';
 import { outputOf } from '../testing/run';
 
 /** C snippets without main() run inside one, with the usual headers. */
@@ -21,6 +22,11 @@ describe('mock test bank', () => {
     for (const t of MOCK_TESTS) {
       expect(MOCK_BANK.filter((q) => t.topics.includes(q.topic)).length).toBeGreaterThanOrEqual(t.count);
     }
+  });
+
+  it('shows the sample tables with every SQL question about a result', () => {
+    for (const q of MOCK_BANK.filter((x) => x.lang === 'sql' && x.verify)) expect([q.id, tablesIn(q.code!).length > 0]).toEqual([q.id, true]);
+    expect(tablesIn(MOCK_BANK.find((q) => q.id === 'sql9')!.code!).map((t) => t.name)).toEqual(['trains', 'bookings']);
   });
 
   const verified = MOCK_BANK.filter((q) => q.verify).map((q) => [q.id, q] as const);

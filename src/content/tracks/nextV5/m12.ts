@@ -136,7 +136,7 @@ export const NX_M12: Lesson[] = [
       ['One way', 'Pick a plan with the team and follow it everywhere.'],
     ]),
     matchUp('Where does it go?', [['A button used on every page', 'components/ui/'], ['The database client', 'lib/'], ['Order actions and checks', 'features/orders/'], ['A card only the menu uses', 'app/(shop)/menu/_components/']], 'Shared, feature or colocated.'),
-    check('Why keep page.js files thin?', ['So logic can be found, reused and tested in one place', 'Next.js limits page size', 'Thin pages load slower', 'To avoid using layouts'], 'Pages arrange; features do the work.', 'Where would a teammate look for the order rules?'),
+    check('Why keep page.js files thin?', ['So logic can be found, reused and tested in one place', 'Next.js does not build a page that is too long', 'A thin page needs no layout around it', 'The browser can’t load long files'], 'Pages arrange; features do the work.', 'Where would a teammate look for the order rules?'),
     tapbug('The order total is worked out in three different pages, slightly differently', ['// app/cart/page.js', 'const total = items.reduce((s, i) => s + i.price, 0) * 1.05;'], [[2, 'items.reduce((s, i) => s + i.price, 0) * 1.05', 'totalWithTax(items.map((i) => i.price))']], 'Put the rule in one function (features/orders/prices.js) and use it everywhere.'),
     recap([
       ['🗂', 'src/app for routes; components, features and lib for the rest'],
@@ -226,7 +226,7 @@ export const NX_M12: Lesson[] = [
       [7, 'Check what they see.'],
     ]),
     matchUp('Which test?', [['A price function', 'Unit'], ['A button’s text after a tap', 'Component'], ['Sign in, order, see the receipt', 'End-to-end']], 'Many small tests, fewer big ones.'),
-    check('How are async Server Components usually tested?', ['With end-to-end tests in a real browser', 'With unit tests only', 'They can’t be tested', 'By reading the code'], 'Test tools for components don’t run them yet.', 'Which test runs the real server?'),
+    check('How are async Server Components usually tested?', ['With end-to-end tests in a real browser', 'With unit tests of each function only', 'They can’t be tested in any way', 'By reading the code very carefully'], 'Test tools for components don’t run them yet.', 'Which test runs the real server?'),
     recap([
       ['🧪', 'Unit tests for logic'],
       ['🧩', 'Component tests for Client Components'],

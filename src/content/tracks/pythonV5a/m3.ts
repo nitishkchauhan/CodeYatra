@@ -21,7 +21,7 @@ export const PY_A_M3: Lesson[] = [
     ], { mono: true }),
     run('Ask the practice server', 'Pick a train.', [...SERVER, 'status, body = get({{v}})', 'if status == 200:', '    print(body["train"], "late by", body["late_by"], "min")', 'elif 400 <= status < 500:', '    print("Check the train number:", status)', 'else:', '    print("Server trouble, try later:", status)'], ['"/trains/90101"', '"/trains/90102"', '"/trains/90999"', '"/trains/90105"'], { caption: 'This little get() stands in for the real server, so the lesson works offline. With the requests library: requests.get(url, timeout=5).' }),
     matchUp('Status codes', [['200', 'OK'], ['201', 'Created'], ['404', 'Not found'], ['500', 'Server error']], '2xx worked, 4xx is our mistake, 5xx is theirs.'),
-    check('A reply is 401. Whose problem is it?', ['Ours: we aren’t signed in', 'The server’s', 'Nobody’s', 'The network’s'], '4xx means the request must change.', '4xx or 5xx?', { mono: false }),
+    check('A reply is 401. Whose problem is it?', ['Ours: we aren’t signed in', 'The server’s: it is broken', 'Nobody’s: it will fix itself', 'The network’s: we are offline'], '4xx means the request must change.', '4xx or 5xx?', { mono: false }),
     tapbug("KeyError: 'train' when the server is busy", ['status, body = get(path)', 'print(body["train"])'], [[2, 'print(body["train"])', 'print(body["train"]) if status == 200 else print("Try later")']], 'A busy reply has no train in it. Check the status before reading the data.'),
     recap([
       ['📨', 'A request: a method and an address'],
@@ -43,7 +43,7 @@ export const PY_A_M3: Lesson[] = [
       [1, 'What will waits be?', ['[1, 2, 4, 8]', '[0, 2, 4, 6]', '[2, 4, 8, 16]'], '2 ** 0 is 1, and then it doubles each time.', { var: 'waits' }, 'attempt is 0, 1, 2, 3. What is 2 ** 0?'],
       [2, 'What will total be?', ['15', '8', '14'], '1 + 2 + 4 + 8 = 15 seconds, the longest that you could wait in all.', { var: 'total' }, 'Add up all the waits.'],
     ]),
-    check('Which replies are worth retrying?', ['503 and timeouts', '404', '400', '401'], 'Only when trying again could change the answer.', 'Whose problem is it?'),
+    check('Which replies are worth retrying?', ['503 and timeouts', '404 and 410', '400 and 422', '401 and 403'], 'Only when trying again could change the answer.', 'Whose problem is it?'),
     tapbug('It retries a wrong train number again and again', ['if status >= 400:', '    continue  # try again'], [[1, 'status >= 400', 'status >= 500']], '4xx means our request is wrong, so trying again can’t help. Retry only server errors.'),
     recap([
       ['⏱', 'Always set a timeout'],

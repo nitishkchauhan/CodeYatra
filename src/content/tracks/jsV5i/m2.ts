@@ -25,7 +25,7 @@ export const JS_I_M2: Lesson[] = [
       [2, 'What will shown be?', ['"0.30"', '0.3', '"0.30000000000000004"'], 'toFixed rounds, and it gives text.', { var: 'shown' }, 'Two places after the point. And is the result a number or text?'],
       [3, 'What will paise be?', ['30', '31', '0.3'], 'Whole numbers are exact. Keep money in paise, and format it only to show it.', { var: 'paise' }, 'A rupee has 100 paise.'],
     ]),
-    check('Which shows ₹1,20,000?', ['new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(120000)', '"₹" + 120000', '(120000).toFixed(0)', 'new Intl.NumberFormat("en-US").format(120000)'], 'en-IN groups in lakhs, and the currency style adds ₹.', 'You need the locale and the currency.'),
+    check('Which shows ₹1,20,000?', ['new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(120000)', '"₹" + (120000).toFixed(0).replace(",", "") + new Intl.NumberFormat("en-US").format(0)', 'new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(120000)', 'new Intl.DateTimeFormat("en-IN", { currency: "INR" }).format(120000)'], 'en-IN groups in lakhs, and the currency style adds ₹.', 'You need the locale and the currency.'),
     tapbug('TypeError: Currency code is required', ['const money = new Intl.NumberFormat("en-IN", { style: "currency" });'], [[1, '{ style: "currency" }', '{ style: "currency", currency: "INR" }']], 'A currency style needs to know which currency: a three-letter code like INR.'),
     recap([
       ['💰', 'Intl.NumberFormat shows money properly'],

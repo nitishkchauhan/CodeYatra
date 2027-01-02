@@ -236,7 +236,7 @@ export const CBSE_M1: Lesson[] = [
       [6, 'What is printed?', ['3 6', '6 6', '3 3'], 'change returns 3 * 2 = 6, and x stays 3.', { out: true }, 'a is a copy of the name. Does x change outside the function?'],
     ]),
     tapbug('UnboundLocalError: cannot access local variable ’count’', ['count = 0', 'def tap():', '    count += 1'], [[3, '    count += 1', '    global count; count += 1']], 'Changing an outer name needs global.'),
-    check('def f(a, b=5, c): is…', ['A SyntaxError: defaults must come last', 'Fine', 'Fine if c has a value', 'A runtime error'], 'Non-default after default isn’t allowed.', 'Order of parameters.'),
+    check('def f(a, b=5, c): is…', ['A SyntaxError: defaults must come last', 'Fine: c comes after b, so it is 5 too', 'Fine, if you pass a value for c', 'An error, but only when you call f'], 'Non-default after default isn’t allowed.', 'Order of parameters.'),
     recap([
       ['🧩', 'Positional, default and keyword arguments'],
       ['↩', 'return values (or None); return a tuple for many'],

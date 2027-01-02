@@ -98,7 +98,7 @@ export const R_M11: Lesson[] = [
       ['useEffect(fn, [])', 'Runs once, after the first draw.'],
       ['useEffect(fn, [count])', 'Runs after the first draw, then whenever count changes.'],
     ], { mono: true }),
-    check('When does useEffect(fn, [dish]) run?', ['After the first draw, and whenever dish changes', 'Before the component draws', 'Only once, ever', 'Every second'], 'List what the effect reads; it runs again when one of them changes.', 'What is in the list?', { mono: false }),
+    check('When does useEffect(fn, [dish]) run?', ['After the first draw, and whenever dish changes', 'Only once, after the first draw', 'Before each time the component draws', 'Every second, until the page is closed'], 'List what the effect reads; it runs again when one of them changes.', 'What is in the list?', { mono: false }),
     tapbug('The title never changes after the first draw', ['useEffect(() => {', '  document.title = count + " in cart";', '}, []);'], [[3, '}, []);', '}, [count]);']], 'An empty list means “only once”. List what the effect reads.'),
     recap([
       ['⚡', 'Effects keep React in step with the outside'],
@@ -122,7 +122,7 @@ export const R_M11: Lesson[] = [
       [32, 'Fetch again whenever url changes.'],
       [37, 'Show loading, the error, or the dishes.', '.card'],
     ], { page: app(FETCH.join('\n')), minTaps: 3 }),
-    check('Why is the fetch inside useEffect and not straight in the component?', ['The component body runs on every draw; the effect runs after drawing, when url changes', 'fetch only works inside effects', 'It is faster', 'React doesn’t allow fetch'], 'The body should only work out what to show.', 'How often does the body run?', { mono: false }),
+    check('Why is the fetch inside useEffect and not straight in the component?', ['The component body runs on every draw; the effect runs after drawing, when url changes', 'fetch works only inside an effect, and gives an error anywhere else in a component', 'The effect makes the answer arrive faster', 'React doesn’t allow fetch in the same file as JSX'], 'The body should only work out what to show.', 'How often does the body run?', { mono: false }),
     tapbug('It fetches again and again, forever', ['useEffect(() => {', '  fetch(url).then((r) => r.json()).then(setDishes);', '});'], [[3, '});', '}, [url]);']], 'With no list, the effect runs after every draw. setDishes draws again, which runs the effect again.'),
     recap([
       ['📡', 'Fetch inside useEffect'],
@@ -139,7 +139,7 @@ export const R_M11: Lesson[] = [
       ['Without', ['const total = cart.length * 40;'], 'Worked out while drawing. Always right, and no effect needed.'],
     ], 'Effects are for things outside React.'),
     matchUp('Effect or not?', [['Fetch the menu from a server', 'An effect'], ['Start a timer', 'An effect, with clean-up'], ['Work out a cart total', 'No effect: calculate it'], ['Respond to a button tap', 'No effect: an event handler']], 'Effects are only for keeping in step with the outside.'),
-    check('When does React call an effect’s clean-up function?', ['Before the effect runs again, and when the component is removed', 'Only when the app closes', 'Before the first draw', 'Never: you call it yourself'], 'So nothing keeps running for a component that is gone.', 'When does the timer need to stop?', { mono: false }),
+    check('When does React call an effect’s clean-up function?', ['Before the effect runs again, and when the component is removed', 'Only once, at the moment when the app closes', 'Before the component is drawn the first time', 'Never, you have to call it yourself'], 'So nothing keeps running for a component that is gone.', 'When does the timer need to stop?', { mono: false }),
     recap([
       ['🧹', 'Return a clean-up to stop what you started'],
       ['🧮', 'Calculate values while drawing, not in effects'],

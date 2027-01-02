@@ -61,7 +61,7 @@ export const R_M4: Lesson[] = [
       [9, 'App’s add function updates the cart.'],
       [16, 'App passes add down as onOrder.'],
     ], { page: app(PASS.join('\n')), minTaps: 3 }),
-    check('Who decides what happens when OrderButton is tapped?', ['The parent, through the onOrder prop', 'OrderButton itself', 'The browser', 'Nobody'], 'Handlers flow down as props.', 'Where is add written?'),
+    check('Who decides what happens when OrderButton is tapped?', ['The parent, through the onOrder prop', 'OrderButton, as it owns the tap', 'The browser, for every button', 'Nobody, a tap does nothing'], 'Handlers flow down as props.', 'Where is add written?'),
     tapbug('onOrder is not a function', ['<OrderButton dish="Tea" onorder={add} />'], [[1, 'onorder', 'onOrder']], 'Prop names must match exactly, capitals included.'),
     recap([
       ['📬', 'Pass handlers down as props'],
@@ -78,7 +78,7 @@ export const R_M4: Lesson[] = [
       ['e.preventDefault()', 'Stop the browser’s own action, like a form reloading the page.'],
     ], { mono: true }),
     tapPage('A form that doesn’t reload', 'Type a name and tap Send.', app(FORM), 'Sent for Ava', [{ type: ['#who', 'Ava'] }, { submit: '#f' }], 'preventDefault keeps the page (and your app) where it is.'),
-    check('What does e.preventDefault() do in onSubmit?', ['Stops the page from reloading', 'Sends the form', 'Clears the form', 'Nothing'], 'Forms reload the page by default.', 'It prevents the default.'),
+    check('What does e.preventDefault() do in onSubmit?', ['Stops the page from reloading', 'Sends the form to the server', 'Clears what the user typed', 'Turns off the submit button'], 'Forms reload the page by default.', 'It prevents the default.'),
     tapbug('The page reloads when the form is sent', ['function send(e) {', '  console.log("Sent");', '}'], [[2, 'console.log("Sent");', 'e.preventDefault(); console.log("Sent");']], 'Stop the form’s default action first.'),
     truth([
       ['htmlFor is JSX’s name for a label’s for', true, 'for is a JavaScript word.'],

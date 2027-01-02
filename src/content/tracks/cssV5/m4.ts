@@ -105,7 +105,7 @@ export const CSS_M4: Lesson[] = [
       ['white-space: nowrap', 'Keep a short label on one line, like “₹40 / cup”.'],
       ['writing-mode', 'vertical-rl turns text sideways, for side labels.'],
     ], { mono: true }),
-    check('Which three together give a one-line title ending in “…”?', ['white-space: nowrap; overflow: hidden; text-overflow: ellipsis;', 'text-overflow: ellipsis;', 'overflow-wrap: anywhere;'], 'Ellipsis only works on one line (nowrap) that is cut off (overflow: hidden).', 'One property alone isn’t enough.'),
+    check('Which three together give a one-line title ending in “…”?', ['white-space: nowrap; overflow: hidden; text-overflow: ellipsis;', 'text-overflow: ellipsis; display: inline; width: auto;', 'overflow-wrap: anywhere; overflow: visible; lines: 1;'], 'Ellipsis only works on one line (nowrap) that is cut off (overflow: hidden).', 'One property alone isn’t enough.'),
     tapbug('No shadow appears', ['h1 {', '  text-shadow: gray;', '}'], [[2, 'gray', '2px 2px 4px gray']], 'A shadow needs at least an x and a y offset. A colour alone draws nothing.'),
     recap([
       ['🌫', 'text-shadow: x y blur colour'],
@@ -128,7 +128,7 @@ export const CSS_M4: Lesson[] = [
       ['color', ['black', '#15803D', '#C2410C'], '#15803D'],
       ['icon size', ['16px', '28px', '48px'], '28px'],
     ]),
-    check('Why give an SVG icon stroke="currentColor"?', ['It takes the text colour, so CSS color recolours it', 'It makes the icon bigger', 'It loads faster'], 'One color rule styles the text and the icon together.', 'Think about how to change its colour.', { mono: false }),
+    check('Why give an SVG icon stroke="currentColor"?', ['It takes the text colour, so CSS color recolours it', 'It makes the icon as big as the text next to it', 'It makes the icon load before the text'], 'One color rule styles the text and the icon together.', 'Think about how to change its colour.', { mono: false }),
     tapbug('The icon stays black', ['.icon {', '  colour: #C2410C;', '}'], [[2, 'colour', 'color']], 'CSS uses the American spelling: color. colour is skipped silently.'),
     recap([
       ['✏️', 'SVG icons stay sharp at any size'],

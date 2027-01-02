@@ -54,7 +54,7 @@ export const PY_B_M11: Lesson[] = [
     predict('Total from a file', ['with open("sales.txt", "w") as f:', '    f.write("40\\n80\\n90\\n")', 'total = 0', 'with open("sales.txt") as f:', '    for line in f:', '        total += int(line)', 'print(total)'], [
       [7, 'What will it print?', ['210', '408090', '3'], '40 + 80 + 90 = 210.', { out: true }, 'int changes each line to a number before the +.'],
     ]),
-    check('Why use int() after reading?', ['Everything read from a file is text', 'Files are slow', 'int() closes the file', 'It isn’t needed'], 'Like input(), files give text.', 'What type comes back?'),
+    check('Why use int() after reading?', ['Everything read from a file is text', 'Reading a file is slow without it', 'int() also closes the file', 'Files can hold only whole numbers'], 'Like input(), files give text.', 'What type comes back?'),
     truth([
       ['with closes the file for you', true, 'Even after an error.'],
       ['Numbers come back from a file as numbers', false, 'As text.'],

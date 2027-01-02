@@ -226,7 +226,7 @@ export const NX_M8: Lesson[] = [
       [30, 'Each row’s form sends its own id.'],
     ]),
     tapbug('Removing a student does nothing', ['const id = formData.get("id");', 'await db.student.delete({ where: { id } });'], [[1, 'formData.get("id")', 'Number(formData.get("id"))']], 'Form values are text. The id column is a number.'),
-    check('Where should the page read the students?', ['In the Server Component, with await db.student.findMany()', 'In a useEffect', 'In the Server Action', 'In next.config.js'], 'Read on the server, while drawing.', 'Which part draws the list?'),
+    check('Where should the page read the students?', ['In the Server Component, with await db.student.findMany()', 'In a useEffect, with fetch("/api/students") in the browser', 'In the Server Action that adds a new student', 'In next.config.js, when the app starts'], 'Read on the server, while drawing.', 'Which part draws the list?'),
     recap([
       ['📖', 'Read in Server Components'],
       ['✏', 'Create, update and delete in Server Actions'],
@@ -251,7 +251,7 @@ export const NX_M8: Lesson[] = [
       ['Share it', 'Use the same rules in the form and in the action.'],
     ]),
     tapbug('A fee of -500 gets saved', ['if (Number.isNaN(data.fee)) errors.push("Fee: a number");'], [[1, 'Number.isNaN(data.fee)', '!Number.isInteger(data.fee) || data.fee <= 0']], 'Check the range too, not only the type.'),
-    check('Where must data be checked before it is saved?', ['On the server, in the Server Action or Route Handler', 'Only in the browser', 'Only in the database', 'Nowhere, the ORM does it'], 'The server is the last stop.', 'Which check can’t be skipped?'),
+    check('Where must data be checked before it is saved?', ['On the server, in the Server Action or Route Handler', 'In the browser, before the form is sent, and nowhere else', 'In the database, as it refuses wrong rows', 'Nowhere, as the ORM does it for you'], 'The server is the last stop.', 'Which check can’t be skipped?'),
     recap([
       ['🧪', 'Check type, length, range and allowed values'],
       ['📋', 'Send back every problem, save nothing'],

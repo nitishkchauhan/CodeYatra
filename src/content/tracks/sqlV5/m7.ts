@@ -35,7 +35,7 @@ export const SQL_M7: Lesson[] = [
       ['Self join', ['SELECT a.name AS train, b.name AS same_route', 'FROM trains a', 'JOIN trains b ON a.to_city = b.to_city AND a.id < b.id;'], 'A table joined to itself: pairs of trains to the same city.', ['train | same_route', 'Harbour Royal | Keystone Express', 'Harbour Royal | Royal', 'Keystone Express | Royal']],
     ]),
     tapbug('Error: ambiguous column name: name', ['SELECT name, passenger', 'FROM bookings b JOIN trains t ON b.train_id = t.id', 'JOIN passengers p ON p.name = b.passenger;'], [[1, 'SELECT name, passenger', 'SELECT t.name, b.passenger']], 'Two tables have a name column. Say which: t.name.'),
-    check('Why use a.id < b.id in the self join?', ['So each pair shows once, not twice or with itself', 'To sort the trains', 'Because ids must be numbers', 'It joins faster'], 'Royal–Keystone, not Keystone–Royal too.', 'What would a.id <> b.id give?'),
+    check('Why use a.id < b.id in the self join?', ['So each pair shows once, not twice or with itself', 'So the trains come out sorted by id', 'Because a join works only with numbers', 'So that the join needs no ON'], 'Royal–Keystone, not Keystone–Royal too.', 'What would a.id <> b.id give?'),
     truth([
       ['You can join more than two tables', true, 'One JOIN at a time.'],
       ['A table can be joined to itself', true, 'A self join, with two aliases.'],
@@ -83,7 +83,7 @@ export const SQL_M7: Lesson[] = [
       ['Support', 'Both work in PostgreSQL, SQL Server and newer SQLite; MySQL has no FULL OUTER JOIN.'],
     ]),
     tapbug('Zoey disappears from the list', ['SELECT p.name, COUNT(b.id)', 'FROM passengers p JOIN bookings b ON b.passenger = p.name', 'GROUP BY p.name;'], [[2, 'passengers p JOIN bookings', 'passengers p LEFT JOIN bookings']], 'An inner join drops passengers with no bookings. Use LEFT JOIN.'),
-    check('Why COUNT(b.id) and not COUNT(*) after a LEFT JOIN?', ['COUNT(*) would count the NULL row as 1', 'COUNT(*) is slower', 'COUNT(b.id) is shorter', 'They are the same'], 'A passenger with no bookings still has one row.', 'What does COUNT(column) skip?'),
+    check('Why COUNT(b.id) and not COUNT(*) after a LEFT JOIN?', ['COUNT(*) would count the NULL row as 1', 'COUNT(*) is slower on a big table', 'COUNT(b.id) also counts the repeats', 'There is no reason, both give the same'], 'A passenger with no bookings still has one row.', 'What does COUNT(column) skip?'),
     recap([
       ['⬅', 'LEFT JOIN keeps every left row'],
       ['∅', 'No match: right columns are NULL'],
@@ -158,7 +158,7 @@ export const SQL_M7: Lesson[] = [
       [5, 'Use it like a table.'],
     ]),
     tapbug('Error: no such table: totals', ['WITH totals (', '  SELECT passenger, SUM(seats) AS seats FROM bookings GROUP BY passenger', ')', 'SELECT * FROM totals;'], [[1, 'WITH totals (', 'WITH totals AS (']], 'WITH name AS ( … ).'),
-    check('Why use a CTE?', ['To name a step so the query reads top to bottom', 'It is always faster', 'To change data', 'To make a permanent table'], 'Readability.', 'What does it give the step?'),
+    check('Why use a CTE?', ['To name a step so the query reads top to bottom', 'To make the query faster in every case', 'To change the data while you read it', 'To make a table that stays for good'], 'Readability.', 'What does it give the step?'),
     recap([
       ['🏷', 'WITH name AS (query)'],
       ['📖', 'Read top to bottom'],
@@ -285,7 +285,7 @@ export const SQL_M7: Lesson[] = [
       [3, 'Number the trains in each city, cheapest first.'],
       [7, 'Keep the first of each city.'],
     ]),
-    check('Why rank in a CTE first?', ['Window functions can’t be used in WHERE directly', 'CTEs are faster', 'ROW_NUMBER only works in CTEs', 'To save the ranks'], 'Name the step, then filter it.', 'Where can’t window functions go?'),
+    check('Why rank in a CTE first?', ['Window functions can’t be used in WHERE directly', 'A CTE always runs faster than a WHERE', 'ROW_NUMBER works only inside a CTE', 'To save the ranks for the next query'], 'Name the step, then filter it.', 'Where can’t window functions go?'),
     recap([
       ['🥇', 'Rank per group, then keep r = 1'],
       ['🧱', 'CTE first, filter after'],
@@ -324,7 +324,7 @@ export const SQL_M7: Lesson[] = [
     ]),
     place('Raise one fare', 'Make the Royal’s fare 3000.', [[{ gap: 0 }, ' trains ', { gap: 1 }, ' fare = 3000'], ['WHERE id = 12951;']], ['UPDATE', 'SET', 'INSERT', 'INTO'], ['UPDATE', 'SET'], 'UPDATE table SET column = value WHERE …'),
     tapbug('Every train now costs 999', ['UPDATE trains SET fare = 999;'], [[1, 'SET fare = 999;', 'SET fare = 999 WHERE id = 11013;']], 'Without WHERE, every row changes. Write the WHERE first.'),
-    check('What should you run before an UPDATE or DELETE?', ['A SELECT with the same WHERE, to see which rows change', 'Nothing', 'DROP TABLE', 'An INSERT'], 'Check first.', 'How can you see what will change?'),
+    check('What should you run before an UPDATE or DELETE?', ['A SELECT with the same WHERE, to see which rows change', 'A DROP TABLE, so you start with an empty table', 'An INSERT, to see that the table works', 'Nothing, both can be undone later'], 'Check first.', 'How can you see what will change?'),
     recap([
       ['➕', 'INSERT INTO t (cols) VALUES (…)'],
       ['✏', 'UPDATE t SET col = … WHERE …'],
@@ -344,7 +344,7 @@ export const SQL_M7: Lesson[] = [
       ['Isolated', 'Others don’t see half-finished changes.'],
       ['Durable', 'Once committed, it survives a crash.'],
     ]),
-    check('A payment fails after the seat was taken. What should happen?', ['ROLLBACK, so the seat is given back', 'COMMIT anyway', 'Delete the train', 'Nothing'], 'All or nothing.', 'Which undoes the changes?', { mono: false }),
+    check('A payment fails after the seat was taken. What should happen?', ['ROLLBACK, so the seat is given back', 'COMMIT, as the seat is taken already', 'DELETE the train from the table', 'Nothing, the payment comes later'], 'All or nothing.', 'Which undoes the changes?', { mono: false }),
     truth([
       ['ROLLBACK undoes changes since BEGIN', true, 'All of them.'],
       ['COMMIT can be undone with ROLLBACK', false, 'Committed is permanent.'],
@@ -394,7 +394,7 @@ export const SQL_M7: Lesson[] = [
       ['DEFAULT', 'The value when none is given.'],
     ], { mono: true }),
     tapbug('Two passengers can have the same email', ['CREATE TABLE users (', '  id INTEGER PRIMARY KEY,', '  email TEXT NOT NULL', ');'], [[3, 'email TEXT NOT NULL', 'email TEXT NOT NULL UNIQUE']], 'UNIQUE stops repeats.'),
-    check('What does a FOREIGN KEY on bookings.train_id do?', ['Makes sure it matches a real train id', 'Makes it unique', 'Makes it a number', 'Sorts bookings'], 'It points at another table.', 'Where must the id exist?'),
+    check('What does a FOREIGN KEY on bookings.train_id do?', ['Makes sure it matches a real train id', 'Gives each booking a different train', 'Lets the column hold only numbers', 'Sorts the bookings by their train'], 'It points at another table.', 'Where must the id exist?'),
     recap([
       ['🏗', 'CREATE TABLE with types and rules'],
       ['🔑', 'PRIMARY KEY and FOREIGN KEY link tables'],
@@ -415,7 +415,7 @@ export const SQL_M7: Lesson[] = [
     ]),
     chat(['One danger to know: SQL injection. If an app glues user text straight into SQL, someone can type SQL of their own.', 'Always pass values separately, as parameters: the database never treats them as SQL.'], { code: ["-- Never: \"SELECT * FROM users WHERE name = '\" + input + \"'\"", '-- Typing   x\' OR \'1\'=\'1   would return every user.', '-- Always: db.query("SELECT * FROM users WHERE name = ?", [input])'] }),
     tapbug('Anyone can log in by typing x’ OR ’1’=’1', ['db.query("SELECT * FROM users WHERE name = \'" + name + "\'")'], [[1, '"SELECT * FROM users WHERE name = \'" + name + "\'"', '"SELECT * FROM users WHERE name = ?", [name]']], 'Never build SQL from user text. Use parameters.'),
-    check('What is a view?', ['A saved query used like a table', 'A copy of a table', 'An index', 'A backup'], 'It holds no data of its own.', 'What does CREATE VIEW save?'),
+    check('What is a view?', ['A saved query used like a table', 'A second copy of a table', 'A list that speeds up searches', 'A backup made each night'], 'It holds no data of its own.', 'What does CREATE VIEW save?'),
     recap([
       ['⚡', 'Indexes speed up searches and joins'],
       ['👁', 'Views save queries; ALTER TABLE changes tables'],
