@@ -1,7 +1,8 @@
 // Films for algorithms. The frames come from running each algorithm, so the picture always matches the code.
 import { ask, box, cellX, label, panel, ptr, row, vars, type Edge, type Film, type Frame, type Node, type Tone } from './stage';
 
-export const recursion: Film = (() => {
+export const recursion = (lang: 'python' | 'cpp'): Film => {
+  const py = lang === 'python';
   const calls = (n: number, ret: Record<number, string> = {}, tone: (k: number) => Tone = (k) => (k === n ? 'active' : 'plain')): Node[] => {
     const out: Node[] = [];
     for (let k = 4; k >= n; k--) {
@@ -12,9 +13,12 @@ export const recursion: Film = (() => {
     return out;
   };
   return {
-    title: 'Recursion: calls wait in a stack', lang: 'python', code: ['def fact(n):', '    if n == 1:', '        return 1', '    return n * fact(n - 1)', '', 'print(fact(4))'], height: 190,
+    title: 'Recursion: calls wait in a stack', lang, height: 190,
+    code: py
+      ? ['def fact(n):', '    if n == 1:', '        return 1', '    return n * fact(n - 1)', '', 'print(fact(4))']
+      : ['int fact(int n) {', '  if (n == 1)', '    return 1;', '  return n * fact(n - 1);', '}', '', 'cout << fact(4) << endl;'],
     frames: [
-      { say: 'fact(4) should give 4 × 3 × 2 × 1. Watch the pile of calls grow.', line: 6, nodes: calls(4) },
+      { say: 'fact(4) should give 4 × 3 × 2 × 1. Watch the pile of calls grow.', line: py ? 6 : 7, nodes: calls(4) },
       { say: 'To answer, fact(4) needs fact(3). It pauses in the middle of its line and waits.', line: 4, nodes: calls(3) },
       { say: 'fact(3) needs fact(2), so it waits too. Each call keeps its own n.', line: 4, nodes: calls(2) },
       { say: 'fact(2) needs fact(1). Four calls are open at the same time.', line: 4, nodes: calls(1) },
@@ -23,9 +27,11 @@ export const recursion: Film = (() => {
       { say: 'fact(3) gets that 2, and works out 3 × 2 = 6.', line: 4, nodes: calls(3, { 3: '3 × 2 = 6' }) },
       { say: 'fact(4) gets the 6, and works out 4 × 6 = 24. The stack is empty again.', line: 4, nodes: calls(4, { 4: '4 × 6 = 24' }), out: ['24'] },
     ],
-    ask: ask('What happens if you remove the base case?', ['Calls pile up until Python raises RecursionError', 'It returns 0', 'It runs faster'], 'What stopped the stack from growing in the film?', 'Nothing would stop the calls. Python gives up at about 1,000 waiting calls.'),
+    ask: py
+      ? ask('What happens if you remove the base case?', ['Calls pile up until Python raises RecursionError', 'It returns 0', 'It runs faster'], 'What stopped the stack from growing in the film?', 'Nothing would stop the calls. Python gives up at about 1,000 waiting calls.')
+      : ask('What happens if you remove the base case?', ['Calls pile up until the program crashes', 'It returns 0', 'It runs faster'], 'What stopped the stack from growing in the film?', 'Nothing would stop the calls. The stack runs out of room, and this is called a stack overflow.'),
   };
-})();
+};
 
 export const bigO: Film = (() => {
   const s = (n: number): Node[] => {

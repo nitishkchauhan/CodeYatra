@@ -2,10 +2,10 @@
 import { ask, box, label, panel, ptr, row, vars, type Film, type Frame, type Tone } from './stage';
 
 /** A counting loop, the same story in each language. */
-export const loop = (lang: 'python' | 'c' | 'java' | 'javascript'): Film => {
+export const loop = (lang: 'python' | 'c' | 'cpp' | 'java' | 'javascript'): Film => {
   const py = lang === 'python';
-  const print = { python: 'print("Seat", i)', c: 'printf("Seat %d\\n", i);', java: 'System.out.println("Seat " + i);', javascript: 'console.log("Seat", i);' }[lang];
-  const done = { python: 'print("Done")', c: 'printf("Done\\n");', java: 'System.out.println("Done");', javascript: 'console.log("Done");' }[lang];
+  const print = { python: 'print("Seat", i)', c: 'printf("Seat %d\\n", i);', cpp: 'cout << "Seat " << i << endl;', java: 'System.out.println("Seat " + i);', javascript: 'console.log("Seat", i);' }[lang];
+  const done = { python: 'print("Done")', c: 'printf("Done\\n");', cpp: 'cout << "Done" << endl;', java: 'System.out.println("Done");', javascript: 'console.log("Done");' }[lang];
   const code = py
     ? ['for i in range(1, 4):', `    ${print}`, done]
     : [`for (${lang === 'javascript' ? 'let' : 'int'} i = 1; i <= 3; i++) {`, `  ${print}`, '}', done];

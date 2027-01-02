@@ -4,6 +4,7 @@
 import type { Lesson, WatchStep } from '../types';
 import * as A from './algos';
 import * as B from './basics';
+import * as C from './cpp';
 import * as D from './data';
 import * as G from './graphs';
 import * as M from './memory';
@@ -11,11 +12,12 @@ import type { Film } from './stage';
 import * as W from './web';
 
 export const FILMS = {
-  loopBlocks: B.loopBlocks, loopPython: B.loop('python'), loopC: B.loop('c'), loopJava: B.loop('java'), loopJs: B.loop('javascript'),
+  loopBlocks: B.loopBlocks, loopPython: B.loop('python'), loopC: B.loop('c'), loopCpp: B.loop('cpp'), loopJava: B.loop('java'), loopJs: B.loop('javascript'),
   variable: B.variable, accumulate: B.accumulate, whileLoop: B.whileLoop, nestedLoop: B.nestedLoop, ifElse: B.ifElse, slices: B.slices, listChange: B.listChange,
   functionCall: B.functionCall, tryExcept: B.tryExcept, objects: B.objects, comprehension: B.comprehension, generator: B.generator, decorator: B.decorator, dictLookup: B.dictLookup,
   pointers: M.pointers, byValueC: M.byValue('c'), byValueJava: M.byValue('java'), swapPointers: M.swapPointers, arrayMemory: M.arrayMemory, cStrings: M.cStrings, heap: M.heap, javaRefs: M.javaRefs, javaPoly: M.javaPoly,
-  recursion: A.recursion, bigO: A.bigO, linearSearch: A.linearSearch, binarySearch: A.binarySearch, bubbleSort: A.bubbleSort, mergeTwo: A.mergeTwo, mergeSort: A.mergeSort,
+  cppReference: C.cppReference, cppPointers: C.cppPointers, cppHeap: C.cppHeap, cppVector: C.cppVector, cppVirtual: C.cppVirtual, cppMap: C.cppMap,
+  recursion: A.recursion('python'), recursionCpp: A.recursion('cpp'), bigO: A.bigO, linearSearch: A.linearSearch, binarySearch: A.binarySearch, bubbleSort: A.bubbleSort, mergeTwo: A.mergeTwo, mergeSort: A.mergeSort,
   twoPointers: A.twoPointers, slidingWindow: A.slidingWindow, prefixSums: A.prefixSums, hashing: A.hashing, stackBrackets: A.stackBrackets, queue: A.queue, reverseList: A.reverseList,
   inorder: G.inorder, bstInsert: G.bstInsert, heapPush: G.heapPush, bfs: G.bfs, dfs: G.dfs, topo: G.topo, kruskal: G.kruskal, backtracking: G.backtracking, memoization: G.memoization, dpCoins: G.dpCoins, dpGrid: G.dpGrid, greedy: G.greedy,
   sqlWhere: D.sqlWhere, sqlGroup: D.sqlGroup, sqlJoin: D.sqlJoin, sqlLeftJoin: D.sqlLeftJoin, sqlWindow: D.sqlWindow, gitAreas: D.gitAreas, gitBranch: D.gitBranch, gitMerge: D.gitMerge, gitRemote: D.gitRemote,
@@ -31,6 +33,7 @@ export const FILM_LESSONS: Record<string, FilmKey[]> = {
   'p-b-1-3': ['variable'], 'p-b-3-2': ['slices'], 'p-b-4-2': ['ifElse'], 'p-loop-1': ['loopPython'], 'p-b-5-2': ['accumulate'], 'p-b-5-3': ['nestedLoop'], 'p-while-1': ['whileLoop'], 'p-b-7-2': ['listChange'], 'p-dict-1': ['dictLookup'], 'p-b-9-2': ['functionCall'], 'p-b-10-2': ['tryExcept'], 'p-b-12-2': ['objects'],
   'py-comprehensions': ['comprehension'], 'py-generators': ['generator'], 'py-a-5-2': ['decorator'],
   'c-loops': ['loopC'], 'c-func': ['byValueC'], 'c-arrays': ['arrayMemory'], 'c-strings': ['cStrings'], 'c-pointers': ['pointers', 'swapPointers'], 'c-memory': ['heap'],
+  'cpp-loops': ['loopCpp'], 'cpp-func': ['cppReference'], 'cpp-overload': ['recursionCpp'], 'cpp-vector': ['cppVector'], 'cpp-pointers': ['cppPointers', 'cppHeap'], 'cpp-virtual': ['cppVirtual'], 'cpp-stl': ['cppMap'],
   'jv-loops': ['loopJava'], 'jv-methods': ['byValueJava'], 'jv-classes': ['javaRefs'], 'jv-oop': ['javaPoly'], 'jv-collections': ['hashing'],
   'dsa-bigo': ['bigO'], 'dsa-recursion': ['recursion'], 'dsa-linear': ['linearSearch'], 'dsa-binary': ['binarySearch'], 'dsa-sort': ['bubbleSort'], 'dsa-b-6-2': ['mergeSort'], 'dsa-hash': ['hashing'], 'dsa-pointers': ['twoPointers'], 'dsa-window': ['slidingWindow'], 'dsa-prefix': ['prefixSums'], 'dsa-stack': ['stackBrackets'], 'dsa-queue': ['queue'], 'dsa-linked': ['reverseList'],
   'dsa2-tree': ['inorder'], 'dsa2-bst': ['bstInsert'], 'dsa2-heap': ['heapPush'], 'dsa2-bfs': ['bfs'], 'dsa2-dfs': ['dfs'], 'dsa2-topo': ['topo'], 'dsa2-b-5-2': ['kruskal'], 'dsa2-backtrack': ['backtracking'], 'dsa2-dp1': ['memoization'], 'dsa2-dp2': ['dpCoins'], 'dsa2-dp3': ['dpGrid'], 'dsa2-greedy': ['greedy'], 'dsa2-merge': ['mergeTwo'],

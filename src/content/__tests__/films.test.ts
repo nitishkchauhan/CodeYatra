@@ -4,7 +4,7 @@ import { allLessons, getLesson } from '..';
 import { FILM_LESSONS, FILMS, type FilmKey } from '../films';
 import { filmMs, STAGE_W, type Film, type Node } from '../films/stage';
 import { parseTrace, traceProgram } from '../trace';
-import { runC, runJava, runJs, runPyFull, runSql } from '../testing/run';
+import { runC, runCpp, runJava, runJs, runPyFull, runSql } from '../testing/run';
 
 // "Watch it" films: nothing may fall off the stage or sit on top of something else, and what a film says the program prints is what it prints.
 const films = Object.entries(FILMS) as [FilmKey, Film][];
@@ -53,6 +53,7 @@ describe.each(films)('film %s', (key, film) => {
         film.lang === 'python' ? runPyFull(code.join('\n')).output
         : film.lang === 'javascript' ? runJs(code.join('\n'))
         : film.lang === 'c' ? runC(`#include <stdio.h>\n#include <stdlib.h>\n${top.join('\n')}\nint main(void) {\n${body.join('\n')}\nreturn 0;\n}`)
+        : film.lang === 'cpp' ? runCpp(`#include <iostream>\n#include <map>\n#include <string>\n#include <vector>\nusing namespace std;\n${top.join('\n')}\nint main() {\n${body.join('\n')}\nreturn 0;\n}`)
         : film.lang === 'java' ? runJava(`public class Main {\n${top.join('\n').replace(/^class /gm, 'static class ')}\npublic static void main(String[] args) {\n${body.join('\n')}\n}\n}`).output.split('\n')
         : film.lang === 'sql' ? runSql(code.join('\n'))
         : null;

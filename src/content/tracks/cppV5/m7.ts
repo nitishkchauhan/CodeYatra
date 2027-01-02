@@ -34,11 +34,11 @@ export const CPP_M7: Lesson[] = [
   ]),
 
   challenge('cpp-i-7-ch', 'Module 7 Challenge', { icon: '📚', name: 'List Handler' }, ['Store values in vectors', 'Loop over a vector safely', 'Build a grid'], [
-    mcq(1, 'int a[5]; what is the last valid index?', ['4', '5', '0', '6'], 'Indexes start at 0.', { mono: true }),
-    mcq(2, 'Which adds 9 to the end of vector v?', ['v.push_back(9);', 'v.add(9);', 'v[9];', 'v.append(9);'], 'push_back.', { mono: true }),
-    mcq(3, 'What does vector<int> v(4, 1); hold?', ['1 1 1 1', '4 1', '4 4 4 4', '0 0 0 0'], 'Four items, each 1.', { mono: true }),
-    mcq(4, 'Why write int &x in for (int &x : v)?', ['To change the real items', 'To skip items', 'To print faster only', 'To sort the list'], 'x is the item itself, not a copy.'),
-    mcq(5, 'Which header has vector?', ['<vector>', '<array.h>', '<list>', '<cmath>'], 'Same name as the type.', { mono: true }),
+    mcq(1, 'int a[5]; what is the last valid index?', ['4', '5', '0', '6'], 'The 5 items have the indexes 0, 1, 2, 3 and 4.', { mono: true, hint: 'Count from 0, and stop when you have five.' }),
+    mcq(2, 'Which adds 9 to the end of vector v?', ['v.push_back(9);', 'v.add(9);', 'v[9];', 'v.append(9);'], 'push_back adds one item at the end, and the vector grows by one.', { mono: true, hint: 'You push the item in at the back.' }),
+    mcq(3, 'What does vector<int> v(4, 1); hold?', ['1 1 1 1', '4 1', '4 4 4 4', '0 0 0 0'], 'The first number says how many items, and the second says what each one holds.', { mono: true, hint: 'With round brackets, the first number is the size.' }),
+    mcq(4, 'Why write int &x in for (int &x : v)?', ['To change the real items', 'To skip every second item', 'To get the index of each item', 'To sort the items'], 'With &, x is the item itself. Without it, x is a copy, and changes are lost.', { hint: 'Without &, the loop works on copies.' }),
+    mcq(5, 'Which header has vector?', ['<vector>', '<array.h>', '<list>', '<cmath>'], 'The header has the same name as the type.', { mono: true, hint: 'It has the same name as the thing you want to use.' }),
     swipe([
       ['A plain array can grow after it is made', false, 'Use a vector.'],
       ['v.back() is the last item', true, 'v.front() is the first.'],
@@ -46,7 +46,7 @@ export const CPP_M7: Lesson[] = [
       ['A vector can hold vectors', true, 'That is a grid.'],
     ]),
     pairs([['push_back', 'Add at the end'], ['pop_back', 'Remove the last'], ['size', 'Count the items'], ['front', 'First item']], 'Vector tools.'),
-    pickCode('Which loop visits every item once?', ['for (int i = 0; i < v.size(); i++)', 'for (int i = 1; i <= v.size(); i++)', 'for (int i = 0; i <= v.size(); i++)', 'for (int i = 0; i < v.size() - 1; i++)'], 'From 0 up to, but not including, size().'),
+    pickCode('Which loop visits every item once?', ['for (int i = 0; i < v.size(); i++)', 'for (int i = 1; i <= v.size(); i++)', 'for (int i = 0; i <= v.size(); i++)', 'for (int i = 0; i < v.size() - 1; i++)'], 'The indexes go from 0 to size() - 1, so i must stay below size().', 'The first index is 0. Is there an item at index size()?'),
     bugTask(['vector<int> v = {5, 9, 2};', 'int best = v[0];', 'for (int x : v) {', '    if (x < best) best = x;', '}', 'cout << best << endl;  // largest', 'v.push(7);'], [[4, 'x < best', 'x > best'], [7, 'push(7)', 'push_back(7)']], 'The largest needs >, and a vector grows with push_back.'),
     xray('<div class="c">$ ./lists</div><div class="a">0 0 1 0 0</div><div class="b">15 25</div>', [
       ['.a', 'Five zeros, one changed', 'vector<int> seats(5, 0);', ['vector<int> seats(5, 0);', 'for (int &f : fares) f += 5;', 'sales.push_back(140);']],
@@ -79,11 +79,11 @@ export const CPP_M7: Lesson[] = [
   ]),
 
   challenge('cpp-i-8-ch', 'Module 8 Challenge', { icon: '🔤', name: 'Text Worker' }, ['Join, cut and search text', 'Loop over letters', 'Change text to numbers and back'], [
-    mcq(1, 'string s = "tea"; what is s.size()?', ['3', '4', '2', '0'], 'Three letters.', { mono: true }),
-    mcq(2, 'What is "Mia" + string("!")?', ['"Mia!"', '"Mia !"', 'An error', '4'], '+ joins.', { mono: true }),
-    mcq(3, 'What does find return when the text isn’t there?', ['string::npos', '0', 'false', 'An empty string'], 'A special “no position” value.', { mono: true }),
-    mcq(4, 'Which turns "25" into the number 25?', ['stoi("25")', 'to_string("25")', 'int("25")', 'atoi(25)'], 'String to int.', { mono: true }),
-    mcq(5, 'string s = "Sutton"; what is s[1]?', ['u', 'S', 'Su', 't'], 'Indexes start at 0.', { mono: true }),
+    mcq(1, 'string s = "tea"; what is s.size()?', ['3', '4', '2', '0'], 'size() counts the letters. The end mark that C keeps is not counted.', { mono: true, hint: 'Count the letters between the quotes.' }),
+    mcq(2, 'What is "Mia" + string("!")?', ['"Mia!"', '"Mia !"', 'An error', '4'], '+ joins two strings and adds no space.', { mono: true, hint: '+ puts the second text right after the first.' }),
+    mcq(3, 'What does find return when the text isn’t there?', ['string::npos', '0', 'false', 'An empty string'], 'npos means “no position”. 0 would be wrong, because 0 is a real place: the start.', { mono: true, hint: '0 can’t be the sign, because text can be found at position 0.' }),
+    mcq(4, 'Which turns "25" into the number 25?', ['stoi("25")', 'to_string("25")', 'int("25")', 'atoi(25)'], 'stoi means “string to int”. to_string goes the other way.', { mono: true, hint: 'Its name is short for “string to int”.' }),
+    mcq(5, 'string s = "Sutton"; what is s[1]?', ['u', 'S', 'Su', 't'], 'S is at index 0, so index 1 is the second letter.', { mono: true, hint: 's[0] is the first letter. So which one is s[1]?' }),
     swipe([
       ['substr(2, 3) gives 3 letters from index 2', true, 'Start, then length.'],
       ['"A" and \'A\' are the same type', false, 'Text and one char.'],
@@ -91,7 +91,7 @@ export const CPP_M7: Lesson[] = [
       ['== can’t compare C++ strings', false, 'It can.'],
     ]),
     pairs([['size()', 'Count the letters'], ['substr()', 'Cut a part'], ['find()', 'Search'], ['to_string()', 'Number to text']], 'String tools.'),
-    pickCode('Which checks that s is the same backwards?', ['s == string(s.rbegin(), s.rend())', 's == s.reverse()', 's = reverse(s)', 's.palindrome()'], 'Build the reversed text and compare.'),
+    pickCode('Which checks that s is the same backwards?', ['s == string(s.rbegin(), s.rend())', 's == s.reverse()', 's = reverse(s)', 's.palindrome()'], 'rbegin and rend go through the text from the end, so this builds the reversed text.', 'You need the text read from the end, built as a new string.'),
     bugTask(['string s = "toast";', 'for (int i = 0; i < s.length; i++) {', "    if (s[i] == \"t\") s[i] = 'T';", '}'], [[2, 's.length;', 's.length();'], [3, '"t"', "'t'"]], 'length() is a function, and one letter uses single quotes.'),
     xray('<div class="c">$ ./text</div><div class="a">Harb our</div><div class="b">43!</div>', [
       ['.a', 'One word cut in two', 's.substr(0, 4)', ['s.substr(0, 4)', 'to_string(n) + "!"', 's.find("toast")']],
@@ -156,11 +156,11 @@ export const CPP_M7: Lesson[] = [
   ]),
 
   challenge('cpp-i-9-ch', 'Module 9 Challenge', { icon: '📍', name: 'Memory Keeper' }, ['Read and change values through pointers', 'Pair new with delete', 'Choose a smart pointer'], [
-    mcq(1, 'int *p = &x; what is *p?', ['The value of x', 'The address of x', 'The address of p', 'Always 0'], '* follows the address.', { mono: false }),
-    mcq(2, 'What goes with new int[10]?', ['delete[]', 'delete', 'free', 'remove'], 'Square brackets with both.', { mono: true }),
-    mcq(3, 'What is a memory leak?', ['Memory that is never given back', 'Reading past an array', 'A pointer to nothing', 'A slow loop'], 'A new without its delete.'),
-    mcq(4, 'Which smart pointer has exactly one owner?', ['unique_ptr', 'shared_ptr', 'weak_ptr', 'auto_list'], 'It can be moved, not copied.', { mono: true }),
-    mcq(5, 'Node *n; how do you read its member value?', ['n->value', 'n.value', 'n::value', '&n.value'], 'Arrow through a pointer.', { mono: true }),
+    mcq(1, 'int *p = &x; what is *p?', ['The value of x', 'The address of x', 'The address of p', 'Always 0'], 'p holds the address of x. *p goes to that address and reads what is there.', { hint: 'p is an address. The * means “go there”.' }),
+    mcq(2, 'What goes with new int[10]?', ['delete[]', 'delete', 'free', 'remove'], 'An array made with new[] needs the square brackets when you free it too.', { mono: true, hint: 'new had square brackets. Its partner has them as well.' }),
+    mcq(3, 'What is a memory leak?', ['Memory that is never given back', 'Reading past an array', 'A pointer to nothing', 'A slow loop'], 'The program asked for memory with new and never used delete.', { hint: 'Something goes out and never comes back.' }),
+    mcq(4, 'Which smart pointer has exactly one owner?', ['unique_ptr', 'shared_ptr', 'weak_ptr', 'auto_list'], 'Only one pointer can own the object. You can move it, but not copy it.', { mono: true, hint: '“One of a kind” is another way to say it.' }),
+    mcq(5, 'Node *n; how do you read its member value?', ['n->value', 'n.value', 'n::value', '&n.value'], 'n->value is short for (*n).value.', { mono: true, hint: 'n is a pointer, and for pointers you draw a small arrow.' }),
     swipe([
       ['A reference can be empty', false, 'A pointer can be nullptr.'],
       ['Following nullptr is safe', false, 'It usually crashes.'],
@@ -168,7 +168,7 @@ export const CPP_M7: Lesson[] = [
       ['&x gives the address of x', true, 'Address-of.'],
     ]),
     pairs([['new', 'Ask for memory'], ['delete', 'Give it back'], ['nullptr', 'Points to nothing'], ['->', 'Member through a pointer']], 'Memory.'),
-    pickCode('Which frees its memory without a delete?', ['auto p = make_unique<int>(5);', 'int *p = new int(5);', 'int *p = new int[5];', 'auto p = new int(5);'], 'A smart pointer.'),
+    pickCode('Which frees its memory without a delete?', ['auto p = make_unique<int>(5);', 'int *p = new int(5);', 'int *p = new int[5];', 'auto p = new int(5);'], 'The unique_ptr frees the int by itself when p ends. The others need delete.', 'Which line has no new in it?'),
     bugTask(['int x = 5;', 'int *p = x;', '*p = 9;', 'int *q = new int(3);', 'free(q);'], [[2, '= x', '= &x'], [5, 'free(q)', 'delete q']], 'A pointer needs an address, and new goes with delete.'),
     xray('<div class="c">$ ./memory</div><div class="a">41 41</div><div class="b">Ava 2</div>', [
       ['.a', 'Changed through the pointer', '*p = 41;', ['*p = 41;', 'a.use_count()', 'delete p;']],
@@ -213,7 +213,7 @@ export const CPP_M7: Lesson[] = [
       ['From the library', prog(['vector<int> v = {4, 8};', 'try {', '    cout << v.at(5) << endl;', '} catch (const out_of_range &e) {', '    cout << "No such index" << endl;', '}'], ['iostream', 'vector', 'stdexcept']), 'at() throws out_of_range. v[5] gives no warning at all.', ['No such index']],
     ]),
     tapbug('terminate called after throwing an instance of ’std::runtime_error’', ['try { share(10, 0); }', 'catch (const out_of_range &e) { cout << e.what(); }'], [[2, 'out_of_range', 'runtime_error']], 'The type in catch must match what was thrown. const exception & matches almost everything, so put it last.'),
-    check('What happens after a throw?', ['The program jumps to the nearest matching catch', 'The next line runs', 'The function starts again', 'The computer restarts'], 'The rest of the try block is skipped.', 'throw leaves the normal path.'),
+    check('What happens after a throw?', ['It jumps to the nearest matching catch', 'It goes on with the next line', 'It starts the function again', 'It closes without any message'], 'The rest of the try block is skipped.', 'throw leaves the normal path.'),
     truth([
       ['If no catch matches, the program stops', true, 'It calls terminate.'],
       ['You can change what + does for two ints', false, 'Only for your own types.'],
@@ -227,11 +227,11 @@ export const CPP_M7: Lesson[] = [
   ]),
 
   challenge('cpp-i-10-ch', 'Module 10 Challenge', { icon: '🏗', name: 'Class Designer' }, ['Write a class with private data', 'Use constructors and destructors', 'Throw and catch exceptions'], [
-    mcq(1, 'When does a constructor run?', ['When an object is made', 'When an object ends', 'When main ends', 'Only when you call it by name'], 'It sets up the object.'),
-    mcq(2, 'What is the destructor of class Door called?', ['~Door()', '!Door()', 'Door.delete()', 'endDoor()'], 'A tilde and the class name.', { mono: true }),
-    mcq(3, 'Hiding data behind public functions is called…', ['Encapsulation', 'Inheritance', 'Recursion', 'Overloading'], 'Private data, public functions.'),
-    mcq(4, 'Members of a class are, by default…', ['private', 'public', 'static', 'const'], 'In a struct they are public.', { mono: true }),
-    mcq(5, 'A static data member is…', ['Shared by every object of the class', 'Copied into each object', 'Never changed', 'Only in main'], 'One for the whole class.'),
+    mcq(1, 'When does a constructor run?', ['When an object is made', 'When an object ends', 'When main ends', 'Only when you call it by name'], 'It gives the object its first values.', { hint: 'It constructs something. So at which moment is it needed?' }),
+    mcq(2, 'What is the destructor of class Door called?', ['~Door()', '!Door()', 'Door.delete()', 'endDoor()'], 'It is the class name with ~ in front, and it has no parameters.', { mono: true, hint: 'It looks like the constructor, with one sign in front.' }),
+    mcq(3, 'Hiding data behind public functions is called…', ['Encapsulation', 'Inheritance', 'Recursion', 'Overloading'], 'The data is private, and other code must use the public functions.', { hint: 'The data is closed in, like medicine in a capsule.' }),
+    mcq(4, 'Members of a class are, by default…', ['private', 'public', 'static', 'const'], 'In a class they start closed. In a struct they start open.', { mono: true, hint: 'A class protects its data unless you say otherwise.' }),
+    mcq(5, 'A static data member is…', ['Shared by every object of the class', 'Copied into each object', 'Never changed', 'Only in main'], 'There is only one of it, for example to count how many objects exist.', { hint: 'It belongs to the class, and not to one object.' }),
     swipe([
       ['A class can have several constructors', true, 'Overloading.'],
       ['A destructor can take parameters', false, 'It takes none.'],
@@ -239,7 +239,7 @@ export const CPP_M7: Lesson[] = [
       ['A class definition ends with just }', false, 'It needs };'],
     ]),
     pairs([['private', 'Only the class itself'], ['public', 'Everyone'], ['this', 'A pointer to the current object'], ['static', 'One for the whole class']], 'Class words.'),
-    pickCode('Which constructor sets age to a?', ['Visitor(int a) : age(a) {}', 'void Visitor(int a) { age = a; }', 'int Visitor(a) { return age; }', 'Visitor.new(a) { age = a; }'], 'No return type, same name as the class.'),
+    pickCode('Which constructor sets age to a?', ['Visitor(int a) : age(a) {}', 'void Visitor(int a) { age = a; }', 'int Visitor(a) { return age; }', 'Visitor.new(a) { age = a; }'], 'A constructor has the name of the class and no return type. age(a) sets the member.', 'A constructor has no return type, not even void.'),
     bugTask(['class Box {', '    int size;', '    Box(int s) : size(s) {}', 'public:', '    int get() { return size; }', '}', 'Box b(3);'], [[3, 'Box(int s)', 'public: Box(int s)'], [6, '}', '};']], 'The constructor was private, and a class ends with a semicolon.'),
     xray('<div class="c">$ ./door</div><div class="a">Open</div><div>Inside</div><div class="b">Closed</div>', [
       ['.a', 'Printed when the object was made', 'Door()', ['Door()', '~Door()', 'static int count;']],
@@ -293,7 +293,7 @@ export const CPP_M7: Lesson[] = [
       ['Abstract class', 'Has a pure virtual function'],
     ], 'These four are asked again and again.'),
     tapbug('The Dog part is never cleaned up after delete p', ['struct Pet { ~Pet() {} };', 'struct Dog : Pet { ~Dog() { cout << "Dog gone"; } };', 'Pet *p = new Dog();', 'delete p;'], [[1, '~Pet()', 'virtual ~Pet()']], 'Deleting through a base pointer needs a virtual destructor in the base class.'),
-    check('What does override do?', ['Makes the compiler check that a base function is really replaced', 'Makes the function faster', 'Stops others from replacing it', 'Calls the base function first'], 'A spelling mistake becomes an error.', 'It is a safety check. final stops others from replacing it.', { mono: false }),
+    check('What does override do?', ['Checks that a base function is replaced', 'Makes the function run much faster', 'Stops other classes from replacing it', 'Calls the base function before this one'], 'A spelling mistake becomes an error.', 'It is a safety check. final stops others from replacing it.', { mono: false }),
     recap([
       ['🎭', 'virtual picks the function of the real object'],
       ['📄', '= 0 makes a class abstract'],
@@ -302,11 +302,11 @@ export const CPP_M7: Lesson[] = [
   ]),
 
   challenge('cpp-i-11-ch', 'Module 11 Challenge', { icon: '🎭', name: 'Shape Shifter' }, ['Build a class from another', 'Use virtual and override', 'Write an abstract class'], [
-    mcq(1, 'class Bus : public Vehicle means…', ['Bus is made from Vehicle', 'Vehicle is made from Bus', 'Bus has a Vehicle inside a list', 'They are the same class'], 'Bus is the derived class.'),
-    mcq(2, 'Which word makes the real object’s function run?', ['virtual', 'static', 'const', 'public'], 'Chosen while the program runs.', { mono: true }),
-    mcq(3, 'What makes a class abstract?', ['A pure virtual function', 'A private constructor only', 'No data members', 'The word abstract'], 'virtual … = 0;'),
-    mcq(4, 'Which runs first when a derived object is made?', ['The base constructor', 'The derived constructor', 'The destructor', 'main again'], 'From the base up.'),
-    mcq(5, 'protected members can be used by…', ['The class and classes made from it', 'Everyone', 'Only main', 'Nobody'], 'Between private and public.'),
+    mcq(1, 'class Bus : public Vehicle means…', ['Bus is made from Vehicle', 'Vehicle is made from Bus', 'Bus has a Vehicle inside a list', 'They are the same class'], 'Bus is the derived class, and it gets what Vehicle has.', { hint: 'Read the colon as “is a kind of”.' }),
+    mcq(2, 'Which word makes the real object’s function run?', ['virtual', 'static', 'const', 'public'], 'The choice is made while the program runs, from the real type of the object.', { mono: true, hint: 'Without this word, the type of the pointer decides.' }),
+    mcq(3, 'What makes a class abstract?', ['A pure virtual function', 'A function marked static', 'A class with no data', 'The word abstract'], 'virtual void f() = 0; has no body, so the class can’t make objects.', { hint: 'Something in the class has = 0 at its end.' }),
+    mcq(4, 'Which runs first when a derived object is made?', ['The base constructor', 'The derived constructor', 'The destructor', 'main again'], 'The object is built from the base up, and it is taken apart the other way round.', { hint: 'A house is built from the ground up.' }),
+    mcq(5, 'protected members can be used by…', ['The class and classes made from it', 'All code in the program', 'Only the class itself', 'Only the main function'], 'It is between private (only the class) and public (all code).', { hint: 'Children may use them, and strangers may not.' }),
     swipe([
       ['You can make an object of an abstract class', false, 'Only of a class that fills in the gaps.'],
       ['Overloading needs inheritance', false, 'Overriding does.'],
@@ -314,7 +314,7 @@ export const CPP_M7: Lesson[] = [
       ['override catches spelling mistakes', true, 'The compiler checks it.'],
     ]),
     pairs([['virtual', 'Use the real object’s version'], ['override', 'Check that it replaces one'], ['= 0', 'No body: pure virtual'], ['final', 'Can’t be replaced further']], 'Polymorphism.'),
-    pickCode('Which declares a pure virtual function?', ['virtual double area() const = 0;', 'virtual double area() const {}', 'double area() = 0;', 'abstract double area();'], 'virtual and = 0.'),
+    pickCode('Which declares a pure virtual function?', ['virtual double area() const = 0;', 'virtual double area() const {}', 'double area() = 0;', 'abstract double area();'], '= 0 says that there is no body here, and virtual is needed for it.', 'It needs two things: virtual at the start, and = 0 at the end.'),
     bugTask(['struct Pet { void speak() { cout << "..."; } };', 'struct Dog : Pet { void speek() override { cout << "Woof"; } };', 'Pet *p = new Dog();', 'p->speak();'], [[1, 'void speak()', 'virtual void speak()'], [2, 'speek', 'speak']], 'The base function must be virtual, and the name must match.'),
     xray('<div class="c">$ ./pets</div><div class="a">Woof</div><div class="b">19</div>', [
       ['.a', 'A Dog behind a Pet pointer', 'virtual void speak()', ['virtual void speak()', 'total += x->area();', 'Bus() : Vehicle(40) {}']],
@@ -378,11 +378,11 @@ export const CPP_M7: Lesson[] = [
   ]),
 
   challenge('cpp-i-12-ch', 'Module 12 Challenge', { icon: '🧰', name: 'STL Expert' }, ['Pick the right container', 'Count with a map', 'Sort with your own rule'], [
-    mcq(1, 'Which container is last in, first out?', ['stack', 'queue', 'map', 'set'], 'Like a pile of plates.', { mono: true }),
-    mcq(2, 'Average time to look up a key in an unordered_map?', ['O(1)', 'O(n)', 'O(log n)', 'O(n log n)'], 'It uses hashing.'),
-    mcq(3, 'What is on top of priority_queue<int> by default?', ['The largest value', 'The smallest value', 'The first value added', 'The last value added'], 'A max heap.'),
-    mcq(4, 'set<int> s = {3, 3, 1}; what is s.size()?', ['2', '3', '1', '0'], 'Repeats are dropped.', { mono: true }),
-    mcq(5, 'Time taken by std::sort on n items?', ['O(n log n)', 'O(n)', 'O(n²)', 'O(log n)'], 'The usual good sorting time.'),
+    mcq(1, 'Which container is last in, first out?', ['stack', 'queue', 'map', 'set'], 'Like a pile of plates: you take the one you put on last.', { mono: true, hint: 'Think of a pile of plates.' }),
+    mcq(2, 'Average time to look up a key in an unordered_map?', ['O(1)', 'O(n)', 'O(log n)', 'O(n log n)'], 'A hash of the key tells where to look, so the size hardly matters.', { hint: 'It uses hashing. Does it have to walk through the other keys?' }),
+    mcq(3, 'What is on top of priority_queue<int> by default?', ['The largest value', 'The smallest value', 'The first value added', 'The last value added'], 'It is a max heap. For the smallest first, use greater<int>.', { hint: 'The one with the highest priority comes first.' }),
+    mcq(4, 'set<int> s = {3, 3, 1}; what is s.size()?', ['2', '3', '1', '0'], 'A set keeps each value once, so it holds 1 and 3.', { mono: true, hint: 'A set does not keep the same value twice.' }),
+    mcq(5, 'Time taken by std::sort on n items?', ['O(n log n)', 'O(n)', 'O(n²)', 'O(log n)'], 'That is the usual time of a good sort, such as merge sort.', { hint: 'It is the same as for merge sort.' }),
     swipe([
       ['map keeps its keys in order', true, 'unordered_map doesn’t.'],
       ['queue removes the newest item first', false, 'The oldest.'],
@@ -390,7 +390,7 @@ export const CPP_M7: Lesson[] = [
       ['v.end() is the last item', false, 'One place past it.'],
     ]),
     pairs([['map', 'Key to value'], ['set', 'No repeats'], ['queue', 'First in, first out'], ['vector', 'A list that grows']], 'Containers.'),
-    pickCode('Which sorts v from large to small?', ['sort(v.begin(), v.end(), greater<int>());', 'sort(v.end(), v.begin());', 'v.sort(descending);', 'sort(v, "desc");'], 'Same range, other rule.'),
+    pickCode('Which sorts v from large to small?', ['sort(v.begin(), v.end(), greater<int>());', 'sort(v.end(), v.begin());', 'v.sort(descending);', 'sort(v, "desc");'], 'greater<int>() turns the order around. The range itself stays the same.', 'The range stays begin to end. What changes is the rule.'),
     bugTask(['map<string, int> m;', 'm["tea"] = 3;', 'if (m.count("tea") == 0) cout << "Tea is there";', 'stack<int> s;', 's.push_back(4);'], [[3, '== 0', '== 1'], [5, 'push_back(4)', 'push(4)']], 'count gives 1 when the key exists, and a stack uses push.'),
     xray('<div class="c">$ ./stl</div><div class="a">3: 4 8 15</div><div class="b">tea coffee</div>', [
       ['.a', 'No repeats, in order', 'set<int> s', ['set<int> s', 'a.size() < b.size()', 'stack<int> s']],
