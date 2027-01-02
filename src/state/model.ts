@@ -1,6 +1,7 @@
 // The learner's saved state, and the pure rules that change it.
 import { addDays } from './streak';
 import type { CheckpointResult } from '@/content/checkpoints';
+import { mergeDuels, type Duel, type DuelRun } from '@/content/duel';
 import { mergeReviews, type ReviewCard } from '@/content/review';
 import type { About } from '@/content/paths/recommend';
 import { mergeWeekly, type WeeklyResult, type WeeklyRun } from '@/content/weekly';
@@ -82,6 +83,10 @@ export type Progress = {
   weekly: Record<string, WeeklyResult>;
   /** The Sunday challenge in progress. */
   weeklyRun: WeeklyRun | null;
+  /** Friend challenges finished, newest first, at most 30 (see `keepDuels`). */
+  duels: Duel[];
+  /** The friend challenge in progress. */
+  duelRun: DuelRun | null;
   reminder: { enabled: boolean; hour: number; minute: number };
   /** XP a day the learner aims for (set from minutes a day in onboarding). */
   dailyGoal: number;
@@ -134,6 +139,8 @@ export const INITIAL: Progress = {
   placementMonth: null,
   weekly: {},
   weeklyRun: null,
+  duels: [],
+  duelRun: null,
   reminder: { enabled: false, hour: 19, minute: 0 },
   dailyGoal: 20,
   about: null,
@@ -226,6 +233,8 @@ export function mergeProgress(local: Progress, remote: Progress, firstTime = fal
 
   const weekly = mergeWeekly(local.weekly, remote.weekly);
   const run = local.weeklyRun ?? remote.weeklyRun;
+  const duels = mergeDuels(local.duels, remote.duels);
+  const duelRun = local.duelRun ?? remote.duelRun;
 
   return {
     ...newer,
@@ -281,6 +290,8 @@ export function mergeProgress(local: Progress, remote: Progress, firstTime = fal
     ]),
     weekly,
     weeklyRun: run && !weekly[run.day] ? run : null,
+    duels,
+    duelRun: duelRun && !duels.some((d) => d.id === duelRun.id) ? duelRun : null,
     avatar: local.avatar,
     updatedAt: Math.max(local.updatedAt, remote.updatedAt),
   };

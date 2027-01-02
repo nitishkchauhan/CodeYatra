@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A CodeYatra challenge for you</title>
+<meta name="description" content="Same 5 coding questions for both of you. Who wins?">
+<meta name="robots" content="noindex">
+<!-- WhatsApp shows these with the link. They are the same for everyone: names are only in the part after the #. -->
+<meta property="og:title" content="A CodeYatra challenge for you">
+<meta property="og:description" content="Same 5 coding questions for both of you. Who wins?">
+<meta property="og:image" content="https://nitishkchauhan.github.io/CodeYatra/logo.png">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --ink: #16142B; --muted: #55526E; --line: #E4E2EE; --brand: #4B3FD8; --saffron: #FF9F1C; --bg: #F6F5FA; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: grid; place-items: center; padding: 16px; }
+  .card { width: 100%; max-width: 440px; background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+  header { background: #221D63; color: #fff; padding: 28px 22px; text-align: center; }
+  header img { width: 72px; height: 72px; border-radius: 18px; }
+  h1 { font-size: 27px; line-height: 1.25; margin: 14px 0 6px; overflow-wrap: anywhere; }
+  header p { margin: 0; color: #DAD7F8; }
+  main { padding: 22px; display: grid; gap: 12px; }
+  main p { margin: 0; color: var(--muted); }
+  .btn { display: block; min-height: 54px; padding: 14px; border-radius: 14px; text-align: center; font-weight: 700; text-decoration: none; }
+  .open { background: var(--saffron); color: var(--ink); box-shadow: 0 3px 0 #C26A00; }
+  .get { border: 1px solid var(--line); color: var(--ink); margin-top: 4px; }
+  a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  footer { border-top: 1px solid var(--line); padding: 14px; text-align: center; font-size: 14px; color: var(--muted); }
+  footer a { color: var(--brand); }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <img src="logo.png" alt="">
+    <h1 id="title">A CodeYatra challenge for you</h1>
+    <p id="sub">Same 5 coding questions for both of you. Who wins?</p>
+  </header>
+  <main>
+    <a class="btn open" id="open" href="https://play.google.com/store/apps/details?id=com.codeyatra.app">Open in CodeYatra</a>
+    <p>Don’t have the app, or it doesn’t open? Get the newest version, then come back and tap the link again.</p>
+    <a class="btn get" href="https://play.google.com/store/apps/details?id=com.codeyatra.app">Get it on Google Play</a>
+    <p>CodeYatra is a free app for Android phones.</p>
+  </main>
+  <footer>The names and scores are inside the link itself. They are not sent to us. <a href="privacy.html">Privacy</a></footer>
+</div>
+<script>
+  // The link is made by src/lib/duelLink.ts in the app: base64url JSON plus a 4-letter check, after the #.
+  // This page only shows the name and passes the code on; the app checks it.
+  const PLAY = 'https://play.google.com/store/apps/details?id=com.codeyatra.app';
+  const show = () => {
+    const code = location.hash.slice(1);
+    if (!/^[\w-]{20,1000}$/.test(code)) return;
+    // Opens the app on Android; Google Play when it isn't installed.
+    document.getElementById('open').href =
+      'intent://challenge?c=' + code + '#Intent;scheme=codeyatra;package=com.codeyatra.app;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+    try {
+      const data = JSON.parse(atob(code.slice(0, -4).replace(/-/g, '+').replace(/_/g, '/')));
+      const name = (side) => String(side[0]).slice(0, 20);
+      // textContent, never HTML: anyone can write a link.
+      if (data[5]) {
+        document.getElementById('title').textContent = name(data[5]) + ' finished the challenge';
+        document.getElementById('sub').textContent = 'Open the app to see who won.';
+      } else document.getElementById('title').textContent = name(data[4]) + ' has challenged you';
+    } catch {
+      // The general words above stay.
+    }
+  };
+  show();
+  addEventListener('hashchange', show);
+</script>
+</body>
+</html>

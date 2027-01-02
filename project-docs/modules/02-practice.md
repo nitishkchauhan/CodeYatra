@@ -9,6 +9,7 @@ Extra practice outside the main lessons, mostly on the **Practice** tab.
 | **Review my mistakes** | Every wrong answer comes back until it’s answered right | ✅ |
 | **Placement score** | A 12-minute test with 20 questions and a score out of 100, points by topic, a study plan for the weeks left, and a picture to share. See below | 🧪 `claude/placement-score` |
 | **Sunday challenge** | Every Sunday, 10 questions in 8 minutes, the same for everyone, with a ranking at 9 PM and a road stone to keep. See below | 🧪 `claude/sunday-challenge` |
+| **Challenge a friend** | Two friends answer the same 5 questions in 4 minutes and see who won, through a WhatsApp link. See below | 🧪 `claude/challenge-a-friend` |
 | **Topic mock tests** | 6 timed tests (DSA, C, Python, Java, SQL+DBMS, OS+networks; 10 questions in 15 minutes each) from the same 220-question bank, with a score report and weak topics | ✅ |
 | **Guided projects** | Portfolio page, to-do app, quiz game, number guessing game | ✅ |
 | **Practice sets** | 36 extra practice lessons across tracks | ✅ |
@@ -53,6 +54,24 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 - **Practise last Sunday's questions** is a normal practice test and changes no stone or ranking.
 - It pays like a mock test: 3 XP and 1 coin for each right answer.
 
+## Challenge a friend
+1. The learner picks a topic (placement mix, Python, Java, C or DSA) and answers 5 questions in 4 minutes.
+2. They send the link. The friend opens it, answers the same 5 questions and sees who won.
+3. The friend sends their result back with one tap. Opening that link shows the learner who won.
+
+- **No server, account or database.** The link carries the question ids, the first names, which answers were right, and the time (`src/lib/duelLink.ts`). So the learner sees the friend's result **only when the friend sends it back**.
+- **Winner:** more right answers; for the same score, the faster one; both the same is a draw.
+- **One try for each challenge.** The clock keeps running if the learner leaves. Opening the link again shows the result.
+- **One link works for many friends,** for example a class group. Each result is added to a small table.
+- **The challenger's score is not shown** before the friend has finished.
+- **A friend who is new to the app** can play right after installing it, before the opening questions. They only type a first name. Google Play doesn't pass the link on, so they tap it again after installing.
+- **Questions** come from the mock test bank. **Never remove a question or change what it asks:** old links would ask something else. If the app doesn't know a question, it asks the learner to update. Questions of today's and the next Sunday challenge are left out. Java (16) and C (21) have the fewest questions, so they repeat first.
+- It pays like a mock test: 3 XP and 1 coin for each right answer. The newest 30 challenges are kept.
+- A link can be faked by someone who knows how. Nothing is won, so that is accepted.
+- Names go through the word filter on both phones.
+
+**The link page** is `docs/challenge.html` on GitHub Pages. WhatsApp only makes `https` links tappable, so this page has the button that opens the app. It is live only once it is on `main`, and it would stop working if GitHub Pages is switched off (for example by making the repository private on the free plan). Until then, pasting the message in the app works.
+
 ## Rules
 - Daily challenges and the mistakes review are never “replays”; they pay normal practice XP.
 - A module practice set pays practice XP once; repeating it pays replay XP (5).
@@ -69,6 +88,7 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 | Mock tests | `src/content/mockBank.ts`, `src/app/mock/index.tsx`, `src/app/mock/[kind].tsx` |
 | Placement score | `src/content/placement.ts` (rules, score, study plan), `src/features/placement/`, `src/app/placement/` (report, review, share), `src/components/PlacementCard.tsx` (Home) |
 | Sunday challenge | `src/content/weekly.ts` (rules, clock), `src/content/weeklyPaper.ts` (questions), `src/state/WeeklyKeeper.tsx` (hands in, sends the result), `src/features/weekly/`, `src/app/weekly/`, `src/components/SundayCard.tsx` (Home), `src/lib/weeklyRanking.ts` |
+| Challenge a friend | `src/content/duel.ts` (rules), `src/content/duelPaper.ts` (questions), `src/lib/duelLink.ts` (the link), `src/state/DuelKeeper.tsx` (ends it on time), `src/app/challenge/`, `src/features/challenge/`, `src/components/ChallengeCard.tsx` (Home and Practice), `docs/challenge.html` |
 | Projects | `src/content/projects.ts` |
 | Practice tab | `src/app/(tabs)/practice.tsx` |
 | Checkpoints | `src/content/checkpoints.ts` |
@@ -77,7 +97,7 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 | Daily line | `src/content/quotes.ts` (quotes only with a named source; otherwise labelled "CodeYatra tip") |
 
 ## Tests
-`src/content/__tests__/drills.test.ts`, `mock.test.ts`, `placement.test.ts`, `src/features/placement/__tests__/PlacementTest.test.tsx` (taking the test), `weekly.test.ts` and `src/features/weekly/__tests__/Weekly.test.tsx` (the Sunday challenge), and the exercise tests that run every answer.
+`src/content/__tests__/drills.test.ts`, `mock.test.ts`, `placement.test.ts`, `src/features/placement/__tests__/PlacementTest.test.tsx` (taking the test), `weekly.test.ts` and `src/features/weekly/__tests__/Weekly.test.tsx` (the Sunday challenge), `duel.test.ts`, `duelLink.test.ts` and `src/features/challenge/__tests__/Challenge.test.tsx` (friend challenges), and the exercise tests that run every answer.
 
 ## Next
 Module practice for C, DSA, CBSE and Java (~40 exercises each), then the other tracks.

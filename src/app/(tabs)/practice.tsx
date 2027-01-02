@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ChallengeCard } from '@/components/ChallengeCard';
 import { ProjectCards } from '@/components/ProjectCards';
 import { TrackBadge } from '@/components/TrackBadge';
 import { TrackRail } from '@/components/TrackRail';
@@ -99,6 +100,10 @@ export default function PracticeScreen() {
             </View>
             <Icon name="chevronRight" size={20} color={colors.saffronInk} />
           </Pressable>
+        </Animated.View>
+
+        <Animated.View entering={FadeInDown.delay(65).duration(320)}>
+          <ChallengeCard wide />
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(70).duration(320)} style={{ flexDirection: 'row', gap: 10 }}>

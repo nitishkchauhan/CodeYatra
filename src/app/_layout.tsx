@@ -18,6 +18,7 @@ import { ScreenActive } from '@/lib/motion';
 import { reportError } from '@/lib/telemetry';
 import { CodeRunnerProvider } from '@/lib/runner';
 import { AccountProvider } from '@/state/account';
+import { DuelKeeper } from '@/state/DuelKeeper';
 import { ProgressProvider, useProgress } from '@/state/progress';
 import { WeeklyKeeper } from '@/state/WeeklyKeeper';
 import { colors, glass } from '@/theme';
@@ -76,6 +77,7 @@ export default function RootLayout() {
         <Ready fontsReady={loaded || !!error}>
           <AccountProvider>
             <WeeklyKeeper />
+            <DuelKeeper />
             <CodeRunnerProvider>
             <ToastProvider>
               <StatusBar style="dark" />
@@ -110,6 +112,9 @@ export default function RootLayout() {
                 <Stack.Screen name="placement/index" options={{ animation: 'slide_from_bottom' }} />
                 <Stack.Screen name="placement/review" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="placement/share" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+                <Stack.Screen name="challenge/index" options={{ animation: 'slide_from_bottom' }} />
+                <Stack.Screen name="challenge/take" options={{ animation: 'slide_from_right', gestureEnabled: false }} />
+                <Stack.Screen name="challenge/result" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="weekly/index" options={{ animation: 'slide_from_bottom' }} />
                 <Stack.Screen name="weekly/take" options={{ animation: 'slide_from_right', gestureEnabled: false }} />
                 <Stack.Screen name="weekly/answers" options={{ animation: 'slide_from_right' }} />
