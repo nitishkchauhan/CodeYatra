@@ -38,6 +38,8 @@ export default function PlacementReport() {
   const study = (row: PlanRow) => {
     haptic.tap();
     if (!row.stopId) return router.push('/mock');
+    // Aptitude is a list of practice sets, not a track.
+    if (row.lessonId) return router.push({ pathname: '/lesson/[id]', params: { id: row.lessonId } });
     // Stops made of free links open on the career path; the others open their track on Home.
     if (!row.stageId) return router.push({ pathname: '/path/[id]', params: { id: 'sde' } });
     setStage(row.stageId);
@@ -122,7 +124,7 @@ export default function PlacementReport() {
         {wrong ? <Button variant="outline" height={52} label={wrong === 1 ? 'See the one I got wrong' : `See the ${wrong} I got wrong`} onPress={() => router.push('/placement/review')} /> : null}
 
         <T variant="bodySm" color={colors.ink2} style={{ paddingHorizontal: 2 }}>
-          This score covers coding and computer science topics. Aptitude and reasoning are not in it yet.
+          This score covers coding, computer science, aptitude and reasoning. English and interviews are not in it.
         </T>
       </ScrollView>
       <ActionBar>

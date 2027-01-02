@@ -9,8 +9,8 @@ import { Button } from '@/components/ui/Button';
 import { Glyph, Icon } from '@/components/ui/Icon';
 import { Bar, Ring } from '@/components/ui/Progress';
 import { T } from '@/components/ui/Text';
-import { findStage } from '@/content';
-import { buildMock, MOCK_TESTS, shuffle, TOPIC_LABEL, TOPIC_TRACK, type MockQuestion, type MockTest as Test, type MockTopic } from '@/content/mockBank';
+import { findStage, getLesson } from '@/content';
+import { buildMock, MOCK_TESTS, shuffle, TOPIC_LABEL, TOPIC_PRACTICE, TOPIC_TRACK, type MockQuestion, type MockTest as Test, type MockTopic } from '@/content/mockBank';
 import { buildPlacement, PLACEMENT, placementLang, questionPart } from '@/content/placement';
 import { lastSunday, WEEKLY } from '@/content/weekly';
 import { weeklyPaper } from '@/content/weeklyPaper';
@@ -320,18 +320,22 @@ function Report({
             <T variant="label">Practise your weak topics</T>
             {weak.map((t) => {
               const stage = findStage(TOPIC_TRACK[t]);
+              const set = getLesson(TOPIC_PRACTICE[t] ?? '');
               return (
                 <Pressable
                   key={t}
                   accessibilityRole="button"
                   onPress={() => {
+                    if (set) return router.push({ pathname: '/lesson/[id]', params: { id: set.id } });
                     setStage(stage.id);
                     router.dismissAll();
                     router.navigate('/');
                   }}
                   style={styles.weak}>
                   <T variant="bodySm" style={{ flex: 1 }}>
-                    {TOPIC_LABEL[t]} → open the <T variant="label">{stage.name}</T> track
+                    {TOPIC_LABEL[t]} → open {set ? '' : 'the '}
+                    <T variant="label">{set?.title ?? stage.name}</T>
+                    {set ? '' : ' track'}
                   </T>
                   <Icon name="chevronRight" size={18} color={colors.primary} />
                 </Pressable>

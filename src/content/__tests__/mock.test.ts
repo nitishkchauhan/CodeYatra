@@ -4,9 +4,13 @@ import { buildMock, MOCK_BANK, MOCK_TESTS, type MockQuestion } from '../mockBank
 import { normalizeOutput } from '../helpers';
 import { outputOf } from '../testing/run';
 
-/** C snippets without main() run inside one, with the usual headers. */
+/** C and C++ snippets without main() run inside one, with the usual headers. */
 const program = (q: MockQuestion) => {
   const code = q.code!.join('\n');
+  if (q.lang === 'cpp') {
+    const head = ['algorithm', 'functional', 'iostream', 'map', 'memory', 'queue', 'set', 'string', 'vector'].map((h) => `#include <${h}>`).join('\n');
+    return `${head}\nusing namespace std;\n${code.includes('main(') ? code : `int main() {\n${code}\nreturn 0;\n}`}\n`;
+  }
   if (q.lang !== 'c' || code.includes('main(')) return code;
   return `#include <stdio.h>\n#include <string.h>\nint main() {\n${code}\nreturn 0;\n}\n`;
 };

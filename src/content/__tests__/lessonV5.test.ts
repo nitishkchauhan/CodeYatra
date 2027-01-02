@@ -4,7 +4,7 @@ import { JSDOM } from 'jsdom';
 import { allLessons, getLesson, isTeaching, STAGES, v5Lang, type Lesson, type Step, type TapAction } from '..';
 import { sqlTableProgram } from '../sqlFixture';
 import { runPage } from '../testing/page';
-import { runC, runJava, runJs, runPyFull } from '../testing/run';
+import { runC, runCpp, runJava, runJs, runPyFull } from '../testing/run';
 import { parseTrace, traceProgram } from '../trace';
 import { traceProgramJs } from '../traceJs';
 import { withAssets } from '@/lib/web/assets';
@@ -30,6 +30,7 @@ describe.each([
   ['dsa', 12],
   ['dsa2', 11],
   ['c', 15],
+  ['cpp', 15],
   ['java', 15],
   ['placement', 15],
   ['cbse', 15],
@@ -192,9 +193,9 @@ const tryJs = (code: string): { out: string[]; error?: string } => {
 /** Runs a step's program in its lesson's language (Python lessons with real Python). */
 const tryCode = (key: string, code: string): { out: string[]; error?: string } => {
   const lang = stepLang.get(key);
-  if (lang === 'c') {
+  if (lang === 'c' || lang === 'cpp') {
     try {
-      return { out: runC(code) };
+      return { out: lang === 'c' ? runC(code) : runCpp(code) };
     } catch {
       return { out: [], error: 'does not compile' };
     }

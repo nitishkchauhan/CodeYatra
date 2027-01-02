@@ -2,6 +2,16 @@
 
 Newest first. Commit IDs refer to the Git history on GitHub (`nitishkchauhan/CodeYatra`).
 
+## 2 Jan 2027 (branch `claude/cpp-and-aptitude`): C++, aptitude and reasoning
+- **A C++ track:** 12 modules from the first program to the STL, a ticket-desk project, two final tests, two practice sets and module practice. Every program shown was compiled with g++ (C++17) and its output compared (`src/content/tracks/cppV5/`).
+- **C++ can be picked as the language for coding rounds** in the opening, the learning plan and the placement score. Until now it was hidden.
+- **Aptitude and reasoning:** 81 questions (42 aptitude, 39 reasoning) and 6 practice sets that teach the shortcuts first. They are in the Placement track and on the “Aptitude and reasoning” stop of the placements path.
+- **The placement score now includes aptitude and reasoning** (20 of 100 points), so the test takes 15 minutes instead of 12. Older scores stay as they were and still open.
+- **Three new topic tests:** C++, Aptitude and Reasoning. There are 325 questions in the bank.
+- **Fixed:** “Tap a line” screens in C and Java lessons showed the whole program again as one line of plain text under the code.
+- The Sunday challenge is unchanged: its question lists were not touched.
+- **Before release:** run `supabase/track-lessons.sql` in the Supabase SQL Editor again, or nobody can get a C++ certificate.
+
 ## 28 Dec 2026 (branch `claude/sunday-challenge`): the Sunday challenge
 - **Every Sunday, 7 AM to 9 PM: 10 questions in 8 minutes,** the same for every student. The ranking and the answers open at 9 PM. See [modules/02-practice.md](modules/02-practice.md).
 - **A road stone for each Sunday,** kept in “My Sunday stones” and ready to share as a picture.

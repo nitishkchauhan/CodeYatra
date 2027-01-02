@@ -70,7 +70,7 @@ export function Intro({ day, open }: { day: string; open: boolean }) {
           <View style={{ gap: 10 }}>
             <T>You get one try, and the clock does not stop. Start when you are ready.</T>
             <T>Same score? The faster student is ahead.</T>
-            <T>Python, C or Java, it is fair for everyone: no question needs one language.</T>
+            <T>Whatever language you learn, it is fair for everyone: no question needs one language.</T>
           </View>
         </Animated.View>
       </ScrollView>

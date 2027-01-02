@@ -643,6 +643,55 @@ export const C_I_TEST = finalTest('c-i-test', 'C', 'c', 'intermediate', ['Work w
   ['Which reads a whole line from a file?', ['fgets', 'fprintf', 'fclose', 'fopen'], 'Up to the new line.', true],
 ]);
 
+export const CPP_B_TEST = finalTest('cpp-b-test', 'C++ Basics', 'cpp', 'basic', ['Write, compile and run C++ programs', 'Use types, operators and decisions', 'Write loops and functions with references'], [
+  ['Which header do cin and cout come from?', ['<iostream>', '<stdio.h>', '<string>', '<cout.h>'], 'Input and output streams.', true],
+  ['Which command makes a program from hello.cpp?', ['g++ hello.cpp -o hello', 'gcc run hello', 'cpp hello', 'python hello.cpp'], 'Compile first, then run.', true],
+  ['Which line prints the value of total?', ['cout << total;', 'cout >> total;', 'cin << total;', 'print total;'], '<< sends it to cout.', true],
+  ['cin >> name; The user types Ava Stone. What is in name?', ['Ava', 'Ava Stone', 'Stone', 'Nothing'], '>> stops at the space.'],
+  ['What does cout << (5 > 3); print?', ['1', 'true', '5', '0'], 'A bool prints as 1 or 0.', true],
+  ['What is 11 / 4 when both are int?', ['2', '2.75', '3', '4'], 'Decimals are dropped.', true],
+  ['What is the type of x in auto x = 2.5;?', ['double', 'float', 'int', 'auto'], 'Worked out by the compiler.', true],
+  ['About how large can an int get?', ['2 billion', '65 thousand', '2 million', '9 × 10¹⁸'], 'Use long long for more.'],
+  ['int a = 5; int b = a++; What are a and b?', ['6 and 5', '6 and 6', '5 and 5', '5 and 6'], 'The old value is used first.', true],
+  ['What is 7 & 1?', ['1', '7', '8', '0'], 'The last bit of an odd number is 1.', true],
+  ['How do you print a comparison with cout?', ['cout << (a < b);', 'cout << a < b;', 'cout (a) < (b);', 'cout < a < b;'], '<< runs before <, so use brackets.', true],
+  ['Two strings s and t hold the same text. What is s == t?', ['true', 'false', 'An error', 'Their length'], 'C++ strings compare by their letters.'],
+  ['Which word stops a switch case from running into the next?', ['break', 'stop', 'return 0', 'continue'], 'Without it the next case runs too.', true],
+  ['What does for (int x : v) do?', ['Visits each item of v', 'Counts to x', 'Visits each index of v', 'Loops forever'], 'The range for.'],
+  ['How many times does for (int i = 2; i < 10; i += 2) run?', ['4', '5', '8', '3'], 'i is 2, 4, 6 and 8.', true],
+  ['Which loop runs its body before it checks?', ['do while', 'while', 'for', 'range for'], 'So it runs at least once.', true],
+  ['void f(int &n) { n = 0; } After f(x), what is x?', ['0', 'Unchanged', 'An error', 'Random'], 'n is x itself.'],
+  ['What is function overloading?', ['Same name, different parameters', 'Same name, same parameters', 'A function that calls itself', 'Too many functions'], 'The compiler picks by the arguments.'],
+  ['int f(int a, int b = 3) { return a * b; } What is f(2)?', ['6', '2', '9', 'An error'], 'b takes its default value.', true],
+  ['What stops a recursive function?', ['Its base case', 'A semicolon', 'The compiler', 'A reference'], 'An input it answers directly.'],
+  ['template <typename T> lets you write…', ['One function for many types', 'A faster loop', 'A function without a name', 'A private function'], 'T stands for the type.'],
+]);
+
+export const CPP_I_TEST = finalTest('cpp-i-test', 'C++', 'cpp', 'intermediate', ['Work with vectors, strings and pointers', 'Design classes with inheritance and virtual functions', 'Solve problems with the STL'], [
+  ['vector<int> v = {3, 5}; v.push_back(7); What is v[2]?', ['7', '5', '3', 'An error'], 'Added at the end.', true],
+  ['What is different about a vector and an array?', ['A vector can grow', 'An array can grow', 'A vector starts at index 1', 'A vector holds only ints'], 'push_back adds items.'],
+  ['What does v.at(99) do when v has 3 items?', ['Throws an exception', 'Returns 0', 'Adds 96 items', 'Returns the last item'], 'v[99] gives no such warning.'],
+  ['string s = "toast"; What is s.substr(1, 2)?', ['oa', 'to', 'oas', 'as'], 'Two letters from index 1.', true],
+  ['What does s.find("x") return when there is no x?', ['string::npos', '-5', 'false', '""'], 'Compare with npos.', true],
+  ['Which turns the number 7 into text?', ['to_string(7)', 'stoi(7)', 'text(7)', '"7" + 0'], 'stoi goes the other way.', true],
+  ['int *p = &x; *p = 4; What changed?', ['x', 'p', 'The address of x', 'Nothing'], '*p is x.', true],
+  ['What is nullptr for?', ['A pointer to nothing', 'The number zero', 'An empty string', 'A deleted class'], 'Check for it before using *p.'],
+  ['What happens if you never delete memory from new?', ['A memory leak', 'A compile error', 'It is deleted at once', 'The value becomes 0'], 'It stays in use until the program ends.'],
+  ['Which smart pointer lets several owners share one object?', ['shared_ptr', 'unique_ptr', 'raw_ptr', 'copy_ptr'], 'It counts its owners.', true],
+  ['When does a destructor run?', ['When the object ends', 'When the object is made', 'Before main', 'Only after delete'], '~ClassName().'],
+  ['Are members of a class private or public by default?', ['private', 'public', 'protected', 'static'], 'In a struct they are public.', true],
+  ['What does int get() const promise?', ['Not to change the object', 'To return a const', 'To run once', 'To be private'], 'const after the brackets.'],
+  ['What does class Bus : public Vehicle say?', ['A Bus is a Vehicle', 'A Bus has a Vehicle', 'A Vehicle is a Bus', 'Bus hides Vehicle'], 'Inheritance.'],
+  ['Which word gives run-time polymorphism?', ['virtual', 'static', 'inline', 'auto'], 'The real object’s function runs.', true],
+  ['What is a class with virtual void f() = 0; called?', ['Abstract', 'Static', 'Final', 'Empty'], 'You can’t make objects of it.'],
+  ['What is overriding?', ['Replacing a virtual function in a derived class', 'Two functions with different parameters', 'Calling a function twice', 'Hiding a variable'], 'Overloading is the one with different parameters.'],
+  ['throw runtime_error("Full"); Where does the program go?', ['To the nearest matching catch', 'To the next line', 'To main', 'To the destructor only'], 'The rest of the try block is skipped.'],
+  ['Which container maps a key to a value?', ['map', 'set', 'stack', 'vector'], 'unordered_map does too.', true],
+  ['Which container is first in, first out?', ['queue', 'stack', 'set', 'priority_queue'], 'Like a line of people.', true],
+  ['What must be true before binary_search?', ['The range is sorted', 'The range is empty', 'All items are equal', 'It is a map'], 'Sort it first.'],
+  ['What is the time of sort(v.begin(), v.end())?', ['O(n log n)', 'O(n)', 'O(n²)', 'O(1)'], 'For n items.'],
+]);
+
 export const JAVA_B_TEST = finalTest('jv-b-test', 'Java Basics', 'java', 'basic', ['Write and run Java programs', 'Use types, operators and decisions', 'Write loops and methods'], [
   ['Where does a Java program start?', ['The main method', 'The first line', 'The constructor', 'System.out'], 'The entry point.'],
   ['Which command compiles Main.java?', ['javac Main.java', 'java Main', 'run Main.java', 'gcc Main.java'], 'Then java Main runs it.', true],
@@ -828,4 +877,4 @@ export const F_I_TEST = finalTest('f-i-test', 'Logic', 'python', 'intermediate',
 ]);
 
 /** Every final test, for the lesson list. */
-export const FINAL_TESTS: Lesson[] = [F_B_TEST, F_I_TEST, CBSE_B_TEST, CBSE_I_TEST,PL_B_TEST, PL_I_TEST, HTML_B_TEST, HTML_I_TEST, CSS_B_TEST, CSS_I_TEST, JS_B_TEST, JS_I_TEST, PY_B_TEST, PY_I_TEST, PY_A_TEST, REACT_B_TEST, REACT_I_TEST, NEXT_B_TEST, NEXT_I_TEST, NEXT_A_TEST, NODE_B_TEST, NODE_I_TEST, SQL_B_TEST, SQL_I_TEST, GIT_B_TEST, GIT_I_TEST, DSA_B_TEST, DSA_I_TEST, DSA2_I_TEST, DSA2_A_TEST, C_B_TEST, C_I_TEST, JAVA_B_TEST, JAVA_I_TEST];
+export const FINAL_TESTS: Lesson[] = [F_B_TEST, F_I_TEST, CBSE_B_TEST, CBSE_I_TEST,PL_B_TEST, PL_I_TEST, HTML_B_TEST, HTML_I_TEST, CSS_B_TEST, CSS_I_TEST, JS_B_TEST, JS_I_TEST, PY_B_TEST, PY_I_TEST, PY_A_TEST, REACT_B_TEST, REACT_I_TEST, NEXT_B_TEST, NEXT_I_TEST, NEXT_A_TEST, NODE_B_TEST, NODE_I_TEST, SQL_B_TEST, SQL_I_TEST, GIT_B_TEST, GIT_I_TEST, DSA_B_TEST, DSA_I_TEST, DSA2_I_TEST, DSA2_A_TEST, C_B_TEST, C_I_TEST, CPP_B_TEST, CPP_I_TEST, JAVA_B_TEST, JAVA_I_TEST];

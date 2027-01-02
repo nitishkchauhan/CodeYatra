@@ -4,6 +4,7 @@ Important choices and why they were made. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2 Jan 2027 | **Aptitude and reasoning count in the placement score** (20 of 100 points), and the test takes 15 minutes | Many placement tests start with an aptitude round, so a score without it was too kind. The number of questions stays 20 |
 | 28 Dec 2026 | The **Sunday challenge** has a ranking, with one try and the same questions for everyone | A fixed day gives a reason to come back. Owner approved the clickable preview with the ranking |
 | 28 Dec 2026 | In the Sunday challenge the **phone marks and keeps the time**; the server only checks the day, the hours and one try | It works on weak internet. The answers are in the app anyway, so marking on the server would not stop cheating |
 | 28 Dec 2026 | The **placement score** replaces the Full placement mock; the six topic tests stay | One clear number to improve is a reason to come back. Owner approved the clickable preview |

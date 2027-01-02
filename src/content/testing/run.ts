@@ -21,6 +21,7 @@ function find(cmds: string[], args: string[]): string | null {
 
 export const python = find(['python3', 'python', 'py'], ['--version']);
 export const gcc = find(['gcc', 'cc', 'clang'], ['--version']);
+export const gpp = find(['g++', 'c++', 'clang++'], ['--version']);
 
 const tmp = () => mkdtempSync(join(tmpdir(), 'cy-'));
 const lines = (s: string) => s.replace(/\r/g, '').trimEnd().split('\n');
@@ -62,6 +63,24 @@ export function runC(code: string): string[] {
   execFileSync(gcc!, [src, '-o', exe, '-lm'], { stdio: 'pipe' });
   // Its own folder, because some lessons write files.
   return lines(execFileSync(exe, { encoding: 'utf8', cwd: dir, timeout: 15000 }));
+}
+
+// Compiling C++ takes about a second, so results are cached by the program’s text.
+const CPP_CACHE = join(tmpdir(), 'cy-cpp-cache');
+
+/** Compiles and runs a C++17 program. Throws when it doesn’t compile. */
+export function runCpp(code: string): string[] {
+  const hit = join(CPP_CACHE, `${createHash('sha1').update(code).digest('hex')}.json`);
+  if (existsSync(hit)) return JSON.parse(readFileSync(hit, 'utf8'));
+  const dir = tmp();
+  const src = join(dir, 'main.cpp');
+  const exe = join(dir, process.platform === 'win32' ? 'main.exe' : 'main');
+  writeFileSync(src, code);
+  execFileSync(gpp!, ['-std=c++17', src, '-o', exe], { stdio: 'pipe' });
+  const result = lines(execFileSync(exe, { encoding: 'utf8', cwd: dir, timeout: 15000 }));
+  mkdirSync(CPP_CACHE, { recursive: true });
+  writeFileSync(hit, JSON.stringify(result));
+  return result;
 }
 
 export const runSql = (query: string) => runPy(sqlProgram(query));
@@ -203,6 +222,7 @@ export function outputOf(lang: string, code: string): string[] | null {
   if (lang === 'javascript') return /setTimeout|setInterval|Promise|await /.test(code) ? lines(runNode(`${APP_CONSOLE}\n${code}`).output) : runJs(code);
   if (lang === 'python') return python ? runPy(code) : null;
   if (lang === 'c') return gcc ? runC(code) : null;
+  if (lang === 'cpp') return gpp ? runCpp(code) : null;
   if (lang === 'sql') return python ? runSql(code) : null;
   if (lang === 'java') {
     if (!java) return null;

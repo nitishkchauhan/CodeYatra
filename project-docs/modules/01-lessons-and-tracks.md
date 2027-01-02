@@ -1,14 +1,14 @@
 # 01 · Lessons and tracks
 
 ## What it does
-Teaches coding in short lessons. There are **16 tracks** of **10 to 13 modules** each (193 modules), each ending in a project, grouped into sections:
+Teaches coding in short lessons. There are **17 tracks** of **10 to 13 modules** each (205 modules), each ending in a project, grouped into sections:
 
 | Section | Tracks |
 |---|---|
 | Start here | Logic & Blocks |
 | School | CBSE Computer Science (Class 11–12) |
 | Web basics | HTML, CSS, JavaScript |
-| Programming | Python, C, Java |
+| Programming | Python, C, C++, Java |
 | Full-stack | React, Node.js, Next.js |
 | CS core | DSA, DSA Advanced, SQL, Git |
 | Placement | Placement Prep |

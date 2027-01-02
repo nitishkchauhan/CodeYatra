@@ -42,7 +42,7 @@ The app is **not for children under 13** (Play target audience 13–15, 16–17,
 ### 2.1 Learning (see [modules/01](modules/01-lessons-and-tracks.md))
 | ID | Requirement | Status |
 |---|---|---|
-| FR-L1 | 16 tracks × 10–13 modules (193 modules, plus a project per track) across Start here, School, Web, Programming, Full-stack, CS core and Placement | ✅ |
+| FR-L1 | 17 tracks × 10–13 modules (205 modules, plus a project per track) across Start here, School, Web, Programming, Full-stack, CS core and Placement | ✅ |
 | FR-L2 | Every module follows read → quick check → practice → complete | ✅ |
 | FR-L3 | Exercise types: reading card, quiz, fill the gap, code editor, order the lines, find the bug, predict the output, tap the token, web page builder, block puzzle | ✅ |
 | FR-L4 | Wrong answers explain why and allow a retry; the right answer is shown after 2 wrong tries | ✅ |
@@ -56,7 +56,7 @@ The app is **not for children under 13** (Play target audience 13–15, 16–17,
 | FR-P1 | Daily challenge: 3 exercises from the learner’s track, the same for everyone that day | ✅ |
 | FR-P2 | Review my mistakes: replays wrong answers until answered correctly | ✅ |
 | FR-P3 | Timed topic mock tests (6 kinds, 220-question bank) with a score report and weak topics | ✅ |
-| FR-P3a | Placement score: 20 questions in 12 minutes, a score out of 100, a study plan for the weeks left, and a picture to share | 🧪 |
+| FR-P3a | Placement score: 20 questions in 15 minutes, aptitude and reasoning included, a score out of 100, a study plan for the weeks left, and a picture to share | 🧪 |
 | FR-P3b | Sunday challenge: 10 questions in 8 minutes, one try, the same for everyone, a stone to keep and share, ranking at 9 PM | 🧪 |
 | FR-P4 | 4 guided projects (portfolio, to-do, quiz game, guessing game) | ✅ |
 | FR-P5 | Module practice: new exercises for finished modules plus one spaced-review exercise (Python: 40 exercises) | 🧪 |

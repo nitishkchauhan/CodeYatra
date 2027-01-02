@@ -33,6 +33,13 @@ export const SDE: CareerPath = {
           choice: 'Language',
         },
         {
+          id: 'lang-cpp',
+          title: 'C++',
+          why: 'Fast, and its library has sorting, maps and heaps ready. A favourite for coding rounds.',
+          modules: ['cpp-hello', 'cpp-vars', 'cpp-if', 'cpp-loops', 'cpp-func', 'cpp-vector', 'cpp-string', 'cpp-pointers', 'cpp-class', 'cpp-inherit', 'cpp-virtual', 'cpp-stl', 'cpp-algo'],
+          choice: 'Language',
+        },
+        {
           id: 'lang-java',
           title: 'Java',
           why: 'The most common interview language in Indian service and product companies.',
@@ -121,7 +128,8 @@ export const SDE: CareerPath = {
         {
           id: 'aptitude',
           title: 'Aptitude and reasoning',
-          why: 'The first filter in most campus drives: quant, logic and verbal.',
+          why: 'The first filter in most campus drives: numbers, logic and word problems.',
+          modules: ['apt-percent', 'apt-average', 'apt-work', 'apt-count', 'apt-series', 'apt-seating'],
           links: [practice('IndiaBIX aptitude', 'https://www.indiabix.com/')],
         },
         {

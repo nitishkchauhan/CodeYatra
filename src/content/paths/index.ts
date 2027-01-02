@@ -27,8 +27,8 @@ export const PAUSED_PATHS: CareerPath[] = [BACKEND, FULLSTACK, DATA_SCIENTIST, A
 
 export const findPath = (id: string | null | undefined) => [...PATHS, ...PAUSED_PATHS].find((p) => p.id === id);
 
-/** Languages a learner can pick for coding rounds. C++ joins this list when its lessons exist. */
-export const LANGS = ['python', 'c', 'java'] as const;
+/** Languages a learner can pick for coding rounds. */
+export const LANGS = ['python', 'c', 'cpp', 'java'] as const;
 export type Lang = (typeof LANGS)[number];
 
 /** The same path with the learner's language first in “Pick one language”, so “next stop” points at it. */

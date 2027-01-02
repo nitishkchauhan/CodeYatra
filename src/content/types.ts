@@ -2,7 +2,7 @@ import type { GitApp, NextApp, NodeApp } from '@/lib/web/page';
 
 export type { GitApp, NextApp, NodeApp };
 
-export type CodeLang ='python' | 'javascript' | 'html' | 'css' | 'jsx' | 'c' | 'java' | 'sql' | 'bash';
+export type CodeLang ='python' | 'javascript' | 'html' | 'css' | 'jsx' | 'c' | 'cpp' | 'java' | 'sql' | 'bash';
 
 export type CodeSample = { lang: CodeLang; label: string; lines: string[] };
 
@@ -573,11 +573,11 @@ export const TEACHING_STEPS = ['concept', 'hook', 'try', 'mistake', 'scenario', 
 /** A step that only teaches. Watching a program run is teaching too, unless it ends with a question. */
 /**
  * The language a Lesson v5 track’s code screens show and run: Python tracks run Python, the SQL track runs queries
- * (through Python’s sqlite3), React and Next.js show JSX, C and Java show their real outputs (they can’t be compiled on
+ * (through Python’s sqlite3), React and Next.js show JSX, C, C++ and Java show their real outputs (they can’t be compiled on
  * a phone), and the rest run JavaScript.
  */
-export const v5Lang = (skill: SkillKey): 'python' | 'sql' | 'jsx' | 'c' | 'java' | null =>
-  skill === 'python' || skill === 'dsa' || skill === 'placement' ? 'python' : skill === 'sql' ? 'sql' : skill === 'react' || skill === 'next' ? 'jsx' : skill === 'c' ? 'c' : skill === 'java' ? 'java' : null;
+export const v5Lang = (skill: SkillKey): 'python' | 'sql' | 'jsx' | 'c' | 'cpp' | 'java' | null =>
+  skill === 'python' || skill === 'dsa' || skill === 'placement' ? 'python' : skill === 'sql' ? 'sql' : skill === 'react' || skill === 'next' ? 'jsx' : skill === 'c' || skill === 'cpp' ? skill : skill === 'java' ? 'java' : null;
 
 export const isTeaching = (s: Step) => (TEACHING_STEPS as readonly string[]).includes(s.type) || (s.type === 'trace' && !s.ask);
 
@@ -660,7 +660,7 @@ export type ModuleNotes = {
 /** How far along a module is: Basic (read and explain), Intermediate (solve alone), Advanced (do real job tasks). */
 export type Level = 'basic' | 'intermediate' | 'advanced';
 
-export type SkillKey = 'sequencing' | 'loops' | 'web' | 'python' | 'react' | 'html' | 'css' | 'js' | 'node' | 'next' | 'c' | 'java' | 'dsa' | 'sql' | 'git' | 'placement';
+export type SkillKey = 'sequencing' | 'loops' | 'web' | 'python' | 'react' | 'html' | 'css' | 'js' | 'node' | 'next' | 'c' | 'cpp' | 'java' | 'dsa' | 'sql' | 'git' | 'placement';
 
 export type Lesson = {
   id: string;
