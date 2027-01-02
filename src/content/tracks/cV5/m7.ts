@@ -30,11 +30,11 @@ export const C_M7: Lesson[] = [
   ]),
 
   challenge('c-i-7-ch', 'Module 7 Challenge', { icon: '🗃', name: 'Array Ace' }, ['Make and loop over arrays', 'Pass arrays with their length', 'Stay inside the bounds'], [
-    mcq(1, 'What is the first index of a C array?', ['0', '1', '-1', 'It depends'], 'Always 0.', { mono: true }),
-    mcq(2, 'int a[4] = {7, 8}; what is a[3]?', ['0', '8', 'Rubbish', 'An error'], 'Missing items in an initialiser become 0.', { mono: true }),
-    mcq(3, 'What does C do with a[10] when a has 5 items?', ['Nothing stops it: the result is undefined', 'An error message', 'Returns 0', 'Grows the array'], 'No bounds check.'),
-    mcq(4, 'Why pass n with an array to a function?', ['The function can’t know the array’s length', 'C needs two arguments', 'For speed', 'To copy it'], 'Only its start is passed.'),
-    mcq(5, 'grid[2][4] has how many ints?', ['8', '6', '2', '4'], '2 × 4.', { mono: true }),
+    mcq(1, 'What is the first index of a C array?', ['0', '1', '-1', 'It depends'], 'The first item is 0 steps from the start.', { mono: true, hint: 'The index is the number of steps from the start.' }),
+    mcq(2, 'int a[4] = {7, 8}; what is a[3]?', ['0', '8', 'Rubbish', 'An error'], 'When you give some values, the missing ones become 0.', { mono: true, hint: 'You gave two values for four places. What does C put in the rest?' }),
+    mcq(3, 'What does C do with a[10] when a has 5 items?', ['It does not stop you', 'It shows an error', 'It gives 0', 'It makes the array bigger'], 'The result is undefined: rubbish, a crash, or nothing you notice.', { hint: 'C trusts you and does not check the index.' }),
+    mcq(4, 'Why pass n with an array to a function?', ['It cannot see the length', 'C needs two arguments', 'It makes it faster', 'It copies the array'], 'An address does not say how many items follow, so pass n as well.', { hint: 'The function gets only the address of the first item.' }),
+    mcq(5, 'grid[2][4] has how many ints?', ['8', '6', '2', '4'], '2 rows of 4 make 8 ints.', { mono: true, hint: 'Rows times columns.' }),
     swipe([
       ['An array’s size can grow later', false, 'Fixed (malloc for growing, module 11).'],
       ['A function can change the caller’s array', true, 'It works on the original.'],
@@ -42,7 +42,7 @@ export const C_M7: Lesson[] = [
       ['sizeof(a) inside a function gives the whole array’s size', false, 'Only the pointer’s size.'],
     ]),
     pairs([['a[0]', 'First item'], ['a[n - 1]', 'Last item'], ['sizeof(a)', 'Bytes in total'], ['a[1][2]', 'Row 2, column 3']], 'Arrays.'),
-    pickCode('Which adds up every item of int a[n]?', ['for (int i = 0; i < n; i++) t += a[i];', 'for (int i = 1; i <= n; i++) t += a[i];', 'for (int i = 0; i <= n; i++) t += a[i];', 't = sum(a);'], '0 to n − 1.'),
+    pickCode('Which adds up every item of int a[n]?', ['for (int i = 0; i < n; i++) t += a[i];', 'for (int i = 1; i <= n; i++) t += a[i];', 'for (int i = 0; i <= n; i++) t += a[i];', 't = sum(a);'], 'i < n stops before n. With i <= n you would read one item too many.', 'The valid indexes go from 0 to n - 1.'),
     bugTask(['int marks[3] = {70, 85, 90};', 'printf("%d\\n", marks[3]);'], [[2, 'marks[3]', 'marks[2]']], 'Three items: indexes 0, 1, 2.'),
     xray('<div class="c">$ ./arrays</div><div class="a">First 3, last 1, total 11</div><div class="b">Row 2, seat 3: 6</div>', [
       ['.a', 'Loop over a row', 'total += seats[i]', ['total += seats[i]', 'hall[1][2]', 'reset(sales, 3)']],
@@ -78,11 +78,11 @@ export const C_M7: Lesson[] = [
   ]),
 
   challenge('c-i-8-ch', 'Module 8 Challenge', { icon: '🔤', name: 'String Smith' }, ['Store text in char arrays', 'Use string.h functions', 'Avoid = and == on strings'], [
-    mcq(1, 'What ends every C string?', ['\\0, the zero character', 'A new line', 'A space', 'Nothing'], 'The end marker.', { mono: true }),
-    mcq(2, 'strlen("Mia") is…', ['3', '4', '2', '0'], 'It doesn’t count \\0.', { mono: true }),
-    mcq(3, 'How do you check two strings are equal?', ['strcmp(a, b) == 0', 'a == b', 'a = b', 'equals(a, b)'], 'Compare the letters.', { mono: true }),
-    mcq(4, 'Which header has strcpy?', ['string.h', 'stdio.h', 'stdlib.h', 'ctype.h'], 'String functions.', { mono: true }),
-    mcq(5, 'char w[5] can safely hold a word of up to…', ['4 letters', '5 letters', '6 letters', 'Any length'], 'One byte for \\0.'),
+    mcq(1, 'What ends every C string?', ['\\0, the zero character', 'A new line', 'A space', 'Nothing'], 'Every C string ends with the character \\0, which has the value 0.', { mono: true, hint: 'printf stops when it meets this.' }),
+    mcq(2, 'strlen("Mia") is…', ['3', '4', '2', '0'], 'M, i, a is 3. The \\0 takes space, but strlen does not count it.', { mono: true, hint: 'Count the letters. Does the end mark count?' }),
+    mcq(3, 'How do you check two strings are equal?', ['strcmp(a, b) == 0', 'a == b', 'a = b', 'equals(a, b)'], 'strcmp goes letter by letter, and gives 0 when they are the same.', { mono: true, hint: '== on two arrays compares addresses. You want to compare letters.' }),
+    mcq(4, 'Which header has strcpy?', ['string.h', 'stdio.h', 'stdlib.h', 'ctype.h'], 'strcpy, strcmp and strlen are all in string.h.', { mono: true, hint: 'All functions that begin with str are in the same place.' }),
+    mcq(5, 'char w[5] can safely hold a word of up to…', ['4 letters', '5 letters', '6 letters', 'Any length'], '4 letters and the \\0 fill the 5 places.', { hint: 'One place is needed for the end mark.' }),
     swipe([
       ['C has a built-in string type', false, 'A char array.'],
       ['strcat joins one string onto another', true, 'There must be room.'],
@@ -90,7 +90,7 @@ export const C_M7: Lesson[] = [
       ['scanf("%s", name) needs &name', false, 'An array’s name is already an address.'],
     ]),
     pairs([['strlen', 'Length'], ['strcpy', 'Copy'], ['strcat', 'Join'], ['strcmp', 'Compare']], 'string.h.'),
-    pickCode('Which copies "Sutton" into char city[20]?', ['strcpy(city, "Sutton");', 'city = "Sutton";', 'strcpy("Sutton", city);', 'city == "Sutton";'], 'Destination first.'),
+    pickCode('Which copies "Sutton" into char city[20]?', ['strcpy(city, "Sutton");', 'city = "Sutton";', 'strcpy("Sutton", city);', 'city == "Sutton";'], 'You cannot use = on an array, so strcpy copies the letters into city.', 'The place you copy to comes first, just like in city = ….'),
     bugTask(['char code[3] = "MUM";', 'if (code == "MUM") printf("Home\\n");'], [[1, 'code[3]', 'code[4]'], [2, 'code == "MUM"', 'strcmp(code, "MUM") == 0']], 'Room for \\0, and compare with strcmp.'),
     xray('<div class="c">$ ./strings</div><div class="a">Sutton has 6 letters</div><div class="b">TRAIN</div>', [
       ['.a', 'A count of letters', 'strlen(city)', ['strlen(city)', 'toupper(word[i])', 'strcat(msg, "Mia")']],
@@ -126,11 +126,11 @@ export const C_M7: Lesson[] = [
   ]),
 
   challenge('c-i-9-ch', 'Module 9 Challenge', { icon: '📍', name: 'Pointer Pilot' }, ['Use & and * correctly', 'Change variables through pointers', 'Walk arrays with pointers'], [
-    mcq(1, 'What does &x give?', ['The address of x', 'The value of x', 'x doubled', 'A copy of x'], 'Where x lives.', { mono: true }),
-    mcq(2, 'Which declares a pointer to an int?', ['int *p;', 'int &p;', 'pointer int p;', 'int p*;'], 'A star in the declaration.', { mono: true }),
-    mcq(3, 'a[2] is the same as…', ['*(a + 2)', '*a + 2', '&a + 2', 'a * 2'], 'Move, then read.', { mono: true }),
-    mcq(4, 'What is NULL?', ['A pointer to nothing', 'Zero bytes of memory', 'An empty string', 'An error'], 'Check before using it.'),
-    mcq(5, 'Why does swap(int *a, int *b) work but swap(int a, int b) doesn’t?', ['With pointers it changes the originals', 'Pointers are faster', 'Ints can’t be swapped', 'It does work'], 'Copies vs addresses.'),
+    mcq(1, 'What does &x give?', ['The address of x', 'The value of x', 'x doubled', 'A copy of x'], 'It gives the place in memory where x is stored.', { mono: true, hint: '& is the “where is it?” sign.' }),
+    mcq(2, 'Which declares a pointer to an int?', ['int *p;', 'int &p;', 'pointer int p;', 'int p*;'], 'int *p says: p holds the address of an int.', { mono: true, hint: 'The star goes with the name, before it.' }),
+    mcq(3, 'a[2] is the same as…', ['*(a + 2)', '*a + 2', '&a + 2', 'a * 2'], 'The brackets matter. *a + 2 would read a[0] and then add 2.', { mono: true, hint: 'Two steps: move 2 items from the start, then read what is there.' }),
+    mcq(4, 'What is NULL?', ['A pointer to nothing', 'Zero bytes of memory', 'An empty string', 'An error'], 'Test for NULL before you follow a pointer, or the program crashes.', { hint: 'It is a special address that leads nowhere.' }),
+    mcq(5, 'Why does swap(int *a, int *b) work but swap(int a, int b) doesn’t?', ['It reaches the originals', 'Pointers are faster', 'Ints cannot be swapped', 'Both work the same'], 'With copies, only the copies are swapped. Addresses lead to the originals.', { hint: 'Without pointers, which two numbers does swap exchange?' }),
     swipe([
       ['A pointer holds an address', true, 'Of another variable.'],
       ['Using *p when p is NULL is safe', false, 'It usually crashes.'],
@@ -138,7 +138,7 @@ export const C_M7: Lesson[] = [
       ['An array’s name works like a pointer to its first item', true, 'a == &a[0].'],
     ]),
     pairs([['&x', 'Address of'], ['*p', 'Value at'], ['NULL', 'Nowhere'], ['p++', 'Next item']], 'Pointers.'),
-    pickCode('Which lets triple(&n) change n?', ['void triple(int *n) { *n = *n * 3; }', 'void triple(int n) { n = n * 3; }', 'void triple(int *n) { n = n * 3; }', 'void triple(int &n) { n *= 3; }'], 'Work through the address.'),
+    pickCode('Which lets triple(&n) change n?', ['void triple(int *n) { *n = *n * 3; }', 'void triple(int n) { n = n * 3; }', 'void triple(int *n) { n = n * 3; }', 'void triple(int &n) { n *= 3; }'], '*n is the original number. n alone is only the address.', 'The function gets an address. Which one changes what is at that address?'),
     bugTask(['int x = 5;', 'int *p = x;', 'printf("%d\\n", p);'], [[2, 'int *p = x;', 'int *p = &x;'], [3, 'p);', '*p);']], 'Store the address, then read through it.'),
     xray('<div class="c">$ ./pointers</div><div class="a">2 1</div><div class="b">10 30</div>', [
       ['.a', 'Two values swapped', 'swap(&x, &y)', ['swap(&x, &y)', '*(p + 2)', 'p == NULL']],
@@ -168,11 +168,11 @@ export const C_M7: Lesson[] = [
   ]),
 
   challenge('c-i-10-ch', 'Module 10 Challenge', { icon: '🧾', name: 'Record Keeper' }, ['Define structs with typedef', 'Use arrays of structs', 'Change structs through pointers'], [
-    mcq(1, 'How do you read the marks member of s?', ['s.marks', 's->marks', 's[marks]', 'marks(s)'], 'A dot.', { mono: true }),
-    mcq(2, 'p is a pointer to a struct. How do you read its marks?', ['p->marks', 'p.marks', '*p.marks', 'p[marks]'], 'The arrow.', { mono: true }),
-    mcq(3, 'What does typedef do?', ['Gives a type a new name', 'Makes a variable', 'Copies a struct', 'Frees memory'], 'A short name.', { mono: true }),
-    mcq(4, 'Passing a struct to a function without a pointer…', ['Gives the function a copy', 'Shares it', 'Is an error', 'Frees it'], 'By value.'),
-    mcq(5, 'Can a struct hold an array, like char name[20]?', ['Yes', 'No', 'Only with typedef', 'Only ints'], 'Members can be any type.'),
+    mcq(1, 'How do you read the marks member of s?', ['s.marks', 's->marks', 's[marks]', 'marks(s)'], 'With the struct itself you use a dot.', { mono: true, hint: 's is the struct itself, not a pointer to it.' }),
+    mcq(2, 'p is a pointer to a struct. How do you read its marks?', ['p->marks', 'p.marks', '*p.marks', 'p[marks]'], 'p->marks is a short way to write (*p).marks.', { mono: true, hint: 'You have to follow the pointer first. C has a sign that looks like an arrow.' }),
+    mcq(3, 'What does typedef do?', ['Gives a type a new name', 'Makes a variable', 'Copies a struct', 'Frees memory'], 'After typedef you can write just Student.', { mono: true, hint: 'Without it, you would write struct Student again and again.' }),
+    mcq(4, 'Passing a struct to a function without a pointer…', ['Gives the function a copy', 'Shares it', 'Is an error', 'Frees it'], 'The function can change its copy, and the original stays the same.', { hint: 'Structs are passed in the same way as ints.' }),
+    mcq(5, 'Can a struct hold an array, like char name[20]?', ['Yes', 'No', 'Only with typedef', 'Only ints'], 'Members can be of any type, even arrays and other structs.', { hint: 'A name in a student record is made of many chars. Is that allowed?' }),
     swipe([
       ['A struct can mix ints, doubles and char arrays', true, 'That is its point.'],
       ['p->x is the same as (*p).x', true, 'Shorthand.'],
@@ -180,7 +180,7 @@ export const C_M7: Lesson[] = [
       ['You can make an array of structs', true, 'A table of records.'],
     ]),
     pairs([['struct', 'Group'], ['.', 'Member'], ['->', 'Member via pointer'], ['typedef', 'New name']], 'Structs.'),
-    pickCode('Which defines a Seat with a row (int) and a letter (char)?', ['typedef struct { int row; char letter; } Seat;', 'struct Seat = { int row, char letter };', 'typedef Seat { row; letter; };', 'struct { row: int; letter: char } Seat;'], 'Types and semicolons.'),
+    pickCode('Which defines a Seat with a row (int) and a letter (char)?', ['typedef struct { int row; char letter; } Seat;', 'struct Seat = { int row, char letter };', 'typedef Seat { row; letter; };', 'struct { row: int; letter: char } Seat;'], 'The new type’s name, Seat, comes after the closing bracket.', 'Inside the brackets you write normal C declarations, each with a semicolon.'),
     bugTask(['typedef struct { int marks; } Student', 'void bonus(Student *s) { s.marks += 5; }'], [[1, '} Student', '} Student;'], [2, 's.marks', 's->marks']], 'End the typedef with ;, and use -> through a pointer.'),
     xray('<div class="c">$ ./structs</div><div class="a">Ava 87</div><div class="b">85</div>', [
       ['.a', 'A changed member', 's.marks += 5 in main', ['s.marks += 5 in main', 's->marks += 5 in bonus', 'cls[i].name']],
@@ -217,11 +217,11 @@ export const C_M7: Lesson[] = [
   ]),
 
   challenge('c-i-11-ch', 'Module 11 Challenge', { icon: '🧠', name: 'Memory Manager' }, ['Ask for memory with malloc and calloc', 'Grow it with realloc', 'Free it and avoid leaks'], [
-    mcq(1, 'Which header has malloc and free?', ['stdlib.h', 'stdio.h', 'string.h', 'memory.h'], 'Standard library.', { mono: true }),
-    mcq(2, 'How do you ask for 10 ints?', ['malloc(10 * sizeof(int))', 'malloc(10)', 'new int[10]', 'alloc(int, 10)'], 'Bytes = count × size.', { mono: true }),
-    mcq(3, 'What is a memory leak?', ['Memory you malloc’d but never freed', 'A crash', 'Reading past an array', 'A slow loop'], 'It piles up.'),
-    mcq(4, 'What does malloc return when it fails?', ['NULL', '0 bytes', '-1', 'An error message'], 'Always check.', { mono: true }),
-    mcq(5, 'Which keeps old values while growing a block?', ['realloc', 'malloc', 'calloc', 'free'], 'Resize.', { mono: true }),
+    mcq(1, 'Which header has malloc and free?', ['stdlib.h', 'stdio.h', 'string.h', 'memory.h'], 'stdlib.h has malloc, calloc, realloc, free and exit.', { mono: true, hint: 'The name means “standard library”.' }),
+    mcq(2, 'How do you ask for 10 ints?', ['malloc(10 * sizeof(int))', 'malloc(10)', 'new int[10]', 'alloc(int, 10)'], '10 ints × the size of one int gives the number of bytes.', { mono: true, hint: 'malloc counts in bytes, not in ints.' }),
+    mcq(3, 'What is a memory leak?', ['Memory you malloc’d but never freed', 'A crash', 'Reading past an array', 'A slow loop'], 'The program keeps more and more memory and never gives it back.', { hint: 'Every malloc needs a partner.' }),
+    mcq(4, 'What does malloc return when it fails?', ['NULL', '0 bytes', '-1', 'An error message'], 'Check for NULL before you use the block.', { mono: true, hint: 'It should give you an address. What is the address that leads nowhere?' }),
+    mcq(5, 'Which keeps old values while growing a block?', ['realloc', 'malloc', 'calloc', 'free'], 'It makes the block bigger, and copies the old values if it has to move.', { mono: true, hint: 'The name means “allocate again”.' }),
     swipe([
       ['The heap is freed when a function returns', false, 'The stack is.'],
       ['Freeing the same pointer twice is fine', false, 'Double free is a bug.'],
@@ -229,7 +229,7 @@ export const C_M7: Lesson[] = [
       ['malloc’d memory can be used like an array', true, 'p[i].'],
     ]),
     pairs([['malloc', 'Ask'], ['calloc', 'Ask, zeroed'], ['realloc', 'Resize'], ['free', 'Give back']], 'Memory functions.'),
-    pickCode('Which safely makes room for n doubles?', ['double *d = malloc(n * sizeof(double)); if (d == NULL) return 1;', 'double d[n] = malloc(n);', 'double *d = malloc(n);', 'double *d; free(d);'], 'Size each item, then check.'),
+    pickCode('Which safely makes room for n doubles?', ['double *d = malloc(n * sizeof(double)); if (d == NULL) return 1;', 'double d[n] = malloc(n);', 'double *d = malloc(n);', 'double *d; free(d);'], 'It asks for enough bytes, and stops if it got NULL.', 'Each double takes 8 bytes, and malloc can fail.'),
     bugTask(['int *p = malloc(5 * sizeof(int));', 'free(p);', 'p[0] = 7;'], [[3, 'p[0] = 7;', 'p = NULL;']], 'Never use memory after freeing it.'),
     xray('<div class="c">$ ./memory</div><div class="a">10 40</div><div class="b">0 0 0</div>', [
       ['.a', 'Filled after malloc', 'fares[i] = (i + 1) * 10', ['fares[i] = (i + 1) * 10', 'calloc(3, sizeof(int))', 'realloc(a, …)']],
@@ -261,11 +261,11 @@ export const C_M7: Lesson[] = [
   ]),
 
   challenge('c-i-12-ch', 'Module 12 Challenge', { icon: '📂', name: 'File Keeper' }, ['Open files in the right mode', 'Write and read text', 'Check for NULL and close files'], [
-    mcq(1, 'What does fopen return if it fails?', ['NULL', '0 lines', 'An empty file', '-1'], 'Check it.', { mono: true }),
-    mcq(2, 'Which mode empties a file before writing?', ['"w"', '"a"', '"r"', '"r+"'], 'Write.', { mono: true }),
-    mcq(3, 'Which writes formatted text to a file?', ['fprintf', 'printf', 'fputs only', 'write'], 'f for file.', { mono: true }),
-    mcq(4, 'What does fgets return at the end of the file?', ['NULL', 'An empty string', '0', 'EOF text'], 'The loop stops.', { mono: true }),
-    mcq(5, 'Why call fclose?', ['To save buffered data and free the file', 'To delete it', 'To read it', 'It is optional'], 'Always close.'),
+    mcq(1, 'What does fopen return if it fails?', ['NULL', '0 lines', 'An empty file', '-1'], 'Test it before you read, for example when the file does not exist.', { mono: true, hint: 'fopen gives a pointer to a file. What if there is no file?' }),
+    mcq(2, 'Which mode empties a file before writing?', ['"w"', '"a"', '"r"', '"r+"'], '"w" starts with an empty file. "a" keeps the old text and adds to the end.', { mono: true, hint: 'The letter stands for “write”.' }),
+    mcq(3, 'Which writes formatted text to a file?', ['fprintf', 'printf', 'fputs only', 'write'], 'fprintf takes the file first, and then works like printf.', { mono: true, hint: 'It is printf with one more letter in front.' }),
+    mcq(4, 'What does fgets return at the end of the file?', ['NULL', 'An empty string', '0', 'EOF text'], 'That is why while (fgets(…)) stops by itself at the end.', { mono: true, hint: 'It normally gives back the line. And when there is no line?' }),
+    mcq(5, 'Why call fclose?', ['To save what is still waiting', 'To delete the file', 'To read it again', 'To rename the file'], 'It writes what is still waiting, and lets other programs use the file.', { hint: 'Your text may still be waiting in memory.' }),
     swipe([
       ['"r" creates the file if it is missing', false, 'It returns NULL.'],
       ['fgets keeps the \\n at the end of the line', true, 'Unless the line was too long.'],
@@ -273,7 +273,7 @@ export const C_M7: Lesson[] = [
       ['A FILE * is the file’s contents', false, 'A handle to it.'],
     ]),
     pairs([['"r"', 'Read'], ['"w"', 'Write fresh'], ['"a"', 'Add to end'], ['fclose', 'Finish']], 'Files.'),
-    pickCode('Which reads a file line by line?', ['while (fgets(line, sizeof line, f)) { … }', 'while (fprintf(f, line)) { … }', 'for (line in f) { … }', 'fgets(f);'], 'Until NULL.'),
+    pickCode('Which reads a file line by line?', ['while (fgets(line, sizeof line, f)) { … }', 'while (fprintf(f, line)) { … }', 'for (line in f) { … }', 'fgets(f);'], 'fgets gives NULL at the end, and NULL counts as false.', 'The loop must stop when there are no more lines.'),
     bugTask(['FILE *f = fopen("log.txt", "r");', 'fprintf(f, "done\\n");'], [[1, '"r"', '"a"']], 'You can’t write to a file opened for reading. Open it to append.'),
     xray('<div class="c">$ ./files</div><div class="a">&gt; Tea 2</div><div class="b">close</div>', [
       ['.a', 'A line read back', 'fgets(line, sizeof line, f)', ['fgets(line, sizeof line, f)', 'fopen("log.txt", "a")', 'fopen("orders.txt", "w")']],

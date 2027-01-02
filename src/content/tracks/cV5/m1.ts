@@ -58,11 +58,11 @@ export const C_M1: Lesson[] = [
   ]),
 
   challenge('c-b-1-ch', 'Module 1 Challenge', { icon: '🧱', name: 'C Starter' }, ['Write and compile a C program', 'Print with printf', 'Comment code'], [
-    mcq(1, 'Which line lets you use printf?', ['#include <stdio.h>', '#include <printf>', 'import stdio', 'using stdio;'], 'Standard input/output.', { mono: true }),
-    mcq(2, 'Which command compiles hello.c?', ['gcc hello.c -o hello', 'run hello.c', 'python hello.c', 'c hello'], 'gcc makes a program.', { mono: true }),
-    mcq(3, 'What does \\n do in printf?', ['Starts a new line', 'Prints n', 'Ends the program', 'Nothing'], 'Newline.', { mono: true }),
-    mcq(4, 'Which placeholder prints an int?', ['%d', '%s', '%f', '%c'], 'd for decimal integer.', { mono: true }),
-    mcq(5, 'What does return 0 in main mean?', ['The program finished without errors', 'Print 0', 'Restart', 'Return to line 0'], 'Exit status.'),
+    mcq(1, 'Which line lets you use printf?', ['#include <stdio.h>', '#include <printf>', 'import stdio', 'using stdio;'], 'stdio.h means “standard input and output”.', { mono: true, hint: 'printf is about input and output. C writes that as “io”.' }),
+    mcq(2, 'Which command compiles hello.c?', ['gcc hello.c -o hello', 'run hello.c', 'python hello.c', 'c hello'], 'gcc reads hello.c, and -o gives the name of the finished program.', { mono: true, hint: 'gcc is the name of the compiler.' }),
+    mcq(3, 'What does \\n do in printf?', ['Starts a new line', 'Prints n', 'Ends the program', 'Nothing'], 'It moves the cursor to the start of the next line.', { mono: true, hint: 'n is short for two words. The second one is “line”.' }),
+    mcq(4, 'Which placeholder prints an int?', ['%d', '%s', '%f', '%c'], '%d prints a whole number. %f is for decimals, %c for one letter and %s for text.', { mono: true, hint: 'The letter comes from “decimal”.' }),
+    mcq(5, 'What does return 0 in main mean?', ['The program ended well', 'It prints 0', 'It starts again', 'It goes to line 0'], 'The system reads this number. Anything other than 0 means a problem.', { hint: 'In C, 0 is the sign that all went well.' }),
     swipe([
       ['C is compiled before it runs', true, 'With gcc.'],
       ['printf adds a new line automatically', false, 'Use \\n.'],
@@ -70,7 +70,7 @@ export const C_M1: Lesson[] = [
       ['Comments change how the program runs', false, 'The compiler ignores them.'],
     ]),
     pairs([['%d', 'int'], ['%s', 'text'], ['%f', 'decimal'], ['%c', 'character']], 'printf formats.'),
-    pickCode('Which prints “Seats: 12” and a new line?', ['printf("Seats: %d\\n", 12);', 'printf("Seats: %s\\n", 12);', 'print("Seats: 12")', 'printf(Seats: 12);'], '%d for the number.'),
+    pickCode('Which prints “Seats: 12” and a new line?', ['printf("Seats: %d\\n", 12);', 'printf("Seats: %s\\n", 12);', 'print("Seats: 12")', 'printf(Seats: 12);'], '%d takes the 12, and \\n moves to the next line.', '12 is a whole number, so which placeholder fits? Don’t forget f and ;.'),
     bugTask(['#include <stdio.h>', 'int main(void) {', '    printf("Hi\\n")', '    return 0', '}'], [[3, 'printf("Hi\\n")', 'printf("Hi\\n");'], [4, 'return 0', 'return 0;']], 'Semicolons after each statement.'),
     xray('<div class="c">$ ./hello</div><div class="a">Harbour Express has 40 seats</div><div class="b">4.50</div>', [
       ['.a', 'A sentence with a number', 'printf("%s has %d seats\\n", …)', ['printf("%s has %d seats\\n", …)', 'printf("%.2f\\n", 4.5)', 'return 0']],
@@ -102,11 +102,11 @@ export const C_M1: Lesson[] = [
   ]),
 
   challenge('c-b-2-ch', 'Module 2 Challenge', { icon: '📦', name: 'Type Keeper' }, ['Declare variables with the right type', 'Print each type', 'Avoid integer-division surprises'], [
-    mcq(1, 'Which type holds 85.5?', ['double', 'int', 'char', 'bool'], 'A decimal.', { mono: true }),
-    mcq(2, 'Which holds one letter?', ['char', 'string', 'int', 'letter'], "Single quotes: 'A'.", { mono: true }),
-    mcq(3, '(double)7 / 2 is…', ['3.5', '3', '4', '3.0'], 'One side is a double.', { mono: true }),
-    mcq(4, 'What does const do?', ['Stops the value being changed', 'Makes it faster', 'Makes it global', 'Rounds it'], 'Read-only.', { mono: true }),
-    mcq(5, 'What is in int x; before you set it?', ['Rubbish (an unpredictable value)', '0 always', 'NULL', 'An error'], 'Always initialise.'),
+    mcq(1, 'Which type holds 85.5?', ['double', 'int', 'char', 'bool'], 'int would drop the .5. double keeps it.', { mono: true, hint: 'Which one can keep the part after the point?' }),
+    mcq(2, 'Which holds one letter?', ['char', 'string', 'int', 'letter'], 'A char holds one letter, in single quotes: \'A\'.', { mono: true, hint: 'It is the start of a longer word for a letter or a sign.' }),
+    mcq(3, '(double)7 / 2 is…', ['3.5', '3', '4', '3.0'], '7.0 / 2 keeps the fraction. Without the cast, 7 / 2 would be 3.', { mono: true, hint: '(double) changes the 7 before the division happens.' }),
+    mcq(4, 'What does const do?', ['Stops the value being changed', 'Makes it faster', 'Makes it global', 'Rounds it'], 'The compiler stops you if you try to change it later.', { mono: true, hint: 'const is short for “constant”.' }),
+    mcq(5, 'What is in int x; before you set it?', ['Any value: it is not set', 'Always 0', 'NULL', 'The letter x'], 'A local int holds whatever was there before. Give it a value first.', { hint: 'C does not clean the memory for you.' }),
     swipe([
       ['A C variable can change type later', false, 'Fixed at declaration.'],
       ['sizeof(int) is often 4 bytes', true, 'On most computers.'],
@@ -114,7 +114,7 @@ export const C_M1: Lesson[] = [
       ['stdbool.h gives true and false', true, 'Since C99.'],
     ]),
     pairs([['int', 'Whole number'], ['double', 'Decimal'], ['char', 'One character'], ['const', 'Can’t change']], 'Types.'),
-    pickCode('Which prints 2.5 for 5 / 2?', ['printf("%.1f\\n", 5 / 2.0);', 'printf("%d\\n", 5 / 2);', 'printf("%.1f\\n", 5 / 2);', 'printf("%f\\n", 5 % 2);'], 'Make one side a double.'),
+    pickCode('Which prints 2.5 for 5 / 2?', ['printf("%.1f\\n", 5 / 2.0);', 'printf("%d\\n", 5 / 2);', 'printf("%.1f\\n", 5 / 2);', 'printf("%f\\n", 5 % 2);'], '2.0 is a double, so the division keeps the .5.', '5 / 2 drops the fraction before printf ever sees it.'),
     bugTask(['int price = 85.5;', 'char grade = "A";'], [[1, 'int price = 85.5;', 'double price = 85.5;'], [2, '"A"', "'A'"]], 'Decimals need double; a char uses single quotes.'),
     xray('<div class="c">$ ./types</div><div class="a">40 85.5 A</div><div class="b">3 3.5</div>', [
       ['.a', 'Three types printed', 'printf("%d %.1f %c\\n", …)', ['printf("%d %.1f %c\\n", …)', '(double)a / b', 'sizeof(int)']],
@@ -149,11 +149,11 @@ export const C_M1: Lesson[] = [
   ]),
 
   challenge('c-b-3-ch', 'Module 3 Challenge', { icon: '➕', name: 'Operator Pro' }, ['Calculate with operators', 'Combine conditions', 'Read input with scanf'], [
-    mcq(1, 'What is 20 % 6?', ['2', '3', '3.33', '0'], 'Remainder.', { mono: true }),
-    mcq(2, 'Which means “and”?', ['&&', '||', '&', 'and'], '|| is or.', { mono: true }),
-    mcq(3, 'What does scanf("%d", &n) need the & for?', ['To give scanf where n lives, so it can fill it', 'To print n', 'To add n', 'Nothing'], 'An address.'),
-    mcq(4, 'After int x = 3; x += 4; x is…', ['7', '4', '3', '34'], 'Add and store.', { mono: true }),
-    mcq(5, 'What does 5 > 3 give in C?', ['1', 'true', '5', '0'], 'True is 1.', { mono: true }),
+    mcq(1, 'What is 20 % 6?', ['2', '3', '3.33', '0'], '3 × 6 = 18, and 20 − 18 = 2.', { mono: true, hint: '% gives what is left over. 6 goes into 20 three times.' }),
+    mcq(2, 'Which means “and”?', ['&&', '||', '&', 'and'], '&& is true only when both sides are true.', { mono: true, hint: 'It is the same sign, written twice. || means “or”.' }),
+    mcq(3, 'What does scanf("%d", &n) need the & for?', ['It tells scanf where n is', 'It prints n afterwards', 'It adds 1 to n', 'It makes n bigger'], '&n is the address of n, so scanf can write the number there.', { hint: 'scanf has to put a value into n. What must it know for that?' }),
+    mcq(4, 'After int x = 3; x += 4; x is…', ['7', '4', '3', '34'], '3 + 4 = 7, and the result is stored in x.', { mono: true, hint: 'x += 4 is a short way to write x = x + 4.' }),
+    mcq(5, 'What does 5 > 3 give in C?', ['1', 'true', '5', '0'], 'A true comparison gives 1, and a false one gives 0.', { mono: true, hint: 'C has no word for it in the result. It uses a number.' }),
     swipe([
       ['% gives the remainder', true, 'Modulo.'],
       ['! turns 1 into 0', true, 'Not.'],
@@ -161,7 +161,7 @@ export const C_M1: Lesson[] = [
       ['x++ subtracts one', false, 'Adds one.'],
     ]),
     pairs([['%', 'Remainder'], ['&&', 'And'], ['||', 'Or'], ['&x', 'Address of x']], 'Operators.'),
-    pickCode('Which checks an age between 13 and 19?', ['age >= 13 && age <= 19', 'age >= 13 || age <= 19', '13 <= age <= 19', 'age between 13, 19'], 'Both must be true.'),
+    pickCode('Which checks an age between 13 and 19?', ['age >= 13 && age <= 19', 'age >= 13 || age <= 19', '13 <= age <= 19', 'age between 13, 19'], '13 <= age <= 19 compiles in C, but it does not do what you expect.', 'The age must pass two tests at the same time.'),
     bugTask(['int n;', 'scanf("%d", n);', 'if (n > 0 & n < 10) printf("ok\\n");'], [[2, 'n);', '&n);'], [3, 'n > 0 & n < 10', 'n > 0 && n < 10']], 'Pass the address, and use && for logic.'),
     xray('<div class="c">$ ./ops</div><div class="a">22 12 85 3 2</div><div class="b">16</div>', [
       ['.a', 'Five results', 'a + b, a - b, a * b, a / b, a % b', ['a + b, a - b, a * b, a / b, a % b', 'n++; n += 10;', 'scanf']],
@@ -195,11 +195,11 @@ export const C_M1: Lesson[] = [
   ]),
 
   challenge('c-b-4-ch', 'Module 4 Challenge', { icon: '🔀', name: 'Decision Maker' }, ['Write if-else chains', 'Use switch with break', 'Avoid = vs == mistakes'], [
-    mcq(1, 'Which compares two values?', ['==', '=', '===', ':='], '= assigns.', { mono: true }),
-    mcq(2, 'What happens without break in a switch case?', ['It falls through to the next case', 'An error', 'It stops', 'It repeats'], 'Fall-through.'),
-    mcq(3, 'What does default do in a switch?', ['Runs when no case matches', 'Runs first', 'Ends the switch', 'Nothing'], 'Like else.', { mono: true }),
-    mcq(4, 'x > 0 ? "yes" : "no" with x = 3 gives…', ['"yes"', '"no"', '3', '1'], 'Ternary.', { mono: true }),
-    mcq(5, 'Can switch work on text strings in C?', ['No: only whole-number types like int and char', 'Yes', 'Only with break', 'Only in C++'], 'Use if with strcmp.'),
+    mcq(1, 'Which compares two values?', ['==', '=', '===', ':='], '= stores a value. == asks whether two values are equal.', { mono: true, hint: 'A single = already has another job.' }),
+    mcq(2, 'What happens without break in a switch case?', ['It falls through to the next case', 'An error', 'It stops', 'It repeats'], 'The code of the next case runs as well, until a break or the end.', { hint: 'break is the exit door of a case. What if there is no door?' }),
+    mcq(3, 'What does default do in a switch?', ['Runs when no case matches', 'Runs first', 'Ends the switch', 'Nothing'], 'It catches every value that no case mentions.', { mono: true, hint: 'It does the same job as else.' }),
+    mcq(4, 'x > 0 ? "yes" : "no" with x = 3 gives…', ['"yes"', '"no"', '3', '1'], 'The test is true, so you get the value before the colon.', { mono: true, hint: '? and : are like if and else. Is 3 more than 0?' }),
+    mcq(5, 'Can switch work on text strings in C?', ['No, only whole-number types', 'Yes, any text', 'Only with a break', 'Only short words'], 'Use if with strcmp to compare text.', { hint: 'Each case must be a whole number. Is "red" one?' }),
     swipe([
       ['In an if-else chain, only one branch runs', true, 'The first true.'],
       ['if (x = 5) compares x with 5', false, 'It assigns 5.'],
@@ -207,7 +207,7 @@ export const C_M1: Lesson[] = [
       ['Braces are needed for a one-line if', false, 'Optional, but clearer.'],
     ]),
     pairs([['if', 'Test'], ['else if', 'Next test'], ['switch', 'Pick a case'], ['break', 'Leave']], 'Decisions.'),
-    pickCode('Which prints Adult for age 30?', ['if (age >= 18) printf("Adult\\n");', 'if (age => 18) printf("Adult\\n");', 'if age >= 18: printf("Adult\\n");', 'if (age = 18) printf("Adult\\n");'], 'Brackets, >=.'),
+    pickCode('Which prints Adult for age 30?', ['if (age >= 18) printf("Adult\\n");', 'if (age => 18) printf("Adult\\n");', 'if age >= 18: printf("Adult\\n");', 'if (age = 18) printf("Adult\\n");'], '=> does not exist, and a single = would change age.', 'C needs round brackets, and “greater or equal” is written with > first.'),
     bugTask(['switch (size) {', "    case 'S': printf(\"Small\\n\");", "    case 'M': printf(\"Medium\\n\");"], [[2, 'printf("Small\\n");', 'printf("Small\\n"); break;'], [3, 'printf("Medium\\n");', 'printf("Medium\\n"); break;']], 'Add break so cases don’t fall through.'),
     xray('<div class="c">$ ./fare</div><div class="a">Child fare</div><div class="b">Full</div>', [
       ['.a', 'The fare chosen', 'else if (age < 18)', ['else if (age < 18)', 'seats > 0 ? "Open" : "Full"', 'default:']],
@@ -238,11 +238,11 @@ export const C_M1: Lesson[] = [
   ]),
 
   challenge('c-b-5-ch', 'Module 5 Challenge', { icon: '🔁', name: 'Loop Runner' }, ['Write for and while loops', 'Use break and continue', 'Avoid endless loops'], [
-    mcq(1, 'How many times does for (int i = 0; i < 4; i++) run?', ['4', '3', '5', 'Forever'], '0, 1, 2, 3.', { mono: true }),
-    mcq(2, 'What does continue do?', ['Skips to the next round', 'Leaves the loop', 'Ends the program', 'Restarts the loop'], 'break leaves.', { mono: true }),
-    mcq(3, 'A while loop checks its condition…', ['Before each round', 'After each round', 'Once', 'Never'], 'do while checks after.'),
-    mcq(4, 'What causes an endless loop?', ['A condition that never becomes false', 'A break', 'A for loop', 'printf'], 'Change the variable.'),
-    mcq(5, 'Nested loops over 3 rows and 4 seats run the inner body…', ['12 times', '7 times', '4 times', '3 times'], '3 × 4.'),
+    mcq(1, 'How many times does for (int i = 0; i < 4; i++) run?', ['4', '3', '5', 'Forever'], 'i is 0, 1, 2, 3, so that is 4 rounds.', { mono: true, hint: 'Write down the values of i: it starts at 0, and 4 does not pass.' }),
+    mcq(2, 'What does continue do?', ['Skips to the next round', 'Leaves the loop', 'Ends the program', 'Restarts the loop'], 'The rest of this round is skipped, and the loop goes on with the next one.', { mono: true, hint: 'break leaves the loop. What does its friend do?' }),
+    mcq(3, 'A while loop checks its condition…', ['Before each round', 'After each round', 'Once', 'Never'], 'It asks first, so it may never run. do while asks at the end.', { hint: 'Can a while loop run zero times?' }),
+    mcq(4, 'What causes an endless loop?', ['A condition that never becomes false', 'A break', 'A for loop', 'printf'], 'Something in the loop must change the condition, or it goes on for ever.', { hint: 'What has to happen for a while loop to stop?' }),
+    mcq(5, 'Nested loops over 3 rows and 4 seats run the inner body…', ['12 times', '7 times', '4 times', '3 times'], '3 rows × 4 seats = 12.', { hint: 'For each row, the inner loop runs completely.' }),
     swipe([
       ['for has three parts: start; condition; step', true, 'For counting.'],
       ['do while may run zero times', false, 'At least once.'],
@@ -250,7 +250,7 @@ export const C_M1: Lesson[] = [
       ['i++ inside a for header runs before the body', false, 'After each round.'],
     ]),
     pairs([['for', 'Counting'], ['while', 'Until false'], ['do while', 'At least once'], ['break', 'Leave']], 'Loops.'),
-    pickCode('Which prints 10, 8, 6, 4, 2?', ['for (int i = 10; i > 0; i -= 2) printf("%d\\n", i);', 'for (int i = 10; i > 0; i++) printf("%d\\n", i);', 'for (i = 10; i < 0; i -= 2)', 'while (10 > 0) printf("%d\\n", i);'], 'Count down by 2.'),
+    pickCode('Which prints 10, 8, 6, 4, 2?', ['for (int i = 10; i > 0; i -= 2) printf("%d\\n", i);', 'for (int i = 10; i > 0; i++) printf("%d\\n", i);', 'for (i = 10; i < 0; i -= 2)', 'while (10 > 0) printf("%d\\n", i);'], 'i goes 10, 8, 6, 4, 2 and stops at 0.', 'Start at 10 and go down. Which one also takes away 2 each time?'),
     bugTask(['for (int i = 0; i < 5; i--) {', '    printf("%d\\n", i);', '}'], [[1, 'i--', 'i++']], 'Step towards the end, not away from it.'),
     xray('<div class="c">$ ./seats</div><div class="a">1A 1B 1C</div><div class="b">2A 2B 2C</div>', [
       ['.a', 'Row 1', 'The outer loop, r = 1', ['The outer loop, r = 1', 'The outer loop, r = 2', 'continue']],
@@ -280,11 +280,11 @@ export const C_M1: Lesson[] = [
   ]),
 
   challenge('c-b-6-ch', 'Module 6 Challenge', { icon: '🧩', name: 'Function Builder' }, ['Write functions with parameters and returns', 'Use prototypes', 'Understand pass by value'], [
-    mcq(1, 'Which declares a function that takes an int and returns an int?', ['int twice(int n);', 'twice(int n) int;', 'function twice(n)', 'int twice;'], 'Return type first.', { mono: true }),
-    mcq(2, 'What does a prototype do?', ['Tells the compiler a function exists before it is defined', 'Runs the function', 'Copies it', 'Deletes it'], 'Declare early.'),
-    mcq(3, 'C passes ints to functions…', ['By value: a copy', 'By reference', 'As text', 'Not at all'], 'Copies.'),
-    mcq(4, 'A void function…', ['Returns nothing', 'Returns 0', 'Can’t have parameters', 'Is empty'], 'No return value.'),
-    mcq(5, 'How can a function change a caller’s variable?', ['Take a pointer to it (module 9)', 'Use a copy', 'Return void', 'It can’t ever'], 'Its address.'),
+    mcq(1, 'Which declares a function that takes an int and returns an int?', ['int twice(int n);', 'twice(int n) int;', 'function twice(n)', 'int twice;'], 'int comes back, twice is the name, and int n goes in.', { mono: true, hint: 'In C the type you get back is written first.' }),
+    mcq(2, 'What does a prototype do?', ['Announces a function early', 'Runs the function', 'Copies the function', 'Deletes the function'], 'The prototype gives its name and types, so you can call it before its code.', { hint: 'The compiler reads from top to bottom. main calls a function that comes later.' }),
+    mcq(3, 'C passes ints to functions…', ['By value: a copy', 'By reference', 'As text', 'Not at all'], 'The function gets its own copy, so the original stays safe.', { hint: 'Change the parameter inside the function. Does the caller’s variable change?' }),
+    mcq(4, 'A void function…', ['Returns nothing', 'Returns 0', 'Can’t have parameters', 'Is empty'], 'It does its job and gives nothing back.', { hint: 'void means “empty”. What is empty here?' }),
+    mcq(5, 'How can a function change a caller’s variable?', ['Take a pointer to it', 'Take a copy of it', 'Return void', 'It never can'], 'With its address, the function can write to the original.', { hint: 'The function needs to know where the variable lives.' }),
     swipe([
       ['A function can call another function', true, 'And itself: recursion.'],
       ['Parameters need types in C', true, 'int n.'],
@@ -292,7 +292,7 @@ export const C_M1: Lesson[] = [
       ['Changing a parameter changes the caller’s variable', false, 'Only the copy.'],
     ]),
     pairs([['Prototype', 'Declare'], ['Parameter', 'Input'], ['return', 'Output'], ['void', 'No value']], 'Functions.'),
-    pickCode('Which function returns the bigger of two ints?', ['int max2(int a, int b) { return a > b ? a : b; }', 'max2(a, b) { return a > b; }', 'int max2(a, b) { a > b; }', 'void max2(int a, int b) { return a; }'], 'Types and a return.'),
+    pickCode('Which function returns the bigger of two ints?', ['int max2(int a, int b) { return a > b ? a : b; }', 'max2(a, b) { return a > b; }', 'int max2(a, b) { a > b; }', 'void max2(int a, int b) { return a; }'], 'The ternary picks the bigger one, and return sends it back.', 'Each parameter needs its type, and the answer must be returned.'),
     bugTask(['double area(double r) {', '    double a = 3.14159 * r * r;', '}'], [[2, '    double a = 3.14159 * r * r;', '    return 3.14159 * r * r;']], 'A non-void function must return its value.'),
     xray('<div class="c">$ ./funcs</div><div class="a">84.00</div><div class="b">Welcome, Sam!</div>', [
       ['.a', 'Price with tax', 'with_tax(80)', ['with_tax(80)', 'greet("Sam")', 'square(9)']],

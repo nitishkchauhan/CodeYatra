@@ -4,7 +4,7 @@
 import type { Lesson, Level, SkillKey, Unit } from '../types';
 import { mcq } from './htmlV5/kit';
 
-type Q = [prompt: string, options: [string, ...string[]], why: string, mono?: boolean];
+type Q = [prompt: string, options: [string, ...string[]], why: string, mono?: boolean, hint?: string];
 
 const finalTest = (id: string, name: string, skill: SkillKey, level: Level, learned: [string, string, string], qs: Q[]): Lesson => ({
   id,
@@ -17,7 +17,7 @@ const finalTest = (id: string, name: string, skill: SkillKey, level: Level, lear
   skill,
   badge: { icon: '🎓', name },
   learned,
-  steps: qs.map(([prompt, options, why, mono], i) => ({ ...mcq(i + 1, prompt, options, why, { mono }), kicker: `FINAL TEST · QUESTION ${i + 1} OF ${qs.length}` })),
+  steps: qs.map(([prompt, options, why, mono, hint], i) => ({ ...mcq(i + 1, prompt, options, why, { mono, hint }), kicker: `FINAL TEST · QUESTION ${i + 1} OF ${qs.length}` })),
 });
 
 /** The unit that holds a level's final test, shown after the level's last module. */

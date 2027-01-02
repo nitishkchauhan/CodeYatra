@@ -46,11 +46,11 @@ export const SQL_M1: Lesson[] = [
   ]),
 
   challenge('sql-b-1-ch', 'Module 1 Challenge', { icon: '🔎', name: 'Query Starter' }, ['Read tables with SELECT', 'Calculate and name columns', 'Remove repeats with DISTINCT'], [
-    mcq(1, 'What does SQL stand for?', ['Structured Query Language', 'Simple Question Logic', 'Server Query List', 'Stored Quick Lookup'], 'The language of databases.'),
-    mcq(2, 'Which picks the table?', ['FROM', 'SELECT', 'TABLE', 'IN'], 'SELECT picks columns.', { mono: true }),
-    mcq(3, 'What does * mean in SELECT *?', ['Every column', 'Every row', 'Multiply', 'Nothing'], 'All columns.', { mono: true }),
-    mcq(4, 'Which gives a column a name?', ['AS', 'NAME', 'IS', 'LABEL'], 'An alias.', { mono: true }),
-    mcq(5, 'What does DISTINCT do?', ['Removes repeated rows', 'Sorts rows', 'Counts rows', 'Deletes rows'], 'Each value once.', { mono: true }),
+    mcq(1, 'What does SQL stand for?', ['Structured Query Language', 'Simple Question Logic', 'Server Query List', 'Stored Quick Lookup'], 'It is the language for asking databases questions.', { hint: 'The first word means “well organised”, and the second means “question”.' }),
+    mcq(2, 'Which picks the table?', ['FROM', 'SELECT', 'TABLE', 'IN'], 'SELECT picks the columns, and FROM picks the table.', { mono: true, hint: 'SELECT … which word comes next?' }),
+    mcq(3, 'What does * mean in SELECT *?', ['Every column', 'Every row', 'Multiply', 'Nothing'], '* means all columns. The rows are still chosen by WHERE.', { mono: true, hint: 'It stands in the place where column names go.' }),
+    mcq(4, 'Which gives a column a name?', ['AS', 'NAME', 'IS', 'LABEL'], 'It gives the column another name in the result only.', { mono: true, hint: 'Say it in English: “show fare … price”.' }),
+    mcq(5, 'What does DISTINCT do?', ['Removes repeated rows', 'Sorts rows', 'Counts rows', 'Deletes rows'], 'Each value is shown once.', { mono: true, hint: 'You want to see only values that are distinct, which means different.' }),
     swipe([
       ['A table has rows and columns', true, 'Like a spreadsheet.'],
       ['SELECT changes the data', false, 'It only reads.'],
@@ -58,7 +58,7 @@ export const SQL_M1: Lesson[] = [
       ['fare * 2 is calculated for each row', true, 'Row by row.'],
     ]),
     pairs([['SELECT', 'Columns'], ['FROM', 'Table'], ['AS', 'Alias'], ['DISTINCT', 'No repeats']], 'The first SQL words.'),
-    pickCode('Which shows each departure city once?', ['SELECT DISTINCT from_city FROM trains;', 'SELECT from_city FROM trains;', 'SELECT ONCE from_city FROM trains;', 'SELECT from_city DISTINCT FROM trains;'], 'DISTINCT after SELECT.'),
+    pickCode('Which shows each departure city once?', ['SELECT DISTINCT from_city FROM trains;', 'SELECT from_city FROM trains;', 'SELECT ONCE from_city FROM trains;', 'SELECT from_city DISTINCT FROM trains;'], 'DISTINCT shows each city only one time.', 'The word goes right after SELECT.'),
     bugTask(['SELECT name fare FROM trains;', 'SELECT DISTINCT FROM trains city;'], [[1, 'name fare', 'name, fare'], [2, 'DISTINCT FROM trains city', 'DISTINCT from_city FROM trains']], 'Separate columns with commas; columns go before FROM.'),
     xray(['name | return_fare', 'Royal | 5800'], [
       ['th:nth-child(2)', 'The column name', 'AS return_fare', ['AS return_fare', 'fare * 2', 'FROM trains']],
@@ -105,11 +105,11 @@ export const SQL_M1: Lesson[] = [
   ]),
 
   challenge('sql-b-2-ch', 'Module 2 Challenge', { icon: '🔍', name: 'Filter Finder' }, ['Filter rows with WHERE', 'Combine conditions', 'Use brackets to be exact'], [
-    mcq(1, 'Which keeps only matching rows?', ['WHERE', 'SELECT', 'FROM', 'ORDER BY'], 'A condition.', { mono: true }),
-    mcq(2, 'Which means “not equal”?', ['<>', '><', '=!', '!=='], 'Many databases also accept !=.', { mono: true }),
-    mcq(3, 'How is text written in SQL?', ["In single quotes: 'Madrid'", 'In double quotes: "Madrid"', 'With no quotes', 'In backticks'], 'Double quotes are for names.'),
-    mcq(4, 'What runs first: AND or OR?', ['AND', 'OR', 'Whichever is first', 'Both at once'], 'Use brackets to be sure.', { mono: true }),
-    mcq(5, 'WHERE fare > 1000 AND fare < 2000 keeps…', ['Fares between 1000 and 2000, not including them', 'Every fare', 'Fares under 1000', 'Nothing'], 'Both must be true.'),
+    mcq(1, 'Which keeps only matching rows?', ['WHERE', 'SELECT', 'FROM', 'ORDER BY'], 'WHERE tests every row and keeps those where the condition is true.', { mono: true, hint: 'It comes after FROM, and a condition follows it.' }),
+    mcq(2, 'Which means “not equal”?', ['<>', '><', '=!', '!=='], '<> is the standard way. Most databases also accept !=.', { mono: true, hint: '“Less or greater” is another way to say “not the same”.' }),
+    mcq(3, 'How is text written in SQL?', ["In single quotes: 'Madrid'", 'In double quotes: "Madrid"', 'With no quotes', 'In backticks'], '\'Madrid\' is text. Double quotes are for names.', { hint: 'In standard SQL, one kind of quote is for names of columns and tables.' }),
+    mcq(4, 'What runs first: AND or OR?', ['AND', 'OR', 'Whichever is first', 'Both at once'], 'AND goes before OR. Use brackets to be sure.', { mono: true, hint: 'It is like × and + in maths. One of the two binds more strongly.' }),
+    mcq(5, 'WHERE fare > 1000 AND fare < 2000 keeps…', ['Fares between 1000 and 2000', 'Every fare', 'Fares under 1000', 'No fares'], 'Only fares that pass both tests stay, and 1000 and 2000 themselves do not pass.', { hint: 'Both tests must be true. Does exactly 1000 pass “> 1000”?' }),
     swipe([
       ['OR needs both conditions to be true', false, 'Either one.'],
       ['NOT turns a condition around', true, 'True becomes false.'],
@@ -117,7 +117,7 @@ export const SQL_M1: Lesson[] = [
       ['WHERE comes before FROM', false, 'SELECT, FROM, then WHERE.'],
     ]),
     pairs([['AND', 'Both'], ['OR', 'Either'], ['NOT', 'Opposite'], ['<>', 'Not equal']], 'Conditions.'),
-    pickCode('Which finds trains to Dublin under 3000?', ["SELECT name FROM trains WHERE to_city = 'Dublin' AND fare < 3000;", "SELECT name FROM trains WHERE to_city = 'Dublin' OR fare < 3000;", 'SELECT name FROM trains WHERE to_city = Dublin AND fare < 3000;', "SELECT name WHERE to_city = 'Dublin' FROM trains;"], 'Text in quotes, both true.'),
+    pickCode('Which finds trains to Dublin under 3000?', ["SELECT name FROM trains WHERE to_city = 'Dublin' AND fare < 3000;", "SELECT name FROM trains WHERE to_city = 'Dublin' OR fare < 3000;", 'SELECT name FROM trains WHERE to_city = Dublin AND fare < 3000;', "SELECT name WHERE to_city = 'Dublin' FROM trains;"], 'The text is in single quotes, and AND needs both conditions.', 'Dublin is text, and both things must be true.'),
     bugTask(['SELECT name FROM trains', 'WHERE to_city = "Vienna" AND seats => 10;'], [[2, '"Vienna"', "'Vienna'"], [2, '=>', '>=']], 'Single quotes for text, and >= for “at least”.'),
     xray(['name | fare', 'Silver Arrow | 1200'], [
       ['tr:nth-child(2) td:nth-child(1)', 'The only train left', "from_city = 'Dublin' AND fare < 1500", ["from_city = 'Dublin' AND fare < 1500", 'SELECT name, fare', 'FROM trains']],
@@ -163,11 +163,11 @@ export const SQL_M1: Lesson[] = [
   ]),
 
   challenge('sql-b-3-ch', 'Module 3 Challenge', { icon: '🧩', name: 'Pattern Spotter' }, ['Match text with LIKE', 'Use IN and BETWEEN', 'Handle NULL correctly'], [
-    mcq(1, 'In LIKE, what does % mean?', ['Any text, even none', 'Exactly one character', 'A number', 'Percent'], '_ is one character.', { mono: true }),
-    mcq(2, "Which matches 'Reed' and 'Megan'?", ["LIKE '_e%'", "LIKE 'e%'", "LIKE '%e'", "= '_e%'"], 'Second letter e.', { mono: true }),
-    mcq(3, 'Which is the same as from_city = \'Madrid\' OR from_city = \'Kyoto\'?', ["from_city IN ('Madrid', 'Kyoto')", "from_city BETWEEN 'Madrid' AND 'Kyoto'", "from_city LIKE 'Madrid, Kyoto'", "from_city = ('Madrid', 'Kyoto')"], 'A list.', { mono: true }),
-    mcq(4, 'How do you find missing phone numbers?', ['WHERE phone IS NULL', 'WHERE phone = NULL', "WHERE phone = ''", 'WHERE phone = 0'], 'IS NULL.', { mono: true }),
-    mcq(5, 'What does COALESCE(city, \'Unknown\') do?', ['Shows Unknown when city is NULL', 'Deletes NULL cities', 'Counts cities', 'Joins cities'], 'A stand-in value.', { mono: true }),
+    mcq(1, 'In LIKE, what does % mean?', ['Any text, even none', 'Exactly one character', 'A number', 'Percent'], '% fits any text, even an empty one. _ fits exactly one character.', { mono: true, hint: 'There are two signs: one for a single character, and this one.' }),
+    mcq(2, "Which matches 'Reed' and 'Megan'?", ["LIKE '_e%'", "LIKE 'e%'", "LIKE '%e'", "= '_e%'"], '_ stands for the first letter, then comes e, and % is for the rest.', { mono: true, hint: 'Look at the second letter of both names.' }),
+    mcq(3, 'Which is the same as from_city = \'Madrid\' OR from_city = \'Kyoto\'?', ["from_city IN ('Madrid', 'Kyoto')", "from_city BETWEEN 'Madrid' AND 'Kyoto'", "from_city LIKE 'Madrid, Kyoto'", "from_city = ('Madrid', 'Kyoto')"], 'IN is shorter than many ORs.', { mono: true, hint: 'You want to know whether the city is in a list.' }),
+    mcq(4, 'How do you find missing phone numbers?', ['WHERE phone IS NULL', 'WHERE phone = NULL', "WHERE phone = ''", 'WHERE phone = 0'], '= NULL is never true. Always write IS NULL.', { mono: true, hint: 'NULL is not a value, so = does not work with it.' }),
+    mcq(5, 'What does COALESCE(city, \'Unknown\') do?', ['Shows Unknown when city is NULL', 'Deletes NULL cities', 'Counts cities', 'Joins cities'], 'When a city is missing, you see the second value instead.', { mono: true, hint: 'It gives the first value that is not missing.' }),
     swipe([
       ['NULL is the same as 0', false, 'It means no value.'],
       ['BETWEEN includes both ends', true, 'Inclusive.'],
@@ -175,7 +175,7 @@ export const SQL_M1: Lesson[] = [
       ['IN can replace several ORs', true, 'Shorter and clearer.'],
     ]),
     pairs([['LIKE', 'Patterns'], ['IN', 'A list'], ['BETWEEN', 'A range'], ['IS NULL', 'No value']], 'Conditions.'),
-    pickCode('Which finds fares from 800 to 1500?', ['WHERE fare BETWEEN 800 AND 1500', 'WHERE fare IN (800, 1500)', 'WHERE fare LIKE 800-1500', 'WHERE fare = 800 TO 1500'], 'A range.'),
+    pickCode('Which finds fares from 800 to 1500?', ['WHERE fare BETWEEN 800 AND 1500', 'WHERE fare IN (800, 1500)', 'WHERE fare LIKE 800-1500', 'WHERE fare = 800 TO 1500'], 'BETWEEN takes both ends as well: 800 and 1500 are included.', 'The two numbers are the ends of a range.'),
     bugTask(["SELECT name FROM trains WHERE name = 'R%';", 'SELECT name FROM passengers WHERE phone = NULL;'], [[1, "name = 'R%'", "name LIKE 'R%'"], [2, 'phone = NULL', 'phone IS NULL']], 'LIKE for patterns; IS NULL for missing values.'),
     xray(['name | city', 'Zoey | Unknown'], [
       ['tr:nth-child(2) td:nth-child(2)', 'The stand-in city', "COALESCE(city, 'Unknown')", ["COALESCE(city, 'Unknown')", 'WHERE city IS NULL', 'SELECT name']],
@@ -222,11 +222,11 @@ export const SQL_M1: Lesson[] = [
   ]),
 
   challenge('sql-b-4-ch', 'Module 4 Challenge', { icon: '↕', name: 'Sort Master' }, ['Sort results by one or more columns', 'Take the top rows with LIMIT', 'Page through results'], [
-    mcq(1, 'Which sorts largest first?', ['DESC', 'ASC', 'UP', 'TOP'], 'Descending.', { mono: true }),
-    mcq(2, 'Where does ORDER BY go?', ['After WHERE', 'Before FROM', 'Before SELECT', 'Anywhere'], 'Near the end.'),
-    mcq(3, 'What does LIMIT 5 do?', ['Keeps at most 5 rows', 'Skips 5 rows', 'Sorts by 5 columns', 'Rounds to 5'], 'The first five.', { mono: true }),
-    mcq(4, 'What does OFFSET 10 do?', ['Skips the first 10 rows', 'Keeps 10 rows', 'Adds 10', 'Sorts by column 10'], 'For paging.', { mono: true }),
-    mcq(5, 'Without ORDER BY, the row order is…', ['Not promised', 'Always by id', 'Always alphabetical', 'Random every time'], 'Often looks sorted, but no promise.'),
+    mcq(1, 'Which sorts largest first?', ['DESC', 'ASC', 'UP', 'TOP'], 'DESC is short for descending. ASC is the normal order.', { mono: true, hint: 'The biggest comes first, so the numbers go down.' }),
+    mcq(2, 'Where does ORDER BY go?', ['After WHERE', 'Before FROM', 'Before SELECT', 'Anywhere'], 'The order is SELECT, FROM, WHERE, ORDER BY, LIMIT.', { hint: 'First choose the rows, and then put them in order.' }),
+    mcq(3, 'What does LIMIT 5 do?', ['Keeps at most 5 rows', 'Skips 5 rows', 'Sorts by 5 columns', 'Rounds to 5'], 'You get the first 5 rows, or fewer when there are fewer.', { mono: true, hint: 'A limit says how many you may have at the most.' }),
+    mcq(4, 'What does OFFSET 10 do?', ['Skips the first 10 rows', 'Keeps 10 rows', 'Adds 10', 'Sorts by column 10'], 'With LIMIT 10 OFFSET 10 you get the second page.', { mono: true, hint: 'It starts later in the list.' }),
+    mcq(5, 'Without ORDER BY, the row order is…', ['Not promised', 'Always by id', 'Always alphabetical', 'Random every time'], 'The database may give the rows in any order. If the order matters, say so.', { hint: 'It often looks sorted. But did you ask for it?' }),
     swipe([
       ['ASC is the default', true, 'Smallest first.'],
       ['ORDER BY can use two columns', true, 'The second breaks ties.'],
@@ -234,7 +234,7 @@ export const SQL_M1: Lesson[] = [
       ['OFFSET comes before LIMIT in SQLite', false, 'LIMIT n OFFSET m.'],
     ]),
     pairs([['ORDER BY', 'Sort'], ['DESC', 'Largest first'], ['LIMIT', 'How many'], ['OFFSET', 'Skip']], 'Sorting and paging.'),
-    pickCode('Which shows the two dearest trains?', ['SELECT name FROM trains ORDER BY fare DESC LIMIT 2;', 'SELECT name FROM trains LIMIT 2 ORDER BY fare DESC;', 'SELECT TOP name FROM trains;', 'SELECT name FROM trains ORDER BY fare LIMIT 2;'], 'Sort, then limit.'),
+    pickCode('Which shows the two dearest trains?', ['SELECT name FROM trains ORDER BY fare DESC LIMIT 2;', 'SELECT name FROM trains LIMIT 2 ORDER BY fare DESC;', 'SELECT TOP name FROM trains;', 'SELECT name FROM trains ORDER BY fare LIMIT 2;'], 'Sort from the highest fare, and then keep 2 rows.', '“Dearest” means biggest first. And which comes first, ORDER BY or LIMIT?'),
     bugTask(['SELECT name, fare FROM trains', 'LIMIT 3 ORDER BY fare DESC;'], [[2, 'LIMIT 3 ORDER BY fare DESC;', 'ORDER BY fare DESC LIMIT 3;']], 'ORDER BY comes before LIMIT.'),
     xray(['name | fare', 'Harbour Royal | 3100', 'Royal | 2900'], [
       ['tr:nth-child(2) td:nth-child(1)', 'The dearest first', 'ORDER BY fare DESC', ['ORDER BY fare DESC', 'LIMIT 2', 'SELECT name, fare']],
@@ -264,11 +264,11 @@ export const SQL_M1: Lesson[] = [
   ]),
 
   challenge('sql-b-5-ch', 'Module 5 Challenge', { icon: '🔢', name: 'Number Cruncher' }, ['Count rows', 'Add up and average values', 'Find the smallest and largest'], [
-    mcq(1, 'Which counts every row?', ['COUNT(*)', 'SUM(*)', 'COUNT(1, 2)', 'TOTAL()'], 'Every row.', { mono: true }),
-    mcq(2, 'Which finds the cheapest fare?', ['MIN(fare)', 'MAX(fare)', 'LOW(fare)', 'FIRST(fare)'], 'The smallest.', { mono: true }),
-    mcq(3, 'What does COUNT(phone) skip?', ['Rows where phone is NULL', 'Duplicate phones', 'Nothing', 'Every row'], 'NULLs.'),
-    mcq(4, 'Can MAX(fare) go in WHERE?', ['No, aggregates can’t go in WHERE', 'Yes', 'Only with DISTINCT', 'Only in SQLite'], 'Use HAVING or a subquery.'),
-    mcq(5, 'Which adds values up?', ['SUM', 'COUNT', 'AVG', 'ADD'], 'A total.', { mono: true }),
+    mcq(1, 'Which counts every row?', ['COUNT(*)', 'SUM(*)', 'COUNT(1, 2)', 'TOTAL()'], 'COUNT(*) counts rows, even those with NULL in them.', { mono: true, hint: 'The star means “the whole row”.' }),
+    mcq(2, 'Which finds the cheapest fare?', ['MIN(fare)', 'MAX(fare)', 'LOW(fare)', 'FIRST(fare)'], 'MIN gives the smallest value and MAX the biggest.', { mono: true, hint: 'It is short for the word “minimum”.' }),
+    mcq(3, 'What does COUNT(phone) skip?', ['Rows where phone is NULL', 'Duplicate phones', 'Nothing', 'Every row'], 'COUNT of a column counts only the rows that have a value there.', { hint: 'What is there to count when nothing is written?' }),
+    mcq(4, 'Can MAX(fare) go in WHERE?', ['No, not in WHERE', 'Yes, always', 'Only with DISTINCT', 'Only in SQLite'], 'Use a subquery, or HAVING after GROUP BY.', { hint: 'WHERE looks at one row at a time. Can it know the biggest of all rows?' }),
+    mcq(5, 'Which adds values up?', ['SUM', 'COUNT', 'AVG', 'ADD'], 'SUM adds the values of a column.', { mono: true, hint: 'COUNT says how many rows. Which one gives the total of the numbers?' }),
     swipe([
       ['AVG gives the average', true, 'Sum divided by count.'],
       ['COUNT(*) skips NULLs', false, 'It counts every row.'],
@@ -276,7 +276,7 @@ export const SQL_M1: Lesson[] = [
       ['ROUND(x) rounds to a whole number', true, 'Or ROUND(x, 2) for 2 places.'],
     ]),
     pairs([['COUNT', 'How many'], ['SUM', 'Total'], ['AVG', 'Average'], ['MAX', 'Largest']], 'Aggregates.'),
-    pickCode('Which gives the total free seats?', ['SELECT SUM(seats) FROM trains;', 'SELECT COUNT(seats) FROM trains;', 'SELECT seats FROM trains;', 'SELECT TOTAL seats FROM trains;'], 'SUM adds.'),
+    pickCode('Which gives the total free seats?', ['SELECT SUM(seats) FROM trains;', 'SELECT COUNT(seats) FROM trains;', 'SELECT seats FROM trains;', 'SELECT TOTAL seats FROM trains;'], 'SUM(seats) adds the seats of all trains.', 'You want the total of the numbers, not how many rows there are.'),
     bugTask(['SELECT AVG(fare FROM trains;', 'SELECT COUNT() FROM passengers;'], [[1, 'AVG(fare FROM', 'AVG(fare) FROM'], [2, 'COUNT()', 'COUNT(*)']], 'Close the bracket, and count *.'),
     xray(['cheapest | dearest', '850 | 3100'], [
       ['tr:nth-child(2) td:nth-child(1)', 'The cheapest fare', 'MIN(fare)', ['MIN(fare)', 'MAX(fare)', 'COUNT(*)']],
@@ -322,11 +322,11 @@ export const SQL_M1: Lesson[] = [
   ]),
 
   challenge('sql-b-6-ch', 'Module 6 Challenge', { icon: '🗂', name: 'Group Leader' }, ['Group rows with GROUP BY', 'Aggregate per group', 'Filter groups with HAVING'], [
-    mcq(1, 'What does GROUP BY do?', ['Makes groups of rows with the same value', 'Sorts rows', 'Removes columns', 'Joins tables'], 'Then aggregates per group.', { mono: true }),
-    mcq(2, 'Which filters groups?', ['HAVING', 'WHERE', 'LIMIT', 'DISTINCT'], 'After grouping.', { mono: true }),
-    mcq(3, 'Which comes first in a query?', ['WHERE', 'HAVING', 'ORDER BY', 'LIMIT'], 'WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.', { mono: true }),
-    mcq(4, 'SELECT from_city, COUNT(*) FROM trains GROUP BY from_city gives…', ['One row per city with its number of trains', 'One row', 'Every train', 'An error'], 'Per group.'),
-    mcq(5, 'Can HAVING use COUNT(*)?', ['Yes', 'No', 'Only with WHERE', 'Only in SQLite'], 'That’s its job.'),
+    mcq(1, 'What does GROUP BY do?', ['Makes groups of rows with the same value', 'Sorts rows', 'Removes columns', 'Joins tables'], 'Each pile holds the rows with the same value, and then you can count each pile.', { mono: true, hint: 'Think of sorting cards into piles.' }),
+    mcq(2, 'Which filters groups?', ['HAVING', 'WHERE', 'LIMIT', 'DISTINCT'], 'HAVING tests each group.', { mono: true, hint: 'WHERE works before the piles are made. Which one works after?' }),
+    mcq(3, 'Which comes first in a query?', ['WHERE', 'HAVING', 'ORDER BY', 'LIMIT'], 'The order is WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.', { mono: true, hint: 'First choose the rows, then make groups.' }),
+    mcq(4, 'SELECT from_city, COUNT(*) FROM trains GROUP BY from_city gives…', ['One row for each city', 'One row in total', 'One row for each train', 'An error'], 'Each city is one group, and COUNT(*) counts its trains.', { hint: 'How many piles are there, and what do you count in each one?' }),
+    mcq(5, 'Can HAVING use COUNT(*)?', ['Yes', 'No', 'Only with WHERE', 'Only in SQLite'], 'The groups exist by then, so their rows can be counted.', { hint: 'HAVING works after the groups are made.' }),
     swipe([
       ['WHERE can use aggregates', false, 'HAVING can.'],
       ['GROUP BY comes after WHERE', true, 'Filter rows, then group.'],
@@ -334,7 +334,7 @@ export const SQL_M1: Lesson[] = [
       ['HAVING filters single rows before grouping', false, 'Groups, after.'],
     ]),
     pairs([['WHERE', 'Rows'], ['GROUP BY', 'Make groups'], ['HAVING', 'Groups'], ['ORDER BY', 'Sort the result']], 'The order of a query.'),
-    pickCode('Which shows passengers who booked more than one time?', ['SELECT passenger FROM bookings GROUP BY passenger HAVING COUNT(*) > 1;', 'SELECT passenger FROM bookings WHERE COUNT(*) > 1;', 'SELECT passenger FROM bookings HAVING COUNT(*) > 1 GROUP BY passenger;', 'SELECT DISTINCT passenger FROM bookings;'], 'Group, then HAVING.'),
+    pickCode('Which shows passengers who booked more than one time?', ['SELECT passenger FROM bookings GROUP BY passenger HAVING COUNT(*) > 1;', 'SELECT passenger FROM bookings WHERE COUNT(*) > 1;', 'SELECT passenger FROM bookings HAVING COUNT(*) > 1 GROUP BY passenger;', 'SELECT DISTINCT passenger FROM bookings;'], 'GROUP BY comes first, and then HAVING keeps the groups with more than one row.', 'Make a pile for each passenger, and then test the size of the pile.'),
     bugTask(['SELECT passenger, SUM(seats)', 'FROM bookings', 'HAVING SUM(seats) > 2', 'GROUP BY passenger;'], [[3, 'HAVING SUM(seats) > 2', 'GROUP BY passenger'], [4, 'GROUP BY passenger;', 'HAVING SUM(seats) > 2;']], 'GROUP BY comes before HAVING.'),
     xray(['passenger | seats', 'Ava | 4', 'Kaden | 3'], [
       ['tr:nth-child(2) td:nth-child(2)', 'Ava’s total', 'SUM(seats)', ['SUM(seats)', 'GROUP BY passenger', 'HAVING SUM(seats) > 2']],

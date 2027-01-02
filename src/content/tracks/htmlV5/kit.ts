@@ -118,8 +118,12 @@ export const steps = (title: string, lines: string[], explain: string): OrderSte
 
 // ── Module Challenge pieces ──────────────────────────────────────────────────
 
-export const mcq = (n: number, prompt: string, options: [string, ...string[]], why: string, o: { mono?: boolean } = {}): QuizStep => ({
-  ...quiz({ prompt, options, right: why, wrong: `Not quite. ${why}`, mono: o.mono ?? false }),
+/** Shown after a first miss when a question has no hint of its own. */
+export const NO_HINT = 'Read the question once more, and rule out the answer that fits least.';
+
+/** `hint` is shown after a first miss: it points at the idea without giving the answer. `why` is shown after the right answer. */
+export const mcq = (n: number, prompt: string, options: [string, ...string[]], why: string, o: { mono?: boolean; hint?: string } = {}): QuizStep => ({
+  ...quiz({ prompt, options, right: why, wrong: o.hint ?? NO_HINT, mono: o.mono ?? false }),
   kicker: `PART A · QUESTION ${n} OF 5`,
 });
 
@@ -127,9 +131,9 @@ export const swipe = (cards: [string, boolean, string][]): SwipeStep => ({ type:
 
 export const pairs = (p: [string, string][], explain: string): MatchStep => match({ kicker: 'TASK 2 OF 6 · MATCH', title: 'Match the pairs', instructions: 'Tap an item on the left, then its partner on the right.', pairs: p, mono: true, explain });
 
-export const pickCode = (prompt: string, options: [string, ...string[]], why: string): QuizStep => ({ ...quiz({ prompt, options, right: why, wrong: `Not quite. ${why}`, mono: true }), kicker: 'TASK 3 OF 6 · TAP THE CORRECT CODE' });
+export const pickCode = (prompt: string, options: [string, ...string[]], why: string, hint?: string): QuizStep => ({ ...quiz({ prompt, options, right: why, wrong: hint ?? NO_HINT, mono: true }), kicker: 'TASK 3 OF 6 · TAP THE CORRECT CODE' });
 
-export const bugTask = (code: string[], bugs: [number, string, string][], explain: string): TapBugStep => ({ ...tapbug('Find every mistake', code, bugs, explain), kicker: 'TASK 4 OF 6 · TAP THE BUG' });
+export const bugTask = (code: string[], bugs: [number, string, string][], explain: string): TapBugStep => ({ ...tapbug(bugs.length > 1 ? 'Find every mistake' : 'Find the mistake', code, bugs, explain), kicker: 'TASK 4 OF 6 · TAP THE BUG' });
 
 export const xray = (page: PagePreview, parts: [string, string, string, string[]][], need?: number): XrayStep => ({
   type: 'xray',
