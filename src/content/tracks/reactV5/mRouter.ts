@@ -205,7 +205,7 @@ export const R_ROUTER: Lesson[] = [
     mcq(2, 'What does createRoot(…).render(<App />) do?', ['Draws App inside an element on the page', 'Builds the app for the web', 'Starts a server', 'Installs packages'], 'React now controls this element, and draws everything in it.', { hint: 'root is an empty div in the HTML.' }),
     mcq(3, 'Which changes the address without reloading?', ['<Link to="/menu">', '<a href="/menu">', '<Route to="/menu">', '<Go path="/menu">'], 'Link changes the address, and React draws the new screen.', { mono: true, hint: 'A normal <a> asks the server for a whole new page.' }),
     mcq(4, 'Route path="/menu/:id", address /menu/toast. What is id?', ['"toast"', '"menu"', '"/menu/toast"', 'undefined'], 'useParams() gives { id: "toast" }.', { mono: true, hint: 'The colon marks the part that can change.' }),
-    mcq(5, 'What does Suspense need while a lazy part loads?', ['A fallback to show', 'A key', 'A timer', 'A portal'], 'fallback={…} is shown until the code has arrived.', { hint: 'What should the user see while they wait?' }),
+    mcq(5, 'What does Suspense need while a lazy part loads?', ['A fallback to show', 'A key for each item', 'A timer in seconds', 'The name of a file'], 'fallback={…} is shown until the code has arrived.', { hint: 'What should the user see while they wait?' }),
     swipe([
       ['StrictMode adds extra checks only while developing', true, 'Not in the built app.'],
       ['<a href> is the best way to move between pages with React Router', false, 'It reloads. Use Link.'],

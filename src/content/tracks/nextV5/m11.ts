@@ -270,7 +270,7 @@ export const NX_M11: Lesson[] = [
   ]),
 
   challenge('nx-a-11-ch', 'Module 11 Challenge', { icon: '🧪', name: 'Next Expert' }, ['Build pages from parallel and intercepting routes', 'Redirect and rewrite in proxy.js', 'Choose runtimes and build sites in several languages'], [
-    mcq(1, 'What does @team make?', ['A slot passed to the layout', 'A URL segment', 'A private folder', 'A route group'], 'This is called a parallel route: two pages in one layout.', { mono: true, hint: 'The layout gets it as a prop with the same name.' }),
+    mcq(1, 'What does @team make?', ['A slot passed to the layout', 'A folder that is kept private', 'A part of the page’s address', 'A group of routes'], 'This is called a parallel route: two pages in one layout.', { mono: true, hint: 'The layout gets it as a prop with the same name.' }),
     mcq(2, 'Which marker intercepts a route at the same level?', ['(.)', '(..)', '(...)', '[.]'], '(..) is one level up, and (...) starts at the root.', { mono: true, hint: 'One dot means “here”, as with folders.' }),
     mcq(3, 'What was proxy.js called before Next.js 16?', ['middleware.js', 'server.js', 'edge.js', 'router.js'], 'It does the same job, and has a new name.', { mono: true, hint: 'It stands in the middle, between the request and the page.' }),
     mcq(4, 'Which runtime is the default?', ['Node.js', 'Edge', 'Browser', 'Bun'], 'You have to ask for Edge yourself.', { hint: 'Which one do you use on your own computer?' }),

@@ -117,8 +117,8 @@ export const JS_M10: Lesson[] = [
   ]),
 
   challenge('js-10-ch', 'Module 10 Challenge', { icon: '🏛', name: 'Class Act' }, ['Write classes with constructors and methods', 'Extend classes and use static, get and set', 'Create and format dates'], [
-    mcq(1, 'What does new do?', ['Makes an object from a class', 'Makes a class', 'Deletes an object', 'Starts a loop'], 'new Order(…) builds one order from the class.', { hint: 'The class is the plan. What do you build from a plan?' }),
-    mcq(2, 'What is this inside a constructor?', ['The new object being made', 'The class', 'The page', 'undefined'], 'You give the object its first values there.', { hint: 'The constructor runs while something is being made.' }),
+    mcq(1, 'What does new do?', ['Makes an object from a class', 'Makes a new class from an object', 'Deletes the old object first', 'Starts a loop over the class'], 'new Order(…) builds one order from the class.', { hint: 'The class is the plan. What do you build from a plan?' }),
+    mcq(2, 'What is this inside a constructor?', ['The new object being made', 'The class that was written', 'The page the code runs on', 'undefined, until it is set'], 'You give the object its first values there.', { hint: 'The constructor runs while something is being made.' }),
     mcq(3, 'Which keyword builds on another class?', ['extends', 'super', 'inherits', 'static'], 'class Combo extends Order gets all that Order has.', { mono: true, hint: 'The child makes the parent longer.' }),
     mcq(4, 'What month is new Date(2026, 0, 1)?', ['January', 'February', 'December', 'No month'], '0 is January and 11 is December. Days count from 1.', { hint: 'Arrays count from 0, and so do months here.' }),
     mcq(5, 'A static method belongs to…', ['The class itself', 'Each object', 'The page', 'Nothing'], 'You write Order.method(), with the name of the class.', { hint: 'You can call it without making any object.' }),

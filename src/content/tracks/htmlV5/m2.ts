@@ -170,7 +170,7 @@ export const HTML_M2: Lesson[] = [
     mcq(1, 'How many heading levels does HTML have?', ['6', '3', '5', '10'], 'They go from <h1>, the biggest, to <h6>.', { hint: 'The smallest heading is <h6>.' }),
     mcq(2, 'What does the browser do with extra spaces inside a <p>?', ['Collapses them into one space', 'Shows all of them', 'Turns them into line breaks', 'Shows an error'], 'However many you type, you see one. Use <pre> or &nbsp; to keep more.', { hint: 'Ten spaces in your file: what do you see on the page?' }),
     mcq(3, 'Which tag marks text as important, not just bold?', ['<strong>', '<b>', '<mark>', '<big>'], '<strong> adds meaning, and <b> changes only the look.', { mono: true, hint: 'One tag changes only the look. The other one also tells screen readers.' }),
-    mcq(4, 'Which tag shows the full form of a short form on hover?', ['<abbr> with a title', '<q>', '<cite>', '<address>'], 'You see the full form from title when the mouse is over it.', { mono: true, hint: 'A short form is also called an abbreviation.' }),
+    mcq(4, 'Which tag shows the full form of a short form on hover?', ['<abbr> with a title', '<cite> with a link', '<q> with a title', '<address> with a name'], 'You see the full form from title when the mouse is over it.', { mono: true, hint: 'A short form is also called an abbreviation.' }),
     mcq(5, 'Which entity displays the < sign?', ['&lt;', '&gt;', '&amp;', '&nbsp;'], 'lt is short for “less than”, and gt for “greater than”.', { mono: true, hint: 'The sign means “less than”. Take the first letters.' }),
     swipe([
       ['<br> needs a closing tag', false, '<br> is an empty element.'],

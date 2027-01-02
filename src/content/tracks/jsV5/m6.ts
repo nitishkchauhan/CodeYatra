@@ -60,7 +60,7 @@ export const JS_M6: Lesson[] = [
   lesson('js-6-4', 'Numbers', 5, [
     run('Show money nicely', 'Pick a format for the monthly total.', ['const total = 120000.5;', 'console.log({{v}});'], ['total', 'total.toFixed(2)', 'Math.round(total)', 'total.toLocaleString("en-IN")', '"₹" + total.toLocaleString("en-IN", { maximumFractionDigits: 0 })'], { caption: 'toLocaleString("en-IN") groups digits the Indian way: 1,20,000.' }),
     predict('Decimals are tricky', ['const a = 0.1 + 0.2;', 'const b = Number(a.toFixed(2));', 'console.log(a, b);'], [
-      [1, 'What will a be?', ['0.30000000000000004', '0.3', '0.31'], 'They count in twos, so tiny errors appear in decimals.', { var: 'a' }, 'Computers cannot store 0.1 exactly.'],
+      [1, 'What will a be?', ['0.30000000000000004', '0.30 exactly', '0.3000000001'], 'They count in twos, so tiny errors appear in decimals.', { var: 'a' }, 'Computers cannot store 0.1 exactly.'],
       [2, 'And b, after rounding to 2 places?', ['0.3', '"0.30"', '0.30000000000000004'], 'The tiny error is gone.', { var: 'b' }, 'toFixed rounds to text, and Number makes a number of it again.'],
     ]),
     reveal('Number helpers', [
@@ -133,7 +133,7 @@ export const JS_M6: Lesson[] = [
       ['The i flag makes a pattern ignore case', true, '/tea/i matches Tea.'],
     ]),
     pairs([['toUpperCase()', 'CAPITALS'], ['split(",")', 'Text to array'], ['Math.ceil', 'Round up'], ['test()', 'Does it match?']], 'Tools for text and numbers.'),
-    pickCode('Which shows 120000 as 1,20,000?', ['(120000).toLocaleString("en-IN")', '(120000).toFixed(2)', 'String(120000)', 'Math.round(120000)'], 'en-IN uses the Indian way of grouping the digits.', 'In which country do people write lakhs like this?'),
+    pickCode('Which shows 120000 as 1,20,000?', ['(120000).toLocaleString("en-IN")', '(120000).toFixed(2, "en-IN")', 'String(120000, "commas")', 'Math.round(120000, "IN")'], 'en-IN uses the Indian way of grouping the digits.', 'In which country do people write lakhs like this?'),
     bugTask(['const dish = "Tea";', 'console.log("Order: ${dish}");', 'console.log(dish.Length);'], [[2, '"Order: ${dish}"', '`Order: ${dish}`'], [3, 'Length', 'length']], 'Templates need backticks, and length is lower case.'),
     predictTask(['const order = " tea , toast ";', 'const items = order.split(",");', 'console.log(items[0].trim() + " + " + items[1].trim());'], 'What does it print?', ['tea + toast', ' tea  +  toast ', 'tea,toast', 'tea + toast + '], 'split at the comma, trim each piece, join with " + ".'),
     arrange(['const prices = "40,60,80";', 'const list = prices.split(",");', 'const total = Number(list[0]) + Number(list[1]) + Number(list[2]);', 'console.log(`Total: ₹${total}`);'], 'take the price text, split it, add the numbers, then print the total', ['Total: ₹180']),

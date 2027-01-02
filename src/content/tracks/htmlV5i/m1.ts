@@ -68,7 +68,7 @@ export const HTML_I_M1: Lesson[] = [
   ]),
 
   challenge('html-i-1-ch', 'Module 1 Challenge', { icon: '📝', name: 'Form Pro' }, ['Group form fields with fieldset and legend', 'Link hints and errors so screen readers say them', 'Help phones fill forms with autocomplete and inputmode'], [
-    mcq(1, 'Where does <legend> go?', ['First thing inside <fieldset>', 'After </fieldset>', 'Inside <label>', 'In the head'], 'The legend names the group of fields, so it comes at the start.', { hint: 'It is the title of the group.' }),
+    mcq(1, 'Where does <legend> go?', ['First thing inside <fieldset>', 'Just after </fieldset>', 'Inside the first <label>', 'In the <head> of the page'], 'The legend names the group of fields, so it comes at the start.', { hint: 'It is the title of the group.' }),
     mcq(2, 'Which links an error message to a field?', ['aria-describedby', 'aria-label', 'for', 'name'], 'It holds the id of the message, so a screen reader reads it with the field.', { mono: true, hint: 'The message describes the field. Look for that word.' }),
     mcq(3, 'What does aria-invalid="true" tell a screen reader?', ['The value is wrong', 'The field is hidden', 'The field is optional', 'The form was sent'], 'The user hears “invalid” and knows that this field must be corrected.', { hint: 'Invalid means “not right”.' }),
     mcq(4, 'Which value lets a phone fill a saved phone number?', ['autocomplete="tel"', 'inputmode="tel"', 'type="phone"', 'autocomplete="number"'], 'autocomplete="tel" tells the phone to offer the saved number. inputmode only chooses the keyboard.', { mono: true, hint: 'The phone must know what the field is, not only which keyboard to show.' }),

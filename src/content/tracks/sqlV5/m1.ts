@@ -109,7 +109,7 @@ export const SQL_M1: Lesson[] = [
     mcq(2, 'Which means “not equal”?', ['<>', '><', '=!', '!=='], '<> is the standard way. Most databases also accept !=.', { mono: true, hint: '“Less or greater” is another way to say “not the same”.' }),
     mcq(3, 'How is text written in SQL?', ["In single quotes: 'Madrid'", 'In double quotes: "Madrid"', 'With no quotes', 'In backticks'], '\'Madrid\' is text. Double quotes are for names.', { hint: 'In standard SQL, one kind of quote is for names of columns and tables.' }),
     mcq(4, 'What runs first: AND or OR?', ['AND', 'OR', 'Whichever is first', 'Both at once'], 'AND goes before OR. Use brackets to be sure.', { mono: true, hint: 'It is like × and + in maths. One of the two binds more strongly.' }),
-    mcq(5, 'WHERE fare > 1000 AND fare < 2000 keeps…', ['Fares between 1000 and 2000', 'Every fare', 'Fares under 1000', 'No fares'], 'Only fares that pass both tests stay, and 1000 and 2000 themselves do not pass.', { hint: 'Both tests must be true. Does exactly 1000 pass “> 1000”?' }),
+    mcq(5, 'WHERE fare > 1000 AND fare < 2000 keeps…', ['Fares between 1000 and 2000', 'Fares under 1000 or over 2000', 'Only fares of 1000 or 2000', 'Every fare in the table'], 'Only fares that pass both tests stay, and 1000 and 2000 themselves do not pass.', { hint: 'Both tests must be true. Does exactly 1000 pass “> 1000”?' }),
     swipe([
       ['OR needs both conditions to be true', false, 'Either one.'],
       ['NOT turns a condition around', true, 'True becomes false.'],
@@ -167,7 +167,7 @@ export const SQL_M1: Lesson[] = [
     mcq(2, "Which matches 'Reed' and 'Megan'?", ["LIKE '_e%'", "LIKE 'e%'", "LIKE '%e'", "= '_e%'"], '_ stands for the first letter, then comes e, and % is for the rest.', { mono: true, hint: 'Look at the second letter of both names.' }),
     mcq(3, 'Which is the same as from_city = \'Madrid\' OR from_city = \'Kyoto\'?', ["from_city IN ('Madrid', 'Kyoto')", "from_city BETWEEN 'Madrid' AND 'Kyoto'", "from_city LIKE 'Madrid, Kyoto'", "from_city = ('Madrid', 'Kyoto')"], 'IN is shorter than many ORs.', { mono: true, hint: 'You want to know whether the city is in a list.' }),
     mcq(4, 'How do you find missing phone numbers?', ['WHERE phone IS NULL', 'WHERE phone = NULL', "WHERE phone = ''", 'WHERE phone = 0'], '= NULL is never true. Always write IS NULL.', { mono: true, hint: 'NULL is not a value, so = does not work with it.' }),
-    mcq(5, 'What does COALESCE(city, \'Unknown\') do?', ['Shows Unknown when city is NULL', 'Deletes NULL cities', 'Counts cities', 'Joins cities'], 'When a city is missing, you see the second value instead.', { mono: true, hint: 'It gives the first value that is not missing.' }),
+    mcq(5, 'What does COALESCE(city, \'Unknown\') do?', ['Shows Unknown when city is NULL', 'Deletes the rows with no city', 'Counts how many cities are NULL', 'Changes the city in the table'], 'When a city is missing, you see the second value instead.', { mono: true, hint: 'It gives the first value that is not missing.' }),
     swipe([
       ['NULL is the same as 0', false, 'It means no value.'],
       ['BETWEEN includes both ends', true, 'Inclusive.'],
@@ -322,7 +322,7 @@ export const SQL_M1: Lesson[] = [
   ]),
 
   challenge('sql-b-6-ch', 'Module 6 Challenge', { icon: '🗂', name: 'Group Leader' }, ['Group rows with GROUP BY', 'Aggregate per group', 'Filter groups with HAVING'], [
-    mcq(1, 'What does GROUP BY do?', ['Makes groups of rows with the same value', 'Sorts rows', 'Removes columns', 'Joins tables'], 'Each pile holds the rows with the same value, and then you can count each pile.', { mono: true, hint: 'Think of sorting cards into piles.' }),
+    mcq(1, 'What does GROUP BY do?', ['Makes groups of rows with the same value', 'Sorts the rows from low to high', 'Removes the columns you don’t need', 'Puts two tables side by side'], 'Each pile holds the rows with the same value, and then you can count each pile.', { mono: true, hint: 'Think of sorting cards into piles.' }),
     mcq(2, 'Which filters groups?', ['HAVING', 'WHERE', 'LIMIT', 'DISTINCT'], 'HAVING tests each group.', { mono: true, hint: 'WHERE works before the piles are made. Which one works after?' }),
     mcq(3, 'Which comes first in a query?', ['WHERE', 'HAVING', 'ORDER BY', 'LIMIT'], 'The order is WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.', { mono: true, hint: 'First choose the rows, then make groups.' }),
     mcq(4, 'SELECT from_city, COUNT(*) FROM trains GROUP BY from_city gives…', ['One row for each city', 'One row in total', 'One row for each train', 'An error'], 'Each city is one group, and COUNT(*) counts its trains.', { hint: 'How many piles are there, and what do you count in each one?' }),

@@ -187,7 +187,7 @@ export const NX_M3: Lesson[] = [
     mcq(2, 'Which makes a page dynamic?', ['Calling cookies()', 'Using a <Link>', 'Importing CSS', 'Using metadata'], 'Cookies are different for each person, so the page cannot be made before.', { hint: 'Is the answer the same for every visitor?' }),
     mcq(3, 'What does export const revalidate = 60 do?', ['Remakes it once a minute at most', 'Reloads the browser each minute', 'Makes the page dynamic', 'Deletes it after a minute'], 'The page stays static, and gets fresh data about once a minute.', { mono: true, hint: 'The number is in seconds.' }),
     mcq(4, 'Where does client-side rendering fetch its data?', ['In the browser, after the page loads', 'On the server, before sending', 'At build time', 'In next.config.js'], 'First an empty page arrives, and then the data.', { hint: 'The client is the browser.' }),
-    mcq(5, 'What does dynamicParams = false do?', ['Ids not from generateStaticParams give a 404', 'Turns off params', 'Makes every page dynamic', 'Hides the URL'], 'Only the pages from your list exist.', { mono: true, hint: 'You made a list of ids. What about one that is not on it?' }),
+    mcq(5, 'What does dynamicParams = false do?', ['Ids not from generateStaticParams give a 404', 'Ids not in the list are built when first visited', 'Every page is drawn again on each visit', 'The id no longer shows in the address'], 'Only the pages from your list exist.', { mono: true, hint: 'You made a list of ids. What about one that is not on it?' }),
     swipe([
       ['Static pages are the fastest to serve', true, 'The HTML is ready.'],
       ['SSR pages can show the visitor’s name from a cookie', true, 'Made per request.'],

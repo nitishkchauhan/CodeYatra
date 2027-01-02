@@ -105,8 +105,8 @@ export const C_M1: Lesson[] = [
     mcq(1, 'Which type holds 85.5?', ['double', 'int', 'char', 'bool'], 'int would drop the .5. double keeps it.', { mono: true, hint: 'Which one can keep the part after the point?' }),
     mcq(2, 'Which holds one letter?', ['char', 'string', 'int', 'letter'], 'A char holds one letter, in single quotes: \'A\'.', { mono: true, hint: 'It is the start of a longer word for a letter or a sign.' }),
     mcq(3, '(double)7 / 2 is…', ['3.5', '3', '4', '3.0'], '7.0 / 2 keeps the fraction. Without the cast, 7 / 2 would be 3.', { mono: true, hint: '(double) changes the 7 before the division happens.' }),
-    mcq(4, 'What does const do?', ['Stops the value being changed', 'Makes it faster', 'Makes it global', 'Rounds it'], 'The compiler stops you if you try to change it later.', { mono: true, hint: 'const is short for “constant”.' }),
-    mcq(5, 'What is in int x; before you set it?', ['Any value: it is not set', 'Always 0', 'NULL', 'The letter x'], 'A local int holds whatever was there before. Give it a value first.', { hint: 'C does not clean the memory for you.' }),
+    mcq(4, 'What does const do?', ['Stops the value being changed', 'Makes the program run faster', 'Lets every function use it', 'Rounds it to a whole number'], 'The compiler stops you if you try to change it later.', { mono: true, hint: 'const is short for “constant”.' }),
+    mcq(5, 'What is in int x; before you set it?', ['Any value: it is not set', 'Always 0, like a new counter', 'NULL, which means empty', 'The value of the variable above'], 'A local int holds whatever was there before. Give it a value first.', { hint: 'C does not clean the memory for you.' }),
     swipe([
       ['A C variable can change type later', false, 'Fixed at declaration.'],
       ['sizeof(int) is often 4 bytes', true, 'On most computers.'],
@@ -196,10 +196,10 @@ export const C_M1: Lesson[] = [
 
   challenge('c-b-4-ch', 'Module 4 Challenge', { icon: '🔀', name: 'Decision Maker' }, ['Write if-else chains', 'Use switch with break', 'Avoid = vs == mistakes'], [
     mcq(1, 'Which compares two values?', ['==', '=', '===', ':='], '= stores a value. == asks whether two values are equal.', { mono: true, hint: 'A single = already has another job.' }),
-    mcq(2, 'What happens without break in a switch case?', ['It falls through to the next case', 'An error', 'It stops', 'It repeats'], 'The code of the next case runs as well, until a break or the end.', { hint: 'break is the exit door of a case. What if there is no door?' }),
-    mcq(3, 'What does default do in a switch?', ['Runs when no case matches', 'Runs first', 'Ends the switch', 'Nothing'], 'It catches every value that no case mentions.', { mono: true, hint: 'It does the same job as else.' }),
+    mcq(2, 'What happens without break in a switch case?', ['It falls through to the next case', 'It leaves the switch at once', 'The compiler shows an error', 'It repeats the same case'], 'The code of the next case runs as well, until a break or the end.', { hint: 'break is the exit door of a case. What if there is no door?' }),
+    mcq(3, 'What does default do in a switch?', ['Runs when no case matches', 'It runs before any case is checked', 'It closes the switch block', 'It sets a starting value'], 'It catches every value that no case mentions.', { mono: true, hint: 'It does the same job as else.' }),
     mcq(4, 'x > 0 ? "yes" : "no" with x = 3 gives…', ['"yes"', '"no"', '3', '1'], 'The test is true, so you get the value before the colon.', { mono: true, hint: '? and : are like if and else. Is 3 more than 0?' }),
-    mcq(5, 'Can switch work on text strings in C?', ['No, only whole-number types', 'Yes, any text', 'Only with a break', 'Only short words'], 'Use if with strcmp to compare text.', { hint: 'Each case must be a whole number. Is "red" one?' }),
+    mcq(5, 'Can switch work on text strings in C?', ['No, only whole-number types', 'Yes, it compares the whole text', 'Yes, but only with a break', 'Yes, if the word is short'], 'Use if with strcmp to compare text.', { hint: 'Each case must be a whole number. Is "red" one?' }),
     swipe([
       ['In an if-else chain, only one branch runs', true, 'The first true.'],
       ['if (x = 5) compares x with 5', false, 'It assigns 5.'],
@@ -241,7 +241,7 @@ export const C_M1: Lesson[] = [
     mcq(1, 'How many times does for (int i = 0; i < 4; i++) run?', ['4', '3', '5', 'Forever'], 'i is 0, 1, 2, 3, so that is 4 rounds.', { mono: true, hint: 'Write down the values of i: it starts at 0, and 4 does not pass.' }),
     mcq(2, 'What does continue do?', ['Skips to the next round', 'Leaves the loop', 'Ends the program', 'Restarts the loop'], 'The rest of this round is skipped, and the loop goes on with the next one.', { mono: true, hint: 'break leaves the loop. What does its friend do?' }),
     mcq(3, 'A while loop checks its condition…', ['Before each round', 'After each round', 'Once', 'Never'], 'It asks first, so it may never run. do while asks at the end.', { hint: 'Can a while loop run zero times?' }),
-    mcq(4, 'What causes an endless loop?', ['A condition that never becomes false', 'A break', 'A for loop', 'printf'], 'Something in the loop must change the condition, or it goes on for ever.', { hint: 'What has to happen for a while loop to stop?' }),
+    mcq(4, 'What causes an endless loop?', ['A condition that never becomes false', 'A break inside the loop body', 'Using for instead of while', 'A printf on the last line'], 'Something in the loop must change the condition, or it goes on for ever.', { hint: 'What has to happen for a while loop to stop?' }),
     mcq(5, 'Nested loops over 3 rows and 4 seats run the inner body…', ['12 times', '7 times', '4 times', '3 times'], '3 rows × 4 seats = 12.', { hint: 'For each row, the inner loop runs completely.' }),
     swipe([
       ['for has three parts: start; condition; step', true, 'For counting.'],

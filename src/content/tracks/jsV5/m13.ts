@@ -280,7 +280,7 @@ export const JS_M13: Lesson[] = [
   ]),
 
   challenge('j-project', 'Final: Make Sutton Classes work', { icon: '🌐', name: 'Web Wizard' }, ['Make a real page respond with events and the DOM', 'Load data from a server with fetch, async and await', 'Save choices on the phone and check forms'], [
-    mcq(1, 'What does localStorage keep?', ['Text that stays after closing', 'Only numbers', 'Data for one minute', 'Passwords, safely'], 'It holds text only, until you clear it. Never put passwords in it.', { hint: 'Close the browser and open it again. Is it still there?' }),
+    mcq(1, 'What does localStorage keep?', ['Text that stays after closing', 'Numbers, but never any text', 'Passwords, in a safe place', 'Data that lasts for one minute'], 'It holds text only, until you clear it. Never put passwords in it.', { hint: 'Close the browser and open it again. Is it still there?' }),
     mcq(2, 'What does JSON.parse do?', ['Turns JSON text into an object', 'Turns an object into text', 'Sends data to a server', 'Saves to the phone'], 'parse makes an object from text, and stringify does the opposite.', { hint: 'To parse means to read and understand.' }),
     mcq(3, 'The server replies 404. What should your code check?', ['res.ok', 'res.text', 'typeof res', 'Nothing; fetch throws'], 'res.ok is true only for codes from 200 to 299.', { mono: true, hint: 'The server did reply, so fetch does not throw. Was it a good reply?' }),
     mcq(4, 'Where can await be used?', ['Inside an async function', 'Anywhere', 'Only in loops', 'Only in classes'], 'Write async in front of the function.', { hint: 'await needs a function that is marked with a word.' }),

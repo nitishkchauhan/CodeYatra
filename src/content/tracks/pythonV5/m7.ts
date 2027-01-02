@@ -67,7 +67,7 @@ export const PY_B_M7: Lesson[] = [
       ['A list can hold only numbers', false, 'Anything.'],
     ]),
     pairs([['append', 'Add to the end'], ['remove', 'Take out an item'], ['sum', 'Add them all up'], ['len', 'How many']], 'List tools.'),
-    pickCode('Which gives the average price?', ['sum(prices) / len(prices)', 'max(prices) / 2', 'prices / len', 'avg(prices)'], 'sum gives the total and len says how many there are.', 'An average is the total shared by the number of items.'),
+    pickCode('Which gives the average price?', ['sum(prices) / len(prices)', 'max(prices) / 2', 'sum(prices) / 2', 'avg(prices, len(prices))'], 'sum gives the total and len says how many there are.', 'An average is the total shared by the number of items.'),
     bugTask(['print(menu[3])  # menu has 3 items', 'menu = menu.append("Cake")', 'prices = [40, "80", 90]'], [[1, 'menu[3]', 'menu[2]'], [2, 'menu = menu.append("Cake")', 'menu.append("Cake")'], [3, '"80"', '80']], 'The last of 3 is position 2, append returns None, and prices should be numbers.'),
     predictTask(['menu = ["Tea", "Toast"]', 'menu.append("Cake")', 'menu.insert(0, "Water")', 'print(menu[1], len(menu))'], 'What does it print?', ['Tea 4', 'Water 4', 'Toast 3', 'Tea 3'], 'Water went in at the start, so Tea moved to position 1.'),
     arrange(['prices = [90, 40, 80]', 'prices.sort()', 'print(prices)'], 'make the list, sort it, then print', ['[40, 80, 90]']),

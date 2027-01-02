@@ -130,7 +130,7 @@ export const JS_M8: Lesson[] = [
     mcq(2, 'Which adds an item to the end?', ['push', 'shift', 'pop', 'slice'], 'push adds at the end, and pop takes from the end.', { mono: true, hint: 'pop takes the last one away. What is the opposite?' }),
     mcq(3, 'What does [3, 10, 2].sort() give?', ['[10, 2, 3]', '[2, 3, 10]', '[10, 3, 2]', '[3, 10, 2]'], '"10" comes before "2", because 1 comes before 2. Use (a, b) => a - b for numbers.', { mono: true, hint: 'It compares them as text, letter by letter.' }),
     mcq(4, 'Which keeps only some items?', ['filter', 'map', 'reduce', 'push'], 'It keeps the items that pass the test.', { mono: true, hint: 'A coffee machine has one of these.' }),
-    mcq(5, 'What does [...a, ...b] do?', ['Joins the two arrays into a new one', 'Removes items', 'Sorts them', 'Makes a string'], 'You get one new array with everything in it.', { hint: 'The dots lay out all the items of each array.' }),
+    mcq(5, 'What does [...a, ...b] do?', ['Joins the two arrays into a new one', 'Takes the second array out of the first', 'Sorts both arrays together', 'Adds the second array to the first one'], 'You get one new array with everything in it.', { hint: 'The dots lay out all the items of each array.' }),
     swipe([
       ['slice changes the original array', false, 'slice copies; splice changes.'],
       ['map gives an array the same length', true, 'Every item is changed.'],

@@ -107,7 +107,7 @@ export const JAVA_M1: Lesson[] = [
     mcq(2, 'Which is a class, not a primitive?', ['String', 'int', 'double', 'char'], 'String is a class with methods, such as length(). The others are simple values.', { mono: true, hint: 'Look at the first letters. Classes begin with a capital.' }),
     mcq(3, '(int) 7.9 is…', ['7', '8', '7.9', 'An error'], 'The part after the point is dropped.', { mono: true, hint: 'A cast to int does not round. It cuts.' }),
     mcq(4, 'What does final int MAX = 40; mean?', ['MAX can’t be changed', 'MAX is the last variable', 'MAX is private', 'MAX is a decimal'], 'A final variable gets its value once, and that is its only value.', { mono: true, hint: 'In life, what does “final” say about a decision?' }),
-    mcq(5, 'Integer.MAX_VALUE + 1 gives…', ['A large negative number', 'An error', '2147483648', '0'], 'The int wraps round to its smallest value, and Java gives no error.', { hint: 'The number is already the biggest one. Think of a car’s meter after 999999.' }),
+    mcq(5, 'Integer.MAX_VALUE + 1 gives…', ['A large negative number', 'An error, and the program stops', '2147483648, the next number', '0, it starts again from zero'], 'The int wraps round to its smallest value, and Java gives no error.', { hint: 'The number is already the biggest one. Think of a car’s meter after 999999.' }),
     swipe([
       ['A variable’s type can change later', false, 'Fixed.'],
       ['var still gives a fixed type', true, 'Java works it out once.'],
@@ -241,7 +241,7 @@ export const JAVA_M1: Lesson[] = [
     mcq(1, 'How many times does for (int i = 0; i < 4; i++) run?', ['4', '3', '5', 'Forever'], 'i is 0, 1, 2, 3, so that is 4 rounds.', { mono: true, hint: 'Write down the values of i: it starts at 0, and 4 does not pass.' }),
     mcq(2, 'What does break do?', ['Leaves the loop', 'Skips one round', 'Ends the program', 'Restarts'], 'The program goes on with the first line after the loop.', { mono: true, hint: 'Its friend continue skips one round. This one is stronger.' }),
     mcq(3, 'Which loops over every item without an index?', ['for (String s : items)', 'for (i in items)', 'foreach items', 'while (items)'], 'Read the colon as “in”: for each String s in items.', { mono: true, hint: 'Java writes it as type, name, colon, list.' }),
-    mcq(4, 'What makes a loop endless?', ['A condition that never becomes false', 'A break', 'A for-each', 'println'], 'Something in the loop must change the variable in the test.', { hint: 'A loop goes on while its test is true. When would it never stop?' }),
+    mcq(4, 'What makes a loop endless?', ['A condition that never becomes false', 'A break inside the loop body', 'A for-each loop over a list', 'A println on the last line'], 'Something in the loop must change the variable in the test.', { hint: 'A loop goes on while its test is true. When would it never stop?' }),
     mcq(5, '3 rows × 4 seats in nested loops runs the inner body…', ['12 times', '7 times', '4 times', '3 times'], '3 × 4 = 12.', { hint: 'For each row, the inner loop runs completely.' }),
     swipe([
       ['for-each can change which item comes next', false, 'It walks them all in order.'],

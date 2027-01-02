@@ -61,10 +61,10 @@ export const GIT_M1: Lesson[] = [
   ]),
 
   challenge('git-b-1-ch', 'Module 1 Challenge', { icon: '🕰', name: 'Git Starter' }, ['Explain what Git does', 'Tell Git from GitHub', 'Set up Git for the first time'], [
-    mcq(1, 'What kind of tool is Git?', ['A version control system', 'A web browser', 'A database', 'A code editor'], 'Git keeps every version you save, so you can look back or go back.', { hint: 'It remembers how your project looked last week.' }),
+    mcq(1, 'What kind of tool is Git?', ['A version control system', 'A website that stores photos', 'An editor for writing code', 'A database for saving users'], 'Git keeps every version you save, so you can look back or go back.', { hint: 'It remembers how your project looked last week.' }),
     mcq(2, 'What is GitHub?', ['A website for Git projects', 'Another name for Git', 'A programming language', 'A Git command'], 'GitHub keeps your repositories online, so that others can see them and help.', { hint: 'Git works on your computer. Where do you share the work?' }),
     mcq(3, 'What is a repository?', ['A folder tracked by Git', 'A single commit', 'A GitHub account', 'A branch name'], 'It is your folder together with its whole history.', { hint: 'It is often called a “repo”.' }),
-    mcq(4, 'Which command sets your name for commits?', ['git config --global user.name "Rosa Cafe"', 'git name "Rosa Cafe"', 'git user Rosa', 'git set name'], '--global means that it is for all your projects, so you do it once per computer.', { mono: true, hint: 'Settings are changed with git config.' }),
+    mcq(4, 'Which command sets your name for commits?', ['git config --global user.name "Rosa Cafe"', 'git config user.name --global=Rosa', 'git name --global "Rosa Cafe"', 'git set user.name "Rosa Cafe"'], '--global means that it is for all your projects, so you do it once per computer.', { mono: true, hint: 'Settings are changed with git config.' }),
     mcq(5, 'Which shows Git’s version?', ['git --version', 'git version --show', 'git -v show', 'git info'], 'If you see a number, Git is installed.', { mono: true, hint: 'Many command line tools use the same long option.' }),
     swipe([
       ['Git keeps history on your own computer', true, 'No internet needed.'],
@@ -73,7 +73,7 @@ export const GIT_M1: Lesson[] = [
       ['GitLab is an alternative to GitHub', true, 'So is Bitbucket.'],
     ]),
     pairs([['Git', 'Tracks versions'], ['GitHub', 'Hosts repos'], ['Commit', 'A snapshot'], ['Repository', 'A tracked folder']], 'Git words.'),
-    pickCode('Which sets the email on every repository?', ['git config --global user.email "rosa@rosascafe.example"', 'git config user.email', 'git email rosa@rosascafe.example', 'git config --local email'], '--global makes it the same for all your repositories.', 'You need the word for “everywhere”, and also the address itself.'),
+    pickCode('Which sets the email on every repository?', ['git config --global user.email "rosa@rosascafe.example"', 'git config --local email "rosa@rosascafe.example"', 'git email --global "rosa@rosascafe.example"', 'git config --global user.name "rosa@rosascafe.example"'], '--global makes it the same for all your repositories.', 'You need the word for “everywhere”, and also the address itself.'),
     bugTask(['git config --global user.nmae "Rosa Cafe"', 'git --verison'], [[1, 'user.nmae', 'user.name'], [2, '--verison', '--version']], 'Check the spelling: Git takes you literally.'),
     xray('<div class="c">$ git --version</div><div class="v">git version 2.47.0</div><div class="c">$ git config user.name</div><div class="n">Rosa Cafe</div>', [
       ['.v', 'The version', 'git --version', ['git --version', 'git config user.name', 'git config --list']],
@@ -123,7 +123,7 @@ export const GIT_M1: Lesson[] = [
     mcq(2, 'Where does Git keep the history?', ['In the .git folder', 'On GitHub only', 'In package.json', 'In each file'], 'If you delete that folder, the whole history is gone.', { mono: true, hint: 'The folder is hidden, and its name starts with a dot.' }),
     mcq(3, 'What does ?? mean in git status -s?', ['Untracked file', 'Conflict', 'Deleted', 'Staged'], 'Use git add to start tracking it.', { mono: true, hint: 'Git sees the file, but does not know it yet.' }),
     mcq(4, 'Which area holds changes chosen for the next commit?', ['The staging area', 'The working tree', 'GitHub', '.gitignore'], 'git add puts changes there, and git commit saves them.', { hint: 'Think of a theatre: who is on stage for the next picture?' }),
-    mcq(5, 'What does git status show when everything is saved?', ['nothing to commit, working tree clean', 'all good', 'up to date', 'no files'], 'All your changes are in a commit.', { mono: true, hint: 'The message says that there is nothing to do.' }),
+    mcq(5, 'What does git status show when everything is saved?', ['nothing to commit, working tree clean', 'all files saved, folder is ready', 'up to date, 0 files were pushed', 'no files found, nothing is tracked'], 'All your changes are in a commit.', { mono: true, hint: 'The message says that there is nothing to do.' }),
     swipe([
       ['Deleting .git deletes the history', true, 'Keep it.'],
       ['git status changes your files', false, 'It only reports.'],
@@ -190,8 +190,8 @@ export const GIT_M1: Lesson[] = [
     mcq(1, 'Which stages every change in the folder?', ['git add .', 'git commit .', 'git stage all', 'git save'], 'The dot stands for the folder you are in, with everything inside.', { mono: true, hint: 'One sign means “this folder”.' }),
     mcq(2, 'Which commits with a message?', ['git commit -m "Add the menu"', 'git commit "Add the menu"', 'git save -m "Add the menu"', 'git message "Add the menu"'], 'git commit saves what is staged, with your message.', { mono: true, hint: 'The letter stands for “message”.' }),
     mcq(3, 'What does git commit -am do?', ['Stages tracked files and commits', 'Adds and commits new files too', 'Changes the last commit', 'Commits and pushes'], 'It skips git add for files that Git tracks already. New files still need git add.', { hint: 'a is for “all”, and m is for “message”. But does Git know new files?' }),
-    mcq(4, 'Which is the best message?', ['Add opening hours to the footer', 'update', 'changes', 'asdf'], 'It says what was changed and where.', { hint: 'Will you still understand it in six months?' }),
-    mcq(5, 'Which unstages a file?', ['git restore --staged menu.txt', 'git unadd menu.txt', 'git rm menu.txt', 'git reset --hard'], 'The file leaves the staging area, and your edits stay.', { mono: true, hint: 'You want to restore the staging area, not the file.' }),
+    mcq(4, 'Which is the best message?', ['Add opening hours to the footer', 'Changed some stuff in a few files', 'update, final version, really final', 'I worked on the website today'], 'It says what was changed and where.', { hint: 'Will you still understand it in six months?' }),
+    mcq(5, 'Which unstages a file?', ['git restore --staged menu.txt', 'git rm --staged menu.txt', 'git reset --hard menu.txt', 'git unadd menu.txt'], 'The file leaves the staging area, and your edits stay.', { mono: true, hint: 'You want to restore the staging area, not the file.' }),
     swipe([
       ['Each commit has a unique id', true, 'A short hash.'],
       ['git add saves a commit', false, 'It only stages.'],
@@ -199,7 +199,7 @@ export const GIT_M1: Lesson[] = [
       ['One idea per commit is good practice', true, 'Easier to read and undo.'],
     ]),
     pairs([['git add', 'Stage'], ['git commit', 'Save'], ['--amend', 'Replace last'], ['restore --staged', 'Unstage']], 'Committing.'),
-    pickCode('Which adds a forgotten file to the last commit, keeping its message?', ['git add notes.txt && git commit --amend --no-edit', 'git commit notes.txt', 'git add notes.txt && git commit', 'git push notes.txt'], 'First stage the file, and then put it into the last commit.', 'To amend means to correct. And the message should not be edited.'),
+    pickCode('Which adds a forgotten file to the last commit, keeping its message?', ['git add notes.txt && git commit --amend --no-edit', 'git commit notes.txt --again --no-edit', 'git add notes.txt && git commit -m "Add notes"', 'git push notes.txt && git commit --amend'], 'First stage the file, and then put it into the last commit.', 'To amend means to correct. And the message should not be edited.'),
     bugTask(['git commit -m Add the menu', 'git add -m "Add hours"'], [[1, '-m Add the menu', '-m "Add the menu"'], [2, 'git add -m', 'git commit -am']], 'Quote messages with spaces; messages belong to commit.'),
     xray('<div class="c">$ git commit -m "Add the menu"</div><div class="h">[main (root-commit) a6a72e0] Add the menu</div><div class="s"> 1 file changed, 1 insertion(+)</div>', [
       ['.h', 'The new commit and its id', 'git commit -m', ['git commit -m', 'git add', 'git status']],
@@ -257,7 +257,7 @@ export const GIT_M1: Lesson[] = [
   challenge('git-b-4-ch', 'Module 4 Challenge', { icon: '📜', name: 'History Reader' }, ['Read the log', 'See what changed with diff', 'Mark releases with tags'], [
     mcq(1, 'Which lists commits one per line?', ['git log --oneline', 'git list', 'git log -1line', 'git history'], 'Each commit shows its short id and its message.', { mono: true, hint: 'Say it: “one line”.' }),
     mcq(2, 'What does git diff show by default?', ['Changes not staged yet', 'Staged changes', 'The last commit', 'All commits'], 'Use git diff --staged to see what will go into the next commit.', { hint: 'What you have staged already is not shown.' }),
-    mcq(3, 'What is HEAD~1?', ['The commit before the current one', 'The first commit', 'The next commit', 'A branch'], 'HEAD is the commit you are on, and ~1 is the one before it.', { mono: true, hint: 'The ~1 means “one step back”. From where?' }),
+    mcq(3, 'What is HEAD~1?', ['The commit before the current one', 'The very first commit ever', 'The commit that comes next', 'The newest commit on main'], 'HEAD is the commit you are on, and ~1 is the one before it.', { mono: true, hint: 'The ~1 means “one step back”. From where?' }),
     mcq(4, 'Which opens one commit with its changes?', ['git show', 'git open', 'git log -c', 'git diff --one'], 'git show HEAD shows the message and the changes of the last commit.', { mono: true, hint: 'You want Git to show it to you.' }),
     mcq(5, 'What does a tag do?', ['Names one commit, like v1.0', 'Moves with each commit', 'Deletes old history', 'Creates a branch'], 'A branch moves on with every commit, but a tag stays where it is.', { hint: 'Version 1.0 should always mean the same commit.' }),
     swipe([
@@ -324,7 +324,7 @@ export const GIT_M1: Lesson[] = [
   challenge('git-b-5-ch', 'Module 5 Challenge', { icon: '🌿', name: 'Branch Builder' }, ['Make and switch branches', 'Keep main safe', 'Switch without losing work'], [
     mcq(1, 'Which lists branches?', ['git branch', 'git branches', 'git list', 'git show branch'], 'The star shows the branch you are on.', { mono: true, hint: 'It is the same word, without an s.' }),
     mcq(2, 'Which makes a branch and moves to it?', ['git switch -c offers', 'git branch offers', 'git switch offers', 'git new offers'], 'Without -c, git switch works only with a branch that exists already.', { mono: true, hint: 'c is for “create”.' }),
-    mcq(3, 'What happens to files when you switch?', ['They become that branch’s version', 'Nothing at all', 'They are deleted', 'They are pushed'], 'Git changes the files in your folder to match the branch.', { hint: 'Each branch remembers its own version of every file.' }),
+    mcq(3, 'What happens to files when you switch?', ['They become that branch’s version', 'They stay just as they were', 'They are deleted from the disk', 'They are pushed to GitHub'], 'Git changes the files in your folder to match the branch.', { hint: 'Each branch remembers its own version of every file.' }),
     mcq(4, 'Why might Git refuse to switch?', ['You would lose unsaved changes', 'The branch is too new', 'You are offline', 'The branch has no files'], 'Commit your changes or stash them, and then switch.', { hint: 'Git is protecting something that you have not saved.' }),
     mcq(5, 'Which deletes a merged branch?', ['git branch -d offers', 'git delete offers', 'git rm offers', 'git switch -d offers'], '-d is safe: it refuses if the branch is not merged. -D forces it.', { mono: true, hint: 'The letter stands for “delete”.' }),
     swipe([
@@ -388,9 +388,9 @@ export const GIT_M1: Lesson[] = [
   challenge('git-b-6-ch', 'Module 6 Challenge', { icon: '🔀', name: 'Merge Master' }, ['Merge branches', 'Tell fast-forwards from merge commits', 'Resolve conflicts'], [
     mcq(1, 'Which brings the offers branch into the current one?', ['git merge offers', 'git pull offers', 'git add offers', 'git switch offers'], 'Stand on the branch that should get the work, and then merge.', { mono: true, hint: 'Two branches become one again.' }),
     mcq(2, 'What is a fast-forward?', ['main just moves up to the branch', 'A very fast commit', 'A merge that skips conflicts', 'A deleted branch'], 'There is nothing to mix, so Git only moves the pointer of main.', { hint: 'main has no new commits of its own. So what must Git do?' }),
-    mcq(3, 'What causes a conflict?', ['Both branches changed the same lines', 'A long branch name', 'Too many files', 'Being offline'], 'Git cannot know which version you want, so it asks you.', { hint: 'Git can join changes in different places. When can it not?' }),
+    mcq(3, 'What causes a conflict?', ['Both branches changed the same lines', 'One branch has a very long name', 'The branches changed different files', 'The laptop was offline'], 'Git cannot know which version you want, so it asks you.', { hint: 'Git can join changes in different places. When can it not?' }),
     mcq(4, 'What marks your side of a conflict?', ['<<<<<<< HEAD', '>>>>>>> HEAD', '======= mine', '### yours'], 'Your side is above the =======, and the other side is below.', { mono: true, hint: 'HEAD is where you are now, and your part comes first.' }),
-    mcq(5, 'After editing a conflicted file, what next?', ['git add it, then git commit', 'git push', 'git merge again', 'Delete .git'], 'git add marks it as solved, and git commit finishes the merge.', { hint: 'Tell Git that the file is ready, and then save.' }),
+    mcq(5, 'After editing a conflicted file, what next?', ['git add it, then git commit', 'git push, then git pull', 'git merge the branch again', 'git restore it, then git push'], 'git add marks it as solved, and git commit finishes the merge.', { hint: 'Tell Git that the file is ready, and then save.' }),
     swipe([
       ['A merge commit has two parents', true, 'Both lines of work.'],
       ['Conflicts mean something is broken', false, 'Just a decision for you.'],
@@ -398,7 +398,7 @@ export const GIT_M1: Lesson[] = [
       ['Markers can be left in the file', false, 'Remove them all.'],
     ]),
     pairs([['Fast-forward', 'Pointer moves'], ['Merge commit', 'Two parents'], ['<<<<<<<', 'Your side starts'], ['--abort', 'Back out']], 'Merging.'),
-    pickCode('Which finishes a merge after fixing menu.txt?', ['git add menu.txt && git commit -m "Merge prices"', 'git merge --abort', 'git switch main', 'git push --force'], 'After git add and git commit, the merge is done.', 'It is the same as always: stage, and then save.'),
+    pickCode('Which finishes a merge after fixing menu.txt?', ['git add menu.txt && git commit -m "Merge prices"', 'git merge --abort && git push origin main', 'git restore menu.txt && git commit -m "Merge"', 'git push --force origin main'], 'After git add and git commit, the merge is done.', 'It is the same as always: stage, and then save.'),
     bugTask(['git merge offers   # on the offers branch', 'git branch -d main'], [[1, '# on the offers branch', '# on main'], [2, 'git branch -d main', 'git branch -d offers']], 'Merge into main from main, then delete the finished branch.'),
     xray('<div class="c">$ git merge prices</div><div class="a">Auto-merging menu.txt</div><div class="x">CONFLICT (content): Merge conflict in menu.txt</div>', [
       ['.x', 'The conflict', 'git merge prices', ['git merge prices', 'git add menu.txt', 'git commit']],

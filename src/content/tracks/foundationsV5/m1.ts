@@ -86,7 +86,7 @@ export const F_M1: Lesson[] = [
       ['Three right turns equal one left turn', true, 'Same direction.'],
     ]),
     pairs([['move', 'One square'], ['turn right', 'Quarter turn'], ['pick', 'Take a gem'], ['plan', 'Before building']], 'Commands.'),
-    pickCode('Facing up, which gets Yatri to face left?', ['turn_right(); turn_right(); turn_right()', 'turn_right()', 'move(); move()', 'turn_right(); turn_right()'], 'Three turns to the right are the same as one to the left.', 'One turn to the right is not enough. Count: right, down, …'),
+    pickCode('Facing up, which gets Yatri to face left?', ['turn_right(); turn_right(); turn_right()', 'turn_right(); turn_right()', 'turn_right(); move(); turn_right()', 'move(); turn_right(); move()'], 'Three turns to the right are the same as one to the left.', 'One turn to the right is not enough. Count: right, down, …'),
     bugTask(['facing = ["up", "right", "down", "left"]', 'print(facing[4])'], [[2, 'facing[4]', 'facing[4 % 4]']], 'There are only 4 directions: wrap around with % 4.'),
     predictTask(['facing = ["up", "right", "down", "left"]', 'turns = 0', 'for step in ["R", "R", "R", "R", "R"]:', '    turns += 1', 'print(facing[turns % 4])'], 'What does it print?', ['right', 'up', 'left', 'down'], 'Five turns: one full circle plus one.'),
     arrange(['print("Start facing up")', 'print("Turn right")', 'print("Move forward")', 'print("Reach the flag")'], 'start, turn, move, finish', ['Start facing up', 'Turn right', 'Move forward', 'Reach the flag']),
@@ -116,7 +116,7 @@ export const F_M1: Lesson[] = [
     mcq(1, 'Why use a loop?', ['To repeat steps without rewriting them', 'To make the program slower', 'To stop the program', 'To add colours'], 'You write the steps once, and the loop repeats them.', { hint: 'Would you like to write the same line 100 times?' }),
     mcq(2, 'range(3) gives…', ['0, 1, 2', '1, 2, 3', '3', '0, 1, 2, 3'], 'range(3) stops before 3.', { mono: true, hint: 'It gives three numbers, and the first one is 0.' }),
     mcq(3, 'A loop runs 2 times and has 2 print lines inside. How many lines are printed?', ['4', '2', '1', '0'], '2 rounds × 2 lines = 4.', { hint: 'Each round prints both lines.' }),
-    mcq(4, 'What marks the lines inside a Python loop?', ['Indentation (spaces at the start)', 'Brackets', 'Capital letters', 'Colours'], 'The spaces at the start show which lines belong to the loop.', { hint: 'Look at the left edge of the lines.' }),
+    mcq(4, 'What marks the lines inside a Python loop?', ['Indentation (spaces at the start)', 'Curly brackets around the lines', 'A capital letter on each line', 'A different colour in the editor'], 'The spaces at the start show which lines belong to the loop.', { hint: 'Look at the left edge of the lines.' }),
     mcq(5, 'for i in range(1, 4): print(i) prints…', ['1 2 3', '1 2 3 4', '0 1 2 3', '4'], 'It starts at 1 and stops before 4.', { mono: true, hint: 'The last number is left out.' }),
     swipe([
       ['A loop can repeat 100 times in two lines', true, 'Change the number.'],

@@ -166,7 +166,7 @@ export const JS_M12: Lesson[] = [
   ]),
 
   challenge('js-12-ch', 'Module 12 Challenge', { icon: '🖱', name: 'Page Changer' }, ['Find and change elements on the page', 'Create, remove and animate elements', 'React to events and check forms'], [
-    mcq(1, 'What does document.querySelector(".dish") give?', ['The first element with class dish', 'Every dish', 'The dish text', 'A new element'], 'You get the first match, or null if there is none.', { hint: 'querySelectorAll gives them all. This one gives fewer.' }),
+    mcq(1, 'What does document.querySelector(".dish") give?', ['The first element with class dish', 'Every element with class dish', 'The text inside the first dish', 'A new element with class dish'], 'You get the first match, or null if there is none.', { hint: 'querySelectorAll gives them all. This one gives fewer.' }),
     mcq(2, 'Which is safe for text a user typed?', ['textContent', 'innerHTML', 'outerHTML', 'document.write'], 'textContent shows every sign as plain text.', { mono: true, hint: 'The user may type HTML. It must be shown, not run.' }),
     mcq(3, 'What does e.preventDefault() do in a submit handler?', ['Stops the page reloading', 'Deletes the form', 'Sends the form twice', 'Clears the inputs'], 'The page stays, so that your code can check the values first.', { hint: 'What does a form normally do after submit?' }),
     mcq(4, 'Which adds a new element to the end of a list?', ['list.append(li)', 'list.remove(li)', 'li.closest(list)', 'list.textContent = li'], 'append puts the new element inside the list, as the last one.', { mono: true, hint: 'To append means to add at the end.' }),

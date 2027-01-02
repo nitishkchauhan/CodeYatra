@@ -204,7 +204,7 @@ export const NX_M5: Lesson[] = [
     mcq(1, 'Which file is a Route Handler?', ['route.js', 'page.js', 'api.js', 'handler.js'], 'It answers with JSON or other data.', { mono: true, hint: 'page.js shows a page. This one answers a route with data.' }),
     mcq(2, 'Which method adds a new item?', ['POST', 'GET', 'PATCH', 'DELETE'], 'You send the new item to the list.', { mono: true, hint: 'You post a letter.' }),
     mcq(3, 'Which status means “made a new item”?', ['201', '200', '204', '400'], '201 means “created”.', { mono: true, hint: '200 is OK, and this one is a little more exact.' }),
-    mcq(4, 'How does a dynamic handler get the id?', ['From its second argument: { params }', 'From request.id', 'From the first argument', 'From process.env'], 'It is a promise, so write await params.', { hint: 'The first argument is the request. And then?' }),
+    mcq(4, 'How does a dynamic handler get the id?', ['From its second argument: { params }', 'From request.id, its first argument', 'From process.env, by its name', 'From a cookie called params'], 'It is a promise, so write await params.', { hint: 'The first argument is the request. And then?' }),
     mcq(5, 'What does a missing method (like PUT) give?', ['405', '404', '500', '201'], 'Next.js answers this for you.', { mono: true, hint: 'The address is right, but the method is not allowed.' }),
     swipe([
       ['request.json() can throw on bad JSON', true, 'Catch it: 400.'],

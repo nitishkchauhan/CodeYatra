@@ -34,7 +34,7 @@ export const DSA_M7: Lesson[] = [
     mcq(2, 'Which can be a dict key?', ['A tuple', 'A list', 'A dict', 'A set'], 'Keys must be hashable. A tuple cannot change, but lists, dicts and sets can.', { mono: true, hint: 'A key must never change while it is in the dict.' }),
     mcq(3, 'Finding the first repeated name in one pass uses…', ['A set of names seen', 'Sorting twice', 'Two nested loops', 'A stack'], 'Checking and adding to a set are both O(1), so one pass is enough.', { hint: 'For each name you ask “have I met you before?” What answers that fast?' }),
     mcq(4, 'Two sum with a dict is…', ['O(n)', 'O(n²)', 'O(log n)', 'O(1)'], 'One pass, with an O(1) lookup for each number.', { mono: true, hint: 'How many times do you walk through the list?' }),
-    mcq(5, 'What is a collision?', ['Two keys hashing to the same slot', 'Two equal values', 'A crash', 'A duplicate list'], 'Two different keys can get the same slot. The table keeps both and still works.', { hint: 'A table has fewer slots than there are possible keys.' }),
+    mcq(5, 'What is a collision?', ['Two keys hashing to the same slot', 'Two keys holding the same value', 'A table with no free slots', 'A key that is not in the table'], 'Two different keys can get the same slot. The table keeps both and still works.', { hint: 'A table has fewer slots than there are possible keys.' }),
     swipe([
       ['Python dicts keep insertion order', true, 'Since 3.7.'],
       ['Sets can hold duplicates', false, 'Each value once.'],
@@ -42,7 +42,7 @@ export const DSA_M7: Lesson[] = [
       ['Lists can be set members', false, 'Unhashable.'],
     ]),
     pairs([['set', 'Unique values, fast in'], ['dict', 'Key → value'], ['hash()', 'Key to number'], ['Collision', 'Same slot']], 'Hashing.'),
-    pickCode('Which counts how often each name appears?', ['from collections import Counter; Counter(names)', 'set(names)', 'sorted(names)', 'names.count()'], 'Counter builds a dict from each name to how often it appears.', 'You want a number for every name, not only the different names.'),
+    pickCode('Which counts how often each name appears?', ['from collections import Counter; Counter(names)', 'from collections import deque; deque(names)', 'sorted(names, key=len)', '{n: 1 for n in names}'], 'Counter builds a dict from each name to how often it appears.', 'You want a number for every name, not only the different names.'),
     bugTask(['seen = []', 'if n in seen: ...'], [[1, 'seen = []', 'seen = set()']], 'A set makes in O(1).'),
     predictTask(['dishes = {"tea", "toast", "tea"}', 'print(len(dishes))'], 'What does it print?', ['2', '3', '1', 'Error'], 'tea is kept once.'),
     arrange(['names = ["Ava", "Reed", "Ava"]', 'seen = set()', 'for n in names:', '    if n in seen: print(n)', '    seen.add(n)'], 'the names, an empty set, loop, report repeats, remember', ['Ava']),
@@ -110,7 +110,7 @@ export const DSA_M7: Lesson[] = [
 
   challenge('dsa-b-9-ch', 'Patterns Challenge', { icon: '👉', name: 'Pattern Pro' }, ['Use two pointers on sorted data', 'Slide a window in O(n)', 'Answer range sums with prefix sums'], [
     mcq(1, 'Two pointers for a pair sum needs the list…', ['Sorted', 'Reversed', 'Unique', 'Short'], 'In sorted order, moving left always raises the sum and moving right lowers it.', { hint: 'When the sum is too small, how do you know which end to move?' }),
-    mcq(2, 'A sliding window sum moves by…', ['Adding the new item and removing the old one', 'Re-summing the window', 'Sorting', 'Doubling k'], 'One item enters and one leaves, so each step is O(1).', { hint: 'Most of the window has not changed. What did?' }),
+    mcq(2, 'A sliding window sum moves by…', ['Adding the new item and removing the old one', 'Adding up the whole window again', 'Sorting the window every time', 'Making the window twice as big'], 'One item enters and one leaves, so each step is O(1).', { hint: 'Most of the window has not changed. What did?' }),
     mcq(3, 'With prefix sums, sum of items 1..3 is…', ['prefix[4] − prefix[1]', 'prefix[3] − prefix[1]', 'prefix[4]', 'prefix[1] + prefix[3]'], 'prefix[4] covers items 0 to 3. Take away prefix[1], which is item 0.', { mono: true, hint: 'prefix[i] is the sum of everything before item i.' }),
     mcq(4, 'All three patterns usually make the solution…', ['O(n)', 'O(n²)', 'O(2ⁿ)', 'O(n³)'], 'Each item is handled a fixed number of times, so the work grows with n.', { mono: true, hint: 'How often is each item looked at?' }),
     mcq(5, 'Busiest k days in a row is a…', ['Sliding window problem', 'Binary search problem', 'Stack problem', 'Graph problem'], 'It is a group of neighbours with a fixed size, so slide a window along.', { hint: 'The days must be next to each other, and k stays the same.' }),
@@ -179,7 +179,7 @@ export const DSA_M7: Lesson[] = [
       ['Recursion uses the call stack', true, 'Each call waits on top.'],
     ]),
     pairs([['append + pop', 'Stack'], ['append + popleft', 'Queue'], ['heappush + heappop', 'Priority queue'], ['Call stack', 'Recursion']], 'Stacks and queues.'),
-    pickCode('Which makes an efficient queue?', ['from collections import deque; q = deque()', 'q = []', 'q = set()', 'q = {}'], 'deque adds and removes at either end in O(1).', 'Which one is fast at both ends?'),
+    pickCode('Which makes an efficient queue?', ['from collections import deque; q = deque()', 'from collections import queue; q = []', 'q = list(); q.pop_left()', 'q = set(); q.add_first()'], 'deque adds and removes at either end in O(1).', 'Which one is fast at both ends?'),
     bugTask(['q = []', 'next_order = q.pop()'], [[1, 'q = []', 'q = deque()'], [2, 'q.pop()', 'q.popleft()']], 'A queue takes from the front.'),
     predictTask(['s = [1, 2, 3]', 's.append(4)', 's.pop()', 'print(s.pop())'], 'What does it print?', ['3', '4', '1', '2'], '4 was popped first.'),
     arrange(['from collections import deque', 'q = deque(["Ava"])', 'q.append("Reed")', 'print(q.popleft())'], 'import, make a queue, join, serve', ['Ava']),
@@ -205,7 +205,7 @@ export const DSA_M7: Lesson[] = [
   ]),
 
   challenge('dsa-b-12-ch', 'Linked List Challenge', { icon: '🔗', name: 'Link Master' }, ['Build and walk linked lists', 'Compare them with arrays', 'Change links safely'], [
-    mcq(1, 'What does each node hold?', ['A value and a link to the next node', 'Only a value', 'The whole list', 'An index'], 'Each node stores its value and where the next node is.', { hint: 'How do you get from one node to the following one?' }),
+    mcq(1, 'What does each node hold?', ['A value and a link to the next node', 'A value and its index number', 'A copy of the whole list', 'A link, but never a value'], 'Each node stores its value and where the next node is.', { hint: 'How do you get from one node to the following one?' }),
     mcq(2, 'Adding at the front of a linked list is…', ['O(1)', 'O(n)', 'O(log n)', 'O(n²)'], 'Make a new node that points at the old head. Nothing else changes.', { mono: true, hint: 'Do the other nodes need to move?' }),
     mcq(3, 'Reaching the i-th node is…', ['O(i)', 'O(1)', 'O(log i)', 'O(i²)'], 'You start at the head and follow i links.', { mono: true, hint: 'Can you jump into the middle, or must you walk?' }),
     mcq(4, 'What marks the end of a linked list?', ['next is None', 'value is 0', 'An empty string', 'A loop'], 'The last node has no next node, so its next is None.', { mono: true, hint: 'What does the last node have to point to?' }),

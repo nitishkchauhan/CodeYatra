@@ -106,10 +106,10 @@ export const R_M3: Lesson[] = [
   ]),
 
   challenge('r-b-3-ch', 'Module 3 Challenge', { icon: '🔄', name: 'State Keeper' }, ['Give components memory with useState', 'Update state from its latest value', 'Use several pieces of state, and work out the rest'], [
-    mcq(1, 'What does useState(0) give back?', ['The value and a function to change it', 'Only the value', 'A number', 'Nothing'], 'You get a pair: the value now, and a function that changes it.', { hint: 'You write const [cups, setCups] = …' }),
-    mcq(2, 'What happens after setCups(3)?', ['React draws the component again', 'Nothing', 'The page reloads', 'The app restarts'], 'React calls the component again, and shows the new value.', { hint: 'The value is new. Is the screen still right?' }),
+    mcq(1, 'What does useState(0) give back?', ['The value and a function to change it', 'The old value and the new value', 'Only the value, as a number', 'A component and its props'], 'You get a pair: the value now, and a function that changes it.', { hint: 'You write const [cups, setCups] = …' }),
+    mcq(2, 'What happens after setCups(3)?', ['React draws the component again', 'The whole page loads again', 'Nothing, until the user taps', 'The app starts again from zero'], 'React calls the component again, and shows the new value.', { hint: 'The value is new. Is the screen still right?' }),
     mcq(3, 'Which adds 1 using the latest value?', ['setCups((c) => c + 1)', 'setCups(cups++)', 'cups = cups + 1', 'setCups = cups + 1'], 'c is always the latest count, even after two quick taps.', { mono: true, hint: 'Give React a function that starts from the newest value.' }),
-    mcq(4, 'Where does state live?', ['Inside the component that owns it', 'In the props', 'In the CSS', 'In the HTML file'], 'No other component can change it, unless you pass the setter.', { hint: 'State is the component’s own memory.' }),
+    mcq(4, 'Where does state live?', ['Inside the component that owns it', 'In the props of the parent', 'In a variable in the CSS file', 'In the HTML of the page'], 'No other component can change it, unless you pass the setter.', { hint: 'State is the component’s own memory.' }),
     mcq(5, 'Which flips a true or false state?', ['setOpen(!open)', 'setOpen(open)', 'open = !open', 'setOpen(true)'], 'You set the opposite of the value now.', { mono: true, hint: '! turns true into false, and false into true.' }),
     swipe([
       ['Changing a normal variable draws the page again', false, 'Only state does.'],

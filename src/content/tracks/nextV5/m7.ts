@@ -143,9 +143,9 @@ export const NX_M7: Lesson[] = [
 
   challenge('nx-i-7-ch', 'Module 7 Challenge', { icon: '🔐', name: 'Gatekeeper' }, ['Sign people in with sessions', 'Protect pages, actions and APIs', 'Give each role the right access'], [
     mcq(1, 'Authentication answers…', ['Who are you?', 'What may you do?', 'Where are you?', 'How fast is it?'], 'The other question, what you may do, is authorization.', { hint: 'You show your passport. What does it prove?' }),
-    mcq(2, 'How should passwords be stored?', ['As hashes, with bcrypt or argon2', 'As plain text', 'In a cookie', 'In localStorage'], 'A hash cannot be turned back into the password.', { hint: 'Nobody should be able to read them, not even you.' }),
+    mcq(2, 'How should passwords be stored?', ['As hashes, with bcrypt or argon2', 'As plain text in the database', 'In a cookie on the browser', 'In localStorage, hidden well'], 'A hash cannot be turned back into the password.', { hint: 'Nobody should be able to read them, not even you.' }),
     mcq(3, 'Which cookie setting stops page scripts reading it?', ['httpOnly', 'secure', 'maxAge', 'path'], 'A bad script on the page cannot steal it.', { mono: true, hint: 'Only HTTP should see it, and no script.' }),
-    mcq(4, 'What is proxy.js good for here?', ['A quick redirect when there is no session cookie', 'All of your security', 'Storing passwords', 'Making pages static'], 'It is the first door only. Check again near the data.', { hint: 'It is fast, and it runs before the page. But is it enough?' }),
+    mcq(4, 'What is proxy.js good for here?', ['A quick redirect when there is no session cookie', 'The only security check the site needs', 'A safe place for storing passwords', 'A way to make each page load faster'], 'It is the first door only. Check again near the data.', { hint: 'It is fast, and it runs before the page. But is it enough?' }),
     mcq(5, 'Signed in, but not allowed: which status?', ['403', '401', '404', '500'], '403 means “forbidden”.', { mono: true, hint: '401 means “I don’t know who you are”. But here we know.' }),
     swipe([
       ['Server Actions must check the user themselves', true, 'They can be called directly.'],

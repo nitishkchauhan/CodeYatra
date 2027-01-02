@@ -76,7 +76,7 @@ export const HTML_I_M3: Lesson[] = [
   ]),
 
   challenge('html-i-3-ch', 'Module 3 Challenge', { icon: '🗺', name: 'Site Planner' }, ['Link pages and files with relative paths', 'Share one navigation and mark the current page', 'Plan a site’s folders and file names'], [
-    mcq(1, 'From blog/post.html, what is ../index.html?', ['The index.html one folder up', 'blog/index.html', 'A broken link', 'The current page'], '../ goes up one folder, and index.html is there.', { hint: 'Start in the folder blog. What do the two dots do?' }),
+    mcq(1, 'From blog/post.html, what is ../index.html?', ['The index.html one folder up', 'The index.html inside blog/', 'The same page you are on now', 'Nothing, the link is broken'], '../ goes up one folder, and index.html is there.', { hint: 'Start in the folder blog. What do the two dots do?' }),
     mcq(2, 'Which link is relative?', ['images/gate.jpg', 'https://greenfield.example/images/gate.jpg', 'mailto:office@greenfield.example', 'tel:+911234567890'], 'It starts from the folder of the current file.', { mono: true, hint: 'Which one does not begin with https:, mailto: or tel:?' }),
     mcq(3, 'Which file does a server open for a folder address?', ['index.html', 'home.html', 'main.html', 'default.htm only'], 'If you ask for a folder, the server sends index.html.', { mono: true, hint: 'It is the first page, like the index of a book.' }),
     mcq(4, 'What marks the link to the page you are on?', ['aria-current="page"', 'class="here"', 'rel="current"', 'target="_self"'], 'Screen readers announce it as the current page.', { mono: true, hint: 'aria attributes are for screen readers. Which one says “you are here”?' }),

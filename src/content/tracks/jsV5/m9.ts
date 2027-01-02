@@ -135,7 +135,7 @@ export const JS_M9: Lesson[] = [
 
   challenge('js-9-ch', 'Module 9 Challenge', { icon: '🗂', name: 'Object Pro' }, ['Build and change objects', 'Use methods, this, copies and destructuring', 'Pick Sets and Maps when they fit'], [
     mcq(1, 'How do you read the price key of tea?', ['tea.price', 'tea(price)', 'tea->price', 'price.tea'], 'tea.price means: the price of tea.', { mono: true, hint: 'First the object, then a dot, then the key.' }),
-    mcq(2, 'Inside a method, what is this?', ['The object the method was called on', 'The page', 'The function', 'Always undefined'], 'In cart.add(), this is cart.', { hint: 'Look at what stands before the dot in the call.' }),
+    mcq(2, 'Inside a method, what is this?', ['The object the method was called on', 'The page that is open now', 'The function that is running', 'Always undefined in a method'], 'In cart.add(), this is cart.', { hint: 'Look at what stands before the dot in the call.' }),
     mcq(3, 'What does Object.keys({ a: 1, b: 2 }) give?', ['["a", "b"]', '[1, 2]', '2', '"a,b"'], 'The keys come back in an array.', { mono: true, hint: 'You ask for the keys, not for the values.' }),
     mcq(4, 'What is new Set([1, 1, 2]).size?', ['2', '3', '1', '0'], '1 and 2 remain.', { mono: true, hint: 'A Set keeps each value once.' }),
     mcq(5, 'Which makes a real copy of an object?', ['{ ...obj }', 'const b = obj', 'obj.copy', 'new obj'], 'The three dots copy the keys into a new object.', { mono: true, hint: 'With = you get only a second name for the same object.' }),

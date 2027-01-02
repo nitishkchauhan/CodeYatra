@@ -81,7 +81,7 @@ export const PY_A_M3: Lesson[] = [
     mcq(2, 'A 5xx status means…', ['The server failed', 'Our request was wrong', 'It worked', 'We must sign in'], 'You can wait and try again, because your request may be fine.', { hint: '4xx is the fault of the one who asked. And 5xx?' }),
     mcq(3, 'Why set a timeout?', ['So it never waits for ever', 'So requests go faster', 'So it retries by itself', 'So the server allows it'], 'After the timeout you get an error, and your program can go on.', { hint: 'What if the other computer never answers?' }),
     mcq(4, 'Which method reads data?', ['GET', 'POST', 'PUT', 'DELETE'], 'GET only reads. POST sends new data.', { mono: true, hint: 'Say what you want: please … me the page.' }),
-    mcq(5, 'What does json.dumps do before sending?', ['Turns a dict into JSON text', 'Sends the request', 'Checks the status', 'Reads the reply'], 'dumps makes text from Python data, and loads does the opposite.', { hint: 'The s at the end stands for “string”.' }),
+    mcq(5, 'What does json.dumps do before sending?', ['Turns a dict into JSON text', 'Sends the request to the site', 'Checks that the status is 200', 'Reads the reply into a dict'], 'dumps makes text from Python data, and loads does the opposite.', { hint: 'The s at the end stands for “string”.' }),
     swipe([
       ['Retry a 404 a few times', false, 'It will still not exist.'],
       ['Check the status before reading the body', true, 'Errors have a different body.'],

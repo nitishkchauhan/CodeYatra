@@ -94,9 +94,9 @@ export const R_M4: Lesson[] = [
 
   challenge('r-b-4-ch', 'Module 4 Challenge', { icon: '👆', name: 'Event Handler' }, ['Respond to taps with onClick', 'Pass handlers down as props', 'Use the event object and stop form reloads'], [
     mcq(1, 'Which attaches a tap handler?', ['onClick={add}', 'onclick="add"', 'click={add}', 'onTap={add()}'], 'You pass the function itself, without calling it.', { mono: true, hint: 'In JSX it has a capital C, and the function is in curly brackets.' }),
-    mcq(2, 'What does onClick={add()} do?', ['Runs add while drawing, not on a tap', 'Waits for a tap', 'Nothing', 'Runs add twice'], 'It is called straight away in every draw. Write onClick={add}.', { hint: 'The brackets () start the function. When does React read this line?' }),
+    mcq(2, 'What does onClick={add()} do?', ['Runs add while drawing, not on a tap', 'Waits for a tap, then runs add', 'Runs add twice for every tap', 'Nothing, React ignores the brackets'], 'It is called straight away in every draw. Write onClick={add}.', { hint: 'The brackets () start the function. When does React read this line?' }),
     mcq(3, 'How do you pass a value to a handler?', ['onClick={() => order("Tea")}', 'onClick={order, "Tea"}', 'onClick="order(Tea)"', 'onClick={order}("Tea")'], 'The arrow function is called on the tap, and only then it calls order.', { mono: true, hint: 'The call must wait. What can you wrap it in?' }),
-    mcq(4, 'What is e.target.value in an input’s onChange?', ['What is in the input now', 'The input’s id', 'The old value', 'The label'], 'It is the text in the box at this moment.', { hint: 'target is the input, and value is …' }),
+    mcq(4, 'What is e.target.value in an input’s onChange?', ['What is in the input now', 'The id of the input box', 'The text from before the change', 'The label next to the box'], 'It is the text in the box at this moment.', { hint: 'target is the input, and value is …' }),
     mcq(5, 'Which stops a form reloading the page?', ['e.preventDefault()', 'e.stop()', 'return false only', 'e.cancel()'], 'Call it at the start of onSubmit.', { mono: true, hint: 'The browser wants to reload by default. You prevent that.' }),
     swipe([
       ['React event names are camelCase', true, 'onClick, onChange.'],

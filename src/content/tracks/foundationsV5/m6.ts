@@ -70,7 +70,7 @@ export const F_M6: Lesson[] = [
   challenge('f-i-7-ch', 'Module 7 Challenge', { icon: '⏳', name: 'Loop Watcher' }, ['Write while loops', 'Stop loops at the right time', 'Choose for or while'], [
     mcq(1, 'Which loop suits “keep asking until the answer is right”?', ['while', 'for with range', 'Neither', 'if'], 'while goes on as long as the answer is wrong.', { mono: true, hint: 'Do you know how many tries it will take?' }),
     mcq(2, 'n = 0; while n < 3: n += 1. How many rounds?', ['3', '2', '4', 'Forever'], 'When n is 3, the test is false and the loop ends.', { mono: true, hint: 'Write down n after each round: 1, 2, 3.' }),
-    mcq(3, 'What causes an endless loop?', ['A condition that never becomes False', 'A print', 'A for loop', 'A colon'], 'Something in the loop must change the variable.', { hint: 'The loop stops when its test is false. What if that never happens?' }),
+    mcq(3, 'What causes an endless loop?', ['A condition that never becomes False', 'A print in the loop body', 'Using for instead of while', 'A colon at the end of the line'], 'Something in the loop must change the variable.', { hint: 'The loop stops when its test is false. What if that never happens?' }),
     mcq(4, 'Which stops a loop at once?', ['break', 'stop', 'end', 'exit loop'], 'The program goes on after the loop.', { mono: true, hint: 'continue skips one round. This one leaves for good.' }),
     mcq(5, 'while False: print("hi") prints…', ['Nothing', 'hi', 'hi forever', 'An error'], 'It is false from the start, so there is no round at all.', { mono: true, hint: 'The test comes before the first round.' }),
     swipe([
@@ -112,7 +112,7 @@ export const F_M6: Lesson[] = [
 
   challenge('f-i-8-ch', 'Module 8 Challenge', { icon: '🧱', name: 'Grid Builder' }, ['Write nested loops', 'Count total rounds', 'Print grids and patterns'], [
     mcq(1, 'Outer loop 4 times, inner 3 times: inner rounds?', ['12', '7', '4', '3'], 'Each of the 4 outer rounds has 3 inner rounds.', { mono: true, hint: 'Multiply, do not add.' }),
-    mcq(2, 'Which loop finishes first?', ['The inner loop, each time', 'The outer loop', 'They take turns', 'Neither'], 'It runs completely in every round of the outer loop.', { hint: 'Think of a clock: the minute hand goes all the way round before the hour changes.' }),
+    mcq(2, 'Which loop finishes first?', ['The inner loop, each time', 'The outer loop, each time', 'Both finish at the same time', 'They take turns, one step each'], 'It runs completely in every round of the outer loop.', { hint: 'Think of a clock: the minute hand goes all the way round before the hour changes.' }),
     mcq(3, 'What is a nested loop good for?', ['Grids: rows and columns', 'One list', 'One decision', 'Stopping a program'], 'The outer loop does the rows, and the inner loop does the columns.', { hint: 'You need to go in two directions: down and across.' }),
     mcq(4, 'print("*", end="") does what?', ['Prints * without a new line', 'Prints nothing', 'Ends the program', 'Prints a new line only'], 'The next print goes on in the same line.', { mono: true, hint: 'After print there is normally a new line. What does end change?' }),
     mcq(5, 'A 8 × 8 chessboard needs how many squares printed?', ['64', '16', '8', '88'], '8 rows of 8 squares make 64.', { mono: true, hint: 'Rows times columns.' }),
@@ -153,7 +153,7 @@ export const F_M6: Lesson[] = [
   challenge('f-i-9-ch', 'Module 9 Challenge', { icon: '🧩', name: 'Block Maker' }, ['Define and call functions', 'Pass parameters', 'Return answers'], [
     mcq(1, 'Which line defines a function?', ['def jump():', 'function jump()', 'jump = def', 'make jump()'], 'def, then the name, brackets and a colon.', { mono: true, hint: 'It is short for “define”.' }),
     mcq(2, 'In def greet(name):, name is a…', ['Parameter', 'Return value', 'Loop', 'Condition'], 'When you call greet("Ava"), name is "Ava".', { hint: 'It is a name for something that the function gets.' }),
-    mcq(3, 'What does return do?', ['Gives a value back to the caller', 'Prints a value', 'Restarts the function', 'Ends the program'], 'The line that called the function gets the value.', { hint: 'It gives something back. To whom?' }),
+    mcq(3, 'What does return do?', ['Gives a value back to the caller', 'Shows a value on the screen', 'Starts the function again', 'Ends the whole program'], 'The line that called the function gets the value.', { hint: 'It gives something back. To whom?' }),
     mcq(4, 'How do you run a function called jump?', ['jump()', 'def jump', 'run jump', 'jump'], 'The brackets start the function.', { mono: true, hint: 'The name alone is not enough.' }),
     mcq(5, 'A function without return gives back…', ['None', '0', 'An error', 'The last line'], 'If you print the result, you see None.', { mono: true, hint: 'Python has a word for “nothing”.' }),
     swipe([
@@ -163,7 +163,7 @@ export const F_M6: Lesson[] = [
       ['The function body is indented', true, 'Like loops.'],
     ]),
     pairs([['def', 'Define'], ['( )', 'Call'], ['parameter', 'Input'], ['return', 'Output']], 'Function words.'),
-    pickCode('Which function gives back the bigger of two numbers?', ['def bigger(a, b): return a if a > b else b', 'def bigger(a, b): print(a)', 'bigger(a, b) = max', 'def bigger: return a'], 'It returns a when a is bigger, and b when it is not.', 'Two inputs, and the answer must be handed back.'),
+    pickCode('Which function gives back the bigger of two numbers?', ['def bigger(a, b): return a if a > b else b', 'def bigger(a, b): print(a if a > b else b)', 'def bigger(a, b): return a if a < b else b', 'def bigger: return max(a, b)'], 'It returns a when a is bigger, and b when it is not.', 'Two inputs, and the answer must be handed back.'),
     bugTask(['def triple(n)', '    return n * 3', 'print(triple)'], [[1, 'triple(n)', 'triple(n):'], [3, 'triple)', 'triple(5))']], 'A colon after the header, and call it with brackets and a value.'),
     predictTask(['def f(x):', '    return x + 1', 'print(f(f(f(0))))'], 'What does it print?', ['3', '1', '0', '2'], 'Three calls, each adds 1.'),
     task(OLD, 'f-fn-1', CODE),

@@ -82,7 +82,7 @@ export const JS_M5: Lesson[] = [
   challenge('js-5-ch', 'Module 5 Challenge', { icon: '🔁', name: 'Loop Master' }, ['Repeat code with for and while', 'Stop or skip with break and continue', 'Loop over lists and objects'], [
     mcq(1, 'How many times does for (let i = 1; i <= 3; i++) run?', ['3', '2', '4', 'Forever'], 'i is 1, 2 and 3.', { mono: true, hint: 'Write down the values of i.' }),
     mcq(2, 'Which loop always runs at least once?', ['do…while', 'while', 'for', 'for…of'], 'The body runs first, and the test comes after it.', { hint: 'Which one asks the question at the end?' }),
-    mcq(3, 'What makes a loop endless?', ['The condition never becomes false', 'Using let', 'Using console.log', 'Having a break'], 'Something in the loop must change, so that the test can become false.', { hint: 'A loop goes on while its test is true.' }),
+    mcq(3, 'What makes a loop endless?', ['The condition never becomes false', 'The loop uses let for its counter', 'The body has a console.log', 'There is a break in the body'], 'Something in the loop must change, so that the test can become false.', { hint: 'A loop goes on while its test is true.' }),
     mcq(4, 'Which gives each value of an array?', ['for…of', 'for…in', 'while', 'switch'], 'for…of gives values, and for…in gives keys.', { mono: true, hint: 'One gives the positions and the other the values.' }),
     mcq(5, 'What does break do inside a loop?', ['Leaves the loop', 'Skips one round', 'Restarts it', 'Nothing'], 'The program goes on with the first line after the loop.', { hint: 'continue skips one round. This one is stronger.' }),
     swipe([

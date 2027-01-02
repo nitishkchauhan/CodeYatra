@@ -98,7 +98,7 @@ export const JS_I_M1: Lesson[] = [
   ]),
 
   challenge('js-i-1-ch', 'Module 1 Challenge', { icon: '🧮', name: 'Data Shaper' }, ['Chain filter, map and reduce', 'Sort copies, with the right compare function', 'Group lists and ask them questions'], [
-    mcq(1, 'What does map give back?', ['A new array, the same length', 'One value', 'Fewer items', 'Nothing'], 'The length stays the same, and the old array is not changed.', { hint: 'One new item comes out for each old one.' }),
+    mcq(1, 'What does map give back?', ['A new array, the same length', 'One single value, like a total', 'A shorter array of matches', 'Nothing, it changes the old one'], 'The length stays the same, and the old array is not changed.', { hint: 'One new item comes out for each old one.' }),
     mcq(2, 'Which turns a list into one total?', ['reduce', 'map', 'filter', 'some'], 'It carries a running total from item to item.', { mono: true, hint: 'Many values become a single one. Which word means to make less?' }),
     mcq(3, 'With no compare function, how does sort put 300 and 1200 in order?', ['As text: 1200 first', 'Small to big: 300 first', 'Big to small', 'It throws an error'], '"1200" comes before "300", because 1 comes before 3.', { hint: 'Without help, it compares them as text.' }),
     mcq(4, 'Which makes a sorted copy?', ['toSorted()', 'sort()', 'reverse()', 'fill()'], 'toSorted gives a copy, and sort changes the list itself.', { mono: true, hint: 'Look for the one that begins with “to”.' }),

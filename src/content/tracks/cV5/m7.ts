@@ -78,7 +78,7 @@ export const C_M7: Lesson[] = [
   ]),
 
   challenge('c-i-8-ch', 'Module 8 Challenge', { icon: '🔤', name: 'String Smith' }, ['Store text in char arrays', 'Use string.h functions', 'Avoid = and == on strings'], [
-    mcq(1, 'What ends every C string?', ['\\0, the zero character', 'A new line', 'A space', 'Nothing'], 'Every C string ends with the character \\0, which has the value 0.', { mono: true, hint: 'printf stops when it meets this.' }),
+    mcq(1, 'What ends every C string?', ['\\0, the zero character', '\\n, the new line character', 'A space at the very end', 'The length of the text'], 'Every C string ends with the character \\0, which has the value 0.', { mono: true, hint: 'printf stops when it meets this.' }),
     mcq(2, 'strlen("Mia") is…', ['3', '4', '2', '0'], 'M, i, a is 3. The \\0 takes space, but strlen does not count it.', { mono: true, hint: 'Count the letters. Does the end mark count?' }),
     mcq(3, 'How do you check two strings are equal?', ['strcmp(a, b) == 0', 'a == b', 'a = b', 'equals(a, b)'], 'strcmp goes letter by letter, and gives 0 when they are the same.', { mono: true, hint: '== on two arrays compares addresses. You want to compare letters.' }),
     mcq(4, 'Which header has strcpy?', ['string.h', 'stdio.h', 'stdlib.h', 'ctype.h'], 'strcpy, strcmp and strlen are all in string.h.', { mono: true, hint: 'All functions that begin with str are in the same place.' }),
@@ -171,7 +171,7 @@ export const C_M7: Lesson[] = [
     mcq(1, 'How do you read the marks member of s?', ['s.marks', 's->marks', 's[marks]', 'marks(s)'], 'With the struct itself you use a dot.', { mono: true, hint: 's is the struct itself, not a pointer to it.' }),
     mcq(2, 'p is a pointer to a struct. How do you read its marks?', ['p->marks', 'p.marks', '*p.marks', 'p[marks]'], 'p->marks is a short way to write (*p).marks.', { mono: true, hint: 'You have to follow the pointer first. C has a sign that looks like an arrow.' }),
     mcq(3, 'What does typedef do?', ['Gives a type a new name', 'Makes a variable', 'Copies a struct', 'Frees memory'], 'After typedef you can write just Student.', { mono: true, hint: 'Without it, you would write struct Student again and again.' }),
-    mcq(4, 'Passing a struct to a function without a pointer…', ['Gives the function a copy', 'Shares it', 'Is an error', 'Frees it'], 'The function can change its copy, and the original stays the same.', { hint: 'Structs are passed in the same way as ints.' }),
+    mcq(4, 'Passing a struct to a function without a pointer…', ['Gives the function a copy', 'Lets the function change the original', 'Stops the program with an error', 'Frees the variable’s memory'], 'The function can change its copy, and the original stays the same.', { hint: 'Structs are passed in the same way as ints.' }),
     mcq(5, 'Can a struct hold an array, like char name[20]?', ['Yes', 'No', 'Only with typedef', 'Only ints'], 'Members can be of any type, even arrays and other structs.', { hint: 'A name in a student record is made of many chars. Is that allowed?' }),
     swipe([
       ['A struct can mix ints, doubles and char arrays', true, 'That is its point.'],
@@ -218,8 +218,8 @@ export const C_M7: Lesson[] = [
 
   challenge('c-i-11-ch', 'Module 11 Challenge', { icon: '🧠', name: 'Memory Manager' }, ['Ask for memory with malloc and calloc', 'Grow it with realloc', 'Free it and avoid leaks'], [
     mcq(1, 'Which header has malloc and free?', ['stdlib.h', 'stdio.h', 'string.h', 'memory.h'], 'stdlib.h has malloc, calloc, realloc, free and exit.', { mono: true, hint: 'The name means “standard library”.' }),
-    mcq(2, 'How do you ask for 10 ints?', ['malloc(10 * sizeof(int))', 'malloc(10)', 'new int[10]', 'alloc(int, 10)'], '10 ints × the size of one int gives the number of bytes.', { mono: true, hint: 'malloc counts in bytes, not in ints.' }),
-    mcq(3, 'What is a memory leak?', ['Memory you malloc’d but never freed', 'A crash', 'Reading past an array', 'A slow loop'], 'The program keeps more and more memory and never gives it back.', { hint: 'Every malloc needs a partner.' }),
+    mcq(2, 'How do you ask for 10 ints?', ['malloc(10 * sizeof(int))', 'malloc(10)', 'new int[10]', 'malloc(int * 10, int)'], '10 ints × the size of one int gives the number of bytes.', { mono: true, hint: 'malloc counts in bytes, not in ints.' }),
+    mcq(3, 'What is a memory leak?', ['Memory you malloc’d but never freed', 'A program that crashes at the start', 'Reading past the end of an array', 'A loop that never stops running'], 'The program keeps more and more memory and never gives it back.', { hint: 'Every malloc needs a partner.' }),
     mcq(4, 'What does malloc return when it fails?', ['NULL', '0 bytes', '-1', 'An error message'], 'Check for NULL before you use the block.', { mono: true, hint: 'It should give you an address. What is the address that leads nowhere?' }),
     mcq(5, 'Which keeps old values while growing a block?', ['realloc', 'malloc', 'calloc', 'free'], 'It makes the block bigger, and copies the old values if it has to move.', { mono: true, hint: 'The name means “allocate again”.' }),
     swipe([
@@ -229,7 +229,7 @@ export const C_M7: Lesson[] = [
       ['malloc’d memory can be used like an array', true, 'p[i].'],
     ]),
     pairs([['malloc', 'Ask'], ['calloc', 'Ask, zeroed'], ['realloc', 'Resize'], ['free', 'Give back']], 'Memory functions.'),
-    pickCode('Which safely makes room for n doubles?', ['double *d = malloc(n * sizeof(double)); if (d == NULL) return 1;', 'double d[n] = malloc(n);', 'double *d = malloc(n);', 'double *d; free(d);'], 'It asks for enough bytes, and stops if it got NULL.', 'Each double takes 8 bytes, and malloc can fail.'),
+    pickCode('Which safely makes room for n doubles?', ['double *d = malloc(n * sizeof(double)); if (d == NULL) return 1;', 'double d[n] = malloc(n); if (d[0]) return 1;', 'double *d = malloc(n); d[0] = 0; return 0;', 'double *d; free(d); d = malloc(sizeof(d));'], 'It asks for enough bytes, and stops if it got NULL.', 'Each double takes 8 bytes, and malloc can fail.'),
     bugTask(['int *p = malloc(5 * sizeof(int));', 'free(p);', 'p[0] = 7;'], [[3, 'p[0] = 7;', 'p = NULL;']], 'Never use memory after freeing it.'),
     xray('<div class="c">$ ./memory</div><div class="a">10 40</div><div class="b">0 0 0</div>', [
       ['.a', 'Filled after malloc', 'fares[i] = (i + 1) * 10', ['fares[i] = (i + 1) * 10', 'calloc(3, sizeof(int))', 'realloc(a, …)']],
@@ -265,7 +265,7 @@ export const C_M7: Lesson[] = [
     mcq(2, 'Which mode empties a file before writing?', ['"w"', '"a"', '"r"', '"r+"'], '"w" starts with an empty file. "a" keeps the old text and adds to the end.', { mono: true, hint: 'The letter stands for “write”.' }),
     mcq(3, 'Which writes formatted text to a file?', ['fprintf', 'printf', 'fputs only', 'write'], 'fprintf takes the file first, and then works like printf.', { mono: true, hint: 'It is printf with one more letter in front.' }),
     mcq(4, 'What does fgets return at the end of the file?', ['NULL', 'An empty string', '0', 'EOF text'], 'That is why while (fgets(…)) stops by itself at the end.', { mono: true, hint: 'It normally gives back the line. And when there is no line?' }),
-    mcq(5, 'Why call fclose?', ['To save what is still waiting', 'To delete the file', 'To read it again', 'To rename the file'], 'It writes what is still waiting, and lets other programs use the file.', { hint: 'Your text may still be waiting in memory.' }),
+    mcq(5, 'Why call fclose?', ['To save what is still waiting', 'To delete the file from the disk', 'To read the file again from the top', 'To stop others opening it'], 'It writes what is still waiting, and lets other programs use the file.', { hint: 'Your text may still be waiting in memory.' }),
     swipe([
       ['"r" creates the file if it is missing', false, 'It returns NULL.'],
       ['fgets keeps the \\n at the end of the line', true, 'Unless the line was too long.'],

@@ -159,7 +159,7 @@ export const NX_M1: Lesson[] = [
   ]),
 
   challenge('nx-b-1-ch', 'Module 1 Challenge', { icon: '▲', name: 'Next Starter' }, ['Explain what Next.js adds to React', 'Find your way around a project', 'Run, build and style a site'], [
-    mcq(1, 'Next.js is…', ['A React framework for full websites', 'A CSS library', 'A database', 'A browser'], 'It is React with routing, a server and more.', { hint: 'It is built on top of something you know already.' }),
+    mcq(1, 'Next.js is…', ['A React framework for full websites', 'A database for React apps', 'A CSS library for buttons', 'A browser for testing sites'], 'It is React with routing, a server and more.', { hint: 'It is built on top of something you know already.' }),
     mcq(2, 'Which folder holds the pages in the App Router?', ['app/', 'pages/', 'public/', 'src/routes/'], 'The older Pages Router used pages/.', { mono: true, hint: 'The name of the router is also the name of the folder.' }),
     mcq(3, 'Which file name makes a folder visitable?', ['page.js', 'index.html', 'route.js', 'layout.js'], 'Without page.js the folder has no address. route.js answers with data.', { mono: true, hint: 'It makes a page that you can visit.' }),
     mcq(4, 'Which command prepares the site for real visitors?', ['npm run build', 'npm run dev', 'npm test', 'npm install'], 'After that, npm run start runs the finished site.', { mono: true, hint: 'First you build the house, and then people move in.' }),

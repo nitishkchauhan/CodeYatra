@@ -80,7 +80,7 @@ export const JS_M4: Lesson[] = [
     mcq(2, 'What does age >= 18 ? "Adult" : "Minor" give when age is 18?', ['"Adult"', '"Minor"', 'true', '18'], 'The test is true, so you get the value before the colon.', { mono: true, hint: 'Is 18 at least 18?' }),
     mcq(3, 'What does break do in a switch?', ['Stops the switch', 'Skips one case', 'Restarts it', 'Causes an error'], 'Without it, the code of the next case runs too.', { hint: 'What happens if you forget it?' }),
     mcq(4, 'How does switch compare values?', ['With ===', 'With ==', 'With >', 'With typeof'], 'The type must be the same as well as the value.', { hint: 'It is strict: "1" and 1 are not the same.' }),
-    mcq(5, 'In an if / else if chain, which block runs?', ['The first one whose condition is true', 'The last true one', 'Every true one', 'The else, always'], 'The others are skipped, even if they are true as well.', { hint: 'It reads from top to bottom and stops as soon as one fits.' }),
+    mcq(5, 'In an if / else if chain, which block runs?', ['The first one whose condition is true', 'The last one whose condition is true', 'Every one whose condition is true', 'The else, whatever happens above'], 'The others are skipped, even if they are true as well.', { hint: 'It reads from top to bottom and stops as soon as one fits.' }),
     swipe([
       ['default runs when no case matches', true, 'It’s the fallback.'],
       ['if (x = 5) checks whether x is 5', false, 'One = stores 5. Use ===.'],

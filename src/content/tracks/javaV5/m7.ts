@@ -30,7 +30,7 @@ export const JAVA_M7: Lesson[] = [
   challenge('jv-i-7-ch', 'Module 7 Challenge', { icon: '🗃', name: 'Array Ace' }, ['Make and loop over arrays', 'Use the Arrays helper', 'Stay inside the bounds'], [
     mcq(1, 'How do you get an array’s size?', ['a.length', 'a.length()', 'a.size()', 'len(a)'], 'Arrays use length, Strings use length(), and lists use size().', { mono: true, hint: 'For an array it is a field, not a method. So no brackets.' }),
     mcq(2, 'new int[4] starts as…', ['[0, 0, 0, 0]', 'Rubbish', '[null, null, null, null]', 'Empty'], 'Every place in a new int array holds 0.', { mono: true, hint: 'Java cleans the memory for you. C does not.' }),
-    mcq(3, 'What happens at a[10] when a has 5 items?', ['ArrayIndexOutOfBoundsException', 'It returns 0', 'It reads rubbish', 'The array grows'], 'Java stops with an exception, so you see the mistake at once.', { hint: 'Java checks every index. C does not.' }),
+    mcq(3, 'What happens at a[10] when a has 5 items?', ['ArrayIndexOutOfBoundsException', 'It returns 0 and carries on', 'It reads whatever is in memory', 'The array grows by one place'], 'Java stops with an exception, so you see the mistake at once.', { hint: 'Java checks every index. C does not.' }),
     mcq(4, 'How do you print an array’s contents?', ['Arrays.toString(a)', 'System.out.println(a)', 'a.print()', 'a.toString()'], 'Arrays.toString gives text like [1, 2, 3]. It is in java.util.', { mono: true, hint: 'The array itself prints something like [I@1b6d3586. You need a helper.' }),
     mcq(5, 'int[][] g = new int[3][4]; g.length is…', ['3', '4', '12', '7'], 'g.length counts the rows. g[0].length gives 4, the columns.', { mono: true, hint: 'g is an array of rows. How many rows are there?' }),
     swipe([
@@ -81,7 +81,7 @@ export const JAVA_M7: Lesson[] = [
     mcq(2, 'Which gives the number of characters?', ['s.length()', 's.length', 's.size()', 'len(s)'], 'Arrays have length as a field, without brackets.', { mono: true, hint: 'For a String it is a method. So with brackets.' }),
     mcq(3, 'Why use StringBuilder in a loop?', ['No new String every round', 'It sorts the text', 'Java requires it', 'It prints faster'], 'StringBuilder adds to one buffer. + makes a whole new String in each round.', { hint: 'A String can never change. What does + have to do every time?' }),
     mcq(4, '"a,b,c".split(",").length is…', ['3', '5', '2', '1'], 'The pieces are a, b and c.', { mono: true, hint: 'Cut at each comma and count the pieces.' }),
-    mcq(5, 'Which turns "42" into the int 42?', ['Integer.parseInt("42")', '(int) "42"', '"42".toInt()', 'int("42")'], 'A cast works only between number types, so text must be parsed.', { mono: true, hint: 'The wrapper class for int has a method for it.' }),
+    mcq(5, 'Which turns "42" into the int 42?', ['Integer.parseInt("42")', '(int) "42" + 0', '"42".toInteger()', 'int.parse("42")'], 'A cast works only between number types, so text must be parsed.', { mono: true, hint: 'The wrapper class for int has a method for it.' }),
     swipe([
       ['toUpperCase changes the original String', false, 'It returns a new one.'],
       ['equals compares the letters', true, 'Use it for text.'],
@@ -120,10 +120,10 @@ export const JAVA_M7: Lesson[] = [
   ]),
 
   challenge('jv-i-9-ch', 'Module 9 Challenge', { icon: '🏗', name: 'Object Maker' }, ['Write classes with fields and constructors', 'Make and use objects', 'Hide data with private'], [
-    mcq(1, 'What is a constructor?', ['The code that runs when an object is made', 'A static method', 'A field', 'The main method'], 'It gives the new object its first values.', { hint: 'It has the same name as the class, and new calls it.' }),
-    mcq(2, 'What does this.seats mean?', ['This object’s seats field', 'A static field', 'The parameter', 'A new object'], 'this. makes it clear that you mean the field, and not a parameter with the same name.', { mono: true, hint: '“this” is the object that is working now.' }),
+    mcq(1, 'What is a constructor?', ['The code that runs when an object is made', 'A static method that returns nothing', 'The first field of the class', 'The main method of the program'], 'It gives the new object its first values.', { hint: 'It has the same name as the class, and new calls it.' }),
+    mcq(2, 'What does this.seats mean?', ['This object’s seats field', 'The seats sent into the method', 'A field shared by all objects', 'A brand new object'], 'this. makes it clear that you mean the field, and not a parameter with the same name.', { mono: true, hint: '“this” is the object that is working now.' }),
     mcq(3, 'Why make a field private?', ['Only the class can change it', 'It makes the field faster', 'To share it with all', 'Java requires it'], 'With a private field, every change goes through your methods, which can check it.', { hint: 'What could other code do to a public field?' }),
-    mcq(4, 'A static field is…', ['Shared by every object of the class', 'One per object', 'Unchangeable', 'Private'], 'There is one copy, and all objects use it.', { hint: 'It belongs to the class, not to an object.' }),
+    mcq(4, 'A static field is…', ['Shared by every object of the class', 'Each object has its own copy', 'It can never be changed', 'Only this class can see it'], 'There is one copy, and all objects use it.', { hint: 'It belongs to the class, not to an object.' }),
     mcq(5, 'What does println(obj) show if the class has toString?', ['What toString returns', 'The class name only', 'Nothing', 'An error'], 'Without your own toString you see something like Rider@5e2de80c.', { hint: 'println asks the object for its text.' }),
     swipe([
       ['Each object has its own copy of normal fields', true, 'a.count vs b.count.'],
@@ -169,10 +169,10 @@ export const JAVA_M7: Lesson[] = [
 
   challenge('jv-i-10-ch', 'Module 10 Challenge', { icon: '🧬', name: 'OOP Architect' }, ['Extend classes and override methods', 'Use polymorphism', 'Write interfaces and abstract classes'], [
     mcq(1, 'Which keyword makes a child class?', ['extends', 'implements', 'inherits', 'super'], 'class Bus extends Vehicle. implements is for interfaces.', { mono: true, hint: 'The child makes the parent class longer.' }),
-    mcq(2, 'What does super(name) do in a constructor?', ['Runs the parent’s constructor', 'Makes a new parent', 'Calls main', 'Nothing'], 'It sets up the parent’s part, and it must be the first line.', { mono: true, hint: 'super means the class above.' }),
+    mcq(2, 'What does super(name) do in a constructor?', ['Runs the parent’s constructor', 'Makes a second, separate object', 'Calls the main method again', 'Nothing, it is only a label'], 'It sets up the parent’s part, and it must be the first line.', { mono: true, hint: 'super means the class above.' }),
     mcq(3, 'Coach c = new ACCoach(); c.seats() runs…', ['ACCoach’s seats()', 'Coach’s seats()', 'Both', 'Neither'], 'The object is an ACCoach, so its own method runs. This is polymorphism.', { hint: 'Look at what was made with new, not at the type of the variable.' }),
     mcq(4, 'How many interfaces can a class implement?', ['Many', 'One', 'Two', 'None'], 'class A implements B, C is fine. But a class extends only one class.', { hint: 'You can write a list after implements.' }),
-    mcq(5, 'Why write @Override?', ['The compiler checks it for you', 'Java requires it', 'It makes it faster', 'It hides the method'], 'The compiler gives an error if there is nothing to override, so a typo is found early.', { hint: 'What if you spell the method name wrong by mistake?' }),
+    mcq(5, 'Why write @Override?', ['The compiler checks it for you', 'Java refuses to run without it', 'It makes the method run faster', 'It hides the parent’s method'], 'The compiler gives an error if there is nothing to override, so a typo is found early.', { hint: 'What if you spell the method name wrong by mistake?' }),
     swipe([
       ['An abstract class can be made with new', false, 'Only its children.'],
       ['A child class gets the parent’s methods', true, 'It inherits them.'],
@@ -267,7 +267,7 @@ export const JAVA_M7: Lesson[] = [
     mcq(1, 'What does 10 / 0 throw for ints?', ['ArithmeticException', 'NumberFormatException', 'NullPointerException', 'Nothing'], 'Java stops with this exception. With doubles you would get Infinity instead.', { mono: true, hint: 'The sum itself is impossible. What is the word for working with numbers?' }),
     mcq(2, 'Integer.parseInt("abc") throws…', ['NumberFormatException', 'ArithmeticException', 'IOException', 'Nothing'], 'abc cannot become an int, so parseInt throws this exception.', { mono: true, hint: 'The text is not in the format of a number.' }),
     mcq(3, 'Which block always runs?', ['finally', 'catch', 'try', 'throw'], 'It runs with or without an exception.', { mono: true, hint: 'It is for cleaning up, at the very end.' }),
-    mcq(4, 'How do you make your own exception type?', ['class MyException extends Exception', 'new Exception class', 'throw MyException', 'interface MyException'], 'Extend Exception, and then you can throw it like any other.', { mono: true, hint: 'Your type is a child of an existing class.' }),
+    mcq(4, 'How do you make your own exception type?', ['class MyException extends Exception', 'class MyException throws Exception', 'interface MyException implements Error', 'throw class MyException()'], 'Extend Exception, and then you can throw it like any other.', { mono: true, hint: 'Your type is a child of an existing class.' }),
     mcq(5, 'IOException must be…', ['Caught or declared', 'Ignored', 'Printed', 'Thrown again'], 'Use try and catch, or write throws after the method name.', { hint: 'It is a checked exception. The compiler asks you to do something about it.' }),
     swipe([
       ['throw starts an exception', true, 'throw new …'],
@@ -276,7 +276,7 @@ export const JAVA_M7: Lesson[] = [
       ['e.getMessage() gives the reason text', true, 'Show it to the user.'],
     ]),
     pairs([['try', 'Risky code'], ['catch', 'Handle'], ['finally', 'Always'], ['throw', 'Raise']], 'Exceptions.'),
-    pickCode('Which refuses a negative fare?', ['if (fare < 0) throw new IllegalArgumentException("Fare can’t be negative");', 'if (fare < 0) catch new Exception();', 'if (fare < 0) return Exception;', 'throw if (fare < 0);'], 'throw new makes the exception and stops the method at once.', 'First the test, and then a new exception goes out.'),
+    pickCode('Which refuses a negative fare?', ['if (fare < 0) throw new IllegalArgumentException("Fare can’t be negative");', 'if (fare < 0) catch new IllegalArgumentException("Fare can’t be negative");', 'if (fare < 0) return Exception("Fare can’t be negative");', 'throw if (fare < 0) new Exception("Fare can’t be negative");'], 'throw new makes the exception and stops the method at once.', 'First the test, and then a new exception goes out.'),
     bugTask(['try {', '    int n = Integer.parseInt("x");', '} catch (ArithmeticException e) {', '    System.out.println("Bad");', '}'], [[3, 'ArithmeticException', 'NumberFormatException']], 'Catch the exception that is really thrown.'),
     xray('<div class="c">$ java Main.java</div><div class="a">Problem: / by zero</div><div class="b">Only 5 seats left</div>', [
       ['.a', 'A caught division', 'catch (ArithmeticException e)', ['catch (ArithmeticException e)', 'throw new IllegalArgumentException(…)', 'finally']],

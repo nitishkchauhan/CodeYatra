@@ -250,9 +250,9 @@ export const NODE_M4: Lesson[] = [
   challenge('n-b-5-ch', 'Module 5 Challenge', { icon: '📁', name: 'File Keeper' }, ['Read and write text and JSON files', 'Build paths that always work', 'Work with folders'], [
     mcq(1, 'Which module has await-able file functions?', ['node:fs/promises', 'node:path', 'node:http', 'node:os'], 'With it you can write await readFile(…).', { mono: true, hint: 'It is about files, and about promises.' }),
     mcq(2, 'Which adds to the end of a file?', ['appendFile', 'writeFile', 'addFile', 'readFile'], 'writeFile would replace the old text.', { mono: true, hint: 'To append means to add at the end.' }),
-    mcq(3, 'What does ENOENT mean?', ['The file or folder doesn’t exist', 'No permission', 'The file is empty', 'The disk is full'], 'Check the path and the spelling.', { mono: true, hint: 'It is short for “error, no entry”.' }),
-    mcq(4, 'What does { recursive: true } do for mkdir?', ['Makes the missing parents too', 'Deletes the folder', 'Copies the files', 'Lists the folder'], 'All the folders on the way are made, and it does not mind if they exist.', { mono: true, hint: 'a/b/c: what if a is not there yet?' }),
-    mcq(5, 'Why avoid relative paths like "./data.json" in servers?', ['They depend on where node was started', 'They are slower', 'They can’t read JSON', 'They are not allowed'], 'Somebody may start the server from another folder. Build the path from the file’s own folder.', { hint: './ means “the folder where I am standing”.' }),
+    mcq(3, 'What does ENOENT mean?', ['The file or folder doesn’t exist', 'You have no permission to open it', 'The file is there but empty', 'The disk has no space left'], 'Check the path and the spelling.', { mono: true, hint: 'It is short for “error, no entry”.' }),
+    mcq(4, 'What does { recursive: true } do for mkdir?', ['Makes the missing parents too', 'Deletes the folder if it exists', 'Copies every file inside it', 'Lists all that is in it'], 'All the folders on the way are made, and it does not mind if they exist.', { mono: true, hint: 'a/b/c: what if a is not there yet?' }),
+    mcq(5, 'Why avoid relative paths like "./data.json" in servers?', ['They depend on where node was started', 'They are slower than full paths', 'They can’t be used for JSON files', 'They work on Windows only'], 'Somebody may start the server from another folder. Build the path from the file’s own folder.', { hint: './ means “the folder where I am standing”.' }),
     swipe([
       ['readFile with "utf8" gives a string', true, 'Text.'],
       ['JSON.stringify turns data into text for writing', true, 'Then writeFile.'],
@@ -260,7 +260,7 @@ export const NODE_M4: Lesson[] = [
       ['__dirname works in ES modules', false, 'Use import.meta.dirname.'],
     ]),
     pairs([['readFile', 'Read'], ['writeFile', 'Replace'], ['appendFile', 'Add'], ['readdir', 'List']], 'File functions.'),
-    pickCode('Which saves an array as JSON?', ['await writeFile("menu.json", JSON.stringify(menu, null, 2));', 'await writeFile("menu.json", menu);', 'await readFile("menu.json", menu);', 'JSON.save("menu.json", menu);'], 'stringify makes the text, and 2 makes it nice to read.', 'A file holds text, not an array.'),
+    pickCode('Which saves an array as JSON?', ['await writeFile("menu.json", JSON.stringify(menu, null, 2));', 'await writeFile("menu.json", menu, JSON.stringify(null, 2));', 'await readFile("menu.json", JSON.stringify(menu));', 'JSON.save("menu.json", await writeFile(menu));'], 'stringify makes the text, and 2 makes it nice to read.', 'A file holds text, not an array.'),
     bugTask(['const text = await readFile("menu.json");', 'const menu = text;'], [[1, 'readFile("menu.json")', 'readFile("menu.json", "utf8")'], [2, 'const menu = text;', 'const menu = JSON.parse(text);']], 'Read as text, then parse.'),
     xray('<div class="c">$ node app.js</div><div class="l">[ \'monday.txt\', \'tuesday.txt\' ]</div><div class="f">false</div>', [
       ['.l', 'A list of files', 'readdir', ['readdir', 'existsSync', 'mkdir']],

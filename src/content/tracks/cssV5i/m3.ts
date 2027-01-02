@@ -64,9 +64,9 @@ export const CSS_I_M3: Lesson[] = [
   ]),
 
   challenge('css-i-3-ch', 'Module 3 Challenge', { icon: '🎬', name: 'Motion Designer' }, ['Write multi-step keyframes with good timing', 'Stagger entrances with delays', 'Build skeletons and respect reduced motion'], [
-    mcq(1, 'What does 50% mean inside @keyframes?', ['Halfway through the animation', 'Half the size', 'Half the speed', 'Half the opacity'], 'It is a moment in time, not a size.', { hint: '0% is the start and 100% is the end.' }),
+    mcq(1, 'What does 50% mean inside @keyframes?', ['Halfway through the animation', 'When it is half its size', 'When it moves at half speed', 'When it is half see-through'], 'It is a moment in time, not a size.', { hint: '0% is the start and 100% is the end.' }),
     mcq(2, 'Which property makes items start one after another?', ['animation-delay', 'animation-duration', 'transition-property', 'z-index'], 'A longer delay for each item makes them come one by one.', { mono: true, hint: 'The second one must wait a little.' }),
-    mcq(3, 'What does steps(4) do?', ['Jumps in 4 steps instead of gliding', 'Repeats 4 times', 'Waits 4 seconds', 'Goes 4 times faster'], 'The change is not smooth. It happens in 4 jumps.', { hint: 'Think of the second hand on a clock that ticks.' }),
+    mcq(3, 'What does steps(4) do?', ['Jumps in 4 steps instead of gliding', 'Plays the whole thing 4 times', 'Waits 4 seconds before it starts', 'Moves 4 times faster than normal'], 'The change is not smooth. It happens in 4 jumps.', { hint: 'Think of the second hand on a clock that ticks.' }),
     mcq(4, 'Why show a skeleton instead of a spinner?', ['It shows what is coming', 'It loads data faster', 'It uses no CSS', 'Spinners are not allowed'], 'You see where things will be, so nothing jumps and the wait feels shorter.', { hint: 'A spinner says only “wait”. What more can grey boxes say?' }),
     mcq(5, 'Which users does prefers-reduced-motion help?', ['People who feel sick with motion', 'People on slow internet', 'People with small screens', 'People using dark mode'], 'They switch it on in the phone, and your page should follow it.', { hint: 'Big movements can make someone feel dizzy.' }),
     swipe([

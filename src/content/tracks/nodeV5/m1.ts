@@ -185,9 +185,9 @@ export const NODE_M1: Lesson[] = [
 
   challenge('n-b-2-ch', 'Module 2 Challenge', { icon: '📦', name: 'Module Maker' }, ['Split code into modules', 'Use require and import', 'Use built-in modules'], [
     mcq(1, 'Which shares values in CommonJS?', ['module.exports', 'export default', 'share()', 'window.exports'], 'The other file gets them with require.', { mono: true, hint: 'It is about the exports of this module.' }),
-    mcq(2, 'Which turns on ES modules for .js files?', ['"type": "module" in package.json', '"modules": true', 'node --esm', 'A comment at the top'], 'After that, import and export work in all .js files. You can also name one file .mjs.', { mono: true, hint: 'You say it once for the whole project.' }),
+    mcq(2, 'Which turns on ES modules for .js files?', ['"type": "module" in package.json', '"modules": true in the .env file', 'node --esm in index.html', 'A comment at the top of app.js'], 'After that, import and export work in all .js files. You can also name one file .mjs.', { mono: true, hint: 'You say it once for the whole project.' }),
     mcq(3, 'How many default exports can a file have?', ['One', 'Any number', 'None', 'Two'], 'There is one default export, but as many named ones as you like.', { hint: 'The word default means the one you get if you say nothing.' }),
-    mcq(4, 'What does the node: prefix mean?', ['A module built into Node.js', 'A module from npm', 'A local file', 'An old module'], 'node:fs and node:path come with Node.js.', { hint: 'You do not have to install it.' }),
+    mcq(4, 'What does the node: prefix mean?', ['A module built into Node.js', 'A module you download from npm', 'A file in your own folder', 'A module that is out of date'], 'node:fs and node:path come with Node.js.', { hint: 'You do not have to install it.' }),
     mcq(5, 'What does path.basename("a/menu.json", ".json") give?', ['"menu"', '"menu.json"', '"a"', '".json"'], 'The folder goes too, so only the name is left.', { mono: true, hint: 'The second value says which ending to take away.' }),
     swipe([
       ['Variables in one module are private unless exported', true, 'Each file has its own scope.'],

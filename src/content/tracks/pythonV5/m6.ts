@@ -68,7 +68,7 @@ export const PY_B_M6: Lesson[] = [
   ]),
 
   challenge('p-b-6-ch', 'Module 6 Challenge', { icon: '⏳', name: 'Loop Master' }, ['Repeat with while', 'Wait for the right answer', 'Avoid never-ending loops'], [
-    mcq(1, 'A while loop repeats…', ['As long as its question is True', 'Exactly 10 times', 'Once', 'Until it prints'], 'The question is asked again before every round.', { hint: 'while means “during the time that”.' }),
+    mcq(1, 'A while loop repeats…', ['As long as its question is True', 'Exactly 10 times, then it stops', 'Once, and then it moves on', 'Until it prints something'], 'The question is asked again before every round.', { hint: 'while means “during the time that”.' }),
     mcq(2, 'What does a while True loop need to stop?', ['break', 'continue', 'pass', 'else'], 'break is the way out.', { mono: true, hint: 'The question is always true, so the exit must be inside the loop.' }),
     mcq(3, 'Which is better for “repeat 10 times”?', ['for n in range(10)', 'while True', 'if', 'input()'], 'for with range counts for you, so you cannot forget the counter.', { mono: true, hint: 'You know the number of rounds already.' }),
     mcq(4, 'What is wrong with while n > 0: print(n)?', ['n never changes', 'print is wrong', '> should be <', 'Nothing'], 'n stays the same, so the question is always true and the loop never ends.', { hint: 'n is 3. What is n after one round?' }),

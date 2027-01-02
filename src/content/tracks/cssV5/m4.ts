@@ -138,7 +138,7 @@ export const CSS_M4: Lesson[] = [
   ]),
 
   challenge('css-4-ch', 'Module 4 Challenge', { icon: '🔤', name: 'Type Setter' }, ['Choose fonts with safe fallbacks', 'Set size, weight, spacing and alignment', 'Add text effects and icons'], [
-    mcq(1, 'What is the last font in a good font stack?', ['A generic family like sans-serif', 'The fanciest font', 'Arial, always', 'The font file name'], 'Every phone has some sans-serif font, so the text always looks fine.', { hint: 'What if the phone has none of your fonts?' }),
+    mcq(1, 'What is the last font in a good font stack?', ['A generic family like sans-serif', 'The name of the font file', 'The size, like 16px', 'A second web font to download'], 'Every phone has some sans-serif font, so the text always looks fine.', { hint: 'What if the phone has none of your fonts?' }),
     mcq(2, 'Which weight is bold?', ['700', '400', '100', 'heavy'], 'The numbers go from 100, thin, to 900, very thick.', { mono: true, hint: 'Normal is 400. Bold is more.' }),
     mcq(3, 'What does @font-face do?', ['Loads your own font file', 'Makes text bigger', 'Picks the heading font', 'Adds an icon'], 'It gives the font a name, and says where the file is.', { hint: 'Your visitors do not have your font on their phone.' }),
     mcq(4, 'Which removes a link’s underline?', ['text-decoration: none', 'underline: false', 'text-style: plain', 'font-decoration: none'], 'text-decoration is for lines under, over and through the text.', { mono: true, hint: 'The line is a decoration of the text.' }),

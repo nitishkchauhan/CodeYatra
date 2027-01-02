@@ -260,10 +260,10 @@ export const NX_M8: Lesson[] = [
   ]),
 
   challenge('nx-i-8-ch', 'Module 8 Challenge', { icon: '🗄', name: 'Data Keeper' }, ['Connect safely with environment variables', 'Query and change data with an ORM', 'Check data before saving it'], [
-    mcq(1, 'Where should the database password go?', ['In an environment variable, like DATABASE_URL', 'In page.js', 'In a NEXT_PUBLIC_ variable', 'In public/'], 'NEXT_PUBLIC_ values are sent to everyone, so never use them for a secret.', { hint: 'It must not be in the code, and not in the browser.' }),
-    mcq(2, 'What is an ORM?', ['A tool that maps code to tables', 'A kind of database', 'A CSS library', 'A test tool'], 'With Prisma or Drizzle you write JavaScript, and they write the SQL.', { hint: 'It stands between your objects and the tables.' }),
+    mcq(1, 'Where should the database password go?', ['In an environment variable, like DATABASE_URL', 'In a NEXT_PUBLIC_ variable, so all can read', 'At the top of page.js, as a const', 'In a text file in public/'], 'NEXT_PUBLIC_ values are sent to everyone, so never use them for a secret.', { hint: 'It must not be in the code, and not in the browser.' }),
+    mcq(2, 'What is an ORM?', ['A tool that maps code to tables', 'A fast kind of database', 'A library of page styles', 'A tool that runs tests'], 'With Prisma or Drizzle you write JavaScript, and they write the SQL.', { hint: 'It stands between your objects and the tables.' }),
     mcq(3, 'Which query gets one row by id?', ['findUnique', 'findMany', 'count', 'create'], 'It gives one row, or null.', { mono: true, hint: 'An id is unique.' }),
-    mcq(4, 'Where do you create, update and delete?', ['In Server Actions or Route Handlers', 'In Client Components', 'In CSS', 'In public/'], 'Changes must run on the server.', { hint: 'Where are the database and its password?' }),
+    mcq(4, 'Where do you create, update and delete?', ['In Server Actions or Route Handlers', 'In Client Components, after a tap', 'In a file inside public/', 'In the CSS of the page'], 'Changes must run on the server.', { hint: 'Where are the database and its password?' }),
     mcq(5, 'Form values arrive as…', ['Text', 'Numbers', 'Booleans', 'Objects'], 'Use Number() and other tools to get the right type.', { hint: 'The user typed them.' }),
     swipe([
       ['NEXT_PUBLIC_ variables are visible to visitors', true, 'They go into the browser code.'],

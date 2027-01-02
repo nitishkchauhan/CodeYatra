@@ -72,7 +72,7 @@ export const PY_A_M5: Lesson[] = [
   ]),
 
   challenge('py-a-5-ch', 'Module 5 Challenge', { icon: '🎁', name: 'Decorator Pro' }, ['Pass functions around, and use closures', 'Write decorators that wrap any function', 'Speed things up with caching'], [
-    mcq(1, 'What is a closure?', ['A function that remembers', 'A closed file', 'A finished loop', 'A private class'], 'The inner function takes the variables around it along.', { hint: 'make_fee has ended, but add still knows amount.' }),
+    mcq(1, 'What is a closure?', ['A function that remembers', 'A loop that never finishes', 'A file that was closed', 'A class with no methods'], 'The inner function takes the variables around it along.', { hint: 'make_fee has ended, but add still knows amount.' }),
     mcq(2, '@timer above def f means…', ['f = timer(f)', 'timer = f(timer)', 'f(timer)', 'Nothing when the code runs'], 'From now on, calling f calls the new function.', { mono: true, hint: 'f goes into timer, and the result gets the name f.' }),
     mcq(3, 'Why use functools.wraps?', ['It keeps the name and docs', 'It makes it faster', 'It stores results', 'It catches errors'], 'Error messages and help then show the right name.', { hint: 'Without it, every decorated function would be called “wrapper”.' }),
     mcq(4, 'What does @functools.cache do?', ['Stores answers it has given', 'Saves the function to disk', 'Runs it in the background', 'Measures its time'], 'The slow work is done once, and the next time you get the stored answer.', { hint: 'What if the same question comes a second time?' }),
@@ -84,7 +84,7 @@ export const PY_A_M5: Lesson[] = [
       ['A decorator runs again on every call', false, 'It runs once, when the function is defined; the wrapper runs on each call.'],
     ]),
     pairs([['@logged', 'Wrap a function'], ['*args, **kwargs', 'Pass everything through'], ['functools.wraps', 'Keep the name'], ['lru_cache', 'Remember recent answers']], 'Decorator tools.'),
-    pickCode('Which wrapper passes everything through and keeps the result?', ['def wrapper(*args, **kwargs): return fn(*args, **kwargs)', 'def wrapper(): fn()', 'def wrapper(args): return fn(args)', 'def wrapper(*args): print(fn)'], '*args and **kwargs take everything, and return gives the result back.', 'Any arguments go in, and the real result must come out.'),
+    pickCode('Which wrapper passes everything through and keeps the result?', ['def wrapper(*args, **kwargs): return fn(*args, **kwargs)', 'def wrapper(): return fn(*args, **kwargs)', 'def wrapper(args, kwargs): return fn(args)', 'def wrapper(*args, **kwargs): print(fn)'], '*args and **kwargs take everything, and return gives the result back.', 'Any arguments go in, and the real result must come out.'),
     bugTask(['print(apply_all(with_fee(450), fares))', '        fn(*args, **kwargs)', 'total([450, 300])'], [[1, 'with_fee(450)', 'with_fee'], [2, 'fn(*args, **kwargs)', 'return fn(*args, **kwargs)'], [3, '[450, 300]', '(450, 300)']], 'Pass the function itself, return the result, and give caches unchangeable arguments.'),
     predictTask(['def twice(fn):', '    def wrapper(x):', '        return fn(fn(x))', '    return wrapper', '@twice', 'def add_fee(fare):', '    return fare + 20', 'print(add_fee(100))'], 'What does it print?', ['140', '120', '100', '240'], 'The fee is added twice: 100 + 20 + 20.'),
     arrange(['def make_fee(amount):', '    return lambda fare: fare + amount', 'print(make_fee(20)(450))'], 'make the function maker, then use it', ['470']),

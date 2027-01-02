@@ -41,7 +41,7 @@ export const PL_M7: Lesson[] = [
     mcq(2, 'The transpose of a 2 × 3 matrix is…', ['3 × 2', '2 × 3', '3 × 3', '2 × 2'], '2 rows of 3 become 3 rows of 2.', { mono: true, hint: 'Each row becomes a column.' }),
     mcq(3, 'Main diagonal of an n × n matrix?', ['m[i][i]', 'm[i][n - i]', 'm[0][i]', 'm[i][0]'], 'The row number and the column number are always equal: 0,0 then 1,1 then 2,2.', { mono: true, hint: 'On this diagonal you go one down and one right each time.' }),
     mcq(4, 'Searching a row- and column-sorted matrix from the top-right is…', ['O(rows + cols)', 'O(rows × cols)', 'O(1)', 'O(log n)'], 'You can remove at most every row and every column once.', { hint: 'Each look removes one whole row or one whole column.' }),
-    mcq(5, 'Why is [[0] * 3] * 2 a trap?', ['Both rows are the same list', 'It makes 3 rows', 'It is too slow', 'It has no zeros'], 'Both rows are one list, so a change in one shows up in the other.', { hint: '* 2 repeats the reference. How many inner lists are there really?' }),
+    mcq(5, 'Why is [[0] * 3] * 2 a trap?', ['Both rows are the same list', 'It makes 3 columns but 1 row', 'It is too slow for a grid', 'The zeros turn into None'], 'Both rows are one list, so a change in one shows up in the other.', { hint: '* 2 repeats the reference. How many inner lists are there really?' }),
     swipe([
       ['zip(*m) transposes a matrix', true, 'Columns become rows.'],
       ['Rotating clockwise = transpose then reverse each row', true, 'Two easy steps.'],
@@ -49,7 +49,7 @@ export const PL_M7: Lesson[] = [
       ['A 3 × 3 matrix has 9 cells', true, '3 × 3.'],
     ]),
     pairs([['zip(*m)', 'Transpose'], ['m[i][i]', 'Main diagonal'], ['len(m[0])', 'Columns'], ['sum(row)', 'Row total']], 'Matrix tools.'),
-    pickCode('Which makes a 3 × 3 matrix of zeros safely?', ['[[0] * 3 for _ in range(3)]', '[[0] * 3] * 3', '[0] * 9', '[[0, 0, 0]] * 3'], 'The comprehension runs [0] * 3 again for each row, so the rows are separate.', 'Which one builds a new row every time?'),
+    pickCode('Which makes a 3 × 3 matrix of zeros safely?', ['[[0] * 3 for _ in range(3)]', '[[0] * 3] * len(range(3))', '[0 for _ in range(9)]', '[[0, 0, 0]] * 3'], 'The comprehension runs [0] * 3 again for each row, so the rows are separate.', 'Which one builds a new row every time?'),
     bugTask(['m = [[1, 2], [3, 4]]', 'cols = len(m)', 'rows = len(m[0])'], [[2, 'cols = len(m)', 'rows = len(m)'], [3, 'rows = len(m[0])', 'cols = len(m[0])']], 'len(m) counts rows; len(m[0]) counts columns.'),
     predictTask(['m = [[1, 2, 3], [4, 5, 6]]', 't = [list(r) for r in zip(*m)]', 'print(t[2])'], 'What does it print?', ['[3, 6]', '[2, 5]', '[4, 5, 6]', '[1, 4]'], 'The third column.'),
     task(OLD, 'pl-matrix'),
@@ -170,7 +170,7 @@ export const PL_M7: Lesson[] = [
   challenge('pl-i-10-ch', 'Module 10 Challenge', { icon: '🏛', name: 'OOP Interviewer' }, ['Explain the four pillars', 'Use inheritance and super()', 'Tell class from instance attributes'], [
     mcq(1, 'Which pillar hides data behind methods?', ['Encapsulation', 'Inheritance', 'Polymorphism', 'Abstraction'], 'The data is kept inside the object, and you reach it only through its methods.', { hint: 'Think of medicine closed up inside a capsule.' }),
     mcq(2, 'Which pillar lets a child reuse a parent’s code?', ['Inheritance', 'Encapsulation', 'Abstraction', 'Overloading'], 'The child class gets the parent’s fields and methods without writing them again.', { hint: 'Think of what you get from your parents.' }),
-    mcq(3, 'What does super().__init__(name) do?', ['Runs the parent’s constructor', 'Makes a new parent', 'Deletes the child', 'Calls itself'], 'It lets the parent set up its part of the same object.', { mono: true, hint: 'The child needs its own set-up, and also the one from the class above.' }),
+    mcq(3, 'What does super().__init__(name) do?', ['Runs the parent’s constructor', 'Makes a second parent object', 'Deletes the child object', 'Calls its own constructor again'], 'It lets the parent set up its part of the same object.', { mono: true, hint: 'The child needs its own set-up, and also the one from the class above.' }),
     mcq(4, 'A class attribute is…', ['Shared by all objects', 'One per object', 'Private', 'Constant'], 'There is one copy on the class, and all objects read it.', { hint: 'It is written in the class, not on self.' }),
     mcq(5, 'Which method does print(obj) use?', ['__str__', '__init__', '__print__', 'toString'], 'print asks the object for its text with __str__.', { mono: true, hint: 'It starts and ends with two underscores, and its name is short for “string”.' }),
     swipe([
@@ -216,9 +216,9 @@ export const PL_M7: Lesson[] = [
   sql.challenge('pl-i-11-ch', 'Module 11 Challenge', { icon: '🗄', name: 'Query Cracker' }, ['Find the Nth highest value', 'Filter groups with HAVING', 'Handle NULLs and missing matches'], [
     mcq(1, 'Which keyword filters groups?', ['HAVING', 'WHERE', 'GROUP', 'FILTER'], 'HAVING filters groups, so it can use COUNT and SUM.', { mono: true, hint: 'WHERE works on rows. Which one works after the groups are made?' }),
     mcq(2, 'COUNT(phone) counts…', ['Rows with a phone number', 'Every row', 'Different phones only', 'Rows without a phone'], 'COUNT of a column skips NULL. COUNT(*) counts every row.', { mono: true, hint: 'What is the difference between COUNT(*) and COUNT of one column?' }),
-    mcq(3, 'LIMIT 1 OFFSET 2 after ORDER BY fare DESC gives…', ['The third highest fare', 'The second', 'The lowest', 'Two rows'], 'It skips the first two rows and takes one.', { hint: 'The dearest is first. OFFSET 2 jumps over how many?' }),
+    mcq(3, 'LIMIT 1 OFFSET 2 after ORDER BY fare DESC gives…', ['The third highest fare', 'The second highest fare', 'The three highest fares', 'The third lowest fare'], 'It skips the first two rows and takes one.', { hint: 'The dearest is first. OFFSET 2 jumps over how many?' }),
     mcq(4, 'Which removes the whole table, structure too?', ['DROP TABLE', 'DELETE FROM', 'TRUNCATE', 'REMOVE'], 'After DROP TABLE, both the rows and the table are gone.', { mono: true, hint: 'DELETE and TRUNCATE empty a table. Which one removes the table itself?' }),
-    mcq(5, 'A LEFT JOIN keeps…', ['Every row of the left table', 'Only matches', 'Every row of both', 'Only NULLs'], 'Left rows without a match stay, with NULL on the right side.', { hint: 'The name says which side is kept in full.' }),
+    mcq(5, 'A LEFT JOIN keeps…', ['Every row of the left table', 'Only the rows that match', 'Every row of both tables', 'Only the rows with NULL'], 'Left rows without a match stay, with NULL on the right side.', { hint: 'The name says which side is kept in full.' }),
     swipe([
       ['phone = NULL finds missing phones', false, 'Use IS NULL.'],
       ['DENSE_RANK gives ties the same rank', true, 'With no gaps.'],

@@ -67,7 +67,7 @@ export const PY_B_M4: Lesson[] = [
   challenge('p-b-4-ch', 'Module 4 Challenge', { icon: '🔀', name: 'Decision Maker' }, ['Ask True or False questions', 'Choose with if, elif and else', 'Combine questions with and, or and not'], [
     mcq(1, 'What does 3 > 5 give?', ['False', 'True', '3', 'An error'], '3 is smaller than 5, so the comparison is false.', { mono: true, hint: 'Is 3 the bigger one?' }),
     mcq(2, 'Which compares two values?', ['==', '=', '=>', '<>'], '== asks whether two values are the same.', { mono: true, hint: 'A single = already has another job.' }),
-    mcq(3, 'When does else run?', ['When no test above is True', 'Always', 'First', 'Never'], 'If one of the tests above is true, Python skips the else.', { hint: 'It catches what is left.' }),
+    mcq(3, 'When does else run?', ['When no test above is True', 'Always, after the other blocks', 'First, before any test is tried', 'Never, it is only a comment'], 'If one of the tests above is true, Python skips the else.', { hint: 'It catches what is left.' }),
     mcq(4, 'What is True and False?', ['False', 'True', 'None', 'An error'], 'One side is false, so the whole thing is false.', { mono: true, hint: 'Both sides have to be true.' }),
     mcq(5, 'What is not False?', ['True', 'False', 'None', '0'], 'The opposite of False is True.', { mono: true, hint: 'not turns it round.' }),
     swipe([

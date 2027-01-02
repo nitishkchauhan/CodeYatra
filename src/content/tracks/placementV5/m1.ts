@@ -40,7 +40,7 @@ export const PL_M1: Lesson[] = [
 
   challenge('pl-b-1-ch', 'Module 1 Challenge', { icon: '🧭', name: 'Round Ready' }, ['Plan before coding', 'Read input the usual ways', 'Match the expected output exactly'], [
     mcq(1, 'What should you do before writing code?', ['Try small examples and edge cases', 'Start typing at once', 'Search for the answer', 'Write all the comments'], 'Small examples show you the rule, and edge cases show you where it breaks.', { hint: 'Most failed answers miss a case. When is the cheapest time to find it?' }),
-    mcq(2, 'Which reads “4 9 2” into a list of ints?', ['list(map(int, input().split()))', 'int(input())', 'input().split()', 'list(input())'], 'split() makes the pieces, and map(int, …) turns each one into a number.', { mono: true, hint: 'input() gives text. You need to cut it up, and then change each piece.' }),
+    mcq(2, 'Which reads “4 9 2” into a list of ints?', ['list(map(int, input().split()))', 'int(input().split(","))', 'list(input()).split(int)', 'input().split().int()'], 'split() makes the pieces, and map(int, …) turns each one into a number.', { mono: true, hint: 'input() gives text. You need to cut it up, and then change each piece.' }),
     mcq(3, 'A judge expects 30 and you print “Total: 30”. Result?', ['Wrong answer', 'Accepted', 'Partially accepted', 'Time limit exceeded'], 'The output must match exactly, so extra words make it wrong.', { hint: 'A judge is a program. It compares your output letter by letter.' }),
     mcq(4, 'Which is an edge case for “average of a list”?', ['An empty list', 'A list of 5 numbers', 'Sorted numbers', 'Positive numbers'], 'len([]) is 0, and dividing by 0 stops the program.', { hint: 'For which list would you divide by 0?' }),
     mcq(5, 'In FizzBuzz, why test % 15 first?', ['Or % 3 would catch 15 first', 'It runs faster', '15 is the biggest', 'Python needs that order'], '15 passes both tests, so the most specific test must come first.', { hint: '15 can be divided by 3 as well. Which branch would run first?' }),
@@ -84,7 +84,7 @@ export const PL_M1: Lesson[] = [
 
   challenge('pl-b-2-ch', 'Module 2 Challenge', { icon: '🔤', name: 'String Solver' }, ['Reverse strings and words', 'Check palindromes', 'Count characters'], [
     mcq(1, '"Sutton"[::-1] is…', ['"nottuS"', '"Sutton"', '"nottus"', '"S"'], '[::-1] reverses the letters and changes nothing else.', { mono: true, hint: 'Read it from the last letter to the first. Capitals stay capitals.' }),
-    mcq(2, 'Which reverses the word order of a sentence s?', ['" ".join(s.split()[::-1])', 's[::-1]', 's.reverse()', 'reversed(s)'], 'split makes a list of words, [::-1] reverses it, and join makes one text again.', { mono: true, hint: 'Cut it into words first, then turn round the list, not the letters.' }),
+    mcq(2, 'Which reverses the word order of a sentence s?', ['" ".join(s.split()[::-1])', 's[::-1].split(" ").join()', 's.split().reverse()', '"".join(reversed(s))'], 'split makes a list of words, [::-1] reverses it, and join makes one text again.', { mono: true, hint: 'Cut it into words first, then turn round the list, not the letters.' }),
     mcq(3, '"banana".find("n") is…', ['2', '1', '3', '-1'], 'find gives the index of the first n.', { mono: true, hint: 'Count from 0: b is 0, a is 1.' }),
     mcq(4, 'Can you change s[0] = "X" on a Python string?', ['No, strings cannot change', 'Yes, always', 'Only for letters', 'Only for short strings'], 'Strings cannot be changed. Make a new one: "X" + s[1:].', { hint: 'Which Python types can you change after making them?' }),
     mcq(5, 'Which is a palindrome?', ['"racecar"', '"train"', '"banana"', '"level up"'], 'racecar is the same in both directions.', { mono: true, hint: 'Read each one backwards.' }),
@@ -95,7 +95,7 @@ export const PL_M1: Lesson[] = [
       ['join is called on the separator', true, '" ".join(words).'],
     ]),
     pairs([['s[::-1]', 'Reverse'], ['s.split()', 'Words'], ['s.count("a")', 'How many a'], ['s.lower()', 'Small letters']], 'String tools.'),
-    pickCode('Which counts the vowels in s?', ['sum(1 for ch in s.lower() if ch in "aeiou")', 's.count("aeiou")', 'len("aeiou")', 's.find("aeiou")'], 'It adds 1 for every letter that is a vowel.', 'count looks for the whole text "aeiou" in one piece. You need one letter at a time.'),
+    pickCode('Which counts the vowels in s?', ['sum(1 for ch in s.lower() if ch in "aeiou")', 'sum(s.lower().count("aeiou"))', 'len(ch for ch in "aeiou" if s)', 's.lower().find("aeiou") + 1'], 'It adds 1 for every letter that is a vowel.', 'count looks for the whole text "aeiou" in one piece. You need one letter at a time.'),
     bugTask(['s = "hello"', 's[0] = "H"', 'print(s)'], [[2, 's[0] = "H"', 's = "H" + s[1:]']], 'Strings can’t be changed in place; build a new one.'),
     predictTask(['s = "programming"', 'seen = ""', 'for ch in s:', '    if ch not in seen:', '        seen += ch', 'print(seen)'], 'What does it print?', ['progamin', 'programming', 'prgmn', 'progrmin'], 'Each letter once, in order of first appearance.'),
     task(OLD, 'pl-reverse'),
@@ -261,7 +261,7 @@ export const PL_M1: Lesson[] = [
     mcq(2, 'In a 4-row pyramid, how many spaces start row 1?', ['3', '4', '1', '0'], 'Row i has n − i spaces, so row 1 has 4 − 1 = 3.', { mono: true, hint: 'The last row has no spaces, and each row above has one more.' }),
     mcq(3, 'range(1, n + 1) gives…', ['1 to n', '0 to n', '1 to n − 1', '0 to n − 1'], 'It stops before n + 1, so the last number is n.', { mono: true, hint: 'range leaves out its second number.' }),
     mcq(4, 'Total stars in a pyramid of n rows?', ['n²', '2n', 'n(n+1)/2', 'n'], '1 + 3 + 5 = 9 = 3 × 3. The first n odd numbers always add up to n².', { mono: true, hint: 'The rows have 1, 3, 5 … stars. Add up three rows and look.' }),
-    mcq(5, 'Which prints row i of “1 2 3 … i”?', ['" ".join(str(j) for j in range(1, i + 1))', 'print(1, i)', 'str(i) * i', 'range(i)'], 'join needs text, so each number is changed with str first.', { mono: true, hint: 'You need every number from 1 to i, with spaces between them.' }),
+    mcq(5, 'Which prints row i of “1 2 3 … i”?', ['" ".join(str(j) for j in range(1, i + 1))', '" ".join(range(1, i + 1))', 'str(i) * i + " "', '" ".join(str(i) for j in range(i))'], 'join needs text, so each number is changed with str first.', { mono: true, hint: 'You need every number from 1 to i, with spaces between them.' }),
     swipe([
       ['print() adds a new line by default', true, 'end="\\n".'],
       ['An inverted triangle counts rows down', true, 'range(n, 0, -1).'],

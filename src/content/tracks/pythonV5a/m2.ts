@@ -84,7 +84,7 @@ export const PY_A_M2: Lesson[] = [
       ['Logs are a good place for passwords', false, 'Never.'],
     ]),
     pairs([['KeyError', 'Missing key'], ['IndexError', 'Past the end of a list'], ['breakpoint()', 'Pause and look'], ['log.warning', 'Something to watch']], 'Debugging tools.'),
-    pickCode('Which records an error with its traceback?', ['except Exception: log.exception("Booking failed")', 'except: pass', 'print(Exception)', 'log.debug(traceback)'], 'log.exception writes your message and the whole traceback.', 'Which one writes down the error and hides nothing?'),
+    pickCode('Which records an error with its traceback?', ['except Exception: log.exception("Booking failed")', 'except Exception: print("Booking failed")', 'except: pass  # Booking failed', 'except Exception: log.debug("ok")'], 'log.exception writes your message and the whole traceback.', 'Which one writes down the error and hides nothing?'),
     bugTask(['    total = f', 'return sum(rows) / len(rows)', 'logging.basicConfig(level=logging.ERROR)'], [[1, 'total = f', 'total += f'], [2, '/ len(rows)', '/ len(rows) if rows else 0'], [3, 'logging.ERROR', 'logging.INFO']], 'Add instead of replacing, guard against empty lists, and INFO shows normal events.'),
     predictTask(['fares = [450, 300]', 'total = 0', 'for f in fares:', '    total = total + f', 'print(total / len(fares))'], 'What does it print?', ['375.0', '375', '750', '300.0'], '750 / 2. Dividing with / always gives a float.'),
     arrange(['import logging, sys', 'logging.basicConfig(stream=sys.stdout, format="%(levelname)s %(message)s", level=logging.INFO, force=True)', 'logging.info("Booked 2 seats")'], 'import, set up logging, then log', ['INFO Booked 2 seats']),

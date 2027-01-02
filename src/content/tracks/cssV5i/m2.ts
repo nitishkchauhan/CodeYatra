@@ -69,7 +69,7 @@ export const CSS_I_M2: Lesson[] = [
     mcq(1, 'What are the three values of clamp()?', ['Smallest, preferred, largest', 'Largest, smallest, step', 'Width, height, ratio', 'Start, end, speed'], 'The middle value is used, as long as it stays between the other two.', { hint: 'Say it in order: at least, wished, at most.' }),
     mcq(2, 'A container query asks about…', ['The container’s size', 'The screen size', 'The font size', 'The device type'], 'The same card can look different in a narrow and in a wide place.', { hint: 'The name says what it looks at.' }),
     mcq(3, 'Which marks an element as a container?', ['container-type: inline-size', 'contain: layout', 'display: container', 'position: relative'], 'After this, @container can ask for its width.', { mono: true, hint: 'You say what type of container it is.' }),
-    mcq(4, 'What does aspect-ratio: 16 / 9 do?', ['Keeps a 16:9 shape at any width', 'Makes it 16px by 9px', 'Zooms to 169%', 'Nothing on images'], 'The height follows the width.', { hint: 'It is about the shape, not about pixels.' }),
+    mcq(4, 'What does aspect-ratio: 16 / 9 do?', ['Keeps a 16:9 shape at any width', 'Makes it 16px wide and 9px tall', 'Zooms the picture to 169%', 'Cuts the picture into 16 parts'], 'The height follows the width.', { hint: 'It is about the shape, not about pixels.' }),
     mcq(5, 'Which object-fit value shows the whole picture, maybe with gaps?', ['contain', 'cover', 'fill', 'none'], 'The whole picture fits inside, so there may be empty space at the sides.', { mono: true, hint: 'cover cuts the edges off. This one does not.' }),
     swipe([
       ['5vw on its own can be tiny on phones', true, 'That’s why clamp adds limits.'],
@@ -78,7 +78,7 @@ export const CSS_I_M2: Lesson[] = [
       ['clamp(3rem, 5vw, 1rem) is correct', false, 'The minimum must come first.'],
     ]),
     pairs([['clamp()', 'Grow between limits'], ['@container', 'Ask about the box'], ['aspect-ratio', 'Keep a shape'], ['object-fit', 'Crop or fit media']], 'Tools for components that fit anywhere.'),
-    pickCode('Which puts the card’s picture beside the text when its box is 400px or wider?', ['@container (min-width: 400px) { .card { grid-template-columns: 160px 1fr; } }', '@media (container: 400px) { .card { … } }', '.card:container(400px) { … }', '@container 400px { … }'], '@container looks at the box of the card, and then the grid gets two columns.', 'You ask about the box, not about the screen.'),
+    pickCode('Which puts the card’s picture beside the text when its box is 400px or wider?', ['@container (min-width: 400px) { .card { grid-template-columns: 160px 1fr; } }', '@media (container: 400px) { .card { grid-template-columns: 160px 1fr; } }', '.card:container(400px) { display: grid; grid-columns: 160px 1fr; }', '@container 400px { .card { columns: 160px 1fr; } }'], '@container looks at the box of the card, and then the grid gets two columns.', 'You ask about the box, not about the screen.'),
     bugTask(['.wrap { container: inline-size; }', 'h1 { font-size: clamp(2rem, 4vw); }'], [[1, 'container: inline-size', 'container-type: inline-size'], [2, 'clamp(2rem, 4vw)', 'clamp(2rem, 4vw, 3rem)']], 'The property is container-type, and clamp() needs all three values.'),
     xray(
       { html: `<h1 class="big">Hi, I build websites</h1>${CARD}`, css: `${CARD_CSS} .big{font-size:clamp(1.4rem,5vw,2.6rem);margin:0 0 8px}` },

@@ -86,11 +86,11 @@ export const CSS_I_M4: Lesson[] = [
   ]),
 
   challenge('css-i-4-ch', 'Module 4 Challenge', { icon: '🎨', name: 'Theme Builder' }, ['Organise variables into design tokens', 'Switch light and dark themes with data-theme', 'Control which rules win with @layer'], [
-    mcq(1, 'What is a design token?', ['A named design value, defined once', 'A password', 'A CSS file', 'A font'], 'Change it in one place, and the whole site changes.', { hint: 'You give a colour a name and use the name everywhere.' }),
+    mcq(1, 'What is a design token?', ['A named design value, defined once', 'A secret password for the site', 'A separate CSS file per page', 'A font that you have to load'], 'Change it in one place, and the whole site changes.', { hint: 'You give a colour a name and use the name everywhere.' }),
     mcq(2, 'Which name is best for a token?', ['--color-brand', '--purple', '--x1', '--myColor2'], 'The name says the job and not the look, so it stays true.', { mono: true, hint: 'What if the brand changes from purple to green?' }),
     mcq(3, 'What does [data-theme="dark"] select?', ['An element with data-theme="dark"', 'Dark-coloured elements', 'The phone’s dark mode', 'All elements'], 'It picks the element that has this attribute with this value.', { hint: 'Square brackets look at attributes.' }),
     mcq(4, 'In @layer a, b; which wins?', ['b', 'a', 'The more specific selector', 'Neither'], 'A later layer beats an earlier one, whatever the selectors are.', { mono: true, hint: 'The order of the layers decides, as with equal rules.' }),
-    mcq(5, 'Which follows the phone’s dark mode by default?', ['@media (prefers-color-scheme: dark)', '[data-theme="dark"]', '@layer dark', ':root:dark'], 'prefers-color-scheme reads the setting of the phone.', { mono: true, hint: 'The user prefers a colour scheme, and CSS can ask for it.' }),
+    mcq(5, 'Which follows the phone’s dark mode by default?', ['@media (prefers-color-scheme: dark)', '@media (theme: dark)', '@layer dark-color-scheme', ':root:prefers(dark)'], 'prefers-color-scheme reads the setting of the phone.', { mono: true, hint: 'The user prefers a colour scheme, and CSS can ask for it.' }),
     swipe([
       ['Components should read tokens, not raw colours', true, 'So themes can change them.'],
       ['A dark theme needs a second set of components', false, 'Only the tokens change.'],

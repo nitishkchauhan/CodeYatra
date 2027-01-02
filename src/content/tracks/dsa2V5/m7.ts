@@ -67,10 +67,10 @@ export const DSA2_M7: Lesson[] = [
   ]),
 
   challenge('dsa2-b-5-ch', 'Shortest Paths Challenge', { icon: '🛣', name: 'Route Planner' }, ['Find shortest weighted paths', 'Know when Dijkstra fails', 'Connect places at least cost'], [
-    mcq(1, 'Dijkstra uses which structure?', ['A priority queue (heap)', 'A plain queue', 'A stack', 'A set only'], 'A heap gives the smallest distance first.', { hint: 'It always needs the nearest unfinished place next.' }),
+    mcq(1, 'Dijkstra uses which structure?', ['A priority queue (heap)', 'A stack (last in, first out)', 'A plain queue (deque)', 'A set of visited nodes'], 'A heap gives the smallest distance first.', { hint: 'It always needs the nearest unfinished place next.' }),
     mcq(2, 'Dijkstra needs edge weights that are…', ['Not negative', 'All equal', 'Whole numbers', 'Sorted'], 'A negative edge breaks that promise. Use Bellman-Ford for those.', { hint: 'It trusts that going further never makes a path shorter.' }),
     mcq(3, 'With equal weights, which simpler search finds shortest paths?', ['BFS', 'DFS', 'Binary search', 'Topological sort'], 'BFS finds the path with the fewest edges, and needs no heap.', { hint: 'If every edge costs the same, then distance is just the number of edges.' }),
-    mcq(4, 'What does a minimum spanning tree minimise?', ['The total weight connecting every node', 'The longest edge only', 'The number of nodes', 'One route’s length'], 'It connects all nodes, and the sum of its edges is as small as possible.', { hint: 'Every village must be connected for the least money in total.' }),
+    mcq(4, 'What does a minimum spanning tree minimise?', ['The total weight connecting every node', 'The length of the longest edge only', 'The number of nodes in the tree', 'The shortest route from A to B'], 'It connects all nodes, and the sum of its edges is as small as possible.', { hint: 'Every village must be connected for the least money in total.' }),
     mcq(5, 'Kruskal skips an edge when…', ['It would make a loop', 'It is cheap', 'It is the first', 'Its weight is odd'], 'That edge adds cost but connects nothing new.', { hint: 'What if both ends are already connected?' }),
     swipe([
       ['Dijkstra relaxes edges to improve distances', true, 'If shorter, update.'],
@@ -185,11 +185,11 @@ export const DSA2_M7: Lesson[] = [
   ]),
 
   challenge('dsa2-b-7-ch', 'Dynamic Programming Challenge', { icon: '🧠', name: 'DP Thinker' }, ['Spot overlapping subproblems', 'Memoize recursive solutions', 'Fill 1-D and 2-D tables'], [
-    mcq(1, 'DP helps when a problem has…', ['Overlapping subproblems', 'No recursion', 'Sorted input', 'Only strings'], 'The same smaller problem comes up again and again, so one saved answer is used many times.', { hint: 'When does it pay to remember an answer?' }),
+    mcq(1, 'DP helps when a problem has…', ['Overlapping subproblems', 'Input that is already sorted', 'Only strings, never numbers', 'A loop inside a loop'], 'The same smaller problem comes up again and again, so one saved answer is used many times.', { hint: 'When does it pay to remember an answer?' }),
     mcq(2, 'Memoization is…', ['Recursion that remembers', 'Filling a table from 0 up', 'Sorting first', 'A kind of heap'], 'It is recursion with a memory. Filling a table from small to big is called bottom-up.', { hint: 'You start from the big problem and remember each answer.' }),
     mcq(3, 'Plain recursive Fibonacci is about…', ['O(2ⁿ)', 'O(n)', 'O(log n)', 'O(1)'], 'The calls roughly double at every level, and most of them repeat.', { mono: true, hint: 'Each call makes two more calls.' }),
     mcq(4, 'Fewest coins for 10 with coins [1, 5, 7] is…', ['2', '4', '3', '10'], '5 + 5 uses two coins.', { hint: 'Is the biggest coin always the best start?' }),
-    mcq(5, 'Which problem uses a 2-D table?', ['Longest common subsequence', 'Linear search', 'Binary search', 'Two sum'], 'One string goes along the rows and the other along the columns.', { hint: 'Which problem compares two things, letter by letter?' }),
+    mcq(5, 'Which problem uses a 2-D table?', ['Longest common subsequence', 'Searching a sorted list', 'Finding the largest number', 'Reversing a linked list'], 'One string goes along the rows and the other along the columns.', { hint: 'Which problem compares two things, letter by letter?' }),
     swipe([
       ['@cache can memoize a function', true, 'functools.'],
       ['Greedy always finds the fewest coins', false, 'Not for [1, 5, 7].'],

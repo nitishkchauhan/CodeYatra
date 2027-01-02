@@ -77,7 +77,7 @@ export const PY_B_M10: Lesson[] = [
       ['Only Python can raise errors', false, 'You can too, with raise.'],
     ]),
     pairs([['try', 'The risky lines'], ['except', 'If it fails'], ['finally', 'Always'], ['raise', 'Make an error']], 'Error tools.'),
-    pickCode('Which turns typed text into a number safely?', ['int() inside try, with except ValueError', 'int(typed) with no checks', 'except: pass on its own', 'str(typed)'], 'If the text is not a number, except catches it and the program goes on.', 'Try it, and be ready for the one error that may come.'),
+    pickCode('Which turns typed text into a number safely?', ['int() inside try, with except ValueError', 'int(typed) with no checks at all', 'except: pass around the whole program', 'str(typed) + 1 in a loop'], 'If the text is not a number, except catches it and the program goes on.', 'Try it, and be ready for the one error that may come.'),
     bugTask(['except:', 'raise "cups must be 1 to 10"', 'cups = int("two")'], [[1, 'except:', 'except ValueError:'], [2, '"cups must be 1 to 10"', 'ValueError("cups must be 1 to 10")'], [3, '"two"', '"2"']], 'Name the error you catch, raise an error (not text), and int() needs digits.'),
     predictTask(['def safe_int(text):', '    try:', '        return int(text)', '    except ValueError:', '        return 0', 'print(safe_int("7") + safe_int("seven"))'], 'What does it print?', ['7', '0', '14', 'An error'], '"seven" isn’t digits, so it becomes 0.'),
     arrange(['try:', '    n = int("forty")', 'except ValueError:', '    print("Not a number")'], 'try the risky line, catch the error, then explain', ['Not a number']),

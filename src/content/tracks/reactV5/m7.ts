@@ -159,7 +159,7 @@ export const R_M7: Lesson[] = [
       ['Error messages belong in state', true, 'So they show and hide.'],
     ]),
     pairs([['value={name}', 'Show the state'], ['onChange', 'Save each change'], ['...form', 'Keep the other fields'], ['role="alert"', 'Read errors out']], 'Form tools.'),
-    pickCode('Which is a working controlled input?', ['<input value={name} onChange={(e) => setName(e.target.value)} />', '<input value={name} />', '<input onChange={setName} />', '<input value="name" onChange={name} />'], 'With value alone, nobody could type in it.', 'It needs both: a value, and a way to change it.'),
+    pickCode('Which is a working controlled input?', ['<input value={name} onChange={(e) => setName(e.target.value)} />', '<input value={name} onClick={() => setName(name)} />', '<input onChange={setName} defaultValue={setName} />', '<input value="name" onChange={(e) => name = e} />'], 'With value alone, nobody could type in it.', 'It needs both: a value, and a way to change it.'),
     bugTask(['<input value={name} />', 'setForm({ [e.target.name]: e.target.value });', 'function send(e) { console.log("Sent"); }'], [[1, '<input value={name} />', '<input value={name} onChange={(e) => setName(e.target.value)} />'], [2, '{ [e.target.name]', '{ ...form, [e.target.name]'], [3, '{ console.log', '{ e.preventDefault(); console.log']], 'Add onChange, keep the other fields, and stop the reload.'),
     xray('<form class="card"><label>Mobile number</label><input value="123"><p class="err" role="alert">Enter a 10-digit mobile number</p><button>Send</button></form>', [
       ['input', 'The number box', 'value={phone} onChange={…}', ['value={phone} onChange={…}', '{error}', 'onSubmit={send}']],

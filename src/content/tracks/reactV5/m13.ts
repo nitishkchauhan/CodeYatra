@@ -176,10 +176,10 @@ export const R_M13: Lesson[] = [
   ], 'intermediate'),
 
   challenge('r-i-13-ch', 'Module 13 Challenge', { icon: '🏗', name: 'State Architect' }, ['Share values with context', 'Manage changes with a reducer', 'Combine context and a reducer'], [
-    mcq(1, 'What is prop drilling?', ['Passing it through many layers', 'Changing a prop', 'Deleting a prop', 'Testing a prop'], 'Components in between only hand it on. Context avoids that.', { hint: 'The prop goes through every floor of the house, like a drill.' }),
+    mcq(1, 'What is prop drilling?', ['Passing it through many layers', 'Changing a prop inside a child', 'Deleting a prop you don’t need', 'Giving two props the same name'], 'Components in between only hand it on. Context avoids that.', { hint: 'The prop goes through every floor of the house, like a drill.' }),
     mcq(2, 'Which reads a context?', ['useContext(ThemeContext)', 'ThemeContext.read()', 'useState(ThemeContext)', 'props.ThemeContext'], 'It gives the value from the nearest provider above.', { mono: true, hint: 'It is a hook, and its name says what it does.' }),
     mcq(3, 'What does a reducer receive?', ['The current state and an action', 'Only an action', 'The props', 'An element on the page'], 'It is called with (state, action).', { hint: '(state, …): it must know where you are, and what should happen.' }),
-    mcq(4, 'What must a reducer give back?', ['The next state, as a new value', 'Nothing', 'The action', 'A promise'], 'React draws again only if it gets a new value.', { hint: 'A reducer never changes the old state.' }),
+    mcq(4, 'What must a reducer give back?', ['The next state, as a new value', 'The action that was sent to it', 'A promise that ends later', 'Nothing, it changes the old state'], 'React draws again only if it gets a new value.', { hint: 'A reducer never changes the old state.' }),
     mcq(5, 'In React 19, which gives a context a value for everything inside?', ['<ThemeContext value="dark">', '<ThemeContext set="dark">', 'ThemeContext.value = "dark"', 'useContext("dark")'], 'In older code you see <ThemeContext.Provider value="dark">.', { mono: true, hint: 'It is a tag with a value, and it goes round other things.' }),
     swipe([
       ['createContext takes a default value', true, 'Used when nothing above gives one.'],

@@ -117,7 +117,7 @@ export const R_M5: Lesson[] = [
     mcq(1, 'Which shows <Badge /> only when veg is true?', ['{veg && <Badge />}', '{veg || <Badge />}', '{if (veg) <Badge />}', '{veg : <Badge />}'], 'If veg is false, nothing is drawn.', { mono: true, hint: 'a && b gives b only when a is true.' }),
     mcq(2, 'Which picks between two texts?', ['{open ? "Open" : "Closed"}', '{open && "Open" : "Closed"}', '{open || "Closed"}', '{open ?? "Open"}'], 'The ternary gives one of the two texts.', { mono: true, hint: 'You need both a yes part and a no part.' }),
     mcq(3, 'What does a component draw when it returns null?', ['Nothing', 'null', 'An empty box', 'An error'], 'React draws no box and no text.', { hint: 'It is JavaScript’s word for “empty on purpose”.' }),
-    mcq(4, 'Why might a 0 appear on the page?', ['{count && …} draws 0 when count is 0', 'React adds it', 'CSS shows it', 'A bug in the browser'], 'React draws the number 0. Write count > 0 && … in place of it.', { hint: 'The left side of && is a number here. What is shown if it is 0?' }),
+    mcq(4, 'Why might a 0 appear on the page?', ['{count && …} draws 0 when count is 0', 'React adds a 0 to every list', 'The CSS of the page shows it', 'The browser has a bug in it'], 'React draws the number 0. Write count > 0 && … in place of it.', { hint: 'The left side of && is a number here. What is shown if it is 0?' }),
     mcq(5, 'Data is still on its way. What should the user see?', ['A loading message', 'A blank page', 'An error', 'Old data forever'], 'The user sees at once that something is happening.', { hint: 'An empty page looks broken.' }),
     swipe([
       ['false in JSX draws nothing', true, 'Like null.'],

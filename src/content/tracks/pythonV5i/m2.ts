@@ -74,7 +74,7 @@ export const PY_I_M2: Lesson[] = [
     mcq(2, 'What does a, b = b, a do?', ['Swaps the two values', 'Makes a tuple of four', 'Copies a into b', 'Raises an error'], 'a gets the old b, and b gets the old a.', { mono: true, hint: 'The right side is read completely before anything is stored.' }),
     mcq(3, 'Which gives the values in the first set only?', ['a - b', 'a & b', 'a | b', 'a ^ b'], 'a - b keeps what is in a but not in b.', { mono: true, hint: 'You take something away.' }),
     mcq(4, 'What does zip(["x", "y"], [1, 2]) pair up?', ["('x', 1) and ('y', 2)", "('x', 'y') and (1, 2)", 'x1 and y2', "['x', 'y', 1, 2]"], 'Items in the same position make a pair.', { mono: true, hint: 'A zip on a jacket joins the left and the right side, tooth by tooth.' }),
-    mcq(5, 'In match, what does case _: catch?', ['Anything not matched above', 'Only underscores', 'Errors', 'Empty values'], 'It is the last case, like else.', { hint: '_ means “I do not care what it is”.' }),
+    mcq(5, 'In match, what does case _: catch?', ['Anything not matched above', 'Only names that start with _', 'Only values that are empty', 'Any case that had an error'], 'It is the last case, like else.', { hint: '_ means “I do not care what it is”.' }),
     swipe([
       ['Tuples can be changed after they are made', false, 'They are fixed.'],
       ['A set keeps each value once', true, 'Repeats are dropped.'],
@@ -82,7 +82,7 @@ export const PY_I_M2: Lesson[] = [
       ['A set keeps the order you added things in', false, 'Sets have no order.'],
     ]),
     pairs([['zip', 'Walk lists together'], ['enumerate', 'Number each item'], ['&', 'In both sets'], ['case _', 'Anything else']], 'Grouped-value tools.'),
-    pickCode('Which prints “1. 90101”, then “2. 90102”?', ['for i, t in enumerate(trains, start=1): print(f"{i}. {t}")', 'for i in trains: print(i + ". " + t)', 'for t in enumerate(trains): print(t)', 'for i, t in zip(trains): print(i, t)'], 'enumerate gives both, and the f-string puts them into the text.', 'You need a number and the train in every round, and the number starts at 1.'),
+    pickCode('Which prints “1. 90101”, then “2. 90102”?', ['for i, t in enumerate(trains, start=1): print(f"{i}. {t}")', 'for i, t in trains: print(f"{i + 1}. {t}", enumerate=True)', 'for t in enumerate(trains, start=1): print(t + ". " + t)', 'for i, t in zip(trains, start=1): print(f"{i}. {t}")'], 'enumerate gives both, and the f-string puts them into the text.', 'You need a number and the train in every round, and the number starts at 1.'),
     bugTask(['train, seats = ("90101", 2, "Window")', 'first = unique[0]', 'both = monday + tuesday'], [[1, 'train, seats', 'train, seats, seat'], [2, 'unique[0]', 'sorted(unique)[0]'], [3, 'monday + tuesday', 'monday & tuesday']], 'One name per value, sets have no positions, and “in both” is &.'),
     predictTask(['monday = {101, 102, 103}', 'tuesday = {103, 104}', 'print(len(monday | tuesday), len(monday & tuesday))'], 'What does it print?', ['4 1', '5 1', '4 2', '3 1'], 'Four different travellers in all; only 103 on both days.'),
     arrange(['booking = ("90101", 2)', 'train, seats = booking', 'print(f"{train}: {seats} seats")'], 'make the tuple, unpack it, then print', ['90101: 2 seats']),

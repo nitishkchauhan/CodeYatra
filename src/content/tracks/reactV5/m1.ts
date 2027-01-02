@@ -111,7 +111,7 @@ export const R_M1: Lesson[] = [
   ]),
 
   challenge('r-b-1-ch', 'Module 1 Challenge', { icon: '🧩', name: 'Component Maker' }, ['Write components that return JSX', 'Follow the rules of JSX', 'Build a page from small components'], [
-    mcq(1, 'What is a React component?', ['A function that returns what to show', 'A CSS rule', 'A database', 'An HTML file'], 'It is a function that returns JSX, and React draws that.', { hint: 'You write it in JavaScript, and it gives something back.' }),
+    mcq(1, 'What is a React component?', ['A function that returns what to show', 'A file full of CSS rules', 'A table in a database', 'An HTML file the browser opens'], 'It is a function that returns JSX, and React draws that.', { hint: 'You write it in JavaScript, and it gives something back.' }),
     mcq(2, 'Component names must start with…', ['A capital letter', 'A number', 'The word use', 'A small letter'], 'MenuCard is a component, and menuCard would be read as an HTML tag.', { hint: 'How does React tell <MenuCard> from a normal tag such as <p>?' }),
     mcq(3, 'Which sets a CSS class in JSX?', ['className', 'class', 'cssClass', 'styleClass'], 'In JSX you write className, and the browser gets class.', { mono: true, hint: 'class is a word that JavaScript uses already.' }),
     mcq(4, 'What do curly braces { } do in JSX?', ['Put JavaScript inside', 'Make a comment', 'Close a tag', 'Add CSS'], '{price * 2} is worked out, and the result is shown.', { hint: 'Outside them is text. And inside?' }),

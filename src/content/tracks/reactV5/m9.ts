@@ -146,10 +146,10 @@ export const R_M9: Lesson[] = [
   ], 'intermediate'),
 
   challenge('r-i-9-ch', 'Module 9 Challenge', { icon: '🧱', name: 'Composer' }, ['Wrap any content with children', 'Share a layout between screens', 'Pass JSX in props as slots'], [
-    mcq(1, 'What is the children prop?', ['What you put between a component’s opening and closing tags', 'The components it draws', 'Its state', 'The elements below it on the page'], 'React passes everything between the two tags as children.', { hint: '<Card> … </Card>: what is in the middle?' }),
+    mcq(1, 'What is the children prop?', ['What you put between a component’s opening and closing tags', 'The components that it draws in its own code', 'The state that it keeps between two drawings', 'The elements below it on the page'], 'React passes everything between the two tags as children.', { hint: '<Card> … </Card>: what is in the middle?' }),
     mcq(2, 'Which draws children inside a card?', ['<div className="card">{children}</div>', '<div className="card">children</div>', '<div className="card">{props}</div>', '<children className="card" />'], 'Without them, the word “children” would be on the page.', { mono: true, hint: 'It is a value, so it needs curly brackets.' }),
-    mcq(3, 'Why use a Layout component?', ['To write shared parts once', 'To keep state', 'To load data', 'To style text'], 'If you change it in one place, all the screens change.', { hint: 'The header and the footer are the same on every page.' }),
-    mcq(4, 'What can a prop hold?', ['Text, numbers, functions and JSX', 'Only text', 'Only text and numbers', 'Only functions'], 'You can pass everything, even a piece of JSX.', { hint: 'Are there any JavaScript values that you cannot pass?' }),
+    mcq(3, 'Why use a Layout component?', ['To write shared parts once', 'To keep state for later', 'To load data from a server', 'To make the text bold'], 'If you change it in one place, all the screens change.', { hint: 'The header and the footer are the same on every page.' }),
+    mcq(4, 'What can a prop hold?', ['Text, numbers, functions and JSX', 'Text only, in quotes', 'Text and numbers, but no functions', 'Only functions and events'], 'You can pass everything, even a piece of JSX.', { hint: 'Are there any JavaScript values that you cannot pass?' }),
     mcq(5, 'What does <Card badge={<b>New</b>} /> pass?', ['A piece of JSX in the badge prop', 'The text "<b>New</b>"', 'A new component called badge', 'Nothing: JSX can’t be a prop'], 'JSX is a value like any other, so it can be a prop.', { mono: true, hint: 'There are no quotes, and it is in curly brackets.' }),
     swipe([
       ['children can be any JSX', true, 'Text, elements, other components.'],

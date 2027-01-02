@@ -55,9 +55,9 @@ export const GIT_M7: Lesson[] = [
 
   challenge('git-b-7-ch', 'Module 7 Challenge', { icon: '☁', name: 'Remote Runner' }, ['Connect a repository to GitHub', 'Clone, push and pull', 'Fix a rejected push'], [
     mcq(1, 'Which copies a GitHub repository to your computer?', ['git clone URL', 'git pull URL', 'git copy URL', 'git fetch URL'], 'After that, git pull brings only what is new.', { mono: true, hint: 'You get an exact copy, with the whole history.' }),
-    mcq(2, 'Which links a repository to GitHub?', ['git remote add origin URL', 'git origin URL', 'git link URL', 'git push URL'], 'origin is the usual name for it.', { mono: true, hint: 'The far copy is called a “remote”, and you add it.' }),
+    mcq(2, 'Which links a repository to GitHub?', ['git remote add origin URL', 'git push origin URL', 'git remote link URL main', 'git origin add URL'], 'origin is the usual name for it.', { mono: true, hint: 'The far copy is called a “remote”, and you add it.' }),
     mcq(3, 'What does -u do in git push -u origin main?', ['Links main to origin/main', 'Uploads faster', 'Undoes the push', 'Pushes every branch'], 'After this, git push and git pull alone are enough.', { mono: true, hint: 'u is short for “upstream”. What can you leave out next time?' }),
-    mcq(4, 'Why is a push rejected?', ['The remote has commits you don’t have', 'Your message is too long', 'You are on main', 'The file is too big'], 'Get their commits with git pull, and then push again.', { hint: 'Someone else pushed before you.' }),
+    mcq(4, 'Why is a push rejected?', ['The remote has commits you don’t have', 'Your commit message is too long', 'You are on the main branch', 'One of your files is too big'], 'Get their commits with git pull, and then push again.', { hint: 'Someone else pushed before you.' }),
     mcq(5, 'What is the difference between fetch and pull?', ['pull also merges', 'There is none', 'pull only reads', 'fetch uploads'], 'fetch lets you look first. pull also merges into your branch.', { hint: 'One of them only brings the news, and your files stay as they are.' }),
     swipe([
       ['clone sets up origin for you', true, 'Pointing where you cloned from.'],
@@ -126,10 +126,10 @@ export const GIT_M7: Lesson[] = [
   ]),
 
   challenge('git-b-8-ch', 'Module 8 Challenge', { icon: '🔍', name: 'Team Player' }, ['Open pull requests from branches', 'Review and improve changes', 'Contribute through forks'], [
-    mcq(1, 'What is a pull request?', ['Asking to merge your branch', 'Another git pull', 'A bug report', 'A deleted branch'], 'The others can read your changes, comment, and then merge.', { hint: 'You ask the team to look at your work and take it in.' }),
+    mcq(1, 'What is a pull request?', ['Asking to merge your branch', 'Asking to pull the newest code', 'Reporting a bug in the code', 'Asking to delete your branch'], 'The others can read your changes, comment, and then merge.', { hint: 'You ask the team to look at your work and take it in.' }),
     mcq(2, 'Where do you push work for a pull request?', ['Its own branch', 'Straight to main', 'A tag', 'A fork of main only'], 'Each task gets its own branch, and the pull request comes from there.', { hint: 'main should stay clean until the work has been checked.' }),
-    mcq(3, 'What is a fork?', ['Your copy of someone’s repo', 'A kind of branch', 'A merge conflict', 'A saved commit'], 'You work in your copy, and then open a pull request to the original.', { hint: 'You may not push to a project that belongs to someone else. What do you need?' }),
-    mcq(4, 'What is “upstream” usually?', ['The original repository you forked', 'Your fork', 'The main branch', 'A tag'], 'You pull from it, to keep your fork up to date.', { hint: 'A river comes from there.' }),
+    mcq(3, 'What is a fork?', ['Your copy of someone’s repo', 'A new branch in the same repo', 'A commit that was saved twice', 'A clash between two branches'], 'You work in your copy, and then open a pull request to the original.', { hint: 'You may not push to a project that belongs to someone else. What do you need?' }),
+    mcq(4, 'What is “upstream” usually?', ['The original repository you forked', 'Your own fork on GitHub', 'The folder on your laptop', 'The newest tag on main'], 'You pull from it, to keep your fork up to date.', { hint: 'A river comes from there.' }),
     mcq(5, 'What makes a PR easy to review?', ['Small, with a clear description', 'Very large', 'No description', 'Many unrelated changes'], 'Say what you changed, why, and how to test it.', { hint: 'Think of the person who must read it.' }),
     swipe([
       ['Automatic checks can run on every PR', true, 'Tests, lint.'],

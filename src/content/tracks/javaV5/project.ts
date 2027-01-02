@@ -12,7 +12,7 @@ export const JAVA_PROJECT_V5: Lesson = challenge('jv-project', 'Final: a train r
   mcq(2, 'What should book do when too many seats are asked for?', ['Throw, and change nothing', 'Book as many as it can', 'Print and carry on', 'Quietly return -1'], 'An exception cannot be missed, and no seat is lost.', { hint: 'The caller must learn that it did not work, and the seats must stay correct.' }),
   mcq(3, 'Which collection fits the list of bookings?', ['ArrayList<String>', 'int[]', 'HashMap<int, int>', 'String'], 'An ArrayList grows as you add to it. An array has a fixed size.', { mono: true, hint: 'Bookings come one after another, and you don’t know how many.' }),
   mcq(4, 'In book, what comes first?', ['The check, then the change', 'The change, then the check', 'Printing', 'The catch'], 'First test that it is possible. Then a refused booking changes nothing.', { hint: 'What if you take the seats first, and then find out that there are too few?' }),
-  mcq(5, 'Who should catch the exception?', ['The code that called book', 'book itself', 'Nobody', 'The JVM'], 'book knows what is wrong, but the code that called it knows what to show.', { hint: 'Who can tell the user about it?' }),
+  mcq(5, 'Who should catch the exception?', ['The code that called book', 'The book method itself', 'Nobody, it just stops', 'The class that holds seats'], 'book knows what is wrong, but the code that called it knows what to show.', { hint: 'Who can tell the user about it?' }),
   swipe([
     ['free -= seats takes the seats', true, 'After the check.'],
     ['A private field can be changed from Main directly', false, 'Only through methods.'],
@@ -20,7 +20,7 @@ export const JAVA_PROJECT_V5: Lesson = challenge('jv-project', 'Final: a train r
     ['bookings.size() counts the bookings', true, 'A list method.'],
   ]),
   pairs([['Train', 'The class'], ['free', 'Private state'], ['book', 'Checks, then changes'], ['bookings', 'ArrayList']], 'The program’s parts.'),
-  pickCode('Which refuses a booking that is too big?', ['if (seats < 1 || seats > free) throw new IllegalArgumentException("Only " + free + " seats left");', 'if (seats > free) return;', 'if (seats > free) free = 0;', 'try (seats > free) { }'], 'It checks both ends and refuses with a clear message.', 'Zero or -3 seats are wrong as well, not only too many.'),
+  pickCode('Which refuses a booking that is too big?', ['if (seats < 1 || seats > free) throw new IllegalArgumentException("Only " + free + " seats left");', 'if (seats < 1 || seats > free) return; else System.out.println("Only " + free + " seats left");', 'if (seats > free) free = 0; else throw new IllegalArgumentException("Booked " + seats);', 'try (seats > free) { System.out.println("Only " + free + " seats left"); }'], 'It checks both ends and refuses with a clear message.', 'Zero or -3 seats are wrong as well, not only too many.'),
   bugTask(['void book(String name, int seats) {', '    if (seats > free) return;', '    free -= seats;', '    bookings.add(name + " x" + seats);', '}'], [[2, 'return;', 'throw new IllegalArgumentException("Only " + free + " seats left");']], 'A silent return hides the problem. Throw, so the caller can tell the user.'),
   xray('<div class="c">$ java Main.java</div><div class="a">Only 3 seats left</div><div class="b">[Ava x2, Zoey x3]</div>', [
     ['.a', 'A refused booking', 'throw new IllegalArgumentException(…)', ['throw new IllegalArgumentException(…)', 'bookings.add(name + " x" + seats)', 'free -= seats']],

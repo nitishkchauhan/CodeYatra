@@ -83,7 +83,7 @@ export const R_M2: Lesson[] = [
   ]),
 
   challenge('r-b-2-ch', 'Module 2 Challenge', { icon: '📨', name: 'Prop Passer' }, ['Pass values into components with props', 'Use destructuring, defaults and spread', 'Keep components pure'], [
-    mcq(1, 'What are props?', ['Values passed into a component', 'Styles', 'A database', 'Only events'], 'They work like the arguments of a function.', { hint: 'A function gets arguments. And a component?' }),
+    mcq(1, 'What are props?', ['Values passed into a component', 'Styles for one component only', 'Tables kept in a database', 'Events that the user starts'], 'They work like the arguments of a function.', { hint: 'A function gets arguments. And a component?' }),
     mcq(2, 'In function Card(props), how do you read the name?', ['props.name', 'this.name', 'name()', 'Card.name'], 'name is a key of the object props.', { mono: true, hint: 'All of them are together in one object.' }),
     mcq(3, 'Which passes text as a prop?', ['name="Tea"', 'name={Tea}', 'name=Tea', '{name: Tea}'], 'Without quotes, Tea would be the name of a variable.', { mono: true, hint: 'Text goes in quotes.' }),
     mcq(4, 'What is price inside function Card({ price = 0 }) when no price is passed?', ['0', 'undefined', 'An error', 'null'], 'It is the default value, used when nothing is passed.', { mono: true, hint: 'What is the = 0 for?' }),

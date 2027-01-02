@@ -21,7 +21,7 @@ export const JS_I_M2: Lesson[] = [
       ['Make it once', 'Create the formatter once, then call format() as often as you like.'],
     ], { mono: true }),
     predict('Decimals can surprise you', ['const fare = 0.1 + 0.2;', 'const shown = fare.toFixed(2);', 'const paise = Math.round(fare * 100);', 'console.log(fare, shown, paise);'], [
-      [1, 'What will fare be?', ['0.30000000000000004', '0.3', '0.30'], 'Most decimals are stored almost right, but not exactly.', { var: 'fare' }, 'Computers cannot store 0.1 exactly.'],
+      [1, 'What will fare be?', ['0.30000000000000004', '0.3000000001', '0.30 exactly'], 'Most decimals are stored almost right, but not exactly.', { var: 'fare' }, 'Computers cannot store 0.1 exactly.'],
       [2, 'What will shown be?', ['"0.30"', '0.3', '"0.30000000000000004"'], 'toFixed rounds, and it gives text.', { var: 'shown' }, 'Two places after the point. And is the result a number or text?'],
       [3, 'What will paise be?', ['30', '31', '0.3'], 'Whole numbers are exact. Keep money in paise, and format it only to show it.', { var: 'paise' }, 'A rupee has 100 paise.'],
     ]),
@@ -90,7 +90,7 @@ export const JS_I_M2: Lesson[] = [
       ['Adding 5.5 hours by hand works for every country', false, 'Many zones change for summer.'],
     ]),
     pairs([['Intl.NumberFormat', 'Money and numbers'], ['Intl.DateTimeFormat', 'Dates and times'], ['trim()', 'Remove outer spaces'], ['/^\\d{5}$/', 'Exactly five digits']], 'Tools for real-world text.'),
-    pickCode('Which shows 03:45 UTC as 09:15?', ['new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }).format(d)', 'd.getHours() + 5.5', 'd.toString("Asia/Kolkata")', 'new Intl.NumberFormat("en-IN").format(d)'], 'With timeZone it moves the time by 5 hours and 30 minutes for you.', 'You need a formatter for dates, and it must know the zone.'),
+    pickCode('Which shows 03:45 UTC as 09:15?', ['new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }).format(d)', 'd.getHours() + 5.5 + ":" + d.getMinutes() + 30', 'd.toString("Asia/Kolkata", { hour: "2-digit", minute: "2-digit" })', 'new Intl.NumberFormat("en-GB", { timeZone: "Asia/Kolkata", style: "time" }).format(d)'], 'With timeZone it moves the time by 5 hours and 30 minutes for you.', 'You need a formatter for dates, and it must know the zone.'),
     bugTask(['const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "Rupees" });', 'const station = typed.trim.toLowerCase();', 'const ok = /^\\d{5}/.test(no);'], [[1, '"Rupees"', '"INR"'], [2, 'trim.', 'trim().'], [3, '/^\\d{5}/', '/^\\d{5}$/']], 'Currency codes are three letters (INR), trim needs brackets to run, and without $ a six-digit number passes too.'),
     predictTask(['const pass = 120000;', 'const money = new Intl.NumberFormat("en-IN");', 'console.log(money.format(pass / 4));'], 'What does it print?', ['30,000', '30000', '3,0000', '₹30,000'], '120000 / 4 is 30000, grouped as 30,000. No currency style, so no ₹.'),
     arrange(['const typed = "  HARBOUR  ";', 'const station = typed.trim().toLowerCase();', 'console.log("Searching for " + station);'], 'take what was typed, clean it, then search', ['Searching for harbour']),
