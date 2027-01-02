@@ -57,7 +57,7 @@ It replaced the “Full placement mock” (28 Dec 2026). Old Full mock results s
 - It pays like a mock test: 3 XP and 1 coin for each right answer.
 
 ## Challenge a friend
-1. The learner picks a topic (placement mix, Python, Java, C or DSA) and answers 5 questions in 4 minutes.
+1. The learner picks a topic (placement mix, Python, Java, C, C++, DSA or aptitude) and answers 5 questions in 4 minutes.
 2. They send the link. The friend opens it, answers the same 5 questions and sees who won.
 3. The friend sends their result back with one tap. Opening that link shows the learner who won.
 

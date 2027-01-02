@@ -60,9 +60,11 @@ Or upload the key to EAS instead (expo.dev → project → Credentials → Andro
 
 ## 5. Release checklist
 
-- [ ] `version` in `app.json` bumped (currently 1.1.0); build numbers auto-increment
+- [ ] `version` in `app.json` bumped (1.6.0 is ready on `claude/final-app`); build numbers auto-increment
 - [ ] `npx tsc --noEmit`, `npx expo lint`, `npx jest` all green
 - [ ] Tested the preview APK on a low-end phone (2 GB RAM)
+- [ ] `supabase/before-release.sql` run in the Supabase SQL Editor (before the version goes live)
+- [ ] `docs/` is on `main` and https://nitishkchauhan.github.io/CodeYatra/challenge.html opens, or friend links do not work
 - [ ] Release notes written ([release-notes.md](release-notes.md))
 - [ ] Content rating questionnaire done (Everyone / PEGI 3)
 - [ ] Target audience: 13+ (choosing under 13 brings Families policy requirements)

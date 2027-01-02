@@ -2,6 +2,19 @@
 
 Play Console limit: 500 characters.
 
+## 1.6.0
+
+<en-IN>
+• Placement score: a 15-minute test, a score out of 100 and a study plan
+• Sunday challenge: 10 questions, the same for everyone, with a ranking
+• Challenge a friend on WhatsApp with the same 5 questions
+• New: C++ track, aptitude and reasoning
+• 81 short animations for hard topics, from loops to graphs
+• A helpful hint for every quiz, and more coding tasks
+• A new start that finds the right place for you
+• Smoother screens, faster lessons, safer sign-in
+</en-IN>
+
 ## 1.4.0
 
 <en-IN>

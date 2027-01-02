@@ -2,6 +2,15 @@
 
 Newest first. Commit IDs refer to the Git history on GitHub (`nitishkchauhan/CodeYatra`).
 
+## 2 Jan 2027 (branch `claude/final-app`): version 1.6.0, everything together
+The branches below (PRs 1 to 7) in one version, made ready for the Play Store. Not merged and not released yet.
+- **C++ lessons now match the others:** a hint about the question for every quiz, fuller reasons, and 8 animations: loops, references, recursion, vectors, pointers, `new` and `delete`, `virtual`, and counting with a map. There are 81 animations now (`src/content/films/cpp.ts`).
+- **9 new C++ final test questions** in place of ones that repeated the lessons.
+- **Challenge a friend has C++ and Aptitude** as topics too. A C++ learner gets C++ first.
+- **Certificate check page:** it now knows the name of the C++ track.
+- **One database file, `supabase/before-release.sql`:** the Sunday ranking and the lesson list with C++. Run it in the Supabase SQL Editor before 1.6.0 goes live. It is safe to run again, and the live version keeps working. It is made by `UPDATE_TRACK_SQL=1 npx jest trackLessons`.
+- **Before release:** merge to `main` first, so that `docs/challenge.html` is online. Friend links need it. A merge can start a store build.
+
 ## 2 Jan 2027 (branch `claude/cpp-and-aptitude`): C++, aptitude and reasoning
 - **A C++ track:** 12 modules from the first program to the STL, a ticket-desk project, two final tests, two practice sets and module practice. Every program shown was compiled with g++ (C++17) and its output compared (`src/content/tracks/cppV5/`).
 - **C++ can be picked as the language for coding rounds** in the opening, the learning plan and the placement score. Until now it was hidden.

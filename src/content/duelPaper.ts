@@ -13,7 +13,9 @@ export const DUEL_KINDS: DuelKind[] = [
   { id: 'python', title: 'Python', sub: 'Find the output, and know the basics' },
   { id: 'java', title: 'Java', sub: 'Find the output, and know the basics' },
   { id: 'c', title: 'C', sub: 'Find the output, and know the basics' },
+  { id: 'cpp', title: 'C++', sub: 'Find the output, and know the basics' },
   { id: 'dsa', title: 'DSA', sub: 'Structures, algorithms and Big O' },
+  { id: 'aptitude', title: 'Aptitude', sub: 'Numbers and reasoning, no coding' },
 ];
 export const kindTitle = (id: string) => DUEL_KINDS.find((k) => k.id === id)?.title ?? 'Coding';
 
@@ -32,11 +34,13 @@ export function questionsOf(ids: string[]): MockQuestion[] | null {
 
 // The Sunday lists hold only questions that need no language and no hidden table.
 const [D1, D2, D3, D4, D5, SQL, DBMS, OOP, OS, NET] = SLOTS;
+const ofTopic = (topic: string) => MOCK_BANK.filter((q) => q.topic === topic).map((q) => q.id);
 const POOLS: Record<string, string[][]> = {
   mix: [[...D1, ...D2], [...D3, ...D4, ...D5], [...SQL, ...DBMS], OOP, [...OS, ...NET]],
   dsa: [D1, D2, D3, D4, D5],
+  aptitude: [ofTopic('quant'), ofTopic('reasoning'), ofTopic('quant'), ofTopic('reasoning'), ofTopic('quant')],
 };
-const poolsOf = (kind: string) => POOLS[kind] ?? Array(DUEL.count).fill(MOCK_BANK.filter((q) => q.topic === kind).map((q) => q.id));
+const poolsOf = (kind: string) => POOLS[kind] ?? Array(DUEL.count).fill(ofTopic(kind));
 
 /** Five question ids. `past` is newest first: new questions come first, then the ones asked longest ago. The ones of
  * today's or the next Sunday challenge are never used. */

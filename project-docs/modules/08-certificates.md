@@ -13,7 +13,7 @@ Finishing every module of a track earns a certificate in the app. When signed in
 ## Keeping the server’s lesson list up to date
 The list of lessons per track lives in `supabase/track-lessons.sql`, **generated from the app content**. After adding or renaming lessons:
 1. `UPDATE_TRACK_SQL=1 npx jest trackLessons` regenerates the file (the test fails if it is out of date).
-2. Run `supabase/track-lessons.sql` in the Supabase SQL Editor.
+2. Run `supabase/before-release.sql` in the Supabase SQL Editor. It holds the same list and the Sunday ranking.
 
 ## Limits
 Progress is reported by the phone, so a determined person could fake it, though the XP limits slow this down. Truly proving it would mean grading lessons on the server. The verify page says the certificate shows learning progress, not a proctored exam.

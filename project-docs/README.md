@@ -6,14 +6,14 @@ Start here, then open whichever file you need.
 > These docs are kept up to date with every change. The code is the final word;
 > if a doc and the code ever disagree, the code is right and the doc needs fixing.
 
-## Where things stand (15 Oct 2026)
+## Where things stand (2 Jan 2027)
 
 | | |
 |---|---|
-| **Live on Google Play** | Closed test with 12+ testers since 11 Oct 2026. Production access opens about 25 Oct 2026. |
-| **Latest store build** | Build 10 (v1.3.0, versionCode 10), built 17 Oct 2026 on this PC: `C:\Users\Lenovo\Desktop\CodeY\builds\CodeYatra-1.3.0.aab`. Upload it to the closed test. Testers have build 5 (v1.2.0). |
-| **Branch** | `paths-feature` merged into `main` on 15 Oct 2026 (career paths, onboarding v2, new logo, Light Glass design, learning plan, Yatri in lessons). |
-| **Backend** | Supabase schema v1.6 (`supabase/schema.sql`). |
+| **Live on Google Play** | Yes, v1.5.0 (`com.codeyatra.app`). |
+| **Next version** | 1.6.0 on branch `claude/final-app`, not merged. The build number goes up by itself. Release steps: `store/README.md`, part 5. |
+| **Branch** | `claude/final-app` holds PRs 1 to 7 together. |
+| **Backend** | Supabase schema v1.6 (`supabase/schema.sql`). Run `supabase/before-release.sql` before 1.6.0 goes live. |
 | **Tests** | 1060 automated tests, all passing (branch `content-v2`). |
 
 ## Read in this order

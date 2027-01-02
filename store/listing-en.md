@@ -4,7 +4,7 @@
 CodeYatra: Learn to Code
 
 **Short description** (80 max)
-Learn Python, C, Java, DSA, SQL and web. Type real code. Practise for placements
+Learn Python, C, C++, Java, DSA and SQL. Type real code. Prepare for placements
 
 **Full description** (4000 max)
 
@@ -19,23 +19,26 @@ Learn to code on your phone, one short lesson at a time. CodeYatra takes you fro
 
 🎯 GET READY FOR PLACEMENTS
 • Placement track: coding rounds, strings, arrays, hashing, C and Python output questions, OOP and SQL
-• Timed mock tests: a full placement mock, plus DSA, C, Python, Java, SQL, and OS and networks rounds
-• A score report that shows your weak topics
+• Placement score: a 15-minute test with a score out of 100, and a study plan for the weeks you have left
+• Sunday challenge: 10 questions, the same for every student, with a ranking at 9 PM
+• Aptitude and reasoning practice, with the shortcuts explained first
+• Timed tests by topic: DSA, C, C++, Python, Java, SQL, CS fundamentals, aptitude and reasoning
+• Challenge a friend: the same 5 questions for both of you, by a link
 • Interview questions with model answers
 
-📚 16 TRACKS, 800+ SHORT LESSONS
+📚 17 TRACKS, 800+ SHORT LESSONS
 • Start here: Logic Foundations, for complete beginners
-• Languages: Python, C, Java and JavaScript
+• Languages: Python, C, C++, Java and JavaScript
 • Web: HTML, CSS, React, Node.js and Next.js
 • Computer science: DSA, DSA Advanced, SQL and Git
 • School: CBSE Computer Science for Class 11 and 12
 • Placement Prep
 
 🧩 LEARN BY DOING
-Watch a program run line by line and see its variables change. Predict the output, find the bug, put the lines in order, and finish modules with a challenge. C and Java lessons show real program output, checked with real compilers.
+See hard ideas move in 81 short animations, from loops and pointers to trees and graphs. Watch a program run line by line and see its variables change. Predict the output, find the bug, put the lines in order, and finish modules with a challenge. C, C++ and Java lessons show real program output, checked with real compilers.
 
 💡 MISTAKES HELP YOU
-Every wrong answer gets a clear explanation and another try. The app brings back what you missed, so it sticks.
+Every quiz has its own hint. Every wrong answer gets a clear explanation and another try. The app brings back what you missed, so it sticks.
 
 🔥 KEEP GOING
 A daily challenge, streaks, XP and a weekly league. Choose a daily goal and a reminder time that suit you.
@@ -67,7 +70,7 @@ learn coding, coding app, learn python, C programming, Java programming, DSA, da
 Record on a phone (screen recorder) and edit to music. Shot list:
 
 1. 0–3 s: Logo on the welcome screen. Text: "Learn to code. Play the journey."
-2. 3–8 s: Swipe the language row on Learn: HTML → Python → C → DSA. Text: "16 tracks"
+2. 3–8 s: Swipe the language row on Learn: HTML → Python → C → DSA. Text: "17 tracks"
 3. 8–13 s: Watch a program run line by line, then predict the output. Text: "Learn by doing"
 4. 13–18 s: Type Python in the editor, tests turn green. Text: "Real code, real tests"
 5. 18–22 s: A placement mock test with its score report. Text: "Placement mock tests"

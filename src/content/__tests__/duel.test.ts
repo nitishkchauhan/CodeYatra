@@ -16,7 +16,8 @@ describe('the questions of a challenge', () => {
       const ids = pickDuel(kind, [], NOW);
       expect(new Set(ids).size).toBe(DUEL.count);
       for (const q of questionsOf(ids)!) {
-        if (kind === 'mix' || kind === 'dsa') expect([q.id, q.code, ['python', 'c', 'java'].includes(q.topic)]).toEqual([q.id, undefined, false]);
+        if (kind === 'mix' || kind === 'dsa') expect([q.id, q.code, ['python', 'c', 'cpp', 'java'].includes(q.topic)]).toEqual([q.id, undefined, false]);
+        else if (kind === 'aptitude') expect(['quant', 'reasoning']).toContain(q.topic);
         else expect(q.topic).toBe(kind);
       }
     }
@@ -56,6 +57,7 @@ describe('the questions of a challenge', () => {
     expect(firstKind(true, 'python', 'java')).toBe('mix');
     expect(firstKind(false, 'python')).toBe('python');
     expect(firstKind(false, 'html')).toBe('mix');
+    expect(firstKind(false, 'html', 'cpp')).toBe('cpp');
   });
 });
 
