@@ -21,11 +21,11 @@ export const JS_I_M2: Lesson[] = [
       ['Make it once', 'Create the formatter once, then call format() as often as you like.'],
     ], { mono: true }),
     predict('Decimals can surprise you', ['const fare = 0.1 + 0.2;', 'const shown = fare.toFixed(2);', 'const paise = Math.round(fare * 100);', 'console.log(fare, shown, paise);'], [
-      [1, 'What will fare be?', ['0.30000000000000004', '0.3', '0.30'], 'Computers store most decimals almost, not exactly.', { var: 'fare' }],
-      [2, 'What will shown be?', ['"0.30"', '0.3', '"0.30000000000000004"'], 'toFixed rounds, and gives back text.', { var: 'shown' }],
-      [3, 'What will paise be?', ['30', '31', '0.3'], 'Whole paise are exact. Keep money in paise, and format it only to show it.', { var: 'paise' }],
+      [1, 'What will fare be?', ['0.30000000000000004', '0.3000000001', '0.30 exactly'], 'Most decimals are stored almost right, but not exactly.', { var: 'fare' }, 'Computers cannot store 0.1 exactly.'],
+      [2, 'What will shown be?', ['"0.30"', '0.3', '"0.30000000000000004"'], 'toFixed rounds, and it gives text.', { var: 'shown' }, 'Two places after the point. And is the result a number or text?'],
+      [3, 'What will paise be?', ['30', '31', '0.3'], 'Whole numbers are exact. Keep money in paise, and format it only to show it.', { var: 'paise' }, 'A rupee has 100 paise.'],
     ]),
-    check('Which shows ₹1,20,000?', ['new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(120000)', '"₹" + 120000', '(120000).toFixed(0)', 'new Intl.NumberFormat("en-US").format(120000)'], 'en-IN groups in lakhs, and the currency style adds ₹.', 'You need the locale and the currency.'),
+    check('Which shows ₹1,20,000?', ['new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(120000)', '"₹" + (120000).toFixed(0).replace(",", "") + new Intl.NumberFormat("en-US").format(0)', 'new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(120000)', 'new Intl.DateTimeFormat("en-IN", { currency: "INR" }).format(120000)'], 'en-IN groups in lakhs, and the currency style adds ₹.', 'You need the locale and the currency.'),
     tapbug('TypeError: Currency code is required', ['const money = new Intl.NumberFormat("en-IN", { style: "currency" });'], [[1, '{ style: "currency" }', '{ style: "currency", currency: "INR" }']], 'A currency style needs to know which currency: a three-letter code like INR.'),
     recap([
       ['💰', 'Intl.NumberFormat shows money properly'],
@@ -61,8 +61,8 @@ export const JS_I_M2: Lesson[] = [
       ['A typo', ['const typed = "9O101";', 'const no = typed.trim();', 'console.log(/^\\d{5}$/.test(no) ? "OK: " + no : "Not a train number");'], 'The letter O isn’t a zero. Catch it here, instead of asking the server.', ['Not a train number']],
     ]),
     predict('Compare names safely', ['const typed = " Harbour Point";', 'const station = "harbour point";', 'const same = typed === station;', 'const cleaned = typed.trim().toLowerCase() === station;', 'console.log(same, cleaned);'], [
-      [3, 'What will same be?', ['false', 'true', 'undefined'], 'A space and two capitals make them different text.', { var: 'same' }],
-      [4, 'What will cleaned be?', ['true', 'false', 'undefined'], 'After cleaning, they are the same.', { var: 'cleaned' }],
+      [3, 'What will same be?', ['false', 'true', 'undefined'], 'For the computer, these are two different texts.', { var: 'same' }, 'Look at the space at the start, and at the capitals.'],
+      [4, 'What will cleaned be?', ['true', 'false', 'undefined'], 'After cleaning, both texts are the same.', { var: 'cleaned' }, 'trim removes the space, and toLowerCase the capitals.'],
     ]),
     truth([
       ['trim() removes spaces inside the text too', false, 'Only at the start and end.'],
@@ -78,11 +78,11 @@ export const JS_I_M2: Lesson[] = [
   ]),
 
   challenge('js-i-2-ch', 'Module 2 Challenge', { icon: '🌐', name: 'Format Pro' }, ['Show money the way people read it', 'Show times on the right clock', 'Clean and check what people type'], [
-    mcq(1, 'Which locale groups 120000 as 1,20,000?', ['"en-IN"', '"en-US"', '"en-GB"', '"de-DE"'], 'Lakh grouping is Indian English.', { mono: true }),
-    mcq(2, 'What does the Z in "2026-11-02T03:45:00Z" mean?', ['The time is in UTC', 'Zero seconds', 'The zone is unknown', 'The last time of the day'], 'Z marks UTC.'),
-    mcq(3, 'Why keep money in whole paise?', ['Decimals like 0.1 + 0.2 aren’t exact', 'It uses less memory', 'Intl only formats paise', 'Rupees can’t be stored'], 'Whole numbers are exact.'),
-    mcq(4, 'Which shows a time on India’s clock?', ['timeZone: "Asia/Kolkata"', 'timeZone: "+5.5"', 'locale: "IN"', 'date.addHours(5.5)'], 'A standard time-zone id.', { mono: true }),
-    mcq(5, 'What does "  Hi  ".trim() give?', ['"Hi"', '"  Hi"', '"Hi  "', '" Hi "'], 'Both ends are cleaned.', { mono: true }),
+    mcq(1, 'Which locale groups 120000 as 1,20,000?', ['"en-IN"', '"en-US"', '"en-GB"', '"de-DE"'], 'The en-IN locale groups digits in lakhs.', { mono: true, hint: 'In which country do people write lakhs like this?' }),
+    mcq(2, 'What does the Z in "2026-11-02T03:45:00Z" mean?', ['The time is in UTC', 'Zero seconds', 'The zone is unknown', 'The last time of the day'], 'Z stands for UTC, so you must change it to the user’s time.', { hint: 'It is the time that all countries use as the zero point.' }),
+    mcq(3, 'Why keep money in whole paise?', ['Decimals are not exact', 'It uses less memory', 'Intl formats only paise', 'Rupees can’t be stored'], 'Whole numbers have no such tiny errors.', { hint: 'What did you get for 0.1 + 0.2?' }),
+    mcq(4, 'Which shows a time on India’s clock?', ['timeZone: "Asia/Kolkata"', 'timeZone: "+5.5"', 'locale: "IN"', 'date.addHours(5.5)'], 'Asia/Kolkata is the standard name for India’s time.', { mono: true, hint: 'A time zone is written with a continent and a city.' }),
+    mcq(5, 'What does "  Hi  ".trim() give?', ['"Hi"', '"  Hi"', '"Hi  "', '" Hi "'], 'Both ends are cleaned.', { mono: true, hint: 'It cleans the left side and the right side.' }),
     swipe([
       ['"₹" + 120000 shows ₹1,20,000', false, 'No grouping: ₹120000.'],
       ['A time ending in Z is in UTC', true, 'The world’s reference clock.'],
@@ -90,7 +90,7 @@ export const JS_I_M2: Lesson[] = [
       ['Adding 5.5 hours by hand works for every country', false, 'Many zones change for summer.'],
     ]),
     pairs([['Intl.NumberFormat', 'Money and numbers'], ['Intl.DateTimeFormat', 'Dates and times'], ['trim()', 'Remove outer spaces'], ['/^\\d{5}$/', 'Exactly five digits']], 'Tools for real-world text.'),
-    pickCode('Which shows 03:45 UTC as 09:15?', ['new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }).format(d)', 'd.getHours() + 5.5', 'd.toString("Asia/Kolkata")', 'new Intl.NumberFormat("en-IN").format(d)'], 'A date formatter with a time zone.'),
+    pickCode('Which shows 03:45 UTC as 09:15?', ['new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }).format(d)', 'd.getHours() + 5.5 + ":" + d.getMinutes() + 30', 'd.toString("Asia/Kolkata", { hour: "2-digit", minute: "2-digit" })', 'new Intl.NumberFormat("en-GB", { timeZone: "Asia/Kolkata", style: "time" }).format(d)'], 'With timeZone it moves the time by 5 hours and 30 minutes for you.', 'You need a formatter for dates, and it must know the zone.'),
     bugTask(['const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "Rupees" });', 'const station = typed.trim.toLowerCase();', 'const ok = /^\\d{5}/.test(no);'], [[1, '"Rupees"', '"INR"'], [2, 'trim.', 'trim().'], [3, '/^\\d{5}/', '/^\\d{5}$/']], 'Currency codes are three letters (INR), trim needs brackets to run, and without $ a six-digit number passes too.'),
     predictTask(['const pass = 120000;', 'const money = new Intl.NumberFormat("en-IN");', 'console.log(money.format(pass / 4));'], 'What does it print?', ['30,000', '30000', '3,0000', '₹30,000'], '120000 / 4 is 30000, grouped as 30,000. No currency style, so no ₹.'),
     arrange(['const typed = "  HARBOUR  ";', 'const station = typed.trim().toLowerCase();', 'console.log("Searching for " + station);'], 'take what was typed, clean it, then search', ['Searching for harbour']),

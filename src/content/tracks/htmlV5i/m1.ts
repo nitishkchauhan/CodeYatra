@@ -38,7 +38,7 @@ export const HTML_I_M1: Lesson[] = [
       [4, 'The error starts empty. JavaScript fills it when the number is wrong.'],
     ], { page: { html: '<label for="phone">Phone</label><input id="phone" aria-describedby="phone-hint phone-error"><p id="phone-hint" class="hint">10 digits, no spaces</p><p id="phone-error" class="err"></p>', css: FORM_CSS }, minTaps: 3 }),
     tapPage('Hear what a screen reader hears', 'Type a short number and tap Send, then fix it and send again. The log shows what is read aloud.', { html: '<form id="f">\n  <label for="phone">Phone</label>\n  <input id="phone" inputmode="numeric" aria-describedby="phone-hint phone-error">\n  <p id="phone-hint" class="hint">10 digits, no spaces</p>\n  <p id="phone-error" class="err"></p>\n  <button>Send</button>\n</form>', css: FORM_CSS, js: PHONE_JS }, 'invalid, Enter a 10-digit', [{ type: ['#phone', '12345'] }, { submit: '#f' }], 'Because the error and hint are linked, a blind parent hears exactly what a sighted parent sees.'),
-    check('What does aria-describedby do?', ['Links extra text (a hint or error) to a field, so it is read out', 'Adds a tooltip', 'Makes the field required', 'Changes the field’s colour'], 'It points to other elements by id.', 'It describes the field using other text.'),
+    check('What does aria-describedby do?', ['Links extra text (a hint or error) to a field, so it is read out', 'Shows a small box with text when the mouse is over the field', 'Makes the field required, so it can’t stay empty', 'Gives the field another colour when there is an error'], 'It points to other elements by id.', 'It describes the field using other text.'),
     tapbug('The hint is never read out', ['<input id="phone" aria-describedby="hint">', '<p id="phone-hint">10 digits, no spaces</p>'], [[1, 'aria-describedby="hint"', 'aria-describedby="phone-hint"']], 'aria-describedby must use the exact id of the hint: phone-hint.'),
     recap([
       ['🔗', 'aria-describedby links hints and errors by id'],
@@ -68,11 +68,11 @@ export const HTML_I_M1: Lesson[] = [
   ]),
 
   challenge('html-i-1-ch', 'Module 1 Challenge', { icon: '📝', name: 'Form Pro' }, ['Group form fields with fieldset and legend', 'Link hints and errors so screen readers say them', 'Help phones fill forms with autocomplete and inputmode'], [
-    mcq(1, 'Where does <legend> go?', ['First thing inside <fieldset>', 'After </fieldset>', 'Inside <label>', 'In the head'], 'It titles the group it starts.'),
-    mcq(2, 'Which links an error message to a field?', ['aria-describedby', 'aria-label', 'for', 'name'], 'aria-describedby points to the error’s id.', { mono: true }),
-    mcq(3, 'What does aria-invalid="true" tell a screen reader?', ['The value is wrong', 'The field is hidden', 'The field is optional', 'The form was sent'], 'It is announced as “invalid”.'),
-    mcq(4, 'Which value lets a phone fill a saved phone number?', ['autocomplete="tel"', 'inputmode="tel"', 'type="phone"', 'autocomplete="number"'], 'autocomplete says what the field is.', { mono: true }),
-    mcq(5, 'Why not use type="number" for a PIN code?', ['It can drop leading zeros and adds arrows', 'It is not allowed', 'It hides the keyboard', 'It needs JavaScript'], 'Use inputmode="numeric" instead.'),
+    mcq(1, 'Where does <legend> go?', ['First thing inside <fieldset>', 'Just after </fieldset>', 'Inside the first <label>', 'In the <head> of the page'], 'The legend names the group of fields, so it comes at the start.', { hint: 'It is the title of the group.' }),
+    mcq(2, 'Which links an error message to a field?', ['aria-describedby', 'aria-label', 'for', 'name'], 'It holds the id of the message, so a screen reader reads it with the field.', { mono: true, hint: 'The message describes the field. Look for that word.' }),
+    mcq(3, 'What does aria-invalid="true" tell a screen reader?', ['The value is wrong', 'The field is hidden', 'The field is optional', 'The form was sent'], 'The user hears “invalid” and knows that this field must be corrected.', { hint: 'Invalid means “not right”.' }),
+    mcq(4, 'Which value lets a phone fill a saved phone number?', ['autocomplete="tel"', 'inputmode="tel"', 'type="phone"', 'autocomplete="number"'], 'autocomplete="tel" tells the phone to offer the saved number. inputmode only chooses the keyboard.', { mono: true, hint: 'The phone must know what the field is, not only which keyboard to show.' }),
+    mcq(5, 'Why not use type="number" for a PIN code?', ['It can drop zeros at the start', 'It is not allowed', 'It hides the keyboard', 'It needs JavaScript'], 'A PIN is not a quantity. Use inputmode="numeric" in place of it.', { hint: 'Is 007 the same as 7? For a number it is. For a PIN it is not.' }),
     swipe([
       ['A fieldset can hold many fields', true, 'That’s what it is for.'],
       ['inputmode checks the value is a number', false, 'It only picks the keyboard.'],
@@ -80,7 +80,7 @@ export const HTML_I_M1: Lesson[] = [
       ['Screen readers read a hint that is not linked', false, 'Only linked hints are read with the field.'],
     ]),
     pairs([['fieldset', 'Groups fields'], ['legend', 'Names the group'], ['aria-invalid', 'Marks a wrong value'], ['enterkeyhint', 'Labels the Enter key']], 'Tools for forms that work for everyone.'),
-    pickCode('Which email field is best on a phone?', ['<input type="email" autocomplete="email">', '<input type="text">', '<input inputmode="numeric">', '<input type="email" autocomplete="off">'], 'The right type gives the email keyboard and checks; autocomplete fills it.'),
+    pickCode('Which email field is best on a phone?', ['<input type="email" autocomplete="email">', '<input type="text">', '<input inputmode="numeric">', '<input type="email" autocomplete="off">'], 'type="email" gives the keyboard with @, and autocomplete fills in the address.', 'You want the right keyboard, and also the saved address.'),
     bugTask(['<fieldset>', '  <label>Child</label>', '  <input id="age" aria-describedby="age-help">', '  <p id="agehelp">Age in years</p>', '</fieldset>'], [[2, '<label>Child</label>', '<legend>Child</legend>'], [4, 'id="agehelp"', 'id="age-help"']], 'A group title is a legend, and the id must match aria-describedby exactly.'),
     xray(
       { html: '<form><fieldset><legend>Parent</legend><label>Phone <input id="ph" autocomplete="tel" inputmode="tel" aria-describedby="ph-hint"></label><p id="ph-hint" class="hint">10 digits</p></fieldset></form>', css: FORM_CSS },

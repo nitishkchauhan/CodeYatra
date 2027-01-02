@@ -6,6 +6,8 @@ import { trainCardProps } from './fullstack';
 import { trainFare } from './python';
 import { dailyLesson, reviewLesson } from './daily';
 import { CPP_BUGS, CPP_OUTPUT } from './drills/cpp';
+import { withFilms } from './films';
+import { withCodeTask } from './codeTasks';
 import { drillBase, drillLesson, DRILL_PREFIX } from './drills';
 import type { Lesson, LessonRef, SkillKey, Stage, Step } from './types';
 import { ticketHtml } from './web';
@@ -238,7 +240,7 @@ const NEW_TRACK_PRACTICE: Lesson[] = [
   drill('x-cbse-code', 'Board coding questions', 'python', CBSE_LESSONS, ['editor'], ['Wrote board-style programs'], 5),
 ];
 
-const ALL: Lesson[] = [
+const WRITTEN: Lesson[] = [
   ...F_V5,
   ...PY_B_V5,
   ...PY_I_V5,
@@ -270,6 +272,7 @@ const ALL: Lesson[] = [
   ...APTITUDE,
   ...PROJECTS,
 ];
+const ALL = WRITTEN.map(withFilms).map(withCodeTask);
 const BY_ID = new Map(ALL.map((l) => [l.id, l]));
 
 const DAILY_ID = /^daily-(\d{4}-\d{2}-\d{2})-(.+)$/;

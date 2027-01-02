@@ -60,7 +60,7 @@ export const LOGIC_FOUNDATIONS: Lesson[] = [
     }),
     quiz({
       prompt: 'Which of these is an algorithm?',
-      options: ['The steps to tie your shoelaces', 'A photo of a shoe', 'The colour blue', 'The word “shoe”'],
+      options: ['The steps to tie your shoelaces', 'A photo of your favourite shoe', 'The colour of your shoes', 'The word “shoelaces”'],
       right: 'Right. It is a set of steps that solves a problem.',
       wrong: 'An algorithm is a list of steps to get something done.',
     }),

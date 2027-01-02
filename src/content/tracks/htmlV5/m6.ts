@@ -139,11 +139,11 @@ export const HTML_M6: Lesson[] = [
   ]),
 
   challenge('html-6-ch', 'Module 6 Challenge', { icon: '🏗', name: 'Page Architect' }, ['Fill the head with the right information', 'Build a semantic page that works on phones', 'Add iframes and a little JavaScript'], [
-    mcq(1, 'Which meta tag makes a page fit mobile screens?', ['<meta name="viewport" content="width=device-width, initial-scale=1.0">', '<meta charset="UTF-8">', '<meta name="author" content="…">', '<meta name="mobile">'], 'The viewport tag sets the page width to the device width.', { mono: true }),
-    mcq(2, 'Which element holds the main navigation links?', ['<nav>', '<header>', '<aside>', '<link>'], 'nav is for navigation menus.', { mono: true }),
-    mcq(3, 'How many <main> elements should a page have?', ['One', 'Two', 'One per section', 'As many as needed'], 'main holds the page’s own main content.'),
-    mcq(4, 'What does max-width:100% do to an image?', ['Lets it shrink to fit but not grow past its real size', 'Makes it 100 pixels wide', 'Always stretches it to the full screen', 'Hides it on phones'], 'It keeps images inside small screens.'),
-    mcq(5, 'Which line finds the element with id="demo" in JavaScript?', ['document.getElementById("demo")', 'document.getId("demo")', 'html.find("#demo")', 'document.id("demo")'], 'getElementById looks an element up by its id.', { mono: true }),
+    mcq(1, 'Which meta tag makes a page fit mobile screens?', ['<meta name="viewport" content="width=device-width, initial-scale=1.0">', '<meta charset="UTF-8" content="width=phone, scale=1.0">', '<meta name="author" content="mobile, device-width">', '<link rel="mobile" href="phone.css" media="device-width">'], 'It makes the page as wide as the phone, so the text is not tiny.', { mono: true, hint: 'The part of the page that you can see is called the viewport.' }),
+    mcq(2, 'Which element holds the main navigation links?', ['<nav>', '<header>', '<aside>', '<link>'], 'nav tells browsers and screen readers that these are the main links.', { mono: true, hint: 'It is short for “navigation”.' }),
+    mcq(3, 'How many <main> elements should a page have?', ['One', 'Two', 'One per section', 'As many as needed'], 'main holds what this page is about, so there is only one.', { hint: 'Can a page have two main parts?' }),
+    mcq(4, 'What does max-width:100% do to an image?', ['It can shrink, but not grow', 'It becomes 100 pixels wide', 'It always fills the screen', 'It is hidden on phones'], 'It gets smaller on a small screen, and never bigger than its real size.', { hint: 'max means “at the most”. May the image be smaller?' }),
+    mcq(5, 'Which line finds the element with id="demo" in JavaScript?', ['document.getElementById("demo")', 'document.getId("demo")', 'html.find("#demo")', 'document.id("demo")'], 'getElementById gives you the element with this id.', { mono: true, hint: 'Say it in English: get the element by its id.' }),
     swipe([
       ['Meta tags go in the head', true, 'They describe the page.'],
       ['<article> is for content that makes sense on its own', true, 'Like a news story.'],
@@ -151,7 +151,7 @@ export const HTML_M6: Lesson[] = [
       ['JavaScript can change an element’s style', true, 'With .style.'],
     ]),
     pairs([['<footer>', 'Copyright and contacts at the bottom'], ['<aside>', 'Side content like related links'], ['<figcaption>', 'Caption for a picture'], ['<noscript>', 'Message when JavaScript is off']], 'Each element names one part of a page.'),
-    pickCode('Which line links an external JavaScript file?', ['<script src="app.js"></script>', '<script href="app.js"></script>', '<link rel="script" href="app.js">'], 'Scripts use src, like images.'),
+    pickCode('Which line links an external JavaScript file?', ['<script src="app.js"></script>', '<script href="app.js"></script>', '<link rel="script" href="app.js">'], 'script uses src, and it needs its closing tag.', 'A script is loaded in the same way as a picture.'),
     bugTask(['<head>', '  <meta name="viewport" content="width=device-width, initial-scale=1.0">', '</head>', '<body>', '  <main>Shop</main>', '  <main>Blog</main>', '</body>'], [[6, '<main>Blog</main>', '<section>Blog</section>']], 'A page has one main. Put Shop and Blog in sections inside it.'),
     xray(
       { html: `<header>🗞 Yatri Times</header><nav>Home · Sport · Tech</nav><article><h3>Robots learn HTML</h3><figure><img src="${pic(160, 70, 'Robot')}" alt="A robot" width="160"><figcaption>Yatri at work</figcaption></figure></article><aside>Related: CSS tips</aside><footer>© 2026 Yatri Times</footer>`, css: LAYOUT_CSS },

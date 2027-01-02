@@ -69,11 +69,11 @@ export const CSS_I_M5: Lesson[] = [
   ]),
 
   challenge('css-i-5-ch', 'Module 5 Challenge', { icon: '✍️', name: 'Form Stylist' }, ['Style inputs, checkboxes and buttons consistently', 'Show clear focus rings for keyboard users', 'Show errors kindly with :user-invalid and :has()'], [
-    mcq(1, 'Which recolours checkboxes and radios?', ['accent-color', 'color', 'background', 'fill'], 'One line for all of them.', { mono: true }),
-    mcq(2, 'Which shows focus only for keyboard users?', [':focus-visible', ':focus', ':active', ':checked'], 'Smart focus.', { mono: true }),
-    mcq(3, 'Why prefer :user-invalid over :invalid?', ['It waits until the user has tried', 'It is faster', 'It works without a form', 'It adds a message'], 'No red before typing.'),
-    mcq(4, 'What does .field:has(input:user-invalid) select?', ['A field that contains a wrong input', 'Every input', 'Inputs inside .field', 'Valid fields'], ':has() looks inside.'),
-    mcq(5, 'What does font: inherit fix on form controls?', ['They use the page font', 'They become required', 'They get borders', 'They get bigger tap targets'], 'Controls don’t inherit fonts by default.'),
+    mcq(1, 'Which recolours checkboxes and radios?', ['accent-color', 'color', 'background', 'fill'], 'One line gives all of them your colour.', { mono: true, hint: 'These controls are small accents on the page.' }),
+    mcq(2, 'Which shows focus only for keyboard users?', [':focus-visible', ':focus', ':active', ':checked'], 'After a tap you see no ring, and after the Tab key you do.', { mono: true, hint: 'The focus should be visible only when it helps.' }),
+    mcq(3, 'Why prefer :user-invalid over :invalid?', ['It waits until the user has tried', 'It is faster', 'It works without a form', 'It adds a message'], 'The error appears only after the user has typed something wrong.', { hint: 'Is it nice to see red before you have typed anything?' }),
+    mcq(4, 'What does .field:has(input:user-invalid) select?', ['A field that contains a wrong input', 'Every input on the whole page', 'Every input that is inside a .field', 'A field where the input is correct'], 'The whole field can turn red, with its label and its message.', { hint: ':has() looks inside, but it picks the outer one.' }),
+    mcq(5, 'What does font: inherit fix on form controls?', ['They use the page font', 'They become required', 'They get borders', 'They get bigger tap targets'], 'inherit tells them to use the same font as the rest.', { hint: 'Buttons and inputs do not take the font from the page by themselves.' }),
     swipe([
       ['outline: none alone is fine', false, 'It hides the focus.'],
       ['appearance: none removes the built-in look', true, 'So you can restyle it.'],
@@ -81,7 +81,7 @@ export const CSS_I_M5: Lesson[] = [
       [':user-invalid waits for the user', true, 'Kinder than :invalid.'],
     ]),
     pairs([['accent-color', 'Checkbox colour'], [':focus-visible', 'Keyboard ring'], [':user-invalid', 'Wrong after trying'], [':has()', 'Style the parent']], 'Form styling tools.'),
-    pickCode('Which gives a clear keyboard focus ring?', ['input:focus-visible { outline: 3px solid #4B3FD8; outline-offset: 2px; }', 'input:focus { outline: none; }', 'input:hover { outline: 3px solid; }', 'input { outline: 0; }'], 'A visible outline on :focus-visible.'),
+    pickCode('Which gives a clear keyboard focus ring?', ['input:focus-visible { outline: 3px solid #4B3FD8; outline-offset: 2px; }', 'input:focus { outline: none; border: 0; box-shadow: none; }', 'input:hover { outline: 3px solid #4B3FD8; outline-offset: 2px; }', 'input { outline: 0; outline-offset: 2px; color: #4B3FD8; }'], 'The outline is thick, and :focus-visible shows it to keyboard users.', 'It should be well visible, and only for the keyboard.'),
     bugTask(['input { font: inheritt; }', 'input[type="checkbox"] { accent: #4B3FD8; }'], [[1, 'inheritt', 'inherit'], [2, 'accent:', 'accent-color:']], 'A misspelt value and the wrong property name are both ignored.'),
     xray(
       { html: '<div class="field"><label for="m">Email</label><input id="m" type="email" value="oops"><p class="msg">Please enter an email</p></div><label><input type="checkbox" checked> Updates</label>', css: `${STYLED} .field{display:grid;gap:4px;color:crimson;margin-bottom:8px} .field input{border-color:crimson} .msg{margin:0;font-size:13px}` },

@@ -92,7 +92,7 @@ export const R_M8: Lesson[] = [
       [3, 'Give back a changed copy of it.'],
       [4, 'Keep every other item as it is.'],
     ], { minTaps: 3 }),
-    check('Which removes the tea (id 1)?', ['cart.filter((i) => i.id !== 1)', 'cart.splice(0, 1)', 'delete cart[0]', 'cart.pop()'], 'filter makes a new array; the others change the old one.', 'Which makes a new array?', { mono: true }),
+    check('Which removes the tea (id 1)?', ['cart.filter((i) => i.id !== 1)', 'cart.filter((i) => i.id === 1)', 'cart.splice(0, 1)', 'cart.find((i) => i.id !== 1)'], 'filter makes a new array; the others change the old one.', 'Which makes a new array?', { mono: true }),
     tapbug('The new item doesn’t appear', ['cart.push(toast);', 'setCart(cart);'], [[1, 'cart.push(toast);', 'const next = [...cart, toast];'], [2, 'setCart(cart);', 'setCart(next);']], 'push changes the old array. Make a new one.'),
     recap([
       ['➕', 'Add: [...list, item]'],
@@ -108,7 +108,7 @@ export const R_M8: Lesson[] = [
       ['{ ...order.deliver, floor: 3 }', '…with a new deliver object inside.'],
       ['Keep it flat', 'Deeply nested state is hard to update. Keep it shallow where you can.'],
     ], { mono: true }),
-    check('What does { ...order, deliver: { ...order.deliver, floor: 3 } } keep?', ['Everything else in order and in deliver', 'Only the floor', 'Only the dish', 'Nothing'], 'Only floor changes.', 'Two spreads.', { mono: true }),
+    check('What does { ...order, deliver: { ...order.deliver, floor: 3 } } keep?', ['Everything else in order and in deliver', 'Only the new floor, nothing else', 'Only the dish, without an address', 'Nothing, it is a completely new order'], 'Only floor changes.', 'Two spreads.', { mono: true }),
     tapbug('The area disappears', ['setOrder({ ...order, deliver: { floor: 3 } });'], [[1, '{ floor: 3 }', '{ ...order.deliver, floor: 3 }']], 'Copy the inner object too, or its other fields are lost.'),
     truth([
       ['A spread copies only one level', true, 'Inner objects are shared.'],
@@ -123,11 +123,11 @@ export const R_M8: Lesson[] = [
   ], 'intermediate'),
 
   challenge('r-i-8-ch', 'Module 8 Challenge', { icon: '🧬', name: 'Immutable Pro' }, ['Update objects in state by copying', 'Add, remove and change array items', 'Update nested objects safely'], [
-    mcq(1, 'Why must state be replaced, not changed in place?', ['React checks for a new value to know it should draw again', 'It is faster', 'JavaScript requires it', 'To save memory'], 'Same object, no redraw.'),
-    mcq(2, 'Which adds an item to a cart in state?', ['setCart([...cart, item])', 'cart.push(item)', 'setCart(cart.push(item))', 'cart[cart.length] = item'], 'A new array.', { mono: true }),
-    mcq(3, 'Which removes items with id 2?', ['cart.filter((i) => i.id !== 2)', 'cart.splice(1)', 'delete cart[2]', 'cart.remove(2)'], 'filter makes a new array.', { mono: true }),
-    mcq(4, 'Which changes one item’s qty?', ['cart.map((i) => (i.id === 1 ? { ...i, qty: 2 } : i))', 'cart[0].qty = 2', 'cart.find((i) => i.id === 1).qty = 2', 'cart.qty = 2'], 'map, with a copy of the changed item.', { mono: true }),
-    mcq(5, 'How many levels does { ...obj } copy?', ['One', 'All of them', 'None', 'Two'], 'Inner objects are shared.'),
+    mcq(1, 'Why must state be replaced, not changed in place?', ['React must see a new value', 'It is faster', 'JavaScript requires it', 'It saves memory'], 'React compares the old and the new one. The same object means no new draw.', { hint: 'If you change the inside of a box, does the box look different from the outside?' }),
+    mcq(2, 'Which adds an item to a cart in state?', ['setCart([...cart, item])', 'cart.push(item)', 'setCart(cart.push(item))', 'cart[cart.length] = item'], 'The dots copy the cart, and the item comes at the end.', { mono: true, hint: 'push changes the old array. You need a new one.' }),
+    mcq(3, 'Which removes items with id 2?', ['cart.filter((i) => i.id !== 2)', 'cart.splice((i) => i.id, 2)', 'cart.filter((i) => i.id === 2)', 'cart.remove((i) => i.id === 2)'], 'filter gives a new array, so React sees the change.', { mono: true, hint: 'Keep all items that do not have id 2.' }),
+    mcq(4, 'Which changes one item’s qty?', ['cart.map((i) => (i.id === 1 ? { ...i, qty: 2 } : i))', 'cart[0].qty = 2', 'cart.find((i) => i.id === 1).qty = 2', 'cart.qty = 2'], 'map gives a new array, and { ...i, qty: 2 } a new item.', { mono: true, hint: 'Go through all the items, and make a copy of only one.' }),
+    mcq(5, 'How many levels does { ...obj } copy?', ['One', 'All of them', 'None', 'Two'], 'The inner objects are the same as before, so copy them as well.', { hint: 'What happens to an object that is inside the object?' }),
     swipe([
       ['push changes the old array', true, 'Use [...list, item].'],
       ['setDish(dish) after dish.price = 45 always redraws', false, 'Same object: React may skip it.'],
@@ -135,7 +135,7 @@ export const R_M8: Lesson[] = [
       ['A spread copies nested objects too', false, 'Only one level.'],
     ]),
     pairs([['[...a, x]', 'Add'], ['a.filter()', 'Remove'], ['a.map()', 'Change one'], ['{ ...o, k: v }', 'Change a field']], 'Immutable updates.'),
-    pickCode('Which updates the floor inside deliver?', ['setOrder({ ...order, deliver: { ...order.deliver, floor: 3 } })', 'order.deliver.floor = 3', 'setOrder({ deliver: { floor: 3 } })', 'setOrder({ ...order, floor: 3 })'], 'Copy both levels.'),
+    pickCode('Which updates the floor inside deliver?', ['setOrder({ ...order, deliver: { ...order.deliver, floor: 3 } })', 'setOrder({ ...order, deliver: { floor: 3 } })', 'order.deliver.floor = 3; setOrder(order)', 'setOrder({ ...order, floor: 3, deliver: { ...order } })'], 'Copy the order, and also deliver inside it.', 'There are two levels, so how many copies do you need?'),
     bugTask(['dish.price = 45; setDish(dish);', 'cart.push(toast);', 'setOrder({ ...order, deliver: { floor: 3 } });'], [[1, 'dish.price = 45; setDish(dish);', 'setDish({ ...dish, price: 45 });'], [2, 'cart.push(toast);', 'setCart([...cart, toast]);'], [3, '{ floor: 3 }', '{ ...order.deliver, floor: 3 }']], 'Make new objects and arrays, and copy every level you change.'),
     xray('<div class="card"><ul><li>Lemon Tea x2</li><li>Cheese Toast x1</li></ul><button>Add toast</button><button>Remove tea</button></div>', [
       ['ul', 'The cart', '{cart.map(…)}', ['{cart.map(…)}', 'setCart([...cart, toast])', 'setCart(cart.filter(…))']],

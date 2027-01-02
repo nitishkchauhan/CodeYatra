@@ -224,7 +224,7 @@ export const JS_M13: Lesson[] = [
       [5, 'Always tell the user something friendly.'],
     ], { page: { html: '<p>Three states to show: loading, data, error.</p>', css: UI }, minTaps: 3 }),
     matchUp('Server replies', [['200', 'OK, here is your data'], ['404', 'Not found'], ['500', 'The server broke'], ['No reply', 'No internet: fetch throws']], 'Status codes say how it went.'),
-    check('The server replies 500. What does fetch do?', ['Gives a reply with ok false; it does not throw', 'Throws an error', 'Waits forever', 'Returns the menu'], 'Check res.ok to catch server errors.', 'A reply is still a reply.', { mono: false }),
+    check('The server replies 500. What does fetch do?', ['Gives a reply with ok false; it does not throw', 'Throws an error that you have to catch', 'Waits until the server works again', 'Gives back the menu it loaded last time'], 'Check res.ok to catch server errors.', 'A reply is still a reply.', { mono: false }),
     tapbug('A broken server shows “undefined”', ['const res = await fetch(url);', 'const menu = await res.json();', 'show(menu.length);'], [[1, 'const res = await fetch(url);', 'const res = await fetch(url); if (!res.ok) throw new Error(res.status);']], 'Check res.ok before reading the data, so a server error is handled instead of shown as nonsense.'),
     recap([
       ['🌐', 'fetch(url) asks a server'],
@@ -270,7 +270,7 @@ export const JS_M13: Lesson[] = [
       ['Canvas draws with JavaScript', true, 'Shapes, charts and games.'],
       ['jQuery is required for modern sites', false, 'Plain JavaScript does the same today.'],
     ]),
-    check('Why use a Web Worker?', ['To run heavy work without freezing the page', 'To get the location', 'To store data', 'To draw shapes'], 'Workers run in the background.', 'Think “background”.'),
+    check('Why use a Web Worker?', ['To run heavy work without freezing the page', 'To find out where the user is', 'To save data for the next visit', 'To draw shapes on a canvas'], 'Workers run in the background.', 'Think “background”.'),
     tapbug('The location never appears', ['navigator.geolocation.getCurrentPosition();'], [[1, 'getCurrentPosition()', 'getCurrentPosition((pos) => show(pos.coords))']], 'The position arrives later, after the user says yes, so pass a callback to receive it.'),
     recap([
       ['📍', 'Geolocation asks before it shares'],
@@ -280,11 +280,11 @@ export const JS_M13: Lesson[] = [
   ]),
 
   challenge('j-project', 'Final: Make Sutton Classes work', { icon: '🌐', name: 'Web Wizard' }, ['Make a real page respond with events and the DOM', 'Load data from a server with fetch, async and await', 'Save choices on the phone and check forms'], [
-    mcq(1, 'What does localStorage keep?', ['Text, even after the page is closed', 'Only numbers', 'Data for one minute', 'Passwords, safely'], 'Text only, until cleared. Never passwords.'),
-    mcq(2, 'What does JSON.parse do?', ['Turns JSON text into an object', 'Turns an object into text', 'Sends data to a server', 'Saves to the phone'], 'parse: text → object.'),
-    mcq(3, 'The server replies 404. What should your code check?', ['res.ok', 'res.text', 'typeof res', 'Nothing; fetch throws'], 'fetch only throws when there is no reply at all.', { mono: true }),
-    mcq(4, 'Where can await be used?', ['Inside an async function', 'Anywhere', 'Only in loops', 'Only in classes'], 'Mark the function async.'),
-    mcq(5, 'Which keyword shares a function from a file?', ['export', 'import', 'share', 'public'], 'export from one file, import in another.', { mono: true }),
+    mcq(1, 'What does localStorage keep?', ['Text that stays after closing', 'Numbers, but never any text', 'Passwords, in a safe place', 'Data that lasts for one minute'], 'It holds text only, until you clear it. Never put passwords in it.', { hint: 'Close the browser and open it again. Is it still there?' }),
+    mcq(2, 'What does JSON.parse do?', ['Turns JSON text into an object', 'Turns an object into text', 'Sends data to a server', 'Saves to the phone'], 'parse makes an object from text, and stringify does the opposite.', { hint: 'To parse means to read and understand.' }),
+    mcq(3, 'The server replies 404. What should your code check?', ['res.ok', 'res.text', 'typeof res', 'Nothing; fetch throws'], 'res.ok is true only for codes from 200 to 299.', { mono: true, hint: 'The server did reply, so fetch does not throw. Was it a good reply?' }),
+    mcq(4, 'Where can await be used?', ['Inside an async function', 'Anywhere', 'Only in loops', 'Only in classes'], 'Write async in front of the function.', { hint: 'await needs a function that is marked with a word.' }),
+    mcq(5, 'Which keyword shares a function from a file?', ['export', 'import', 'share', 'public'], 'export lets the function out of the file, and import brings it into another.', { mono: true, hint: 'Goods leave the country.' }),
     swipe([
       ['Code keeps running while a Promise waits', true, 'That’s asynchronous code.'],
       ['fetch gives back the data straight away', false, 'It gives a Promise.'],
@@ -292,7 +292,7 @@ export const JS_M13: Lesson[] = [
       ['JSON allows a comma after the last item', false, 'Trailing commas are not allowed.'],
     ]),
     pairs([['setItem', 'Save on the phone'], ['JSON.stringify', 'Object to text'], ['await', 'Wait for a Promise'], ['res.ok', 'Did the server succeed?']], 'Data and async tools.'),
-    pickCode('Which loads and reads the menu?', ['const menu = await (await fetch("/api/menu")).json();', 'const menu = fetch("/api/menu").json;', 'const menu = JSON.parse(fetch("/api/menu"));', 'const menu = await fetch.json("/api/menu");'], 'Await the reply, then await the JSON.'),
+    pickCode('Which loads and reads the menu?', ['const menu = await (await fetch("/api/menu")).json();', 'const menu = fetch("/api/menu").json;', 'const menu = JSON.parse(fetch("/api/menu"));', 'const menu = await fetch.json("/api/menu");'], 'First await the reply, and then await the JSON.', 'There are two things to wait for: the reply, and its JSON.'),
     bugTask(['function load() {', '  const res = await fetch("/api/menu");', '  const menu = res.json();', '  localStorage.setItem("menu", menu);', '}'], [[1, 'function load()', 'async function load()'], [3, 'res.json()', 'await res.json()'], [4, 'menu);', 'JSON.stringify(menu));']], 'await needs async, json() is a Promise too, and storage keeps text.'),
     predictTask(['const saved = JSON.stringify({ theme: "dark", visits: 2 });', 'const back = JSON.parse(saved);', 'back.visits++;', 'console.log(typeof saved, back.visits);'], 'What does it print?', ['string 3', 'object 3', 'string 2', 'object 2'], 'stringify makes text; parse makes a new object whose visits goes up to 3.'),
     project(1, 'Step 1 · Filter the courses', 'Mr Sutton (Jersey): “Parents want to see only their child’s class.” Make each filter button show only the matching courses (All shows everything). Use the data-cls attribute and toggle the hidden class.', '// Sutton Classes, made to work\n', J1, [

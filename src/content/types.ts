@@ -1,3 +1,4 @@
+import type { FilmKey } from './films';
 import type { GitApp, NextApp, NodeApp } from '@/lib/web/page';
 
 export type { GitApp, NextApp, NodeApp };
@@ -568,6 +569,12 @@ export type ResizeStep = {
   caption?: string;
 };
 
+/**
+ * Watch it: a 30 to 60 second animation of a hard idea that the learner can pause and step through, then one question.
+ * The films are in content/films; the player is features/lesson/WatchStep.
+ */
+export type WatchStep = { type: 'watch'; film: FilmKey };
+
 /** Steps that only teach: they are never checked, reviewed or used in practice rounds. */
 export const TEACHING_STEPS = ['concept', 'hook', 'try', 'mistake', 'scenario', 'pagebuild', 'recall', 'chat', 'reveal', 'explore', 'toggle', 'live', 'recap', 'resize', 'run', 'tappage'] as const;
 /** A step that only teaches. Watching a program run is teaching too, unless it ends with a question. */
@@ -615,7 +622,8 @@ export type Step =
   | CopyStep
   | ResizeStep
   | RunStep
-  | TapPageStep;
+  | TapPageStep
+  | WatchStep;
 
 /**
  * "Read more": a module's notes, a short article read after (or instead of) the lesson.

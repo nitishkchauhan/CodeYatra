@@ -44,7 +44,7 @@ export const PY_I_M3: Lesson[] = [
       ['%I:%M %p', '09:15 AM'],
     ], { mono: true }),
     predict('Late by how much?', ['from datetime import datetime, timedelta', 'due = datetime(2026, 11, 2, 9, 15)', 'late = due + timedelta(minutes=12)', 'shown = late.strftime("%H:%M")', 'print("Now arriving " + shown)'], [
-      [4, 'What will shown be?', ["'09:27'", "'09:15'", "'21:27'"], '12 minutes after 09:15, on a 24-hour clock.', { var: 'shown' }],
+      [4, 'What will shown be?', ["'09:27'", "'09:15'", "'21:27'"], '%H:%M shows hours and minutes on a 24-hour clock.', { var: 'shown' }, 'Add 12 minutes to quarter past nine.'],
     ]),
     toggleRun('From UTC to station time', [
       ['UTC', ['from datetime import datetime, timezone', 'dep = datetime(2026, 11, 2, 3, 45, tzinfo=timezone.utc)', 'print(dep.strftime("%H:%M %Z"))'], 'Servers keep times in UTC.', ['03:45 UTC']],
@@ -67,8 +67,8 @@ export const PY_I_M3: Lesson[] = [
       ['defaultdict', ['from collections import defaultdict', 'by_route = defaultdict(list)', 'by_route["Harbour"].append("90101")', 'print(dict(by_route))'], 'A missing key starts as an empty list by itself.', ["{'Harbour': ['90101']}"]],
     ]),
     predict('Adding up seats', ['from collections import Counter', 'seats = Counter()', 'seats["Harbour"] += 2', 'seats["Airport"] += 1', 'seats["Harbour"] += 3', 'top = seats.most_common(1)[0]', 'print(top)'], [
-      [5, 'What will seats be after this line?', ["Counter({'Harbour': 5, 'Airport': 1})", "Counter({'Harbour': 3, 'Airport': 1})", "Counter({'Airport': 1, 'Harbour': 2})"], '2 + 3 seats for Harbour.', { var: 'seats' }],
-      [6, 'What will top be?', ["('Harbour', 5)", "'Harbour'", "('Airport', 1)"], 'most_common gives (item, count) pairs.', { var: 'top' }],
+      [5, 'What will seats be after this line?', ["Counter({'Harbour': 5, 'Airport': 1})", "Counter({'Harbour': 3, 'Airport': 1})", "Counter({'Airport': 1, 'Harbour': 2})"], '2 + 3 = 5 for Harbour, and Airport stays at 1.', { var: 'seats' }, 'Harbour is added twice: 2, and then 3.'],
+      [6, 'What will top be?', ["('Harbour', 5)", "'Harbour'", "('Airport', 1)"], 'most_common gives pairs, and [0] takes the first pair.', { var: 'top' }, 'You get the item together with its number.'],
     ]),
     check('What does Counter("banana")["a"] give?', ['3', '2', '1', '0'], 'Counting letters: b, a, n, a, n, a.', 'Count the a’s.', { mono: true }),
     tapbug("KeyError: 'Riverside'", ['totals = {}', 'totals["Riverside"] += 2'], [[2, 'totals["Riverside"] += 2', 'totals["Riverside"] = totals.get("Riverside", 0) + 2']], 'The key doesn’t exist yet. Start from 0 with get, or use a Counter.'),
@@ -80,11 +80,11 @@ export const PY_I_M3: Lesson[] = [
   ]),
 
   challenge('py-i-3-ch', 'Module 3 Challenge', { icon: '📚', name: 'Library Card' }, ['Import modules, including your own', 'Read, write and change dates and times', 'Count and group with collections'], [
-    mcq(1, 'Which imports only sqrt?', ['from math import sqrt', 'import sqrt from math', 'import math.sqrt only', 'using math.sqrt'], 'from … import name.', { mono: true }),
-    mcq(2, 'What does strptime do?', ['Turns text into a datetime', 'Turns a datetime into text', 'Waits a while', 'Gets today’s date'], 'p for parse.'),
-    mcq(3, 'Which adds 15 minutes to a datetime d?', ['d + timedelta(minutes=15)', 'd + 15', 'd.add(15)', 'd.minutes += 15'], 'timedelta is an amount of time.', { mono: true }),
-    mcq(4, 'What does Counter(words).most_common(1) give?', ['A list with the top item and its count', 'The total number of words', 'The rarest word', 'A set of words'], '[(item, count)]'),
-    mcq(5, 'What does defaultdict(list) do with a missing key?', ['Starts it as an empty list', 'Raises KeyError', 'Returns None', 'Deletes the dictionary'], 'No KeyError.'),
+    mcq(1, 'Which imports only sqrt?', ['from math import sqrt', 'import sqrt from math', 'import math.sqrt only', 'using math.sqrt'], 'After it you can write sqrt(9) without math in front.', { mono: true, hint: 'In Python this line starts with from.' }),
+    mcq(2, 'What does strptime do?', ['Turns text into a datetime', 'Turns a datetime into text', 'Waits a while', 'Gets today’s date'], 'strptime reads text and makes a datetime. strftime does the opposite.', { hint: 'The p stands for “parse”, which means to read and understand.' }),
+    mcq(3, 'Which adds 15 minutes to a datetime d?', ['d + timedelta(minutes=15)', 'd + timedelta(hours=15)', 'd + "15 minutes"', 'd.minute += 15'], 'timedelta is a length of time, and you can add it to a date.', { mono: true, hint: 'The 15 alone could be days or hours. You have to say what it is.' }),
+    mcq(4, 'What does Counter(words).most_common(1) give?', ['The top item and its count', 'The total number of words', 'The rarest word', 'A set of words'], 'The result looks like [("tea", 3)].', { hint: 'You ask for the most common one. What two things do you want to know?' }),
+    mcq(5, 'What does defaultdict(list) do with a missing key?', ['Starts it as an empty list', 'Raises KeyError', 'Returns None', 'Deletes the dictionary'], 'You can append at once, and you never see a KeyError.', { hint: 'What does list() make, when you call it with nothing?' }),
     swipe([
       ['pip installs packages from the internet', true, 'From PyPI.'],
       ['statistics needs pip install', false, 'It comes with Python.'],
@@ -92,7 +92,7 @@ export const PY_I_M3: Lesson[] = [
       ['A plain dict creates missing keys by itself', false, 'That is defaultdict.'],
     ]),
     pairs([['math.ceil', 'Round up'], ['timedelta', 'An amount of time'], ['Counter', 'Count things'], ['defaultdict', 'Missing keys start empty']], 'Standard library tools.'),
-    pickCode('Which prints the weekday of d?', ['print(d.strftime("%A"))', 'print(d.weekday_name)', 'print(strftime(d, "day"))', 'print(d.day.name)'], '%A is the weekday’s full name.'),
+    pickCode('Which prints the weekday of d?', ['print(d.strftime("%A"))', 'print(d.weekday_name)', 'print(strftime(d, "day"))', 'print(d.day.name)'], '%A gives Monday, and %a gives Mon.', 'The codes start with %, and this one is for the full name of the day.'),
     bugTask(['from math import ceil', 'print(math.ceil(4.2))', 'dep = datetime.strptime("02/11/2026", "%Y-%m-%d")', 'by_route = {}', 'by_route["Harbour"].append("90101")'], [[2, 'math.ceil', 'ceil'], [3, '"%Y-%m-%d"', '"%d/%m/%Y"'], [4, '{}', 'defaultdict(list)']], 'Only ceil was imported, the format must match the text, and appending to a new key needs a defaultdict.'),
     predictTask(['from collections import Counter', 'counts = Counter(["tea", "toast", "tea", "tea"])', 'print(counts["tea"] - counts["cake"])'], 'What does it print?', ['3', 'KeyError', '4', '2'], 'cake was never counted, so it is 0, not an error.'),
     arrange(['from collections import Counter', 'counts = Counter(["Harbour", "Airport", "Harbour"])', 'print(counts.most_common(1)[0][0])'], 'import, count, then print the top route', ['Harbour']),

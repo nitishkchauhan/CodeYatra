@@ -6,6 +6,7 @@ import { CodeBlock } from '@/components/Code';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { T } from '@/components/ui/Text';
 import { placementResults, questionPart, wrongAnswers } from '@/content/placement';
+import { SampleTables } from '@/features/mock/SampleTables';
 import { useProgress } from '@/state/progress';
 import { card, colors } from '@/theme';
 
@@ -34,6 +35,7 @@ export default function PlacementReview() {
                 <CodeBlock lines={q.code} lang={q.lang} />
               </View>
             ) : null}
+            <SampleTables q={q} />
             <T color={colors.dangerInk}>{pick === null ? 'You skipped this one' : `Your answer: ${q.options[pick]}`}</T>
             <T variant="label" color={colors.successInk} style={{ fontSize: 15, lineHeight: 21 }}>
               Right answer: {q.options[0]}

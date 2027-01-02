@@ -4,6 +4,7 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import { CodeBlock } from '@/components/Code';
 import { T } from '@/components/ui/Text';
 import type { MockQuestion } from '@/content/mockBank';
+import { SampleTables } from './SampleTables';
 import { haptic } from '@/lib/haptics';
 import { colors, fonts } from '@/theme';
 
@@ -22,6 +23,7 @@ export function QuestionView({ kicker, q, order, pick, onPick }: { kicker: strin
           <CodeBlock lines={q.code} lang={q.lang} />
         </View>
       ) : null}
+      <SampleTables q={q} />
       <View style={{ gap: 10 }} accessibilityRole="radiogroup">
         {order.map((o, shown) => {
           const on = pick === o;

@@ -46,7 +46,7 @@ export const CSS_M3: Lesson[] = [
       ['opacity', 'alpha colour'],
     ),
     live('How faded?', 'Tap an opacity.', ['.sold-out { opacity: {{v}}; }'], ['1', '0.6', '0.3', '0'], { html: `${CARD}<div class="card sold-out"><h2>Iced Coffee</h2><p class="price">Sold out</p></div>`, css: `${BASE} .card { background: #FFF1D6; padding: 10px; border-radius: 10px; margin: 6px 0; } .card h2 { margin: 0; font-size: 18px; }`, caption: 'At 0 it is invisible but still takes up space.' }),
-    check('Rosa wants a see-through banner background but sharp text. Which?', ['background: rgb(0 0 0 / 0.4);', 'opacity: 0.4;'], 'Alpha on the background colour only fades the background.', 'opacity fades the text too.'),
+    check('Rosa wants a see-through banner background but sharp text. Which?', ['background: rgb(0 0 0 / 0.4);', 'opacity: 0.4; background: black;'], 'Alpha on the background colour only fades the background.', 'opacity fades the text too.'),
     truth([
       ['opacity: 0 removes the element from the layout', false, 'It is invisible but still takes up its space.'],
       ['opacity goes from 0 to 1', true, '1 is fully visible.'],
@@ -140,11 +140,11 @@ export const CSS_M3: Lesson[] = [
   ]),
 
   challenge('css-3-ch', 'Module 3 Challenge', { icon: '🌈', name: 'Colour Mixer' }, ['Write colours as names, hex, rgb() and hsl()', 'Style backgrounds with pictures and gradients', 'Choose the right unit and use CSS maths'], [
-    mcq(1, 'Which is short hex for #FF6600?', ['#F60', '#FF6', '#606', '#F66'], 'Each digit doubles: F→FF, 6→66, 0→00.', { mono: true }),
-    mcq(2, 'What does the 0.3 in rgb(0 0 0 / 0.3) set?', ['How see-through it is', 'How bright it is', 'Its size', 'Its hue'], 'The fourth value is alpha.'),
-    mcq(3, 'Which background-size fills the box and may crop the picture?', ['cover', 'contain', 'auto', 'repeat'], 'cover always fills; contain always shows all of it.', { mono: true }),
-    mcq(4, 'The root font size is 20px. What is 1.5rem?', ['30px', '20px', '1.5px', '15px'], '1.5 × 20px.'),
-    mcq(5, 'Which keeps a heading between 1rem and 3rem?', ['clamp(1rem, 5vw, 3rem)', 'calc(1rem, 3rem)', 'min(1rem)', 'max(3rem, 1rem)'], 'clamp(smallest, ideal, largest).', { mono: true }),
+    mcq(1, 'Which is short hex for #FF6600?', ['#F60', '#FF6', '#606', '#F66'], 'F gives FF, 6 gives 66 and 0 gives 00.', { mono: true, hint: 'Each digit is doubled: F becomes FF.' }),
+    mcq(2, 'What does the 0.3 in rgb(0 0 0 / 0.3) set?', ['How see-through it is', 'How bright it is', 'Its size', 'Its hue'], 'The shadow is 30% black, so the background shows through.', { hint: 'It is called alpha. 0 is invisible, and 1 is solid.' }),
+    mcq(3, 'Which background-size fills the box and may crop the picture?', ['cover', 'contain', 'auto', 'repeat'], 'It fills the box, and the edges may be cut off.', { mono: true, hint: 'One of them always shows the whole picture. You need the other.' }),
+    mcq(4, 'The root font size is 20px. What is 1.5rem?', ['30px', '20px', '1.5px', '15px'], '1.5 × 20px = 30px.', { hint: '1 rem is as big as the root font.' }),
+    mcq(5, 'Which keeps a heading between 1rem and 3rem?', ['clamp(1rem, 5vw, 3rem)', 'calc(1rem, 3rem)', 'min(1rem)', 'max(3rem, 1rem)'], 'It follows 5vw, but never leaves the two limits.', { mono: true, hint: 'You need one function with a smallest, a wished and a biggest size.' }),
     swipe([
       ['opacity fades the text inside too', true, 'Everything inside fades.'],
       ['A gradient can be used as a text color', false, 'Gradients are backgrounds.'],
@@ -152,7 +152,7 @@ export const CSS_M3: Lesson[] = [
       ['calc(100%-20px) works without spaces', false, '+ and - need spaces around them.'],
     ]),
     pairs([['#FFFFFF', 'White'], ['hsl(120 100% 50%)', 'Pure green'], ['100vh', 'Full screen height'], ['no-repeat', 'Show the picture once']], 'Colours, units and background settings.'),
-    pickCode('Which gives a top-to-bottom orange-to-red background?', ['background: linear-gradient(orange, red);', 'color: linear-gradient(orange, red);', 'background: gradient(orange to red);', 'background-color: orange red;'], 'linear-gradient goes top to bottom by default, and it is a background.'),
+    pickCode('Which gives a top-to-bottom orange-to-red background?', ['background: linear-gradient(orange, red);', 'color: linear-gradient(orange, red);', 'background: gradient(orange to red);', 'background-color: orange red;'], 'linear-gradient goes from the top to the bottom if you say nothing else.', 'A gradient is a picture, so it is a background. Which function makes it?'),
     bugTask(['.banner {', '  background-image: url(banner.svg)', '  background-size: cover;', '  height: 200;', '}'], [[2, 'url(banner.svg)', 'url(banner.svg);'], [4, '200', '200px']], 'A missing semicolon swallows the next line, and a length needs a unit.'),
     xray(
       { html: '<div class="hero"><h2>Rosa’s Café</h2></div><div class="tag">Today: 10% off</div><div class="strip"></div>', css: 'body{font-family:system-ui,sans-serif;margin:14px} .hero{height:120px;background:url(banner.svg) center/cover;border-radius:12px;display:grid;place-items:center} .hero h2{margin:0;background:rgb(255 255 255 / 0.7);padding:4px 10px;border-radius:8px} .tag{margin:10px 0;padding:8px;color:white;background:hsl(16 100% 45%);border-radius:8px} .strip{height:30px;border-radius:8px;background:linear-gradient(90deg,#FDBA74,#C2410C)}' },

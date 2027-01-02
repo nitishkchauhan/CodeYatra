@@ -104,11 +104,11 @@ export const CSS_M7: Lesson[] = [
   ]),
 
   challenge('css-7-ch', 'Module 7 Challenge', { icon: '💪', name: 'Flex Pro' }, ['Turn a parent into a flex container', 'Space and align items in both directions', 'Make items wrap, grow and reorder'], [
-    mcq(1, 'Which line makes the children of .nav sit in a row?', ['.nav { display: flex; }', '.nav a { display: flex; }', '.nav { flex: row; }', '.nav { align: row; }'], 'flex goes on the parent.', { mono: true }),
-    mcq(2, 'In a row, justify-content works…', ['Left to right (main axis)', 'Top to bottom', 'Only on wrapped lines', 'On the text only'], 'justify-content follows the main axis.'),
-    mcq(3, 'Which stops flex items squeezing into one line?', ['flex-wrap: wrap', 'flex-shrink: 1', 'gap: 0', 'order: 1'], 'wrap allows new lines.', { mono: true }),
-    mcq(4, 'What does flex: 1 1 200px mean?', ['Grow, shrink, start at 200px', 'Width 1px, height 200px', 'One row, one column, 200px gap', 'Order 1, z-index 1'], 'grow shrink basis.'),
-    mcq(5, 'Which aligns just one item differently?', ['align-self', 'align-items', 'justify-content', 'align-content'], 'align-self is set on the item.', { mono: true }),
+    mcq(1, 'Which line makes the children of .nav sit in a row?', ['.nav { display: flex; }', '.nav a { display: flex; }', '.nav { flex: row; }', '.nav { align: row; }'], 'flex goes on the parent, and then its children stand in a row.', { mono: true, hint: 'Who must know about the row: the parent or the children?' }),
+    mcq(2, 'In a row, justify-content works…', ['Left to right (main axis)', 'Top to bottom', 'Only on wrapped lines', 'On the text only'], 'align-items works in the other direction, from top to bottom.', { hint: 'In a row, the main axis goes the way you read.' }),
+    mcq(3, 'Which stops flex items squeezing into one line?', ['flex-wrap: wrap', 'flex-shrink: 1', 'gap: 0', 'order: 1'], 'wrap lets them go to the next line when there is no room.', { mono: true, hint: 'The items should be allowed to start a new line.' }),
+    mcq(4, 'What does flex: 1 1 200px mean?', ['Grow, shrink, start at 200px', 'Width 1px, height 200px', 'One row, one column, 200px gap', 'Order 1, z-index 1'], 'It begins at 200px, and may become bigger or smaller.', { hint: 'The order is grow, shrink, basis.' }),
+    mcq(5, 'Which aligns just one item differently?', ['align-self', 'align-items', 'justify-content', 'align-content'], 'You set align-self on one item, and the others stay as they are.', { mono: true, hint: 'It is for the item itself.' }),
     swipe([
       ['gap adds space at the outer edges too', false, 'Only between items.'],
       ['flex-direction: column stacks items', true, 'The main axis becomes vertical.'],
@@ -116,7 +116,7 @@ export const CSS_M7: Lesson[] = [
       ['align-items: stretch is the default', true, 'Items fill the cross axis.'],
     ]),
     pairs([['justify-content', 'Along the main axis'], ['align-items', 'Across the main axis'], ['flex-wrap', 'Allow new lines'], ['flex-grow', 'Share the spare space']], 'Container properties and item properties work together.'),
-    pickCode('Which puts the logo left and the button right in a header?', ['.top { display: flex; justify-content: space-between; }', '.top { display: flex; align-items: space-between; }', '.top { justify-content: space-between; }', '.top { display: flex; flex-wrap: between; }'], 'flex, then space-between along the row.'),
+    pickCode('Which puts the logo left and the button right in a header?', ['.top { display: flex; justify-content: space-between; }', '.top { display: flex; align-items: space-between; }', '.top { justify-content: space-between; }', '.top { display: flex; flex-wrap: between; }'], 'flex makes the row, and space-between pushes them to the ends.', 'You want all the free space between the two.'),
     bugTask(['.menu {', '  display: flexbox;', '  justify-content: centre;', '}'], [[2, 'flexbox', 'flex'], [3, 'centre', 'center']], 'The value is flex, not flexbox, and CSS spells center the American way.'),
     xray(
       { html: '<header class="top"><strong>Rosa’s Café</strong><a class="btn">Order</a></header><div class="row"><div class="i">Tea</div><div class="i">Coffee</div></div><div class="bar"><input class="search" placeholder="Search"><a class="go">Go</a></div>', css: 'body{font-family:system-ui,sans-serif;margin:12px} .top{display:flex;justify-content:space-between;align-items:center;background:#FFF1D6;padding:10px;border-radius:12px} .btn{background:#C2410C;color:white;padding:6px 12px;border-radius:8px} .row{display:flex;gap:24px;margin:12px 0} .i{background:#FFE08A;padding:10px;border-radius:8px} .bar{display:flex;gap:6px} .search{flex-grow:1;padding:8px} .go{background:#15803D;color:white;padding:8px 12px;border-radius:8px}' },

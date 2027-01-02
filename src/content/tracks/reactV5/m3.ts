@@ -58,7 +58,7 @@ export const R_M3: Lesson[] = [
       [6, 'Call the setter to change it. React then draws again.'],
       [11, 'Show the current value in the JSX.', 'h3'],
     ], { page: app(COUNTER.join('\n')), minTaps: 3 }),
-    check('Why not just use let cups = 0 and cups++?', ['React wouldn’t draw again, and the value would reset each draw', 'It is too slow', 'let isn’t allowed in React', 'It works the same'], 'Only state remembers between draws and asks React to draw again.', 'What makes React draw again?'),
+    check('Why not just use let cups = 0 and cups++?', ['React wouldn’t draw again, and the value would reset each draw', 'It works the same way, but useState is shorter to write', 'let is not allowed inside a React component', 'cups++ is too slow when there are many taps'], 'Only state remembers between draws and asks React to draw again.', 'What makes React draw again?'),
     tapbug('Tapping does nothing', ['const [cups, setCups] = useState(0);', 'function add() {', '  cups = cups + 1;', '}'], [[3, 'cups = cups + 1;', 'setCups(cups + 1);']], 'Change state with its setter, never by assigning.'),
     recap([
       ['🧠', 'State is a component’s own memory'],
@@ -96,7 +96,7 @@ export const R_M3: Lesson[] = [
       ['Work out the rest', 'summary comes from state, so it is never out of date.'],
       ['Flip true and false', 'setSugar(!sugar) turns it on or off.'],
     ], { mono: true }),
-    check('Should summary have its own useState?', ['No: work it out from size and sugar', 'Yes, always', 'Only if it is long', 'Only for numbers'], 'Stored copies can drift out of date.', 'Can you work it out?'),
+    check('Should summary have its own useState?', ['No: work it out from size and sugar', 'Yes, every value needs its own', 'Only if the text is very long', 'Only if it holds a number'], 'Stored copies can drift out of date.', 'Can you work it out?'),
     tapbug('Sugar never turns off', ['<button onClick={() => setSugar(true)}>Sugar</button>'], [[1, 'setSugar(true)', 'setSugar(!sugar)']], 'Flip the value instead of always setting true.'),
     recap([
       ['🧩', 'One useState for each changing value'],
@@ -106,11 +106,11 @@ export const R_M3: Lesson[] = [
   ]),
 
   challenge('r-b-3-ch', 'Module 3 Challenge', { icon: '🔄', name: 'State Keeper' }, ['Give components memory with useState', 'Update state from its latest value', 'Use several pieces of state, and work out the rest'], [
-    mcq(1, 'What does useState(0) give back?', ['The value and a function to change it', 'Only the value', 'A number', 'Nothing'], 'A pair: [value, setValue].'),
-    mcq(2, 'What happens after setCups(3)?', ['React draws the component again', 'Nothing', 'The page reloads', 'The app restarts'], 'With the new value.'),
-    mcq(3, 'Which adds 1 using the latest value?', ['setCups((c) => c + 1)', 'setCups(cups++)', 'cups = cups + 1', 'setCups = cups + 1'], 'The updater form.', { mono: true }),
-    mcq(4, 'Where does state live?', ['Inside the component that owns it', 'In the props', 'In the CSS', 'In the HTML file'], 'It is the component’s own memory.'),
-    mcq(5, 'Which flips a true or false state?', ['setOpen(!open)', 'setOpen(open)', 'open = !open', 'setOpen(true)'], 'Not the old value.', { mono: true }),
+    mcq(1, 'What does useState(0) give back?', ['The value and a function to change it', 'The old value and the new value', 'Only the value, as a number', 'A component and its props'], 'You get a pair: the value now, and a function that changes it.', { hint: 'You write const [cups, setCups] = …' }),
+    mcq(2, 'What happens after setCups(3)?', ['React draws the component again', 'The whole page loads again', 'Nothing, until the user taps', 'The app starts again from zero'], 'React calls the component again, and shows the new value.', { hint: 'The value is new. Is the screen still right?' }),
+    mcq(3, 'Which adds 1 using the latest value?', ['setCups((c) => c + 1)', 'setCups(cups++)', 'cups = cups + 1', 'setCups = cups + 1'], 'c is always the latest count, even after two quick taps.', { mono: true, hint: 'Give React a function that starts from the newest value.' }),
+    mcq(4, 'Where does state live?', ['Inside the component that owns it', 'In the props of the parent', 'In a variable in the CSS file', 'In the HTML of the page'], 'No other component can change it, unless you pass the setter.', { hint: 'State is the component’s own memory.' }),
+    mcq(5, 'Which flips a true or false state?', ['setOpen(!open)', 'setOpen(open)', 'open = !open', 'setOpen(true)'], 'You set the opposite of the value now.', { mono: true, hint: '! turns true into false, and false into true.' }),
     swipe([
       ['Changing a normal variable draws the page again', false, 'Only state does.'],
       ['State keeps its value between draws', true, 'It is memory.'],
@@ -118,7 +118,7 @@ export const R_M3: Lesson[] = [
       ['Values worked out from state don’t need their own state', true, 'Work them out.'],
     ]),
     pairs([['useState', 'Make state'], ['setCups', 'Change it'], ['(c) => c + 1', 'Use the latest value'], ['!sugar', 'Flip true and false']], 'State tools.'),
-    pickCode('Which counter works?', ['const [n, setN] = useState(0); … onClick={() => setN(n + 1)}', 'let n = 0; … onClick={() => n++}', 'const n = useState(0); … onClick={() => n + 1}', 'useState(n = 0); … onClick={n}'], 'State, plus its setter in the handler.'),
+    pickCode('Which counter works?', ['const [n, setN] = useState(0); … onClick={() => setN(n + 1)}', 'let n = 0; … onClick={() => n++}', 'const n = useState(0); … onClick={() => n + 1}', 'useState(n = 0); … onClick={n}'], 'useState keeps the number, and setN draws the component again.', 'A normal variable does not make React draw again.'),
     bugTask(['const [cups, setCups] = useState();', '  cups = cups + 1;', '<button onClick={add()}>Add</button>'], [[1, 'useState()', 'useState(0)'], [2, 'cups = cups + 1;', 'setCups(cups + 1);'], [3, '{add()}', '{add}']], 'Give state a starting value, change it with the setter, and pass the function (don’t call it).'),
     xray('<div class="card"><h3>Teas: 2</h3><p>Bill: ₹80</p><button>Add tea</button></div>', [
       ['h3', 'The count', 'Teas: {cups}', ['Teas: {cups}', '₹{cups * 40}', 'onClick={add}']],

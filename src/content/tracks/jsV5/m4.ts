@@ -14,8 +14,8 @@ export const JS_M4: Lesson[] = [
       ['else if (…)', 'Ask another question if the first was false.'],
     ], { mono: true }),
     predict('Which path?', ['const bill = 180;', 'let delivery = 30;', 'if (bill >= 300) {', '  delivery = 0;', '} else if (bill >= 150) {', '  delivery = 15;', '}', 'console.log("Delivery:", delivery);'], [
-      [6, 'bill is 180: not 300 or more, but 150 or more. What will delivery become?', ['15', '0', '30'], 'The else if branch runs, so delivery becomes 15.', { var: 'delivery' }],
-      [8, 'What will it print?', ['Delivery: 15', 'Delivery: 30', 'Delivery: 0'], 'The else if block ran.', { out: true }],
+      [6, 'bill is 180: not 300 or more, but 150 or more. What will delivery become?', ['15', '0', '30'], '180 is 150 or more, so delivery becomes 15.', { var: 'delivery' }, 'Go down from the top. Which test is the first that is true?'],
+      [8, 'What will it print?', ['Delivery: 15', 'Delivery: 30', 'Delivery: 0'], 'It was changed from 30 to 15, and the last line prints it.', { out: true }, 'What did delivery become in the else if?'],
     ]),
     tapbug('Free delivery for everyone', ['const bill = 120;', 'if (bill > 300); {', '  console.log("Free delivery");', '}'], [[2, ';', '']], 'The ; ends the if straight away, so the block below always runs. No semicolon after if ( … ).'),
     recap([
@@ -76,11 +76,11 @@ export const JS_M4: Lesson[] = [
   ]),
 
   challenge('js-4-ch', 'Module 4 Challenge', { icon: '🔀', name: 'Decision Maker' }, ['Make choices with if, else if and else', 'Pick values with the ternary', 'Handle many cases with switch'], [
-    mcq(1, 'When does an else block run?', ['When the if condition is false', 'Always', 'When the if condition is true', 'Never'], 'else is the false path.'),
-    mcq(2, 'What does age >= 18 ? "Adult" : "Minor" give when age is 18?', ['"Adult"', '"Minor"', 'true', '18'], '18 >= 18 is true.', { mono: true }),
-    mcq(3, 'What does break do in a switch?', ['Stops the switch', 'Skips one case', 'Restarts it', 'Causes an error'], 'Without it, the next case runs too.'),
-    mcq(4, 'How does switch compare values?', ['With ===', 'With ==', 'With >', 'With typeof'], 'Strict equality.'),
-    mcq(5, 'In an if / else if chain, which block runs?', ['The first one whose condition is true', 'The last true one', 'Every true one', 'The else, always'], 'The rest are skipped.'),
+    mcq(1, 'When does an else block run?', ['When the if condition is false', 'Always', 'When the if condition is true', 'Never'], 'If the test is false, the program takes the else path.', { hint: 'It is the other way.' }),
+    mcq(2, 'What does age >= 18 ? "Adult" : "Minor" give when age is 18?', ['"Adult"', '"Minor"', 'true', '18'], 'The test is true, so you get the value before the colon.', { mono: true, hint: 'Is 18 at least 18?' }),
+    mcq(3, 'What does break do in a switch?', ['Stops the switch', 'Skips one case', 'Restarts it', 'Causes an error'], 'Without it, the code of the next case runs too.', { hint: 'What happens if you forget it?' }),
+    mcq(4, 'How does switch compare values?', ['With ===', 'With ==', 'With >', 'With typeof'], 'The type must be the same as well as the value.', { hint: 'It is strict: "1" and 1 are not the same.' }),
+    mcq(5, 'In an if / else if chain, which block runs?', ['The first one whose condition is true', 'The last one whose condition is true', 'Every one whose condition is true', 'The else, whatever happens above'], 'The others are skipped, even if they are true as well.', { hint: 'It reads from top to bottom and stops as soon as one fits.' }),
     swipe([
       ['default runs when no case matches', true, 'It’s the fallback.'],
       ['if (x = 5) checks whether x is 5', false, 'One = stores 5. Use ===.'],
@@ -88,7 +88,7 @@ export const JS_M4: Lesson[] = [
       ['A semicolon right after if ( … ) is harmless', false, 'It ends the if, so the block always runs.'],
     ]),
     pairs([['if', 'Ask a question'], ['else', 'The false path'], ['? :', 'Choose a value'], ['default', 'No case matched']], 'The tools for making choices.'),
-    pickCode('Which prints “Open” only before 9 pm (hour < 21)?', ['if (hour < 21) { console.log("Open"); }', 'if (hour < 21); { console.log("Open"); }', 'if hour < 21 { console.log("Open"); }', 'if (hour => 21) { console.log("Open"); }'], 'Brackets around the condition, and no semicolon before the block.'),
+    pickCode('Which prints “Open” only before 9 pm (hour < 21)?', ['if (hour < 21) { console.log("Open"); }', 'if (hour < 21); { console.log("Open"); }', 'if hour < 21 { console.log("Open"); }', 'if (hour => 21) { console.log("Open"); }'], 'A semicolon there would end the if, and the block would always run.', 'You need round brackets, and no semicolon between the test and the block.'),
     bugTask(['const day = "Sun";', 'switch (day) {', '  case "Sun":', '    console.log("Pancakes")', '  case "Mon":', '    console.log("Toast");', '}', 'if (day = "Mon") {}'], [[4, 'console.log("Pancakes")', 'console.log("Pancakes"); break;'], [8, '=', '===']], 'A missing break falls through, and one = stores instead of comparing.'),
     predictTask(['const bill = 260;', 'let delivery = 30;', 'if (bill >= 300) {', '  delivery = 0;', '} else if (bill >= 250) {', '  delivery = 10;', '}', 'console.log("Delivery:", delivery);'], 'What does it print?', ['Delivery: 10', 'Delivery: 30', 'Delivery: 0', 'Delivery: 260'], '260 isn’t 300 or more, but it is 250 or more.'),
     arrange(['const hour = 22;', 'const isOpen = hour >= 7 && hour < 21;', 'const sign = isOpen ? "Open" : "Closed";', 'console.log(sign);'], 'set the hour, work out isOpen, choose the sign, then print it', ['Closed']),

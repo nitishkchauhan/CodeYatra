@@ -32,6 +32,12 @@ Every module follows **read → quick check → practice → complete**:
 
 **Type or tap (since 25 Dec 2026).** Code exercises can be typed in the editor (`src/components/CodeEditor.tsx`) or built by tapping pieces. Everything else in a lesson needs no keyboard. For tapping, `src/content/build.ts` turns each tested solution into gaps plus a bank of pieces (the right ones and likely mix-ups), finds values a learner can tap to change in try-its and the playground, and builds the choices for predict-the-output. It is deterministic, and `src/content/__tests__/build.test.ts` checks every generated exercise: the answers give back the tested solution, every tap-to-change option still runs, and predict choices have exactly one right answer. The Playground has Write (type), Tinker (tap values) and Build (fill the gaps) modes.
 
+**Watch it (since 2 Jan 2027).** Hard topics have a short animation right after the opening screen: the code on top, a picture below it, and one line of text for each frame. A film is plain data (`src/content/films/`, built with `stage.ts`), `FILM_LESSONS` in `films/index.ts` says which lesson gets it, and `WatchStep.tsx` draws all of them. `films.test.ts` checks every frame. It is never marked. To add one: write the film, name it in `FILMS`, and give it a lesson.
+
+**Coding tasks in DSA and SQL (since 2 Jan 2027).** The Module Challenges of these tracks end with a “write the code” task from `src/content/codeTasks.ts`. The other placement tracks had one already.
+
+**Quizzes.** Every quiz needs a hint of its own (shown after the first wrong tap; it must not say the answer), a reason in a full sentence, and wrong answers about as long as the right one. `hints.test.ts` checks this.
+
 ## Yatri in lessons
 - **Progress** at the top of a lesson is a row of footprints: saffron done, indigo current, faint ahead.
 - **Right answer:** Yatri jumps with sparkles and a green tick; **wrong:** turns grey and droops with a red cross (`VerdictYatri` in `src/features/lesson/Shell.tsx`, used by every checked exercise).

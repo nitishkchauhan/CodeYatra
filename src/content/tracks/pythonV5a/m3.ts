@@ -21,7 +21,7 @@ export const PY_A_M3: Lesson[] = [
     ], { mono: true }),
     run('Ask the practice server', 'Pick a train.', [...SERVER, 'status, body = get({{v}})', 'if status == 200:', '    print(body["train"], "late by", body["late_by"], "min")', 'elif 400 <= status < 500:', '    print("Check the train number:", status)', 'else:', '    print("Server trouble, try later:", status)'], ['"/trains/90101"', '"/trains/90102"', '"/trains/90999"', '"/trains/90105"'], { caption: 'This little get() stands in for the real server, so the lesson works offline. With the requests library: requests.get(url, timeout=5).' }),
     matchUp('Status codes', [['200', 'OK'], ['201', 'Created'], ['404', 'Not found'], ['500', 'Server error']], '2xx worked, 4xx is our mistake, 5xx is theirs.'),
-    check('A reply is 401. Whose problem is it?', ['Ours: we aren’t signed in', 'The server’s', 'Nobody’s', 'The network’s'], '4xx means the request must change.', '4xx or 5xx?', { mono: false }),
+    check('A reply is 401. Whose problem is it?', ['Ours: we aren’t signed in', 'The server’s: it is broken', 'Nobody’s: it will fix itself', 'The network’s: we are offline'], '4xx means the request must change.', '4xx or 5xx?', { mono: false }),
     tapbug("KeyError: 'train' when the server is busy", ['status, body = get(path)', 'print(body["train"])'], [[2, 'print(body["train"])', 'print(body["train"]) if status == 200 else print("Try later")']], 'A busy reply has no train in it. Check the status before reading the data.'),
     recap([
       ['📨', 'A request: a method and an address'],
@@ -40,10 +40,10 @@ export const PY_A_M3: Lesson[] = [
       ['Give up politely', 'After a few tries, show a clear message and log the error.'],
     ], { mono: true }),
     predict('Growing waits', ['waits = [2 ** attempt for attempt in range(4)]', 'total = sum(waits)', 'print(waits, total)'], [
-      [1, 'What will waits be?', ['[1, 2, 4, 8]', '[0, 2, 4, 6]', '[2, 4, 8, 16]'], '2 ** 0 is 1, then it doubles.', { var: 'waits' }],
-      [2, 'What will total be?', ['15', '8', '14'], 'The longest you could wait in all.', { var: 'total' }],
+      [1, 'What will waits be?', ['[1, 2, 4, 8]', '[0, 2, 4, 6]', '[2, 4, 8, 16]'], '2 ** 0 is 1, and then it doubles each time.', { var: 'waits' }, 'attempt is 0, 1, 2, 3. What is 2 ** 0?'],
+      [2, 'What will total be?', ['15', '8', '14'], '1 + 2 + 4 + 8 = 15 seconds, the longest that you could wait in all.', { var: 'total' }, 'Add up all the waits.'],
     ]),
-    check('Which replies are worth retrying?', ['503 and timeouts', '404', '400', '401'], 'Only when trying again could change the answer.', 'Whose problem is it?'),
+    check('Which replies are worth retrying?', ['503 and timeouts', '404 and 410', '400 and 422', '401 and 403'], 'Only when trying again could change the answer.', 'Whose problem is it?'),
     tapbug('It retries a wrong train number again and again', ['if status >= 400:', '    continue  # try again'], [[1, 'status >= 400', 'status >= 500']], '4xx means our request is wrong, so trying again can’t help. Retry only server errors.'),
     recap([
       ['⏱', 'Always set a timeout'],
@@ -77,11 +77,11 @@ export const PY_A_M3: Lesson[] = [
   ]),
 
   challenge('py-a-3-ch', 'Module 3 Challenge', { icon: '🌐', name: 'API Pro' }, ['Read status codes before data', 'Use timeouts and retry the right failures', 'Send data with POST and JSON'], [
-    mcq(1, 'Which status means “created”?', ['201', '200', '204', '301'], 'A new thing exists.', { mono: true }),
-    mcq(2, 'A 5xx status means…', ['The server failed', 'Our request was wrong', 'It worked', 'We must sign in'], '5xx: theirs.'),
-    mcq(3, 'Why set a timeout?', ['So the program never waits for ever', 'To make requests faster', 'To retry automatically', 'Servers require it'], 'Networks can hang.'),
-    mcq(4, 'Which method reads data?', ['GET', 'POST', 'PUT', 'DELETE'], 'GET reads.', { mono: true }),
-    mcq(5, 'What does json.dumps do before sending?', ['Turns a dict into JSON text', 'Sends the request', 'Checks the status', 'Reads the reply'], 'dumps: to a string.'),
+    mcq(1, 'Which status means “created”?', ['201', '200', '204', '301'], 'The server made something new, for example a booking.', { mono: true, hint: '200 means OK. This one is a little more exact.' }),
+    mcq(2, 'A 5xx status means…', ['The server failed', 'Our request was wrong', 'It worked', 'We must sign in'], 'You can wait and try again, because your request may be fine.', { hint: '4xx is the fault of the one who asked. And 5xx?' }),
+    mcq(3, 'Why set a timeout?', ['So it never waits for ever', 'So requests go faster', 'So it retries by itself', 'So the server allows it'], 'After the timeout you get an error, and your program can go on.', { hint: 'What if the other computer never answers?' }),
+    mcq(4, 'Which method reads data?', ['GET', 'POST', 'PUT', 'DELETE'], 'GET only reads. POST sends new data.', { mono: true, hint: 'Say what you want: please … me the page.' }),
+    mcq(5, 'What does json.dumps do before sending?', ['Turns a dict into JSON text', 'Sends the request to the site', 'Checks that the status is 200', 'Reads the reply into a dict'], 'dumps makes text from Python data, and loads does the opposite.', { hint: 'The s at the end stands for “string”.' }),
     swipe([
       ['Retry a 404 a few times', false, 'It will still not exist.'],
       ['Check the status before reading the body', true, 'Errors have a different body.'],
@@ -89,7 +89,7 @@ export const PY_A_M3: Lesson[] = [
       ['POST is for reading data', false, 'GET reads; POST creates.'],
     ]),
     pairs([['GET', 'Read'], ['POST', 'Create'], ['timeout=5', 'Don’t wait for ever'], ['503', 'Busy, try later']], 'HTTP tools.'),
-    pickCode('Which sends a booking as JSON with requests?', ['requests.post(url, json=booking, timeout=5)', 'requests.get(url, booking)', 'requests.send(booking)', 'requests.post(url, booking=json)'], 'POST, with json= and a timeout.'),
+    pickCode('Which sends a booking as JSON with requests?', ['requests.post(url, json=booking, timeout=5)', 'requests.get(url, booking)', 'requests.send(booking)', 'requests.post(url, booking=json)'], 'json= turns the dict into JSON for you, and timeout stops an endless wait.', 'Sending something new is a POST. Which one also has a time limit?'),
     bugTask(['if status >= 400: retry()', 'print(body["train"])', 'booking = {"train", "90101"}'], [[1, '>= 400', '>= 500'], [2, 'body["train"]', 'body.get("train", "unknown")'], [3, '{"train", "90101"}', '{"train": "90101"}']], 'Retry only server errors, error replies have no train, and JSON needs a dictionary.'),
     predictTask(['status = 404', 'kind = "ok" if status < 300 else "ours" if status < 500 else "server"', 'print(kind)'], 'What does it print?', ['ours', 'server', 'ok', '404'], '404 is 300 or more, and under 500: our mistake.'),
     arrange(['import json', 'body = json.dumps({"train": "90101", "seats": 2})', 'print(json.loads(body)["seats"])'], 'import json, make the body, then read it back', ['2']),

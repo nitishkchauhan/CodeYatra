@@ -20,7 +20,7 @@ const js = <T extends QuizStep>(q: T): T => (q.code ? { ...q, lang: 'javascript'
 export const check = (prompt: string, options: [string, ...string[]], right: string, wrong: string, o: { code?: string[]; mono?: boolean; kicker?: string } = {}): QuizStep => js(K.check(prompt, options, right, wrong, o));
 
 /** Challenge task 3 (first option right). */
-export const pickCode = (prompt: string, options: [string, ...string[]], why: string): QuizStep => K.pickCode(prompt, options, why);
+export const pickCode = (prompt: string, options: [string, ...string[]], why: string, hint?: string): QuizStep => K.pickCode(prompt, options, why, hint);
 
 /** Switch between versions of a program; each view shows what it prints (`out`, checked by running it). */
 export const toggleRun = (title: string, views: [label: string, code: string[], caption: string, out: string[]][], intro?: string, kicker = 'SWITCH AND SEE'): ToggleStep => ({
@@ -42,8 +42,8 @@ export const run = (title: string, instructions: string, code: string[], choices
   ...o,
 });
 
-/** A stop in "predict, then run": before `line` runs, ask; the answer is checked against the real run. */
-export type Stop = [line: number, prompt: string, options: [string, ...string[]], why: string, check: { var: string } | { out: true }];
+/** A stop in "predict, then run": before `line` runs, ask; the answer is checked against the real run. `hint` is shown after a first miss. */
+export type Stop = [line: number, prompt: string, options: [string, ...string[]], why: string, check: { var: string } | { out: true }, hint?: string];
 
 /** Predict, then run: plays line by line and pauses at each stop. Options are shuffled; the first is right. */
 export const predict = (title: string, code: string[], stops: Stop[], instructions = 'Watch it run. It stops to ask what happens next.'): TraceStep => ({
@@ -53,7 +53,7 @@ export const predict = (title: string, code: string[], stops: Stop[], instructio
   instructions,
   lang: 'javascript',
   code,
-  stops: stops.map(([line, prompt, options, why, chk]) => ({ line, prompt, options, answer: 0, hint: 'Read the line carefully and look at the variables.', why, check: chk, mono: true }) as Ask & { line: number; check: { var: string } | { out: true } }),
+  stops: stops.map(([line, prompt, options, why, chk, hint]) => ({ line, prompt, options, answer: 0, hint: hint ?? 'Read the line carefully and look at the variables.', why, check: chk, mono: true }) as Ask & { line: number; check: { var: string } | { out: true } }),
 });
 
 /** Challenge task 5 for JavaScript: run the program, then say what it printed last (or a variable’s final value). */
@@ -87,7 +87,7 @@ export const tapPage = (title: string, instructions: string, page: PagePreview, 
 });
 
 /** Challenge task 6 for JavaScript: put whole statements in order; the right order prints `expect`. */
-export const arrange = (blocks: string[], goal: string, expect: string[]) => ({ ...K.arrange(blocks, goal), run: true, expect });
+export const arrange = (blocks: string[], goal: string, expect: string[]) => ({ ...K.arrange(blocks, goal), instructions: 'Tap the lines in the right order. The program runs when it is complete.', run: true, expect });
 
 /** Challenge task 5 when the module is about pages: X-ray, naming the selector or property behind each part. */
 export const xray = (page: PagePreview, parts: [string, string, string, string[]][]) => ({

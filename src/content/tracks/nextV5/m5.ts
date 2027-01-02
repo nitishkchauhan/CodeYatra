@@ -192,7 +192,7 @@ export const NX_M5: Lesson[] = [
       ['new Response(null, { status: 204 })', 'No body at all.'],
     ], { mono: true }),
     tapbug('A bad body crashes the API with a 500', ['export async function POST(request) {', '  const body = await request.json();'], [[2, 'const body = await request.json();', 'const body = await request.json().catch(() => null); if (!body) return Response.json({ error: "Send JSON" }, { status: 400 });']], 'request.json() throws on bad JSON. Catch it and answer 400.'),
-    check('How do you read ?q=tea in a Route Handler?', ['request.nextUrl.searchParams.get("q")', 'request.query.q', 'params.q', 'request.json().q'], 'searchParams holds the query.', 'Which part of the URL is it in?', { mono: true }),
+    check('How do you read ?q=tea in a Route Handler?', ['request.nextUrl.searchParams.get("q")', 'request.query.get("q")', 'await request.json("q")', 'params.searchParams.q'], 'searchParams holds the query.', 'Which part of the URL is it in?', { mono: true }),
     recap([
       ['🔎', 'searchParams, json(), headers, cookies: what came in'],
       ['🧱', 'Response.json(data, { status, headers }): what goes out'],
@@ -201,11 +201,11 @@ export const NX_M5: Lesson[] = [
   ]),
 
   challenge('nx-i-5-ch', 'Module 5 Challenge', { icon: '🔌', name: 'API Builder' }, ['Build REST APIs with Route Handlers', 'Use every HTTP method and status code', 'Read requests and shape responses'], [
-    mcq(1, 'Which file is a Route Handler?', ['route.js', 'page.js', 'api.js', 'handler.js'], 'route.js answers with data.', { mono: true }),
-    mcq(2, 'Which method adds a new item?', ['POST', 'GET', 'PATCH', 'DELETE'], 'POST to the list.', { mono: true }),
-    mcq(3, 'Which status means “made a new item”?', ['201', '200', '204', '400'], '201 Created.', { mono: true }),
-    mcq(4, 'How does a dynamic handler get the id?', ['From its second argument: { params }', 'From request.id', 'From the first argument', 'From process.env'], 'Then await params.'),
-    mcq(5, 'What does a missing method (like PUT) give?', ['405', '404', '500', '201'], 'Method not allowed.', { mono: true }),
+    mcq(1, 'Which file is a Route Handler?', ['route.js', 'page.js', 'api.js', 'handler.js'], 'It answers with JSON or other data.', { mono: true, hint: 'page.js shows a page. This one answers a route with data.' }),
+    mcq(2, 'Which method adds a new item?', ['POST', 'GET', 'PATCH', 'DELETE'], 'You send the new item to the list.', { mono: true, hint: 'You post a letter.' }),
+    mcq(3, 'Which status means “made a new item”?', ['201', '200', '204', '400'], '201 means “created”.', { mono: true, hint: '200 is OK, and this one is a little more exact.' }),
+    mcq(4, 'How does a dynamic handler get the id?', ['From its second argument: { params }', 'From request.id, its first argument', 'From process.env, by its name', 'From a cookie called params'], 'It is a promise, so write await params.', { hint: 'The first argument is the request. And then?' }),
+    mcq(5, 'What does a missing method (like PUT) give?', ['405', '404', '500', '201'], 'Next.js answers this for you.', { mono: true, hint: 'The address is right, but the method is not allowed.' }),
     swipe([
       ['request.json() can throw on bad JSON', true, 'Catch it: 400.'],
       ['204 sends a body', false, 'No content.'],
@@ -213,7 +213,7 @@ export const NX_M5: Lesson[] = [
       ['Route Handlers can use the database', true, 'They run on the server.'],
     ]),
     pairs([['GET /api/dishes', 'The list'], ['POST /api/dishes', 'Add one'], ['PATCH /api/dishes/2', 'Change dish 2'], ['DELETE /api/dishes/2', 'Remove dish 2']], 'REST addresses and methods.'),
-    pickCode('Which answers a bad request?', ['return Response.json({ error: "Price needed" }, { status: 400 });', 'throw "Price needed";', 'return Response.json({ error: "Price needed" });', 'console.log("Price needed");'], 'A clear message and 400.'),
+    pickCode('Which answers a bad request?', ['return Response.json({ error: "Price needed" }, { status: 400 });', 'throw "Price needed";', 'return Response.json({ error: "Price needed" });', 'console.log("Price needed");'], 'The other side sees that the request was wrong, and why.', 'It needs a clear message, and the right number.'),
     bugTask(['export async function get() {', '  return Response.json(dishes, 201);', '}'], [[1, 'function get()', 'function GET()'], [2, 'Response.json(dishes, 201)', 'Response.json(dishes)']], 'Method names are in capitals, and a GET of a list is 200 (the default).'),
     xray('<div><pre class="card">GET /api/dishes/9 → 404 {"error":"No such dish"}</pre><button id="add">POST Mint Tea</button></div>', [
       ['.card', 'A 404 reply', 'Response.json({ error }, { status: 404 })', ['Response.json({ error }, { status: 404 })', 'fetch(url, { method: "POST" })', 'export async function GET']],

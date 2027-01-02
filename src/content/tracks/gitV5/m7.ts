@@ -23,7 +23,7 @@ export const GIT_M7: Lesson[] = [
       ['git pull', 'Fetch and merge new commits from origin.'],
       ['git fetch', 'Download new commits without merging yet.'],
     ], { mono: true }),
-    check('What is origin?', ['The usual name for the main remote', 'The first commit', 'The main branch', 'A GitHub user'], 'Set by clone, or remote add.', 'Where do push and pull go?'),
+    check('What is origin?', ['The usual name for the main remote', 'The very first commit in the repo', 'The name of the main branch', 'The GitHub user who made it'], 'Set by clone, or remote add.', 'Where do push and pull go?'),
     recap([
       ['☁', 'A remote is a copy elsewhere, usually origin on GitHub'],
       ['⬆', 'git push sends commits; -u the first time'],
@@ -45,7 +45,7 @@ export const GIT_M7: Lesson[] = [
       ['fetch to look first', 'git fetch, then git log origin/main, then decide.'],
     ]),
     tapbug('A teammate’s commits disappear from GitHub', ['git push --force'], [[1, 'git push --force', 'git pull && git push']], 'Force-pushing overwrites the remote. Pull and merge instead.'),
-    check('What does git pull do?', ['git fetch, then merges origin’s branch into yours', 'Uploads your commits', 'Deletes local changes', 'Clones the repository again'], 'Fetch plus merge.', 'Two steps in one.'),
+    check('What does git pull do?', ['git fetch, then merges origin’s branch into yours', 'Sends your commits to the branch on origin', 'Deletes your changes, and starts again', 'Clones the whole repository once more'], 'Fetch plus merge.', 'Two steps in one.'),
     recap([
       ['⛔', 'A push is rejected if the remote has commits you don’t'],
       ['🔄', 'git pull, then push again'],
@@ -54,11 +54,11 @@ export const GIT_M7: Lesson[] = [
   ]),
 
   challenge('git-b-7-ch', 'Module 7 Challenge', { icon: '☁', name: 'Remote Runner' }, ['Connect a repository to GitHub', 'Clone, push and pull', 'Fix a rejected push'], [
-    mcq(1, 'Which copies a GitHub repository to your computer?', ['git clone URL', 'git pull URL', 'git copy URL', 'git fetch URL'], 'With all the history.', { mono: true }),
-    mcq(2, 'Which links a repository to GitHub?', ['git remote add origin URL', 'git origin URL', 'git link URL', 'git push URL'], 'Then push.', { mono: true }),
-    mcq(3, 'What does -u do in git push -u origin main?', ['Links main to origin/main for later pushes and pulls', 'Uploads faster', 'Undoes the push', 'Pushes every branch'], 'Upstream.', { mono: true }),
-    mcq(4, 'Why is a push rejected?', ['The remote has commits you don’t have', 'Your message is too long', 'You are on main', 'The file is too big'], 'Pull first.'),
-    mcq(5, 'What is the difference between fetch and pull?', ['fetch downloads; pull downloads and merges', 'They are the same', 'pull only reads', 'fetch uploads'], 'Look before merging.'),
+    mcq(1, 'Which copies a GitHub repository to your computer?', ['git clone URL', 'git pull URL', 'git copy URL', 'git fetch URL'], 'After that, git pull brings only what is new.', { mono: true, hint: 'You get an exact copy, with the whole history.' }),
+    mcq(2, 'Which links a repository to GitHub?', ['git remote add origin URL', 'git push origin URL', 'git remote link URL main', 'git origin add URL'], 'origin is the usual name for it.', { mono: true, hint: 'The far copy is called a “remote”, and you add it.' }),
+    mcq(3, 'What does -u do in git push -u origin main?', ['Links main to origin/main', 'Uploads faster', 'Undoes the push', 'Pushes every branch'], 'After this, git push and git pull alone are enough.', { mono: true, hint: 'u is short for “upstream”. What can you leave out next time?' }),
+    mcq(4, 'Why is a push rejected?', ['The remote has commits you don’t have', 'Your commit message is too long', 'You are on the main branch', 'One of your files is too big'], 'Get their commits with git pull, and then push again.', { hint: 'Someone else pushed before you.' }),
+    mcq(5, 'What is the difference between fetch and pull?', ['pull also merges', 'There is none', 'pull only reads', 'fetch uploads'], 'fetch lets you look first. pull also merges into your branch.', { hint: 'One of them only brings the news, and your files stay as they are.' }),
     swipe([
       ['clone sets up origin for you', true, 'Pointing where you cloned from.'],
       ['git push --force is safe on shared branches', false, 'It overwrites others’ work.'],
@@ -66,7 +66,7 @@ export const GIT_M7: Lesson[] = [
       ['origin is a special Git keyword', false, 'Just the usual name.'],
     ]),
     pairs([['clone', 'Copy'], ['push', 'Send up'], ['pull', 'Bring down and merge'], ['fetch', 'Bring down only']], 'Remotes.'),
-    pickCode('A push was rejected. What next?', ['git pull, then git push', 'git push --force', 'Delete the repository', 'git commit --amend'], 'Merge their work in first.'),
+    pickCode('A push was rejected. What next?', ['git pull, then git push', 'git push --force', 'Delete the repository', 'git commit --amend'], 'After the pull you have all commits, so the push works. --force would delete their work.', 'First take in the work of your friend.'),
     bugTask(['git push origin mian', 'git remote add orign git@github.com:rosascafe/site.git'], [[1, 'mian', 'main'], [2, 'orign', 'origin']], 'Check branch and remote names.'),
     xray('<div class="c">$ git push</div><div class="e"> ! [rejected]        main -> main (fetch first)</div><div class="c">$ git pull</div><div class="m">Merge made by the \'ort\' strategy.</div>', [
       ['.e', 'Rejected', 'git push', ['git push', 'git pull', 'git clone']],
@@ -92,7 +92,7 @@ export const GIT_M7: Lesson[] = [
       ['Stay updated', 'Add their repository as a second remote, often called upstream.'],
     ]),
     matchUp('Who does what?', [['Opens the pull request', 'The author'], ['Leaves comments and approves', 'The reviewer'], ['Runs tests on every push', 'Automatic checks (CI)'], ['Your own copy of someone’s repo', 'A fork']], 'Teamwork on GitHub.'),
-    check('Why use pull requests instead of pushing to main?', ['So changes are reviewed and tested before they reach main', 'Git can’t push to main', 'They are faster', 'To hide changes'], 'Two pairs of eyes.', 'What happens before merging?'),
+    check('Why use pull requests instead of pushing to main?', ['So changes are reviewed and tested before they reach main', 'Git does not let anybody push to main', 'They send the files to GitHub much faster', 'So that others can’t see what you changed'], 'Two pairs of eyes.', 'What happens before merging?'),
     recap([
       ['🔍', 'A PR asks for review before merging'],
       ['🌿', 'Branch, push, open the PR, review, merge'],
@@ -117,7 +117,7 @@ export const GIT_M7: Lesson[] = [
       ['You can push more commits to a PR after review', true, 'Same branch.'],
       ['A PR description should say how to test it', true, 'Helps the reviewer.'],
     ]),
-    check('A reviewer asks for a change. What do you do?', ['Commit the change on the same branch and push', 'Open a new pull request', 'Merge it anyway', 'Delete the branch'], 'The PR updates itself.', 'Which branch is the PR for?'),
+    check('A reviewer asks for a change. What do you do?', ['Commit the change on the same branch and push', 'Open a second pull request with the change', 'Merge it anyway, and change it later', 'Delete the branch, and start again'], 'The PR updates itself.', 'Which branch is the PR for?'),
     recap([
       ['📝', 'Title, what, why and how to test'],
       ['📏', 'Keep pull requests small'],
@@ -126,11 +126,11 @@ export const GIT_M7: Lesson[] = [
   ]),
 
   challenge('git-b-8-ch', 'Module 8 Challenge', { icon: '🔍', name: 'Team Player' }, ['Open pull requests from branches', 'Review and improve changes', 'Contribute through forks'], [
-    mcq(1, 'What is a pull request?', ['A request to review and merge your branch', 'A git pull', 'A bug report', 'A deleted branch'], 'On GitHub.'),
-    mcq(2, 'Where do you push work for a pull request?', ['Its own branch', 'Straight to main', 'A tag', 'A fork of main only'], 'One branch per task.'),
-    mcq(3, 'What is a fork?', ['Your own copy of someone else’s repository on GitHub', 'A branch', 'A merge conflict', 'A commit'], 'Then a PR back.'),
-    mcq(4, 'What is “upstream” usually?', ['The original repository you forked', 'Your fork', 'The main branch', 'A tag'], 'A second remote.'),
-    mcq(5, 'What makes a PR easy to review?', ['Small, with a clear description', 'Very large', 'No description', 'Many unrelated changes'], 'What, why, how to test.'),
+    mcq(1, 'What is a pull request?', ['Asking to merge your branch', 'Asking to pull the newest code', 'Reporting a bug in the code', 'Asking to delete your branch'], 'The others can read your changes, comment, and then merge.', { hint: 'You ask the team to look at your work and take it in.' }),
+    mcq(2, 'Where do you push work for a pull request?', ['Its own branch', 'Straight to main', 'A tag', 'A fork of main only'], 'Each task gets its own branch, and the pull request comes from there.', { hint: 'main should stay clean until the work has been checked.' }),
+    mcq(3, 'What is a fork?', ['Your copy of someone’s repo', 'A new branch in the same repo', 'A commit that was saved twice', 'A clash between two branches'], 'You work in your copy, and then open a pull request to the original.', { hint: 'You may not push to a project that belongs to someone else. What do you need?' }),
+    mcq(4, 'What is “upstream” usually?', ['The original repository you forked', 'Your own fork on GitHub', 'The folder on your laptop', 'The newest tag on main'], 'You pull from it, to keep your fork up to date.', { hint: 'A river comes from there.' }),
+    mcq(5, 'What makes a PR easy to review?', ['Small, with a clear description', 'Very large', 'No description', 'Many unrelated changes'], 'Say what you changed, why, and how to test it.', { hint: 'Think of the person who must read it.' }),
     swipe([
       ['Automatic checks can run on every PR', true, 'Tests, lint.'],
       ['Reviews are only for beginners', false, 'Everyone gets reviewed.'],
@@ -138,7 +138,7 @@ export const GIT_M7: Lesson[] = [
       ['Merged branches should be kept forever', false, 'Delete them.'],
     ]),
     pairs([['PR', 'Review request'], ['Fork', 'Your copy'], ['upstream', 'The original'], ['CI', 'Automatic checks']], 'GitHub teamwork.'),
-    pickCode('Which pushes a branch for a PR the first time?', ['git push -u origin feature/hours', 'git push origin main --force', 'git merge feature/hours', 'git pull feature/hours'], 'Push the branch, set upstream.'),
+    pickCode('Which pushes a branch for a PR the first time?', ['git push -u origin feature/hours', 'git push origin main --force', 'git merge feature/hours', 'git pull feature/hours'], 'It uploads the branch and links it, so later git push is enough.', '-u is needed the first time, and the branch has its own name.'),
     bugTask(['git switch main', 'git commit -am "Add hours"', 'git push'], [[1, 'git switch main', 'git switch -c feature/hours'], [3, 'git push', 'git push -u origin feature/hours']], 'Work on a branch and push it for review.'),
     xray('<div class="c">$ git push -u origin feature/hours</div><div class="n"> * [new branch]      feature/hours -> feature/hours</div>', [
       ['.n', 'A new branch on GitHub', 'git push -u origin feature/hours', ['git push -u origin feature/hours', 'git merge', 'git clone']],
@@ -171,11 +171,11 @@ export const GIT_M7: Lesson[] = [
   ]),
 
   challenge('git-b-9-ch', 'Module 9 Challenge', { icon: '🙈', name: 'Secret Keeper' }, ['Write a .gitignore', 'Keep secrets out of Git', 'Untrack committed files'], [
-    mcq(1, 'What does .gitignore do?', ['Lists files Git should not track', 'Deletes files', 'Hides files on GitHub only', 'Encrypts files'], 'For untracked files.'),
-    mcq(2, 'Which should always be ignored?', ['.env with passwords', 'README.md', 'package.json', 'index.html'], 'Secrets.', { mono: true }),
-    mcq(3, 'What does *.log match?', ['Every file ending in .log', 'A file named *.log', 'Only log.txt', 'Folders named log'], '* is any text.', { mono: true }),
-    mcq(4, 'Which untracks a committed file but keeps it on disk?', ['git rm --cached file', 'git rm file', 'git ignore file', 'git reset file'], '--cached.', { mono: true }),
-    mcq(5, 'A key was pushed to GitHub. What first?', ['Rotate (change) the key', 'Delete the commit', 'Make the repo private', 'Nothing'], 'Assume it leaked.'),
+    mcq(1, 'What does .gitignore do?', ['Lists files Git won’t track', 'Deletes files', 'Hides files on GitHub only', 'Encrypts files'], 'It works for files that are not tracked yet.', { hint: 'The name says it: Git ignores them.' }),
+    mcq(2, 'Which should always be ignored?', ['.env with passwords', 'README.md', 'package.json', 'index.html'], 'Secrets must never be in a repository.', { mono: true, hint: 'Which one would harm you if everyone could read it?' }),
+    mcq(3, 'What does *.log match?', ['Every file ending in .log', 'A file named *.log', 'Only log.txt', 'Folders named log'], 'error.log and today.log both match.', { mono: true, hint: '* stands for any text.' }),
+    mcq(4, 'Which untracks a committed file but keeps it on disk?', ['git rm --cached file', 'git rm file', 'git ignore file', 'git reset file'], '--cached leaves the file on your disk. Without it, the file is deleted too.', { mono: true, hint: 'You want to remove it from Git’s list only.' }),
+    mcq(5, 'A key was pushed to GitHub. What first?', ['Rotate (change) the key', 'Delete the commit', 'Make the repo private', 'Nothing'], 'Deleting the commit does not help, because the old key still works. Make a new one.', { hint: 'Someone may have copied it already.' }),
     swipe([
       ['.gitignore itself should be committed', true, 'Everyone shares it.'],
       ['.gitignore stops tracking already-committed files', false, 'Use git rm --cached.'],
@@ -183,7 +183,7 @@ export const GIT_M7: Lesson[] = [
       ['node_modules/ should be committed', false, 'npm install rebuilds it.'],
     ]),
     pairs([['node_modules/', 'A folder'], ['*.key', 'A pattern'], ['.env', 'Secrets'], ['# note', 'A comment']], '.gitignore lines.'),
-    pickCode('Which ignores every file ending in .log?', ['*.log', 'log', '.log/', '!*.log'], 'A pattern.'),
+    pickCode('Which ignores every file ending in .log?', ['*.log', 'log', '.log/', '!*.log'], 'Every name that ends in .log is ignored.', '* stands for any name.'),
     bugTask(['echo "node_module" >> .gitignore', 'git add .env'], [[1, 'node_module"', 'node_modules/"'], [2, 'git add .env', 'echo ".env" >> .gitignore']], 'Spell the folder exactly, and never add secrets.'),
     xray('<div class="c">$ git status -s</div><div class="g">?? .gitignore</div>', [
       ['.g', 'The only new file shown', '.gitignore with .env in it', ['.gitignore with .env in it', 'git add .', 'git rm --cached']],
@@ -223,7 +223,7 @@ export const GIT_M7: Lesson[] = [
       ['git branch rescue id', 'Put a branch on a lost commit.'],
       ['Commit often', 'Committed work is much easier to recover than unsaved edits.'],
     ], { mono: true }),
-    check('What does git reflog show?', ['Where HEAD has pointed, even after resets', 'Only pushed commits', 'GitHub activity', 'Deleted files'], 'Your local trail.', 'What does it remember?'),
+    check('What does git reflog show?', ['Where HEAD has pointed, even after resets', 'Only the commits that you have pushed', 'What others did on GitHub', 'The files that you deleted'], 'Your local trail.', 'What does it remember?'),
     truth([
       ['Commits removed by reset can often be found again', true, 'With reflog.'],
       ['Uncommitted edits thrown away by restore can be found with reflog', false, 'They were never saved.'],
@@ -237,11 +237,11 @@ export const GIT_M7: Lesson[] = [
   ]),
 
   challenge('git-b-10-ch', 'Module 10 Challenge', { icon: '↩', name: 'Undo Expert' }, ['Pick the right undo', 'Revert pushed commits safely', 'Recover lost work'], [
-    mcq(1, 'Which throws away edits to a file?', ['git restore file', 'git revert file', 'git reset --soft', 'git stash list'], 'Back to the last saved version.', { mono: true }),
-    mcq(2, 'Which unstages a file, keeping the edits?', ['git restore --staged file', 'git restore file', 'git rm file', 'git reset --hard'], 'Out of the staging area.', { mono: true }),
-    mcq(3, 'Which undoes a pushed commit safely?', ['git revert id', 'git reset --hard id', 'git commit --amend', 'git push --force'], 'A new commit.', { mono: true }),
-    mcq(4, 'What does git reset --hard do?', ['Moves the branch back and throws away the changes', 'Keeps changes staged', 'Pushes', 'Reverts'], 'Dangerous.', { mono: true }),
-    mcq(5, 'Which lists where HEAD has been?', ['git reflog', 'git log --all', 'git status', 'git show'], 'Even after resets.', { mono: true }),
+    mcq(1, 'Which throws away edits to a file?', ['git restore file', 'git revert file', 'git reset --soft', 'git stash list'], 'The edits are gone for good, so be sure.', { mono: true, hint: 'You want to restore the file to how it was.' }),
+    mcq(2, 'Which unstages a file, keeping the edits?', ['git restore --staged file', 'git restore file', 'git rm file', 'git reset --hard'], 'The file leaves the staging area, and your edits stay.', { mono: true, hint: 'You need the extra word for the staging area.' }),
+    mcq(3, 'Which undoes a pushed commit safely?', ['git revert id', 'git reset --hard id', 'git commit --amend', 'git push --force'], 'It makes a new commit that does the opposite.', { mono: true, hint: 'Others have the commit already, so you must not change the history.' }),
+    mcq(4, 'What does git reset --hard do?', ['Goes back, and drops changes', 'Goes back, and keeps changes', 'Pushes by force', 'Makes an opposite commit'], 'Work that is not committed is lost, so look twice.', { mono: true, hint: '“Hard” means without mercy.' }),
+    mcq(5, 'Which lists where HEAD has been?', ['git reflog', 'git log --all', 'git status', 'git show'], 'You can find a “lost” commit there, even after a reset.', { mono: true, hint: 'It is a log of references.' }),
     swipe([
       ['revert rewrites history', false, 'It adds a commit.'],
       ['reset --soft keeps the changes staged', true, 'Ready to recommit.'],
@@ -249,7 +249,7 @@ export const GIT_M7: Lesson[] = [
       ['Shared history should not be rewritten', true, 'Revert instead.'],
     ]),
     pairs([['restore', 'Edits'], ['restore --staged', 'Unstage'], ['reset', 'Local commits'], ['revert', 'Pushed commits']], 'Undo commands.'),
-    pickCode('You committed too early, not pushed. Keep the changes, remove the commit?', ['git reset HEAD~1', 'git reset --hard HEAD~1', 'git revert HEAD', 'git restore .'], 'Mixed: changes stay in files.'),
+    pickCode('You committed too early, not pushed. Keep the changes, remove the commit?', ['git reset HEAD~1', 'git reset --hard HEAD~1', 'git revert HEAD', 'git restore .'], 'The commit goes, and the changes stay in your files.', 'Go one commit back, but without --hard.'),
     bugTask(['git reset --hard HEAD~1   # already pushed', 'git push --force'], [[1, 'git reset --hard HEAD~1   # already pushed', 'git revert HEAD'], [2, 'git push --force', 'git push']], 'Revert shared commits; don’t force-push.'),
     xray('<div class="c">$ git revert HEAD</div><div class="r">[main 9b1c0de] Revert "Add a broken price list"</div><div class="s"> 1 file changed, 1 deletion(-)</div>', [
       ['.r', 'A new commit that undoes', 'git revert HEAD', ['git revert HEAD', 'git reset --hard', 'git restore']],
@@ -268,7 +268,7 @@ export const GIT_M7: Lesson[] = [
       [5, 'Bring it back, but keep it in the list.'],
       [6, 'Throw the latest away.'],
     ]),
-    check('What does git stash pop do?', ['Brings back the latest stash and removes it from the list', 'Deletes every stash', 'Commits the stash', 'Pushes the stash'], 'apply keeps it.', 'Back, and gone from the list.'),
+    check('What does git stash pop do?', ['Brings back the latest stash and removes it from the list', 'Deletes every stash that you have made', 'Makes a commit from the latest stash', 'Sends the latest stash to GitHub'], 'apply keeps it.', 'Back, and gone from the list.'),
     truth([
       ['Untracked new files are stashed by default', false, 'Add -u to include them.'],
       ['Stash is local: it isn’t pushed', true, 'Only on your computer.'],
@@ -307,11 +307,11 @@ export const GIT_M7: Lesson[] = [
   ]),
 
   challenge('git-b-11-ch', 'Module 11 Challenge', { icon: '📦', name: 'Workflow Pro' }, ['Set work aside with stash', 'Choose merge or rebase', 'Follow a team workflow'], [
-    mcq(1, 'Which puts uncommitted changes aside?', ['git stash', 'git save', 'git hide', 'git commit --later'], 'Then pop.', { mono: true }),
-    mcq(2, 'Which shows stashed changes?', ['git stash list', 'git stash show-all', 'git list stash', 'git log stash'], 'stash@{0}…', { mono: true }),
-    mcq(3, 'What does git rebase main do on a feature branch?', ['Replays the branch’s commits on top of main', 'Merges main with a merge commit', 'Deletes main', 'Pushes main'], 'A straight line.'),
-    mcq(4, 'In GitHub flow, what is always true of main?', ['It always works and can be deployed', 'Nobody uses it', 'It holds experiments', 'It is renamed each week'], 'Work happens on branches.'),
-    mcq(5, 'Which is the golden rule of rebasing?', ['Don’t rebase commits others already have', 'Always rebase main', 'Rebase only on Fridays', 'Rebase replaces pull requests'], 'It rewrites them.'),
+    mcq(1, 'Which puts uncommitted changes aside?', ['git stash', 'git save', 'git hide', 'git commit --later'], 'git stash pop brings them back.', { mono: true, hint: 'You put things in a secret place for later.' }),
+    mcq(2, 'Which shows stashed changes?', ['git stash list', 'git stash show-all', 'git list stash', 'git log stash'], 'stash@{0} is the newest one.', { mono: true, hint: 'You want a list of what is in the stash.' }),
+    mcq(3, 'What does git rebase main do on a feature branch?', ['Puts its commits on top of main', 'Merges main into the branch', 'Deletes main', 'Pushes main'], 'The history becomes one straight line, without a merge commit.', { hint: 'The base of your branch becomes the newest main.' }),
+    mcq(4, 'In GitHub flow, what is always true of main?', ['It always works', 'Nobody uses it', 'It holds experiments', 'It gets a new name weekly'], 'Unfinished work lives on branches, so main can go online at any time.', { hint: 'What if you had to publish the site right now?' }),
+    mcq(5, 'Which is the golden rule of rebasing?', ['Don’t rebase shared commits', 'Always rebase main', 'Rebase only on Fridays', 'Rebase replaces pull requests'], 'They would have both versions, and that is a mess.', { hint: 'Rebasing makes new commits. What about people who have the old ones?' }),
     swipe([
       ['git stash pop removes the stash from the list', true, 'apply keeps it.'],
       ['Merging rewrites history', false, 'It adds a merge commit.'],
@@ -319,7 +319,7 @@ export const GIT_M7: Lesson[] = [
       ['Stashes are pushed to GitHub', false, 'Local only.'],
     ]),
     pairs([['stash', 'Set aside'], ['pop', 'Bring back'], ['merge', 'Join histories'], ['rebase', 'Replay on top']], 'Workflow tools.'),
-    pickCode('An urgent fix arrives mid-task. Which first?', ['git stash', 'git reset --hard', 'git commit -am "wip" --force', 'git push --force'], 'A clean folder, nothing lost.'),
+    pickCode('An urgent fix arrives mid-task. Which first?', ['git stash', 'git reset --hard', 'git commit -am "wip" --force', 'git push --force'], 'Stash it, do the fix, and then take it back with git stash pop.', 'Your half-finished work must not be lost, and the folder must be clean.'),
     bugTask(['git rebase main   # main is shared and already pushed by everyone', 'git push --force'], [[1, 'git rebase main', 'git merge main'], [2, 'git push --force', 'git push']], 'Merge shared work; don’t force-push.'),
     xray('<div class="c">$ git stash</div><div class="s">Saved working directory and index state WIP on main: 1a2b3c4 Add the menu</div><div class="c">$ git stash pop</div><div class="d">Dropped refs/stash@{0}</div>', [
       ['.s', 'Changes set aside', 'git stash', ['git stash', 'git stash pop', 'git stash list']],

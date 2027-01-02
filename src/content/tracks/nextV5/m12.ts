@@ -136,7 +136,7 @@ export const NX_M12: Lesson[] = [
       ['One way', 'Pick a plan with the team and follow it everywhere.'],
     ]),
     matchUp('Where does it go?', [['A button used on every page', 'components/ui/'], ['The database client', 'lib/'], ['Order actions and checks', 'features/orders/'], ['A card only the menu uses', 'app/(shop)/menu/_components/']], 'Shared, feature or colocated.'),
-    check('Why keep page.js files thin?', ['So logic can be found, reused and tested in one place', 'Next.js limits page size', 'Thin pages load slower', 'To avoid using layouts'], 'Pages arrange; features do the work.', 'Where would a teammate look for the order rules?'),
+    check('Why keep page.js files thin?', ['So logic can be found, reused and tested in one place', 'Next.js does not build a page that is too long', 'A thin page needs no layout around it', 'The browser can’t load long files'], 'Pages arrange; features do the work.', 'Where would a teammate look for the order rules?'),
     tapbug('The order total is worked out in three different pages, slightly differently', ['// app/cart/page.js', 'const total = items.reduce((s, i) => s + i.price, 0) * 1.05;'], [[2, 'items.reduce((s, i) => s + i.price, 0) * 1.05', 'totalWithTax(items.map((i) => i.price))']], 'Put the rule in one function (features/orders/prices.js) and use it everywhere.'),
     recap([
       ['🗂', 'src/app for routes; components, features and lib for the rest'],
@@ -226,7 +226,7 @@ export const NX_M12: Lesson[] = [
       [7, 'Check what they see.'],
     ]),
     matchUp('Which test?', [['A price function', 'Unit'], ['A button’s text after a tap', 'Component'], ['Sign in, order, see the receipt', 'End-to-end']], 'Many small tests, fewer big ones.'),
-    check('How are async Server Components usually tested?', ['With end-to-end tests in a real browser', 'With unit tests only', 'They can’t be tested', 'By reading the code'], 'Test tools for components don’t run them yet.', 'Which test runs the real server?'),
+    check('How are async Server Components usually tested?', ['With end-to-end tests in a real browser', 'With unit tests of each function only', 'They can’t be tested in any way', 'By reading the code very carefully'], 'Test tools for components don’t run them yet.', 'Which test runs the real server?'),
     recap([
       ['🧪', 'Unit tests for logic'],
       ['🧩', 'Component tests for Client Components'],
@@ -235,11 +235,11 @@ export const NX_M12: Lesson[] = [
   ]),
 
   challenge('nx-a-12-ch', 'Module 12 Challenge', { icon: '🏢', name: 'Team Ready' }, ['Organise a project a team can grow', 'Keep client code small and the app secure', 'Choose the right kind of test'], [
-    mcq(1, 'What belongs in app/?', ['Routes: pages, layouts and route.js files', 'Every helper function', 'Tests', 'Database files'], 'Keep it for routes.'),
-    mcq(2, 'Where should "use client" usually go?', ['On the small interactive parts', 'At the top of every page', 'In the root layout', 'In next.config.js'], 'Push it to the leaves.'),
-    mcq(3, 'What does import "server-only" do?', ['Stops the file being used in browser code', 'Makes the file faster', 'Hides it from Git', 'Turns it into an API'], 'The build fails if a Client Component imports it.', { mono: false }),
-    mcq(4, 'Which test checks a whole sign-in and order flow?', ['End-to-end', 'Unit', 'Component', 'Snapshot'], 'A real browser.'),
-    mcq(5, 'Why avoid dangerouslySetInnerHTML with user text?', ['It can run their scripts in other people’s browsers', 'It is slow', 'It breaks CSS', 'React doesn’t allow it'], 'XSS.'),
+    mcq(1, 'What belongs in app/?', ['Routes: pages, layouts and route.js files', 'Every small helper function', 'Tests and their test data', 'The database and its tables'], 'Keep other code in other folders, such as lib/ and components/.', { hint: 'The folder decides the addresses of the site.' }),
+    mcq(2, 'Where should "use client" usually go?', ['On the small interactive parts', 'At the top of every page', 'In the root layout', 'In next.config.js'], 'The page itself stays on the server, and only the button is sent.', { hint: 'The less JavaScript the browser gets, the better.' }),
+    mcq(3, 'What does import "server-only" do?', ['It keeps the file off the browser', 'It makes the file faster', 'It hides the file from Git', 'It turns the file into an API'], 'The build stops with an error, so the secret never leaves.', { mono: false, hint: 'What if a file with a password is used in the browser by mistake?' }),
+    mcq(4, 'Which test checks a whole sign-in and order flow?', ['End-to-end', 'Unit', 'Component', 'Snapshot'], 'It uses a real browser, and clicks through the whole flow.', { hint: 'It goes from the start to the end, like a real user.' }),
+    mcq(5, 'Why avoid dangerouslySetInnerHTML with user text?', ['It can run the user’s scripts', 'It is slow', 'It breaks the CSS', 'React does not allow it'], 'The script would run for everyone who opens the page. This is called XSS.', { hint: 'What if the user types a <script>?' }),
     swipe([
       ['Colocate files used by one route', true, 'Keep them close.'],
       ['Hidden buttons protect Server Actions', false, 'Check inside the action.'],
@@ -247,7 +247,7 @@ export const NX_M12: Lesson[] = [
       ['Every component needs a unit test', false, 'Test what matters, at the right level.'],
     ]),
     pairs([['components/ui', 'Shared parts'], ['features/orders', 'One feature'], ['Vitest', 'Unit tests'], ['Playwright', 'End-to-end tests']], 'Team practices.'),
-    pickCode('Which keeps only the star as client code?', ['<DishCard dish={d}><Star id={d.id} /></DishCard> with "use client" only in Star.js', '"use client" at the top of page.js', '"use client" in the root layout', 'Make every file "use client"'], 'A small island.'),
+    pickCode('Which keeps only the star as client code?', ['<DishCard dish={d}><Star id={d.id} /></DishCard> with "use client" only in Star.js', '<DishCard dish={d} onStar={() => save(d.id)} /> with "use client" at the top of page.js', '<DishCard dish={d} /> with "use client" at the top of the root layout', '<DishCard><Star /></DishCard> with "use client" in every file'], 'The card stays on the server, and the star is a small island.', 'Only the thing that you tap has to be in the browser.'),
     bugTask(['NEXT_PUBLIC_PAYMENT_KEY=sk_live_123', '<div dangerouslySetInnerHTML={{ __html: comment }} />'], [[1, 'NEXT_PUBLIC_PAYMENT_KEY', 'PAYMENT_KEY'], [2, '<div dangerouslySetInnerHTML={{ __html: comment }} />', '<div>{comment}</div>']], 'Keep keys server-only, and show user text with { }.'),
     xray('<div><div class="card"><h3>Lemon Tea · ₹40</h3><button>Add</button></div><pre class="test">✓ adds 5% tax to the total</pre></div>', [
       ['h3', 'The dish name and price', 'Server Component', ['Server Component', 'Client Component', 'Unit test']],

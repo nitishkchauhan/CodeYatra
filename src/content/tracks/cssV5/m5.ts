@@ -51,7 +51,7 @@ export const CSS_M5: Lesson[] = [
       undefined,
       ['Expect', 'Really'],
     ),
-    check('What does padding: 10px 20px; set?', ['10px top and bottom, 20px left and right', '10px left, 20px right', '10px on all sides', '20px top, 10px bottom'], 'Two values: vertical first, then horizontal.', 'The first value is for top and bottom.', { mono: false }),
+    check('What does padding: 10px 20px; set?', ['10px top and bottom, 20px left and right', '10px on the left, 20px on the right', '10px on all sides, 20px in the middle', '20px top and bottom, 10px left and right'], 'Two values: vertical first, then horizontal.', 'The first value is for top and bottom.', { mono: false }),
     tapbug('The box won’t centre', ['.card {', '  width: 200px;', '  margin: auto 0;', '}'], [[3, 'auto 0', '0 auto']], 'The first value is top and bottom; the second is left and right. Centring needs auto on the left and right.'),
     recap([
       ['🧭', 'Four values go clockwise: top, right, bottom, left'],
@@ -153,11 +153,11 @@ export const CSS_M5: Lesson[] = [
   ]),
 
   challenge('css-5-ch', 'Module 5 Challenge', { icon: '📦', name: 'Box Master' }, ['Name the four layers of every box', 'Space boxes with padding and margin', 'Size boxes safely and decorate them'], [
-    mcq(1, 'Which layer sits between the content and the border?', ['Padding', 'Margin', 'Outline', 'Shadow'], 'Padding is inside the border.'),
-    mcq(2, 'What does margin: 10px 0 20px 5px set first?', ['Top', 'Left', 'Bottom', 'Right'], 'Clockwise from the top.'),
-    mcq(3, 'Two boxes: margin-bottom 40px above, margin-top 10px below. How big is the gap?', ['40px', '50px', '10px', '30px'], 'Vertical margins collapse to the larger one.'),
-    mcq(4, 'Which rule stops padding making boxes wider?', ['box-sizing: border-box', 'overflow: hidden', 'margin: 0', 'width: auto'], 'border-box includes padding and border in the width.', { mono: true }),
-    mcq(5, 'Which turns a square image into a circle?', ['border-radius: 50%', 'border: circle', 'outline: round', 'shape: circle'], '50% rounding on all corners makes a circle.', { mono: true }),
+    mcq(1, 'Which layer sits between the content and the border?', ['Padding', 'Margin', 'Outline', 'Shadow'], 'Padding is inside the border, and margin is outside it.', { hint: 'It is like the soft material inside a parcel.' }),
+    mcq(2, 'What does margin: 10px 0 20px 5px set first?', ['Top', 'Left', 'Bottom', 'Right'], 'It goes clockwise: top, right, bottom, left.', { hint: 'Think of a clock. Where does the hand start?' }),
+    mcq(3, 'Two boxes: margin-bottom 40px above, margin-top 10px below. How big is the gap?', ['40px', '50px', '10px', '30px'], 'The two margins fall together, and the larger one stays.', { hint: 'Margins above each other are not added.' }),
+    mcq(4, 'Which rule stops padding making boxes wider?', ['box-sizing: border-box', 'overflow: hidden', 'margin: 0', 'width: auto'], 'Padding and border are then counted inside the width.', { mono: true, hint: 'The width should include the border.' }),
+    mcq(5, 'Which turns a square image into a circle?', ['border-radius: 50%', 'border: circle', 'outline: round', 'shape: circle'], '50% on each corner makes a square into a circle.', { mono: true, hint: 'Round the corners until they meet in the middle.' }),
     swipe([
       ['Margin shows the background colour', false, 'Margin is always see-through.'],
       ['An outline takes no space', true, 'It is drawn on top.'],
@@ -165,7 +165,7 @@ export const CSS_M5: Lesson[] = [
       ['overflow: scroll hides scrollbars', false, 'It always shows them.'],
     ]),
     pairs([['padding', 'Space inside the border'], ['margin', 'Space outside the border'], ['box-shadow', 'A shadow around the box'], ['max-width', 'An upper limit on width']], 'Each property shapes the box a different way.'),
-    pickCode('Which centres a 300px-wide box?', ['width: 300px; margin: 0 auto;', 'width: 300px; padding: auto;', 'width: 300px; align: center;', 'width: 300px; margin: auto 0;'], 'auto on the left and right splits the space.'),
+    pickCode('Which centres a 300px-wide box?', ['width: 300px; margin: 0 auto;', 'width: 300px; padding: auto;', 'width: 300px; align: center;', 'width: 300px; margin: auto 0;'], 'With auto on the left and the right, both sides get the same space.', 'auto shares the free space. On which two sides do you need it?'),
     bugTask(['.card {', '  border: 2px teal;', '  padding: 10px 20px 10px;', '  box-sizing: borderbox;', '}'], [[2, '2px teal', '2px solid teal'], [4, 'borderbox', 'border-box']], 'Borders need a style, and the value is border-box with a hyphen. (Three padding values are allowed: top, sides, bottom.)'),
     xray(
       { html: '<div class="card"><h2>Coffee</h2><p class="price">₹60</p></div><div class="lift">Today’s special</div><div class="box">Lemon tea, ginger tea, filter coffee, cold coffee, cheese toast, veg sandwich, banana cake</div>', css: 'body{font-family:system-ui,sans-serif;margin:14px} .card{padding:12px;border:4px dashed #C2410C;border-radius:16px;margin-bottom:16px} .card h2{margin:0} .price{margin:0;color:green} .lift{padding:10px;border-radius:12px;background:white;box-shadow:0 8px 18px rgb(0 0 0 / 0.25);margin-bottom:18px} .box{height:50px;overflow:auto;background:#FFF1D6;padding:6px}' },

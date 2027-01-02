@@ -119,3 +119,14 @@ else:
         print("(no rows)")
 `;
 }
+
+/** The sample tables that a piece of SQL reads, for screens that ask about a result without a lesson around them. */
+export function tablesIn(code: string[]): { name: string; head: string[]; rows: string[][] }[] {
+  const text = code.join(' ');
+  return [SQL_TABLES, BOOKING_TABLE, PASSENGER_TABLE]
+    .filter(([name]) => new RegExp(`\\b(FROM|JOIN|INTO|UPDATE)\\s+${name}\\b`, 'i').test(text))
+    .map(([name, head, ...rows]) => {
+      const cells = (line: string) => line.split('|').map((c) => c.trim());
+      return { name, head: cells(head), rows: rows.map(cells) };
+    });
+}
