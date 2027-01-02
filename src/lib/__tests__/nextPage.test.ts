@@ -109,7 +109,7 @@ export default async function Dish({ params }) {
     expect(bad.logs()).toEqual(['ERROR useState only works in a Client Component. Add "use client" at the top of the file.']);
     const click = await open({ files: { 'app/page.js': 'export default function Home() {\n  return <button onClick={() => {}}>Hi</button>;\n}' } });
     expect(click.logs()[0]).toMatch(/^ERROR Event handlers like onClick can’t be used in a Server Component/);
-  });
+  }, 20_000); // draws many pages, which takes over 5 seconds on a slow computer
 
   it('answers Route Handlers from the address bar and from fetch', async () => {
     const p = await open({
