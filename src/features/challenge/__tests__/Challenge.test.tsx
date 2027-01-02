@@ -9,7 +9,7 @@ import Challenge from '@/app/challenge';
 import ChallengeResult from '@/app/challenge/result';
 import ChallengeTest from '@/app/challenge/take';
 import { DUEL_MS, type Duel } from '@/content/duel';
-import { questionsOf } from '@/content/duelPaper';
+import { duelOptions, questionsOf } from '@/content/duelPaper';
 import { duelCode, readDuel, type DuelLink } from '@/lib/duelLink';
 import { DuelKeeper } from '@/state/DuelKeeper';
 import { INITIAL, type Progress } from '@/state/model';
@@ -89,7 +89,8 @@ describe('sending a challenge', () => {
 
     await go(<ChallengeTest />, { id: run.id });
     const [first] = questionsOf(run.asked)!;
-    await fireEvent.press(screen.getByText(first.options[0]));
+    // By place: an answer like 3 can also be in the question's code.
+    await fireEvent.press(screen.getAllByRole('radio')[duelOptions(first, run.startedAt).indexOf(0)]);
     await press('Question 5, not answered');
     await press('Finish');
     await press('Finish anyway');
