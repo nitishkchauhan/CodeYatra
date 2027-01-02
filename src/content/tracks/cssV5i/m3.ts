@@ -33,7 +33,7 @@ export const CSS_I_M3: Lesson[] = [
       [3, 'Each next item waits a little longer: a stagger.', '.d'],
     ], { page: { html: DOTS, css: `${BASE} @keyframes rise{from{opacity:0;transform:translateY(16px)}} .row{display:flex;gap:10px;margin-top:20px} .d{width:44px;height:44px;border-radius:10px;background:#C2410C;animation:rise .6s ease-out both infinite alternate} .d:nth-child(2){animation-delay:.15s} .d:nth-child(3){animation-delay:.3s} .d:nth-child(4){animation-delay:.45s}` }, minTaps: 3 }),
     live('How long between items?', 'Pick the step between delays.', ['.d { animation-delay: calc(var(--i) * {{v}}); }'], ['0s', '0.1s', '0.3s', '0.8s'], { html: '<div class="row"><span class="d" style="--i:0"></span><span class="d" style="--i:1"></span><span class="d" style="--i:2"></span><span class="d" style="--i:3"></span></div>', css: `${BASE} @keyframes rise{from{opacity:0;transform:translateY(16px)}} .row{display:flex;gap:10px;margin-top:20px} .d{width:44px;height:44px;border-radius:10px;background:#C2410C;animation:rise .6s ease-out both infinite alternate}`, caption: 'A custom property --i on each item makes the delays easy. About 0.1s feels lively; long gaps feel slow.' }),
-    check('What does fill mode both do for a delayed entrance?', ['Shows the starting look during the delay', 'Plays the animation twice', 'Removes the delay', 'Reverses it'], 'Without it, the item shows normally, then jumps to the start.', 'Before and after.'),
+    check('What does fill mode both do for a delayed entrance?', ['Shows the starting look during the delay', 'Plays the whole animation twice', 'Takes the delay away', 'Plays the animation backwards'], 'Without it, the item shows normally, then jumps to the start.', 'Before and after.'),
     tapbug('Everything rises at once', ['.d:nth-child(2) { animation-delay: 0.1; }'], [[1, '0.1;', '0.1s;']], 'A delay needs a unit (s or ms). A bare number is ignored, so there is no stagger.'),
     matchUp('Stagger settings', [['animation-delay', 'Wait before starting'], ['fill-mode both', 'No flash during the delay'], ['--i on each item', 'Its place in the line'], ['calc(var(--i) * 0.1s)', 'A growing delay']], 'Together they make items enter one after another.'),
     recap([
@@ -64,11 +64,11 @@ export const CSS_I_M3: Lesson[] = [
   ]),
 
   challenge('css-i-3-ch', 'Module 3 Challenge', { icon: '🎬', name: 'Motion Designer' }, ['Write multi-step keyframes with good timing', 'Stagger entrances with delays', 'Build skeletons and respect reduced motion'], [
-    mcq(1, 'What does 50% mean inside @keyframes?', ['Halfway through the animation', 'Half the size', 'Half the speed', 'Half the opacity'], 'A step in time.'),
-    mcq(2, 'Which property makes items start one after another?', ['animation-delay', 'animation-duration', 'transition-property', 'z-index'], 'Delays make a stagger.', { mono: true }),
-    mcq(3, 'What does steps(4) do?', ['Jumps in 4 steps instead of gliding', 'Repeats 4 times', 'Waits 4 seconds', 'Goes 4 times faster'], 'Choppy on purpose.'),
-    mcq(4, 'Why show a skeleton instead of a spinner?', ['It shows the shape of what is coming', 'It loads data faster', 'It uses no CSS', 'Spinners are not allowed'], 'Feels faster and doesn’t jump.'),
-    mcq(5, 'Which users does prefers-reduced-motion help?', ['People who feel sick with motion', 'People on slow internet', 'People with small screens', 'People using dark mode'], 'A comfort and health setting.'),
+    mcq(1, 'What does 50% mean inside @keyframes?', ['Halfway through the animation', 'When it is half its size', 'When it moves at half speed', 'When it is half see-through'], 'It is a moment in time, not a size.', { hint: '0% is the start and 100% is the end.' }),
+    mcq(2, 'Which property makes items start one after another?', ['animation-delay', 'animation-duration', 'transition-property', 'z-index'], 'A longer delay for each item makes them come one by one.', { mono: true, hint: 'The second one must wait a little.' }),
+    mcq(3, 'What does steps(4) do?', ['Jumps in 4 steps instead of gliding', 'Plays the whole thing 4 times', 'Waits 4 seconds before it starts', 'Moves 4 times faster than normal'], 'The change is not smooth. It happens in 4 jumps.', { hint: 'Think of the second hand on a clock that ticks.' }),
+    mcq(4, 'Why show a skeleton instead of a spinner?', ['It shows what is coming', 'It loads data faster', 'It uses no CSS', 'Spinners are not allowed'], 'You see where things will be, so nothing jumps and the wait feels shorter.', { hint: 'A spinner says only “wait”. What more can grey boxes say?' }),
+    mcq(5, 'Which users does prefers-reduced-motion help?', ['People who feel sick with motion', 'People on slow internet', 'People with small screens', 'People using dark mode'], 'They switch it on in the phone, and your page should follow it.', { hint: 'Big movements can make someone feel dizzy.' }),
     swipe([
       ['Every element should be animated', false, 'Motion should have a purpose.'],
       ['fill-mode both prevents a flash before a delayed animation', true, 'It shows the start look during the delay.'],
@@ -76,7 +76,7 @@ export const CSS_I_M3: Lesson[] = [
       ['Reduced motion means removing all colour', false, 'It is about movement.'],
     ]),
     pairs([['@keyframes', 'The steps of an animation'], ['animation-delay', 'Start later'], ['steps()', 'Jump instead of glide'], ['prefers-reduced-motion', 'User asked for less motion']], 'Motion tools.'),
-    pickCode('Which switches off the skeleton shimmer for users who reduce motion?', ['@media (prefers-reduced-motion: reduce) { .sk * { animation: none; } }', '@media (motion: none) { .sk { display: none; } }', '.sk { reduced-motion: true; }', '@media (prefers-reduced-motion: none) { .sk * { animation: none; } }'], 'reduce is the value to check.'),
+    pickCode('Which switches off the skeleton shimmer for users who reduce motion?', ['@media (prefers-reduced-motion: reduce) { .sk * { animation: none; } }', '@media (motion: none) { .sk { display: none; } }', '.sk { reduced-motion: true; }', '@media (prefers-reduced-motion: none) { .sk * { animation: none; } }'], 'When the setting is on, the animation is switched off.', 'The value says what the user wants: to reduce.'),
     bugTask(['@keyframes rise { from { opacity: 0 } }', '.card { animation: rise 0.5s ease-out; animation-delay: 2; }'], [[2, 'animation-delay: 2', 'animation-delay: 0.2s']], 'Times need a unit: 0.2s or 200ms. A bare number is ignored.'),
     xray(
       { html: `<span class="badge">Open to work</span>${SKELETON}`, css: `${SK_CSS} @keyframes pulse{50%{transform:scale(1.1)}} .badge{display:inline-block;margin:6px 0 12px;padding:6px 14px;border-radius:20px;background:#15803D;color:white;animation:pulse 1.6s infinite}` },

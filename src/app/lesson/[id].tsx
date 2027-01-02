@@ -23,6 +23,7 @@ import { HookStep, MistakeStep, TryStep } from '@/features/lesson/V2Steps';
 import { BugStepV4, RecallStep } from '@/features/lesson/V4';
 import { V5CodeLang, ArrangeScreen, ChatScreen, CopyScreen, ExploreScreen, LiveScreen, PlaceScreen, RecapScreen, ResizeScreen, RevealScreen, RunScreen, SwipeScreen, TapPageScreen, TapBugScreen, ToggleScreen, XrayScreen } from '@/features/lesson/V5';
 import { GroupStep, MatchStep, PageBuildStep, ScenarioStep, TraceStep } from '@/features/lesson/V3Steps';
+import { WatchStep } from '@/features/lesson/WatchStep';
 import { WebBuildStep } from '@/features/lesson/WebBuildStep';
 import { lessonName, useLessonTracking } from '@/features/lesson/useLessonTracking';
 import { stepIn } from '@/lib/motion';
@@ -216,6 +217,7 @@ function LessonPlayer({ lesson, onReplay }: { lesson: Lesson; onReplay: () => vo
             {step.type === 'copy' && <CopyScreen step={step} onDone={next} />}
             {step.type === 'resize' && <ResizeScreen step={step} onDone={next} />}
             {step.type === 'run' && <RunScreen step={step} onDone={next} />}
+            {step.type === 'watch' && <WatchStep step={step} onDone={next} onMistake={onMistake} />}
             {step.type === 'tappage' && <TapPageScreen step={step} onDone={next} />}
           </V5CodeLang.Provider>
         </View>

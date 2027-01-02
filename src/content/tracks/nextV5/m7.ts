@@ -56,7 +56,7 @@ export const NX_M7: Lesson[] = [
       [16, 'Go to the account page.'],
     ]),
     matchUp('Match the idea', [['Signing in with a password', 'Authentication'], ['Only owners may change prices', 'Authorization'], ['A random token in a cookie', 'Session'], ['bcrypt or argon2', 'Password hashing']], 'Who you are, what you may do, and how the server remembers you.'),
-    check('Why is “Wrong email or password” better than “No such email”?', ['It doesn’t tell an attacker which emails have accounts', 'It is shorter', 'It is faster', 'It hides the password'], 'Give away as little as possible.', 'What could an attacker learn?'),
+    check('Why is “Wrong email or password” better than “No such email”?', ['It doesn’t tell an attacker which emails have accounts', 'It is shorter, so it fits on a small screen', 'It is faster, as the server checks only one thing', 'It hides the password in the network tab'], 'Give away as little as possible.', 'What could an attacker learn?'),
     recap([
       ['🪪', 'Authentication: who you are'],
       ['🔐', 'Authorization: what you may do'],
@@ -84,7 +84,7 @@ export const NX_M7: Lesson[] = [
       ['maxAge', 'How long the session lasts, in seconds.'],
     ], { mono: true }),
     tapbug('Any script on the page can steal the session', ['store.set("session", token, {', '  secure: true,', '  sameSite: "lax",', '});'], [[2, 'secure: true,', 'httpOnly: true, secure: true,']], 'Add httpOnly so page JavaScript can’t read the cookie.'),
-    check('What should the session cookie hold?', ['A long random token the server looks up', 'The password', 'The user’s email and role', 'The whole user record'], 'Nothing useful to an attacker on its own.', 'If someone saw it, what should they learn?'),
+    check('What should the session cookie hold?', ['A long random token the server looks up', 'The password, so the user stays signed in', 'The user’s email and role, as text', 'The whole user record from the table'], 'Nothing useful to an attacker on its own.', 'If someone saw it, what should they learn?'),
     recap([
       ['🍪', 'A session cookie holds a random token'],
       ['🛡', 'httpOnly, secure, sameSite, maxAge'],
@@ -110,7 +110,7 @@ export const NX_M7: Lesson[] = [
       ['Check the user close to the data: in pages, actions and Route Handlers', true, 'That is where it counts.'],
       ['A layout check protects every Server Action', false, 'Actions can be called directly. Check inside each one.'],
     ]),
-    check('Where must you check the user before changing data?', ['Inside the Server Action itself', 'Only in proxy.js', 'Only in the layout', 'Only in the browser'], 'Actions are public endpoints.', 'Who can call an action?'),
+    check('Where must you check the user before changing data?', ['Inside the Server Action itself', 'Only in proxy.js, for all pages', 'Only in the layout of the page', 'Only in the browser, in the form'], 'Actions are public endpoints.', 'Who can call an action?'),
     recap([
       ['🚧', 'proxy.js: a quick, early redirect'],
       ['🔍', 'Pages, actions and APIs check the real user'],
@@ -142,11 +142,11 @@ export const NX_M7: Lesson[] = [
   ]),
 
   challenge('nx-i-7-ch', 'Module 7 Challenge', { icon: '🔐', name: 'Gatekeeper' }, ['Sign people in with sessions', 'Protect pages, actions and APIs', 'Give each role the right access'], [
-    mcq(1, 'Authentication answers…', ['Who are you?', 'What may you do?', 'Where are you?', 'How fast is it?'], 'Authorization is what you may do.'),
-    mcq(2, 'How should passwords be stored?', ['As hashes, with bcrypt or argon2', 'As plain text', 'In a cookie', 'In localStorage'], 'Never the password itself.'),
-    mcq(3, 'Which cookie setting stops page scripts reading it?', ['httpOnly', 'secure', 'maxAge', 'path'], 'Protects against XSS.', { mono: true }),
-    mcq(4, 'What is proxy.js good for here?', ['A quick redirect when there is no session cookie', 'All of your security', 'Storing passwords', 'Making pages static'], 'Check again near the data.'),
-    mcq(5, 'Signed in, but not allowed: which status?', ['403', '401', '404', '500'], 'Forbidden.', { mono: true }),
+    mcq(1, 'Authentication answers…', ['Who are you?', 'What may you do?', 'Where are you?', 'How fast is it?'], 'The other question, what you may do, is authorization.', { hint: 'You show your passport. What does it prove?' }),
+    mcq(2, 'How should passwords be stored?', ['As hashes, with bcrypt or argon2', 'As plain text in the database', 'In a cookie on the browser', 'In localStorage, hidden well'], 'A hash cannot be turned back into the password.', { hint: 'Nobody should be able to read them, not even you.' }),
+    mcq(3, 'Which cookie setting stops page scripts reading it?', ['httpOnly', 'secure', 'maxAge', 'path'], 'A bad script on the page cannot steal it.', { mono: true, hint: 'Only HTTP should see it, and no script.' }),
+    mcq(4, 'What is proxy.js good for here?', ['A quick redirect when there is no session cookie', 'The only security check the site needs', 'A safe place for storing passwords', 'A way to make each page load faster'], 'It is the first door only. Check again near the data.', { hint: 'It is fast, and it runs before the page. But is it enough?' }),
+    mcq(5, 'Signed in, but not allowed: which status?', ['403', '401', '404', '500'], '403 means “forbidden”.', { mono: true, hint: '401 means “I don’t know who you are”. But here we know.' }),
     swipe([
       ['Server Actions must check the user themselves', true, 'They can be called directly.'],
       ['A session cookie should hold the user’s password', false, 'A random token.'],
@@ -154,7 +154,7 @@ export const NX_M7: Lesson[] = [
       ['Hiding a button is enough to protect an action', false, 'Check on the server.'],
     ]),
     pairs([['startSession', 'Sign in'], ['getUser', 'Who is this?'], ['endSession', 'Sign out'], ['user.role', 'What may they do?']], 'The session helpers.'),
-    pickCode('Which checks the role before changing a price?', ['if (user?.role !== "owner") return;', 'if (user) return;', 'if (!price) return;', 'if (role = "owner") save();'], 'Stop anyone who isn’t the owner.'),
+    pickCode('Which checks the role before changing a price?', ['if (user?.role !== "owner") return;', 'if (user) return;', 'if (!price) return;', 'if (role = "owner") save();'], '!== compares, and return stops. A single = would change the role.', 'Stop everybody who is not the owner.'),
     bugTask(['store.set("session", user.email);', 'export async function deleteDish(id) {', '  "use server";', '  await db.dish.delete({ where: { id } });'], [[1, 'user.email', 'crypto.randomUUID()'], [4, 'await db.dish.delete', 'if ((await getUser())?.role !== "owner") return; await db.dish.delete']], 'Use a random token, and check the role inside the action.'),
     xray('<div><form><input id="email"><button>Sign in</button></form><p class="err">Only the owner can see this page.</p><p class="muted">Signed in as sam@example.com</p></div>', [
       ['form', 'The sign-in form', 'signIn', ['signIn', 'user.role !== "owner"', 'getUser()']],

@@ -117,7 +117,7 @@ export const JS_I_M3: Lesson[] = [
       [4, 'Any other failure goes to catch.'],
       [6, 'No internet and server errors land here: a calm message.'],
     ], { page: { html: CHECK_HTML, css: DESK }, minTaps: 3 }),
-    check('The server replies 404 for a train number. What should the page say?', ['How to fix it: “No train 90999. Check the number.”', '“Server error, try later”', 'Nothing', 'Only “Error 404”'], 'A 404 usually means a wrong number, which the user can fix.', 'Whose mistake is it, usually?', { mono: false }),
+    check('The server replies 404 for a train number. What should the page say?', ['How to fix it: “No train 90999. Check the number.”', 'That it is the server’s fault: “Server error, try later”', 'Nothing, as the user will see an empty page', 'Only the number: “Error 404”'], 'A 404 usually means a wrong number, which the user can fix.', 'Whose mistake is it, usually?', { mono: false }),
     tapbug('The traveller sees nothing when it fails', ['try {', '  const res = await fetch(url);', '  if (!res.ok) throw new Error(res.status);', '} catch (err) {', '  console.log(err);', '}'], [[5, 'console.log(err);', 'out.textContent = "Couldn’t check. Try again.";']], 'The console is for developers. Travellers need a message on the screen.'),
     recap([
       ['⏳', 'Show loading straight away'],
@@ -151,11 +151,11 @@ export const JS_I_M3: Lesson[] = [
   ]),
 
   challenge('js-i-3-ch', 'Module 3 Challenge', { icon: '📡', name: 'Network Pro' }, ['Build safe addresses with URLSearchParams', 'Handle every outcome of a request', 'Stop requests that take too long'], [
-    mcq(1, 'What does URLSearchParams do with a space?', ['Turns it into +', 'Removes it', 'Throws an error', 'Leaves it'], 'Spaces aren’t allowed in addresses.'),
-    mcq(2, 'Which status means “no such train”?', ['404', '200', '500', '301'], 'Not found.', { mono: true }),
-    mcq(3, 'What should a 500 error tell the user?', ['Something like “Try again in a minute”', '“You typed it wrong”', 'Nothing at all', 'Only the code 500'], 'It is the server’s problem, not theirs.'),
-    mcq(4, 'Which stops a fetch?', ['controller.abort()', 'fetch.stop()', 'res.cancel()', 'clearTimeout(fetch)'], 'The controller whose signal fetch was given.', { mono: true }),
-    mcq(5, 'An empty list comes back with status 200. What is it?', ['Success, with nothing to show', 'A server error', 'Not found', 'A timeout'], 'Say “No trains” instead of a blank list.'),
+    mcq(1, 'What does URLSearchParams do with a space?', ['Turns it into +', 'Removes it', 'Throws an error', 'Leaves it'], 'It writes the space as +, and the server reads it back.', { hint: 'An address may not have any spaces in it.' }),
+    mcq(2, 'Which status means “no such train”?', ['404', '200', '500', '301'], '404 means “not found”.', { mono: true, hint: 'You have seen this number on many broken pages.' }),
+    mcq(3, 'What should a 500 error tell the user?', ['“Try again in a minute”', '“You typed it wrong”', 'Nothing at all', 'Only the number 500'], 'A 5xx is the server’s problem, so say what the user can do now.', { hint: 'Is it the user’s fault? What can they do?' }),
+    mcq(4, 'Which stops a fetch?', ['controller.abort()', 'fetch.stop()', 'res.cancel()', 'clearTimeout(fetch)'], 'The controller sends the signal, and fetch stops.', { mono: true, hint: 'fetch gets a signal. Who sends it?' }),
+    mcq(5, 'An empty list comes back with status 200. What is it?', ['Success, with nothing to show', 'The server has crashed', 'The address was not found', 'The answer took too long'], 'Show “No trains”, so that the user does not see an empty page.', { hint: '200 means OK. So what does an empty list say?' }),
     swipe([
       ['fetch throws on a 404', false, 'A 404 is still a reply. Check res.status.'],
       ['An aborted fetch throws an AbortError', true, 'Catch it and explain.'],
@@ -163,7 +163,7 @@ export const JS_I_M3: Lesson[] = [
       ['Showing “Checking…” straight away helps', true, 'The user knows the tap worked.'],
     ]),
     pairs([['URLSearchParams', 'Safe query text'], ['res.status', 'The reply’s code'], ['AbortController', 'Stop a request'], ['finally', 'Runs either way']], 'Network tools.'),
-    pickCode('Which gives up after 2 seconds?', ['const c = new AbortController(); setTimeout(() => c.abort(), 2000); await fetch(url, { signal: c.signal });', 'await fetch(url, { timeout: "2s" });', 'setTimeout(fetch(url), 2000);', 'await fetch(url).stop(2000);'], 'fetch has no timeout option; a controller stops it.'),
+    pickCode('Which gives up after 2 seconds?', ['const c = new AbortController(); setTimeout(() => c.abort(), 2000); await fetch(url, { signal: c.signal });', 'const c = setTimeout(fetch(url), 2000); await c.abort(); await fetch(c.signal);', 'await fetch(url, { timeout: "2s", abort: true, signal: 2000 });', 'const r = await fetch(url); setTimeout(() => r.stop(), 2000); return r;'], 'The timer calls abort, and the signal stops the fetch.', 'fetch has no option for the time. Something else has to stop it.'),
     bugTask(['const url = "/api/trains?" + URLSearchParams({ from, to });', 'if (res.status = 404) showNotFound();', 'const res = await fetch(url, { signal: controller });'], [[1, 'URLSearchParams(', 'new URLSearchParams('], [2, 'res.status = 404', 'res.status === 404'], [3, 'signal: controller', 'signal: controller.signal']], 'URLSearchParams needs new, = sets instead of comparing, and fetch wants the controller’s signal.'),
     predictTask(['const params = new URLSearchParams({ from: "Hillview", to: "Harbour Point" });', 'params.set("date", "2026-11-02");', 'console.log(params.get("to") + " on " + params.get("date"));'], 'What does it print?', ['Harbour Point on 2026-11-02', 'Harbour+Point on 2026-11-02', 'Hillview on 2026-11-02', 'undefined on 2026-11-02'], 'get gives back the plain value; the + only appears in the address text.'),
     arrange(['const params = new URLSearchParams();', 'params.set("from", "City Central");', 'console.log("/api/trains?" + params);'], 'make the params, add a value, then build the address', ['/api/trains?from=City+Central']),

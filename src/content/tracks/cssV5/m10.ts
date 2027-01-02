@@ -127,11 +127,11 @@ export const CSS_M10: Lesson[] = [
   ]),
 
   challenge('css-10-ch', 'Module 10 Challenge', { icon: '✨', name: 'State Shifter' }, ['Style hover, active, focus and form states', 'Pick elements by position and content', 'Add parts with pseudo-elements and counters, accessibly'], [
-    mcq(1, 'How many colons does a pseudo-element use?', ['Two', 'One', 'None', 'Three'], '::before, ::after. Pseudo-classes use one.'),
-    mcq(2, 'Which picks every third row?', ['tr:nth-child(3n)', 'tr:nth-child(3)', 'tr:third', 'tr:every(3)'], '3n means 3, 6, 9…', { mono: true }),
-    mcq(3, 'What must ::after have to show anything?', ['A content property', 'A width', 'A z-index', 'An id'], 'No content, no ::after.'),
-    mcq(4, 'Which styles a card that contains an image?', ['.card:has(img)', '.card img', '.card:not(img)', 'img:parent'], ':has() looks inside.', { mono: true }),
-    mcq(5, 'Which media feature lets users ask for less animation?', ['prefers-reduced-motion', 'max-motion', 'animation: off', 'motion-safe-mode'], 'It is a user setting your CSS can respect.', { mono: true }),
+    mcq(1, 'How many colons does a pseudo-element use?', ['Two', 'One', 'None', 'Three'], 'It is ::before and ::after, but :hover and :focus.', { hint: 'Think of ::before. A pseudo-class such as :hover has a different number.' }),
+    mcq(2, 'Which picks every third row?', ['tr:nth-child(3n)', 'tr:nth-child(3)', 'tr:third', 'tr:every(3)'], '3n gives 3, 6, 9 and so on. Without the n you would get only the third row.', { mono: true, hint: 'n stands for 0, 1, 2, 3 … Multiply it.' }),
+    mcq(3, 'What must ::after have to show anything?', ['A content property', 'A width', 'A z-index', 'An id'], 'Without content, the browser does not make ::after at all.', { hint: 'What should it show? Even empty text would do.' }),
+    mcq(4, 'Which styles a card that contains an image?', ['.card:has(img)', '.card img', '.card:not(img)', 'img:parent'], ':has() looks inside, and picks the outer element.', { mono: true, hint: 'The card has an image inside. You want the card, not the image.' }),
+    mcq(5, 'Which media feature lets users ask for less animation?', ['prefers-reduced-motion', 'max-motion', 'animation: off', 'motion-safe-mode'], 'It is a setting in the phone, and your CSS can follow it.', { mono: true, hint: 'The user prefers less motion.' }),
     swipe([
       [':focus-visible shows rings for keyboard users', true, 'And skips them for clicks.'],
       ['outline: none is fine on its own', false, 'Always provide a visible focus style.'],
@@ -139,7 +139,7 @@ export const CSS_M10: Lesson[] = [
       [':not(.sold-out) skips sold-out cards', true, ':not excludes.'],
     ]),
     pairs([[':disabled', 'A field that can’t be used'], ['::first-letter', 'The opening letter'], [':last-child', 'The final child'], ['counter(step)', 'Shows the number']], 'States, parts and counters.'),
-    pickCode('Which adds “New” in front of every .new heading?', ['.new::before { content: "New "; }', '.new::before { text: "New "; }', '.new:before-text { "New " }', '.new { before: "New "; }'], '::before with content.'),
+    pickCode('Which adds “New” in front of every .new heading?', ['.new::before { content: "New "; }', '.new::before { text: "New "; }', '.new:before-text { "New " }', '.new { before: "New "; }'], '::before makes a small box in front, and content fills it.', 'The text stands before the heading, and its property is content.'),
     bugTask(['.btn:hover {', '  background: #9A3412;', '}', '.btn:focus {', '  outline: none;', '}', 'li:nth-child(odd {', '  background: #FFF1D6;', '}'], [[5, 'outline: none;', 'outline: 3px solid #4B3FD8;'], [7, 'li:nth-child(odd {', 'li:nth-child(odd) {']], 'Never remove focus without a replacement, and close the bracket in :nth-child().'),
     xray(
       { html: '<ol class="recipe"><li>Boil water</li><li>Add lemon</li></ol><p class="story">Rosa started the café with one kettle.</p><button class="btn" disabled>Pay</button>', css: 'body{font-family:system-ui,sans-serif;margin:12px} .recipe{counter-reset:s;list-style:none;padding:0} .recipe li{counter-increment:s;margin:4px 0} .recipe li::before{content:"Step " counter(s);background:#C2410C;color:white;border-radius:10px;padding:1px 8px;margin-right:8px;font-size:12px} .story::first-letter{font-size:2em;color:#C2410C;font-weight:bold} .btn{padding:10px 16px} .btn:disabled{opacity:0.4}' },

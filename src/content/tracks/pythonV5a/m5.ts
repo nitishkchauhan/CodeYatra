@@ -9,7 +9,7 @@ export const PY_A_M5: Lesson[] = [
     atWork('Felix', ['We want to log every call to the slow functions in the booking service, without editing each one.', 'First, a Python secret: functions are values. You can pass them around like numbers.']),
     run('Pass a function in', 'Pick a function to apply.', ['def apply_all(fn, fares):', '    return [fn(f) for f in fares]', 'def with_fee(f):', '    return f + 20', 'print(apply_all({{v}}, [450, 300]))'], ['with_fee', 'str', 'lambda f: f * 2', 'round'], { caption: 'fn is just a name for whatever function you pass in.' }),
     predict('A function that makes functions', ['def make_fee(amount):', '    def add(fare):', '        return fare + amount', '    return add', 'small = make_fee(20)', 'big = make_fee(50)', 'print(small(450), big(450))'], [
-      [7, 'What will it print?', ['470 500', '450 450', '500 470'], 'Each inner function remembers its own amount.', { out: true }],
+      [7, 'What will it print?', ['470 500', '450 450', '500 470'], '450 + 20 = 470, and 450 + 50 = 500.', { out: true }, 'small remembers 20, and big remembers 50.'],
     ]),
     reveal('Closures', [
       ['make_fee(20)', 'Gives back the inner add function…'],
@@ -17,7 +17,7 @@ export const PY_A_M5: Lesson[] = [
       ['small(450)', 'Called later: 470.'],
       ['Why it matters', 'Decorators are built from exactly this.'],
     ], { mono: true }),
-    check('What does print(with_fee) show, without brackets?', ['The function itself, not a result', '470', 'An error', 'None'], 'Without brackets, you mention the function; with them, you call it.', 'No brackets, no call.'),
+    check('What does print(with_fee) show, without brackets?', ['The function itself, not a result', '470, the price with the fee', 'An error about the brackets', 'None, as it has not run yet'], 'Without brackets, you mention the function; with them, you call it.', 'No brackets, no call.'),
     tapbug("TypeError: 'int' object is not callable", ['print(apply_all(with_fee(450), fares))'], [[1, 'with_fee(450)', 'with_fee']], 'Pass the function itself, not its result.'),
     recap([
       ['📦', 'Functions are values you can pass around'],
@@ -57,7 +57,7 @@ export const PY_A_M5: Lesson[] = [
       ['Only for pure functions', 'Same input, same output, no side effects. Never cache the current time or a random number.'],
       ['route_fare.cache_clear()', 'Forget everything, for example after the fares change.'],
     ], { mono: true }),
-    check('Which function is safe to cache?', ['route_fare(route): same route, same fare', 'now(): the current time', 'roll_dice()', 'next_ticket_number()'], 'Only when the same input always gives the same answer.', 'Would the answer ever change?'),
+    check('Which function is safe to cache?', ['route_fare(route): same route, same fare', 'now(): gives the current time', 'roll_dice(): a number from 1 to 6', 'next_ticket_number(): one more each time'], 'Only when the same input always gives the same answer.', 'Would the answer ever change?'),
     truth([
       ['A cache trades memory for speed', true, 'It stores answers to save work.'],
       ['lru_cache forgets the oldest answers when full', true, 'Least recently used.'],
@@ -72,11 +72,11 @@ export const PY_A_M5: Lesson[] = [
   ]),
 
   challenge('py-a-5-ch', 'Module 5 Challenge', { icon: '🎁', name: 'Decorator Pro' }, ['Pass functions around, and use closures', 'Write decorators that wrap any function', 'Speed things up with caching'], [
-    mcq(1, 'What is a closure?', ['An inner function that remembers the variables around it', 'A closed file', 'A finished loop', 'A private class'], 'It keeps its surroundings.'),
-    mcq(2, '@timer above def f means…', ['f = timer(f)', 'timer = f(timer)', 'f(timer)', 'Nothing when the code runs'], 'The decorator replaces f.', { mono: true }),
-    mcq(3, 'Why use functools.wraps?', ['To keep the original function’s name and docs', 'To make it faster', 'To cache it', 'To catch errors'], 'Logs and errors stay readable.'),
-    mcq(4, 'What does @functools.cache do?', ['Remembers answers for arguments already seen', 'Saves the function to disk', 'Runs it in the background', 'Times it'], 'Slow work runs once.'),
-    mcq(5, 'Which can’t be a cached function’s argument?', ['A list', 'A string', 'A number', 'A tuple'], 'Lists can change, so they can’t be keys.'),
+    mcq(1, 'What is a closure?', ['A function that remembers', 'A loop that never finishes', 'A file that was closed', 'A class with no methods'], 'The inner function takes the variables around it along.', { hint: 'make_fee has ended, but add still knows amount.' }),
+    mcq(2, '@timer above def f means…', ['f = timer(f)', 'timer = f(timer)', 'f(timer)', 'Nothing when the code runs'], 'From now on, calling f calls the new function.', { mono: true, hint: 'f goes into timer, and the result gets the name f.' }),
+    mcq(3, 'Why use functools.wraps?', ['It keeps the name and docs', 'It makes it faster', 'It stores results', 'It catches errors'], 'Error messages and help then show the right name.', { hint: 'Without it, every decorated function would be called “wrapper”.' }),
+    mcq(4, 'What does @functools.cache do?', ['Stores answers it has given', 'Saves the function to disk', 'Runs it in the background', 'Measures its time'], 'The slow work is done once, and the next time you get the stored answer.', { hint: 'What if the same question comes a second time?' }),
+    mcq(5, 'Which can’t be a cached function’s argument?', ['A list', 'A string', 'A number', 'A tuple'], 'A list can change, so it cannot be a key.', { hint: 'The argument becomes a key in a dictionary.' }),
     swipe([
       ['Functions can be passed to other functions', true, 'They are values.'],
       ['A wrapper must return the real function’s result', true, 'Or callers get None.'],
@@ -84,7 +84,7 @@ export const PY_A_M5: Lesson[] = [
       ['A decorator runs again on every call', false, 'It runs once, when the function is defined; the wrapper runs on each call.'],
     ]),
     pairs([['@logged', 'Wrap a function'], ['*args, **kwargs', 'Pass everything through'], ['functools.wraps', 'Keep the name'], ['lru_cache', 'Remember recent answers']], 'Decorator tools.'),
-    pickCode('Which wrapper passes everything through and keeps the result?', ['def wrapper(*args, **kwargs): return fn(*args, **kwargs)', 'def wrapper(): fn()', 'def wrapper(args): return fn(args)', 'def wrapper(*args): print(fn)'], 'Any arguments in, the real result out.'),
+    pickCode('Which wrapper passes everything through and keeps the result?', ['def wrapper(*args, **kwargs): return fn(*args, **kwargs)', 'def wrapper(): return fn(*args, **kwargs)', 'def wrapper(args, kwargs): return fn(args)', 'def wrapper(*args, **kwargs): print(fn)'], '*args and **kwargs take everything, and return gives the result back.', 'Any arguments go in, and the real result must come out.'),
     bugTask(['print(apply_all(with_fee(450), fares))', '        fn(*args, **kwargs)', 'total([450, 300])'], [[1, 'with_fee(450)', 'with_fee'], [2, 'fn(*args, **kwargs)', 'return fn(*args, **kwargs)'], [3, '[450, 300]', '(450, 300)']], 'Pass the function itself, return the result, and give caches unchangeable arguments.'),
     predictTask(['def twice(fn):', '    def wrapper(x):', '        return fn(fn(x))', '    return wrapper', '@twice', 'def add_fee(fare):', '    return fare + 20', 'print(add_fee(100))'], 'What does it print?', ['140', '120', '100', '240'], 'The fee is added twice: 100 + 20 + 20.'),
     arrange(['def make_fee(amount):', '    return lambda fare: fare + amount', 'print(make_fee(20)(450))'], 'make the function maker, then use it', ['470']),

@@ -97,7 +97,7 @@ describe('stages', () => {
   });
 
   it('finds lessons by id', () => {
-    expect(getLesson('f-loop-1')?.steps.map((s) => s.type)).toEqual(['chat', 'toggle', 'run', 'trace', 'puzzle', 'quiz', 'recap']);
+    expect(getLesson('f-loop-1')?.steps.map((s) => s.type)).toEqual(['chat', 'watch', 'toggle', 'run', 'trace', 'puzzle', 'quiz', 'recap']);
     expect(getLesson('missing')).toBeUndefined();
   });
 });

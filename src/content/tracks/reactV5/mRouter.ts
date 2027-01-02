@@ -201,11 +201,11 @@ export const R_ROUTER: Lesson[] = [
   ], 'intermediate'),
 
   challenge('r-i-r-ch', 'App Setup Challenge', { icon: '🧭', name: 'App Builder' }, ['Set up and start a React app', 'Add pages with React Router', 'Load parts later, and use portals'], [
-    mcq(1, 'Which command makes a new React project with Vite?', ['npm create vite@latest', 'npm start react', 'react new app', 'npm run build'], 'Then pick the React template.', { mono: true }),
-    mcq(2, 'What does createRoot(…).render(<App />) do?', ['Draws App inside an element on the page', 'Builds the app for the web', 'Starts a server', 'Installs packages'], 'It starts the app in #root.'),
-    mcq(3, 'Which changes the address without reloading?', ['<Link to="/menu">', '<a href="/menu">', '<Route to="/menu">', '<Go path="/menu">'], 'Link, from React Router.', { mono: true }),
-    mcq(4, 'Route path="/menu/:id", address /menu/toast. What is id?', ['"toast"', '"menu"', '"/menu/toast"', 'undefined'], 'useParams() gives { id: "toast" }.', { mono: true }),
-    mcq(5, 'What does Suspense need while a lazy part loads?', ['A fallback to show', 'A key', 'A timer', 'A portal'], 'fallback={…}.'),
+    mcq(1, 'Which command makes a new React project with Vite?', ['npm create vite@latest', 'npm start react', 'react new app', 'npm run build'], 'It asks for a name, and you choose the React template.', { mono: true, hint: 'You want to create something with the newest version.' }),
+    mcq(2, 'What does createRoot(…).render(<App />) do?', ['Draws App inside an element on the page', 'Builds the app for the web', 'Starts a server', 'Installs packages'], 'React now controls this element, and draws everything in it.', { hint: 'root is an empty div in the HTML.' }),
+    mcq(3, 'Which changes the address without reloading?', ['<Link to="/menu">', '<a href="/menu">', '<Route to="/menu">', '<Go path="/menu">'], 'Link changes the address, and React draws the new screen.', { mono: true, hint: 'A normal <a> asks the server for a whole new page.' }),
+    mcq(4, 'Route path="/menu/:id", address /menu/toast. What is id?', ['"toast"', '"menu"', '"/menu/toast"', 'undefined'], 'useParams() gives { id: "toast" }.', { mono: true, hint: 'The colon marks the part that can change.' }),
+    mcq(5, 'What does Suspense need while a lazy part loads?', ['A fallback to show', 'A key for each item', 'A timer in seconds', 'The name of a file'], 'fallback={…} is shown until the code has arrived.', { hint: 'What should the user see while they wait?' }),
     swipe([
       ['StrictMode adds extra checks only while developing', true, 'Not in the built app.'],
       ['<a href> is the best way to move between pages with React Router', false, 'It reloads. Use Link.'],
@@ -213,7 +213,7 @@ export const R_ROUTER: Lesson[] = [
       ['lazy makes every component load sooner', false, 'It waits until the part is needed.'],
     ]),
     pairs([['npm run dev', 'Run while you work'], ['<Routes>', 'Pick a screen'], ['useParams()', 'Read the address'], ['createPortal', 'Draw somewhere else']], 'Setting up and routing.'),
-    pickCode('Which shows Dish for addresses like /menu/tea?', ['<Route path="/menu/:id" element={<Dish />} />', '<Route path="/menu/id" element={Dish} />', '<Link path="/menu/:id"><Dish /></Link>', '<Route to="/menu/:id" component={Dish} />'], 'path with :id, and element as JSX.'),
+    pickCode('Which shows Dish for addresses like /menu/tea?', ['<Route path="/menu/:id" element={<Dish />} />', '<Route path="/menu/id" element={Dish} />', '<Link path="/menu/:id"><Dish /></Link>', '<Route to="/menu/:id" component={Dish} />'], 'It fits /menu/tea, /menu/toast and so on.', 'The colon marks the part that changes, and element gets JSX.'),
     bugTask(['<a href="/menu">Menu</a>', '<Route path="/menu" element={Menu} />', '<Reviews /> {/* a lazy component */}'], [[1, '<a href="/menu">Menu</a>', '<Link to="/menu">Menu</Link>'], [2, 'element={Menu}', 'element={<Menu />}'], [3, '<Reviews />', '<Suspense fallback={<p>Loading…</p>}><Reviews /></Suspense>']], 'Use Link, give element JSX, and wrap lazy parts in Suspense.'),
     xray('<div><nav class="card"><a href="/">Home</a> · <a href="/menu">Menu</a></nav><p class="muted">Address: /menu/toast</p><p class="ok">Cheese Toast · ₹80</p></div>', [
       ['nav a', 'A link', '<Link to="/">', ['<Link to="/">', 'useLocation()', 'useParams()']],

@@ -168,7 +168,7 @@ export const NX_M6: Lesson[] = [
       ['Treat as public', 'Anyone can call it. Check the input and the user inside it.'],
     ]),
     tapbug('The order is saved but the list never changes', ['async function placeOrder(formData) {', '  "use server";', '  await db.order.create({ data: { dish: formData.get("dish") } });', '}'], [[3, 'formData.get("dish") } });', 'formData.get("dish") } }); revalidatePath("/orders");']], 'After changing data, refresh the page with revalidatePath.'),
-    check('What does "use server" mark?', ['A function that runs on the server and can be called from the page', 'A Server Component', 'A page that is static', 'A file that can’t be imported'], 'It makes a Server Action.', 'Which runs on the server, but is called from a form?'),
+    check('What does "use server" mark?', ['A function that runs on the server and can be called from the page', 'A component that is drawn on the server and has no state', 'A page that is made once, at build time', 'A file that no other file may import'], 'It makes a Server Action.', 'Which runs on the server, but is called from a form?'),
     recap([
       ['⚙', '"use server" makes a Server Action'],
       ['📝', '<form action={fn}>: the form data goes to the server'],
@@ -198,7 +198,7 @@ export const NX_M6: Lesson[] = [
       ['Libraries', 'Teams often describe the rules once with Zod, then reuse them.'],
     ]),
     tapbug('Anyone can save an enquiry with no name', ['export async function saveEnquiry(previous, formData) {', '  const name = formData.get("name");', '  await db.enquiry.create({ data: { name } });'], [[2, 'const name = formData.get("name");', 'const name = String(formData.get("name") ?? "").trim(); if (!name) return { error: "Please enter your name." };']], 'Check on the server, every time.'),
-    check('Why check again on the server when the browser already checks?', ['Anyone can call the action directly, skipping the browser', 'The browser is slow', 'Server checks are free', 'React needs it'], 'Never trust what arrives.', 'Who else can send data?'),
+    check('Why check again on the server when the browser already checks?', ['Anyone can call the action directly, skipping the browser', 'The browser is too slow to check long forms', 'React does not run an action without a check', 'The two checks together load the page faster'], 'Never trust what arrives.', 'Who else can send data?'),
     recap([
       ['🔁', 'useActionState: the action’s answer goes back to the form'],
       ['⏳', 'useFormStatus: pending while sending'],
@@ -260,11 +260,11 @@ export const NX_M6: Lesson[] = [
   ]),
 
   challenge('nx-i-6-ch', 'Module 6 Challenge', { icon: '📝', name: 'Form Pro' }, ['Handle forms with Server Actions', 'Check input and show errors', 'Upload files and update the page instantly'], [
-    mcq(1, 'What makes a function a Server Action?', ['"use server" at its start (or at the top of its file)', '"use client"', 'Naming it action', 'Putting it in route.js'], 'It runs on the server.', { mono: false }),
-    mcq(2, 'What does a form action get?', ['FormData', 'The event', 'A Response', 'Nothing'], 'formData.get("name").'),
-    mcq(3, 'Which hook gives an action’s answer back to the form?', ['useActionState', 'useState', 'useFormStatus', 'useEffect'], 'From react.', { mono: true }),
-    mcq(4, 'Which hook tells a button the form is sending?', ['useFormStatus', 'useActionState', 'useOptimistic', 'useRouter'], 'From react-dom.', { mono: true }),
-    mcq(5, 'Where should uploaded pictures be stored?', ['In cloud storage, with details in the database', 'In public/ at run time', 'In a cookie', 'In localStorage'], 'public/ is fixed at build time.'),
+    mcq(1, 'What makes a function a Server Action?', ['"use server" at its start (or at the top of its file)', '"use client" at its start (or at the top of its file)', 'The word action at the end of its name', 'A file that is called route.js'], 'The browser can call it, but the code stays on the server.', { mono: false, hint: 'It says where the function runs.' }),
+    mcq(2, 'What does a form action get?', ['FormData', 'The event', 'A Response', 'Nothing'], 'You read them with formData.get("name").', { hint: 'All the fields of the form come in one object.' }),
+    mcq(3, 'Which hook gives an action’s answer back to the form?', ['useActionState', 'useState', 'useFormStatus', 'useEffect'], 'You get the answer and show it in the form.', { mono: true, hint: 'It keeps the state of the action.' }),
+    mcq(4, 'Which hook tells a button the form is sending?', ['useFormStatus', 'useActionState', 'useOptimistic', 'useRouter'], 'pending is true while the form is sending.', { mono: true, hint: 'The button wants to know the status of the form.' }),
+    mcq(5, 'Where should uploaded pictures be stored?', ['In cloud storage, with details in the database', 'In the public/ folder, while the site runs', 'In a cookie, as a long piece of text', 'In localStorage, on the user’s phone'], 'The database keeps only the address and the details. public/ is fixed at build time.', { hint: 'A server can be replaced at any time. Where are files safe?' }),
     swipe([
       ['Server Actions should check their input', true, 'Anyone can call them.'],
       ['Browser checks are enough', false, 'Check on the server too.'],
@@ -272,7 +272,7 @@ export const NX_M6: Lesson[] = [
       ['revalidatePath refreshes a page after a change', true, 'So it shows new data.'],
     ]),
     pairs([['"use server"', 'A Server Action'], ['useActionState', 'The action’s answer'], ['useFormStatus', 'Sending or not'], ['useOptimistic', 'Show it now']], 'Forms in Next.js.'),
-    pickCode('Which checks for 10 digits on the server?', ['if (!/^\\d{10}$/.test(phone)) return { error: "10 digits" };', '<input pattern="\\d{10}" />', 'phone.length > 0', 'if (phone) save();'], 'A pattern in the browser helps; the server check counts.'),
+    pickCode('Which checks for 10 digits on the server?', ['if (!/^\\d{10}$/.test(phone)) return { error: "10 digits" };', '<input pattern="\\d{10}" required title="10 digits" />', 'if (phone.length > 0) return { error: "10 digits" };', 'if (phone) save(); else return { error: "empty" };'], 'The pattern in the form is a help for the user, but this check counts.', 'The browser check can be switched off. Which one cannot?'),
     bugTask(['export async function save(formData) {', '  await db.order.create({ data: { dish: formData.dish } });', '}'], [[1, 'export async function save(formData) {', 'export async function save(formData) { "use server";'], [2, 'formData.dish', 'formData.get("dish")']], 'Mark it "use server", and read fields with get.'),
     xray('<form><input name="name"><button disabled>Sending…</button><p class="err">Please enter your name.</p><li>Great tea! (saving…)</li></form>', [
       ['button', 'The busy button', 'useFormStatus', ['useFormStatus', 'useActionState', 'useOptimistic']],

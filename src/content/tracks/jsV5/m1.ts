@@ -87,8 +87,8 @@ export const JS_M1: Lesson[] = [
       ['Comments', '// for one line, /* … */ for several lines.'],
     ], { mono: true }),
     predict('Run it line by line', ['let teas = 2;', 'teas = teas + 1;', 'console.log("Teas:", teas);'], [
-      [2, 'What will teas be after this line?', ['3', '2', '"21"'], '2 + 1 is 3, stored back in teas.', { var: 'teas' }],
-      [3, 'What will it print?', ['Teas: 3', 'Teas: teas', 'Teas:3'], 'console.log puts a space between its values and prints the value of teas.', { out: true }],
+      [2, 'What will teas be after this line?', ['3', '2', '"21"'], '2 + 1 is 3, and it is stored back in teas.', { var: 'teas' }, 'The right side is worked out first, with the old value.'],
+      [3, 'What will it print?', ['Teas: 3', 'Teas: teas', 'Teas:3'], 'The text is printed as it is, teas gives its value, and console.log puts a space between them.', { out: true }, 'The first part has quotes, and the second part does not.'],
     ]),
     check('Which name is allowed?', ['teaCount', '2teas', 'tea count', 'tea-count'], 'Names can’t start with a digit or contain spaces or hyphens.', 'Look for spaces, hyphens and leading digits.'),
     tapbug('Nothing prints', ['Console.log("Hi");'], [[1, 'Console', 'console']], 'JavaScript is case-sensitive: it’s console, all lower case.'),
@@ -100,11 +100,11 @@ export const JS_M1: Lesson[] = [
   ]),
 
   challenge('js-1-ch', 'Module 1 Challenge', { icon: '🟨', name: 'First Script' }, ['Explain what JavaScript does on a page', 'Add a script in the right place', 'Show output and read simple statements'], [
-    mcq(1, 'What is JavaScript’s job on a web page?', ['Behaviour: reacting and changing things', 'The content', 'The colours and fonts', 'Storing the page on the server'], 'HTML is content, CSS is look, JavaScript is behaviour.'),
-    mcq(2, 'Which tag loads JavaScript from a file?', ['<script src="app.js"></script>', '<link href="app.js">', '<js src="app.js">', '<script href="app.js">'], 'Scripts use src.', { mono: true }),
-    mcq(3, 'Why put a script at the end of the body?', ['So the elements it uses already exist', 'So it loads slower', 'Because the head is full', 'It must go there by law'], 'The browser builds the page top to bottom.'),
-    mcq(4, 'What does console.log("2" + "3") print?', ['23', '5', '"5"', 'Error'], 'Two pieces of text joined.', { mono: true }),
-    mcq(5, 'Which is a comment in JavaScript?', ['// order counter', '<!-- order counter -->', '# order counter', '** order counter'], '// for one line.', { mono: true }),
+    mcq(1, 'What is JavaScript’s job on a web page?', ['Behaviour: reacting and changing things', 'The content', 'The colours and fonts', 'Storing the page on the server'], 'HTML is the content, CSS is the look, and JavaScript makes things happen.', { hint: 'HTML makes the walls and CSS paints them. What opens the doors?' }),
+    mcq(2, 'Which tag loads JavaScript from a file?', ['<script src="app.js"></script>', '<link href="app.js">', '<js src="app.js">', '<script href="app.js">'], 'script uses src, and it needs its closing tag.', { mono: true, hint: 'A script is loaded in the same way as a picture.' }),
+    mcq(3, 'Why put a script at the end of the body?', ['So its elements already exist', 'So that it loads slower', 'Because the head is full', 'Because HTML forbids the head'], 'If the script runs too early, it cannot find the button it needs.', { hint: 'The browser reads the page from top to bottom.' }),
+    mcq(4, 'What does console.log("2" + "3") print?', ['23', '5', '"5"', 'Error'], '+ joins two pieces of text.', { mono: true, hint: 'Both have quotes, so they are not numbers.' }),
+    mcq(5, 'Which is a comment in JavaScript?', ['// order counter', '<!-- order counter -->', '# order counter', '** order counter'], 'Everything after // on this line is skipped.', { mono: true, hint: 'The signs are two slashes.' }),
     swipe([
       ['JavaScript is case-sensitive', true, 'console and Console are different.'],
       ['alert is the best way to show messages', false, 'It blocks the page. Use the page itself, or the console.'],
@@ -112,7 +112,7 @@ export const JS_M1: Lesson[] = [
       ['A comment runs like normal code', false, 'The computer skips it.'],
     ]),
     pairs([['console.log', 'Message for developers'], ['textContent', 'Change text on the page'], ['<script>', 'Holds JavaScript'], ['//', 'A one-line comment']], 'The first tools of JavaScript.'),
-    pickCode('Which line prints Ready in the console?', ['console.log("Ready");', 'console.log(Ready);', 'Console.Log("Ready");', 'print("Ready");'], 'console.log, lower case, with the text in quotes.'),
+    pickCode('Which line prints Ready in the console?', ['console.log("Ready");', 'console.log(Ready);', 'Console.Log("Ready");', 'print("Ready");'], 'Without quotes, Ready would be the name of a variable.', 'Check the small letters, the dot and the quotes.'),
     bugTask(['<script href="menu.js"></script>', '<script>', '  console.log("Menu ready"', '</script>'], [[1, 'href', 'src'], [3, '"Menu ready"', '"Menu ready")']], 'Scripts load with src, and every ( needs its ).'),
     predictTask(['let cups = 3;', 'cups = cups + 2;', 'console.log("Cups:", cups);'], 'What does it print?', ['Cups: 5', 'Cups: 3', 'Cups: 32', 'Cups: cups'], 'cups becomes 3 + 2 = 5 before it is printed.'),
     arrange(['let teas = 0;', 'teas = teas + 2;', 'console.log("Teas:", teas);'], 'make a teas box, add 2, then print it', ['Teas: 2']),

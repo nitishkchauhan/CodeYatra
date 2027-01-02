@@ -154,11 +154,11 @@ export const CSS_M9: Lesson[] = [
   ]),
 
   challenge('css-9-ch', 'Module 9 Challenge', { icon: '🧩', name: 'Page Stylist' }, ['Style links, buttons, lists and tables', 'Make forms easy to use on a phone', 'Build menus, dropdowns and small page parts'], [
-    mcq(1, 'Which state styles a link while it is being pressed?', [':active', ':hover', ':visited', ':focus'], 'active is the moment of the press.', { mono: true }),
-    mcq(2, 'Which removes list bullets?', ['list-style: none', 'bullets: off', 'list-type: hidden', 'marker: 0'], 'list-style: none.', { mono: true }),
-    mcq(3, 'Why use font-size: 16px on phone inputs?', ['So the phone doesn’t zoom in', 'To make them bold', 'It is required by HTML', 'To hide the keyboard'], 'Smaller text makes many phones zoom in.'),
-    mcq(4, 'What does accent-color change?', ['Checkboxes, radios and sliders', 'Every text colour', 'Link colours', 'The page background'], 'One line brands form controls.'),
-    mcq(5, 'Which shows a dropdown to keyboard users who tab into it?', [':focus-within', ':hover', ':visited', ':empty'], 'focus-within matches when anything inside has focus.', { mono: true }),
+    mcq(1, 'Which state styles a link while it is being pressed?', [':active', ':hover', ':visited', ':focus'], 'active is only the moment of the press.', { mono: true, hint: 'You are doing it right now: you are active.' }),
+    mcq(2, 'Which removes list bullets?', ['list-style: none', 'bullets: off', 'list-type: hidden', 'marker: 0'], 'none takes the bullets away.', { mono: true, hint: 'The bullets are the style of the list.' }),
+    mcq(3, 'Why use font-size: 16px on phone inputs?', ['It stops the phone zooming in', 'It makes them bold', 'HTML requires it', 'It hides the keyboard'], 'They make the page bigger, and that is annoying. With 16px they do not.', { hint: 'What do some phones do when you tap a field with very small text?' }),
+    mcq(4, 'What does accent-color change?', ['Checkboxes, radios and sliders', 'The colour of all the text', 'The colour of every link', 'The background of the page'], 'With one line they get the colour of your brand.', { hint: 'It is for the small form controls that the browser draws.' }),
+    mcq(5, 'Which shows a dropdown to keyboard users who tab into it?', [':focus-within', ':hover', ':visited', ':empty'], 'It is true when the element, or anything in it, has the focus.', { mono: true, hint: 'The focus is on something inside the menu.' }),
     swipe([
       ['Menus are usually lists underneath', true, 'ul and li, styled as a row.'],
       ['Touch screens hover just like a mouse', false, 'Phones usually need a tap.'],
@@ -166,7 +166,7 @@ export const CSS_M9: Lesson[] = [
       ['Removing focus outlines is good practice', false, 'Keyboard users need them.'],
     ]),
     pairs([['a:hover', 'Under the mouse'], ['tr:nth-child(even)', 'Striped rows'], ['::marker', 'The list bullet'], ['columns: 2', 'Two text columns']], 'Selectors and properties for page parts.'),
-    pickCode('Which makes a link look like a filled button?', ['display: inline-block; padding: 10px 16px; background: #C2410C; color: white; text-decoration: none;', 'button: true; color: orange;', 'display: button; fill: orange;', 'padding: button; background: link;'], 'Padding, a background, white text and no underline.'),
+    pickCode('Which makes a link look like a filled button?', ['display: inline-block; padding: 10px 16px; background: #C2410C; color: white; text-decoration: none;', 'display: button; fill: orange; text: white; underline: none; space: 10px 16px;', 'button: true; color: orange; background: white; border: link;', 'display: inline; height: 10px; width: 16px; color: #C2410C; text-decoration: underline;'], 'Together these make a link look like something you can press.', 'It needs space, a background, readable text and no line under it.'),
     bugTask(['a:hover { color: #C2410C; }', 'a:visited { color: purple; }', 'table { border-collapse: merge; }'], [[2, 'a:visited', 'a:visited (move above a:hover)'], [3, 'merge', 'collapse']], 'Visited written after hover hides the hover colour on visited links (link, visited, hover, active). The value is collapse.'),
     xray(
       { html: '<nav class="nav"><a>Home</a><a class="on">Menu</a></nav><ul class="tags"><li>Tea</li><li>Coffee</li></ul><table><tr><th>Dish</th><th>₹</th></tr><tr><td>Tea</td><td>40</td></tr><tr><td>Toast</td><td>80</td></tr></table>', css: 'body{font-family:system-ui,sans-serif;margin:12px} .nav{display:flex;gap:4px;background:#3B2A1A;padding:4px;border-radius:10px} .nav a{color:white;padding:8px 12px;border-radius:8px} .nav .on{background:#C2410C} .tags{list-style:none;padding:0;display:flex;gap:6px} .tags li{background:#FFF1D6;padding:4px 10px;border-radius:20px} table{border-collapse:collapse;width:100%} td,th{padding:6px;border-bottom:1px solid #E5D3B3;text-align:left} tr:nth-child(even){background:#FFF1D6}' },

@@ -162,7 +162,7 @@ export const NX_M11: Lesson[] = [
       [5, 'Each slot can have its own loading.js and error.js.'],
       [6, 'default.js: what to show when a slot has no page for the current URL.'],
     ]),
-    check('What does a folder named @stats make?', ['A slot passed to the layout as the stats prop', 'A page at /@stats', 'A private folder', 'A Route Handler'], 'Slots are not part of the URL.', 'Where does it appear?', { mono: false }),
+    check('What does a folder named @stats make?', ['A slot passed to the layout as the stats prop', 'A page with the address /@stats', 'A private folder that has no page', 'A Route Handler for the stats'], 'Slots are not part of the URL.', 'Where does it appear?', { mono: false }),
     truth([
       ['Each slot can show its own loading state', true, 'With its own loading.js.'],
       ['@orders adds /orders to the URL', false, 'Slots don’t change the URL.'],
@@ -270,11 +270,11 @@ export const NX_M11: Lesson[] = [
   ]),
 
   challenge('nx-a-11-ch', 'Module 11 Challenge', { icon: '🧪', name: 'Next Expert' }, ['Build pages from parallel and intercepting routes', 'Redirect and rewrite in proxy.js', 'Choose runtimes and build sites in several languages'], [
-    mcq(1, 'What does @team make?', ['A slot passed to the layout', 'A URL segment', 'A private folder', 'A route group'], 'Parallel routes.', { mono: true }),
-    mcq(2, 'Which marker intercepts a route at the same level?', ['(.)', '(..)', '(...)', '[.]'], '(..) is one level up.', { mono: true }),
-    mcq(3, 'What was proxy.js called before Next.js 16?', ['middleware.js', 'server.js', 'edge.js', 'router.js'], 'Same job, new name.', { mono: true }),
-    mcq(4, 'Which runtime is the default?', ['Node.js', 'Edge', 'Browser', 'Bun'], 'Edge is opt-in.'),
-    mcq(5, 'Which header tells you the visitor’s preferred language?', ['accept-language', 'user-agent', 'content-type', 'host'], 'Read it in proxy.js.', { mono: true }),
+    mcq(1, 'What does @team make?', ['A slot passed to the layout', 'A folder that is kept private', 'A part of the page’s address', 'A group of routes'], 'This is called a parallel route: two pages in one layout.', { mono: true, hint: 'The layout gets it as a prop with the same name.' }),
+    mcq(2, 'Which marker intercepts a route at the same level?', ['(.)', '(..)', '(...)', '[.]'], '(..) is one level up, and (...) starts at the root.', { mono: true, hint: 'One dot means “here”, as with folders.' }),
+    mcq(3, 'What was proxy.js called before Next.js 16?', ['middleware.js', 'server.js', 'edge.js', 'router.js'], 'It does the same job, and has a new name.', { mono: true, hint: 'It stands in the middle, between the request and the page.' }),
+    mcq(4, 'Which runtime is the default?', ['Node.js', 'Edge', 'Browser', 'Bun'], 'You have to ask for Edge yourself.', { hint: 'Which one do you use on your own computer?' }),
+    mcq(5, 'Which header tells you the visitor’s preferred language?', ['accept-language', 'user-agent', 'content-type', 'host'], 'You can read it in proxy.js, and send people to their language.', { mono: true, hint: 'Which languages does the visitor accept?' }),
     swipe([
       ['An intercepted page still has its own full page', true, 'Opened directly, or on reload.'],
       ['Rewrite changes the address bar', false, 'Redirect does.'],
@@ -282,7 +282,7 @@ export const NX_M11: Lesson[] = [
       ['default.js fills a slot with no matching page', true, 'Often it returns null.'],
     ]),
     pairs([['@stats', 'A parallel slot'], ['(.)menu', 'Intercept'], ['NextResponse.rewrite', 'Same address, other page'], ['[lang]', 'Language in the URL']], 'Advanced routing pieces.'),
-    pickCode('Which sends /old to /new and changes the address?', ['return NextResponse.redirect(new URL("/new", request.url));', 'return NextResponse.rewrite(new URL("/new", request.url));', 'return NextResponse.next();', 'redirect = "/new";'], 'A redirect changes it.'),
+    pickCode('Which sends /old to /new and changes the address?', ['return NextResponse.redirect(new URL("/new", request.url));', 'return NextResponse.rewrite(new URL("/new", request.url));', 'return NextResponse.next();', 'redirect = "/new";'], 'redirect sends the browser to /new. rewrite shows /new, but keeps the address /old.', 'One of them changes the address, and the other one hides the change.'),
     bugTask(['export default function Layout({ children }) {', '  return <>{children}{modal}</>;', '}', '<html lang="en"> // in app/[lang]/layout.js'], [[1, '{ children }', '{ children, modal }'], [4, 'lang="en"', 'lang={lang}']], 'Take the modal slot as a prop, and set lang from the URL.'),
     xray('<div><h1>Kitchen dashboard</h1><section class="orders">Open orders: 0</section><div class="pop">Cold Coffee</div><nav><a>Español</a></nav></div>', [
       ['.orders', 'A dashboard part', '@orders', ['@orders', '(.)menu/[id]', '[lang]']],

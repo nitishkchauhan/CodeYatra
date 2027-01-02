@@ -95,7 +95,7 @@ export const R_M10: Lesson[] = [
       ['2 · Pass the value down', 'The parent passes it as a prop, like count={cart.length}.'],
       ['3 · Pass a handler down', 'And a function to change it, like onAdd={add}.'],
     ]),
-    check('Menu and CartBadge both need the cart. Where should it live?', ['In App, their closest shared parent', 'In Menu', 'In CartBadge', 'In both, as copies'], 'Then both read the same data.', 'Which component is above both?', { mono: false }),
+    check('Menu and CartBadge both need the cart. Where should it live?', ['In App, their closest shared parent', 'In Menu, where you tap', 'In CartBadge, where it shows', 'In both, as two copies'], 'Then both read the same data.', 'Which component is above both?', { mono: false }),
     recap([
       ['⬆️', 'Shared state moves up to the closest parent'],
       ['⬇️', 'The value goes down as a prop'],
@@ -109,7 +109,7 @@ export const R_M10: Lesson[] = [
       ['Worked out', ['const [cart, setCart] = useState([]);', 'const total = cart.reduce(…);'], 'One piece of state. The total is worked out on every draw, so it is always right.'],
     ]),
     tapPage('A total that is always right', 'Add a tea and a toast.', app(TOTAL), 'Total: ₹120', [{ click: '#tea' }, { click: '#toast' }], 'total is not state. App works it out from cart every time it draws.'),
-    check('Which should NOT be state?', ['How many items are in the cart, when you already have the cart', 'The list of dishes in the cart', 'What is typed in a search box', 'Whether a panel is open'], 'Work it out from the cart: cart.length.', 'Can you calculate it from other state?', { mono: false }),
+    check('Which should NOT be state?', ['How many items are in the cart, when you already have the cart', 'The list of dishes that are in the cart at the moment', 'The text that the user types in a search box', 'Whether a panel on the page is open or closed'], 'Work it out from the cart: cart.length.', 'Can you calculate it from other state?', { mono: false }),
     tapbug('The price changes, but the tag still shows the old one', ['function PriceTag({ price }) {', '  const [shown] = useState(price);', '  return <p>₹{shown}</p>;', '}'], [[3, '{shown}', '{price}']], 'useState only uses its first value. Copying a prop into state freezes it, so use the prop.'),
     truth([
       ['A value you can work out from state should be state too', false, 'Work it out while drawing.'],
@@ -142,11 +142,11 @@ export const R_M10: Lesson[] = [
   ], 'intermediate'),
 
   challenge('r-i-10-ch', 'Module 10 Challenge', { icon: '🤝', name: 'State Sharer' }, ['Lift state to the closest shared parent', 'Keep one source of truth', 'Choose where each piece of state lives'], [
-    mcq(1, 'Two sibling components need the same state. Where should it go?', ['Their closest shared parent', 'The first sibling', 'Both siblings, as copies', 'A global variable'], 'Then both read one copy.'),
-    mcq(2, 'How does a child change state that lives in its parent?', ['It calls a function the parent passed as a prop', 'It changes the prop directly', 'It calls the parent’s setter by name', 'It can’t'], 'Values go down, changes come up through handlers.'),
-    mcq(3, 'The cart total can be worked out from the cart. What should it be?', ['A value worked out while drawing', 'Its own state', 'A prop of the cart', 'A global variable'], 'One source of truth.'),
-    mcq(4, 'A component does useState(price). What happens when the price prop changes later?', ['Nothing: the state keeps the first value', 'The state updates to the new price', 'React throws an error', 'The component is removed'], 'useState only reads its first value.'),
-    mcq(5, 'Two <TableOrder /> components each call useState(0). How many counts are there?', ['Two, one each', 'One, shared', 'None', 'It depends on the order'], 'Each copy has its own state.'),
+    mcq(1, 'Two sibling components need the same state. Where should it go?', ['Their closest shared parent', 'The first sibling', 'Both siblings, as copies', 'A global variable'], 'The parent keeps one copy and passes it down to both.', { hint: 'Who can give the same value to both of them?' }),
+    mcq(2, 'How does a child change state that lives in its parent?', ['It calls a function from props', 'It changes the prop itself', 'It calls setState of the parent', 'It cannot do that'], 'The parent passes a function such as onAdd, and the child calls it.', { hint: 'Data goes down only. So what could the parent send down?' }),
+    mcq(3, 'The cart total can be worked out from the cart. What should it be?', ['A value worked out while drawing', 'State that has its own setter', 'A prop sent down by the cart', 'A global variable in the file'], 'Work it out from the cart each time, and it is always right.', { hint: 'Two copies of the same fact can disagree.' }),
+    mcq(4, 'A component does useState(price). What happens when the price prop changes later?', ['Nothing: the first value stays', 'It takes the new price', 'React throws an error', 'The component is removed'], 'It reads it only for the first draw, so a later price is not seen.', { hint: 'When does useState read the value in its brackets?' }),
+    mcq(5, 'Two <TableOrder /> components each call useState(0). How many counts are there?', ['Two, one each', 'One, shared', 'None', 'It depends on the order'], 'Each copy has its own state.', { hint: 'They are two copies of the same component. Do they share a memory?' }),
     swipe([
       ['Props flow down, and changes flow up through handlers', true, 'That is how state is shared.'],
       ['Siblings can read each other’s state directly', false, 'Lift it to their parent.'],
@@ -154,7 +154,7 @@ export const R_M10: Lesson[] = [
       ['Storing a total next to the list is the safest way', false, 'The two can disagree.'],
     ]),
     pairs([['Lift state up', 'Share between siblings'], ['onAdd={add}', 'A way to change it'], ['cart.length', 'Worked out, not stored'], ['useState in the child', 'Used by one part only']], 'Sharing state.'),
-    pickCode('Which App shares one cart with CartBadge and Menu?', ['<><CartBadge count={cart.length} /><Menu onAdd={add} /></>', '<><CartBadge /><Menu /></>', '<><CartBadge count={setCart} /><Menu onAdd={cart.length} /></>', '<><CartBadge onAdd={add} /><Menu count={cart.length} /></>'], 'The value to the badge, the handler to the menu.'),
+    pickCode('Which App shares one cart with CartBadge and Menu?', ['<><CartBadge count={cart.length} /><Menu onAdd={add} /></>', '<><CartBadge /><Menu /></>', '<><CartBadge count={setCart} /><Menu onAdd={cart.length} /></>', '<><CartBadge onAdd={add} /><Menu count={cart.length} /></>'], 'The value goes to the badge, and the function goes to the menu.', 'The badge has to show a number, and the menu has to add.'),
     bugTask(['function Badge({ count }) {', '  const [shown] = useState(count);', '  return <p>{shown} in cart</p>;', '}', 'const [total, setTotal] = useState(0);'], [[3, '{shown}', '{count}'], [5, 'const [total, setTotal] = useState(0);', 'const total = cart.reduce((s, d) => s + d.price, 0);']], 'Use the prop itself, and work out the total instead of storing it.'),
     xray('<div><p class="ok">🛒 2 in cart</p><div class="card"><button>Add Lemon Tea</button><button>Add Cheese Toast</button></div><p class="muted">Total ₹120</p></div>', [
       ['.ok', 'The badge', '<CartBadge count={cart.length} />', ['<CartBadge count={cart.length} />', 'onAdd("Lemon Tea")', 'cart.reduce(…)']],

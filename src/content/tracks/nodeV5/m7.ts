@@ -198,7 +198,7 @@ export const NODE_M7: Lesson[] = [
       ['500 Server Error', 'The server broke.'],
     ], { mono: true }),
     tapbug('The browser keeps loading forever', ['http.createServer((req, res) => {', '  res.writeHead(200, { "Content-Type": "text/plain" });', '  res.write("Hello");', '});'], [[3, 'res.write("Hello");', 'res.end("Hello");']], 'Every response must end, with res.end().'),
-    check('What must every handler do?', ['End the response with res.end()', 'Call next()', 'Log the request', 'Return a promise'], 'Or the client waits forever.', 'What finishes a response?'),
+    check('What must every handler do?', ['End the response with res.end()', 'Call next() as the last line', 'Print the request in the log', 'Return a promise to Node.js'], 'Or the client waits forever.', 'What finishes a response?'),
     recap([
       ['🖥', 'http.createServer((req, res) => …)'],
       ['📨', 'req: method, url, headers'],
@@ -229,11 +229,11 @@ export const NODE_M7: Lesson[] = [
   ]),
 
   challenge('n-b-7-ch', 'Module 7 Challenge', { icon: '🖥', name: 'Server Starter' }, ['Build a server with node:http', 'Route by URL and method', 'Read query strings and bodies'], [
-    mcq(1, 'Which built-in module makes a web server?', ['node:http', 'node:fs', 'node:path', 'node:server'], 'createServer.', { mono: true }),
-    mcq(2, 'Which status means “created”?', ['201', '200', '204', '404'], 'After a POST.', { mono: true }),
-    mcq(3, 'What does res.end() do?', ['Finishes the response', 'Stops the server', 'Reads the body', 'Logs the request'], 'Always call it.', { mono: true }),
-    mcq(4, 'Which gives a query value?', ['url.searchParams.get("max")', 'req.query.max (in node:http)', 'req.params.max', 'req.body.max'], 'req.query is Express.', { mono: true }),
-    mcq(5, 'Why join chunks before JSON.parse?', ['The body can arrive in several pieces', 'JSON needs chunks', 'To make it faster', 'It is optional'], 'A request is a stream.'),
+    mcq(1, 'Which built-in module makes a web server?', ['node:http', 'node:fs', 'node:path', 'node:server'], 'Its createServer makes the server.', { mono: true, hint: 'The web uses a protocol with this name.' }),
+    mcq(2, 'Which status means “created”?', ['201', '200', '204', '404'], 'You send it after a POST that made something.', { mono: true, hint: '200 is OK, and this one is a little more exact.' }),
+    mcq(3, 'What does res.end() do?', ['Finishes the response', 'Stops the server', 'Reads the body', 'Logs the request'], 'If you forget it, the browser waits for ever.', { mono: true, hint: 'The browser is still waiting.' }),
+    mcq(4, 'Which gives a query value?', ['url.searchParams.get("max")', 'req.query.max (in node:http)', 'req.params.max', 'req.body.max'], 'It gives the value after ?max= in the address.', { mono: true, hint: 'req.query belongs to Express. Here you have a URL object.' }),
+    mcq(5, 'Why join chunks before JSON.parse?', ['The body can arrive in several pieces', 'JSON can only be read in pieces', 'It makes the server much faster', 'The browser sends it twice'], 'JSON.parse needs the whole text.', { hint: 'A long letter may come in several envelopes.' }),
     swipe([
       ['One handler function runs for every request', true, 'With createServer.'],
       ['404 means the server crashed', false, '500 does.'],
@@ -241,7 +241,7 @@ export const NODE_M7: Lesson[] = [
       ['Query values are numbers if they look like numbers', false, 'Always text.'],
     ]),
     pairs([['req.method', 'GET, POST…'], ['req.url', 'Path and query'], ['res.writeHead', 'Status and headers'], ['res.end', 'Body, and finish']], 'Requests and responses.'),
-    pickCode('Which sends JSON correctly?', ['res.writeHead(200, { "Content-Type": "application/json" }); res.end(JSON.stringify(data));', 'res.end(data);', 'res.json(data); // node:http', 'res.write(data);'], 'Set the type, send text.'),
+    pickCode('Which sends JSON correctly?', ['res.writeHead(200, { "Content-Type": "application/json" }); res.end(JSON.stringify(data));', 'res.writeHead(200, "JSON"); res.end(data); res.json(JSON.parse(data));', 'res.json(data); res.writeHead(200, { "Content-Type": "text/html" });', 'res.write(data); res.end({ "Content-Type": "application/json" });'], 'The header says JSON, and stringify makes the text.', 'You need the type of the content, and then the text.'),
     bugTask(['if (req.url === "/menu?max=50") {', '  res.writeHead(200);', '}'], [[1, 'req.url === "/menu?max=50"', 'new URL(req.url, "http://x").pathname === "/menu"'], [2, 'res.writeHead(200);', 'res.writeHead(200).end(JSON.stringify(list));']], 'Compare the pathname, and end the response.'),
     xray('<div class="c">$ curl -X GET localhost:3000/hours</div><div class="r">GET /hours 200</div><div class="b">{"open":"8 am","close":"9 pm"}</div>', [
       ['.r', 'The status line', 'res.writeHead(200, …)', ['res.writeHead(200, …)', 'res.end(JSON.stringify(…))', 'server.listen(3000)']],
@@ -292,7 +292,7 @@ export const NODE_M7: Lesson[] = [
     ]),
     tapbug('Error: Cannot set headers after they are sent to the client', ['if (!train) res.status(404).json({ error: "No such train" });', 'res.json(train);'], [[1, 'if (!train) res.status', 'if (!train) return res.status']], 'Return after sending, or the next line sends a second response.'),
     matchUp('Pick the response', [['A new booking was saved', 'res.status(201).json(b)'], ['A booking was cancelled', 'res.sendStatus(204)'], ['The train id doesn’t exist', 'res.status(404).json(e)'], ['Here is the list', 'res.json(list)']], 'Status codes tell apps what happened.'),
-    check('What does res.status(404) do on its own?', ['Sets the status; you still have to send something', 'Sends a 404 response', 'Ends the response', 'Throws an error'], 'Chain .json() or .send().', 'Does it send?'),
+    check('What does res.status(404) do on its own?', ['Sets the status; you still have to send something', 'Sends the whole 404 page to the browser', 'Ends the response, so nothing can follow', 'Throws an error that you have to catch'], 'Chain .json() or .send().', 'Does it send?'),
     recap([
       ['📤', 'res.json, res.send, res.sendStatus, res.redirect'],
       ['🔢', 'res.status(code) before sending'],
@@ -301,11 +301,11 @@ export const NODE_M7: Lesson[] = [
   ]),
 
   challenge('n-b-8-ch', 'Module 8 Challenge', { icon: '🚂', name: 'Route Builder' }, ['Build routes with Express', 'Read params and query strings', 'Send the right response and status'], [
-    mcq(1, 'Which installs Express?', ['npm install express', 'node install express', 'import express', 'npx express'], 'From npm.', { mono: true }),
-    mcq(2, 'What does app.get("/hours", h) do?', ['Answers GET requests to /hours with h', 'Gets a setting', 'Sends a GET request', 'Reads a file'], 'A route.'),
-    mcq(3, 'Where is ?from=Hillview?', ['req.query.from', 'req.params.from', 'req.body.from', 'req.from'], 'The query string.', { mono: true }),
-    mcq(4, 'Which sends 201 with JSON?', ['res.status(201).json(data)', 'res.json(201, data)', 'res.send(201)', 'res.created(data)'], 'Status first.', { mono: true }),
-    mcq(5, 'Why return after sending a 404?', ['So the rest of the handler doesn’t send again', 'To stop the server', 'Express needs it to log', 'It isn’t needed'], 'One response per request.'),
+    mcq(1, 'Which installs Express?', ['npm install express', 'node install express', 'import express', 'npx express'], 'It downloads Express and writes it into package.json.', { mono: true, hint: 'npm is the tool that gets packages.' }),
+    mcq(2, 'What does app.get("/hours", h) do?', ['Answers GET requests to /hours with h', 'Sends a GET request to /hours', 'Reads a setting called /hours', 'Opens a file called hours.js'], 'h runs for each GET request to this address.', { hint: 'Three parts: the method, the address, and the function that answers.' }),
+    mcq(3, 'Where is ?from=Hillview?', ['req.query.from', 'req.params.from', 'req.body.from', 'req.from'], 'The part after ? is called the query string.', { mono: true, hint: 'It comes after the question mark.' }),
+    mcq(4, 'Which sends 201 with JSON?', ['res.status(201).json(data)', 'res.json(201, data)', 'res.send(201)', 'res.created(data)'], 'status sets the number, and json sends the data.', { mono: true, hint: 'First the number, and then the data.' }),
+    mcq(5, 'Why return after sending a 404?', ['So no second answer is sent', 'To stop the server', 'So that Express logs it', 'It is not needed'], 'One request gets one response, so stop there.', { hint: 'What happens if you send two answers to one question?' }),
     swipe([
       ['res.json sets the Content-Type header', true, 'application/json.'],
       ['req.params values are numbers', false, 'Text.'],
@@ -313,7 +313,7 @@ export const NODE_M7: Lesson[] = [
       ['204 responses have a body', false, 'No content.'],
     ]),
     pairs([[':id', 'Route parameter'], ['?q=', 'Query string'], ['res.status', 'Set the code'], ['res.redirect', 'Go elsewhere']], 'Express routes.'),
-    pickCode('Which route answers /trains/90101?', ['app.get("/trains/:id", handler)', 'app.get("/trains/id", handler)', 'app.get("/trains?id", handler)', 'app.route("/trains", "id")'], 'A colon makes a parameter.'),
+    pickCode('Which route answers /trains/90101?', ['app.get("/trains/:id", handler)', 'app.get("/trains/id", handler)', 'app.get("/trains?id", handler)', 'app.route("/trains", "id")'], 'The colon makes a parameter, and you read it with req.params.id.', 'The last part changes from train to train. What marks it?'),
     bugTask(['app.get("/trains/:id", (req, res) => {', '  const t = TRAINS.find((x) => x.id === req.params.id);', '  if (!t) res.status(404).json({ error: "None" });', '  res.json(t);'], [[2, 'x.id === req.params.id', 'x.id === Number(req.params.id)'], [3, 'if (!t) res.status', 'if (!t) return res.status']], 'Compare numbers, and return after the 404.'),
     xray('<div class="c">$ curl -X GET localhost:3000/trains/1</div><div class="r">GET /trains/1 404</div><div class="b">{"error":"No such train"}</div>', [
       ['.r', 'The 404', 'res.status(404)', ['res.status(404)', '.json({ error })', 'req.params.id']],
@@ -367,11 +367,11 @@ export const NODE_M7: Lesson[] = [
   ]),
 
   challenge('n-b-9-ch', 'Module 9 Challenge', { icon: '🔗', name: 'Middleware Maker' }, ['Write and order middleware', 'Answer early from middleware', 'Handle 404s and errors'], [
-    mcq(1, 'What are middleware’s arguments?', ['(req, res, next)', '(req, res)', '(err, req)', '(app, next)'], 'Plus err for error handlers.', { mono: true }),
-    mcq(2, 'What does next() do?', ['Passes control to the next middleware or route', 'Ends the response', 'Restarts the server', 'Skips all routes'], 'On down the chain.', { mono: true }),
-    mcq(3, 'Which fills req.body from JSON?', ['express.json()', 'express.body()', 'JSON.parse(req)', 'bodyParser.text()'], 'Add it with app.use.', { mono: true }),
-    mcq(4, 'How does Express know a middleware handles errors?', ['It has four arguments', 'Its name ends in Error', 'It is added last', 'It throws'], '(err, req, res, next).'),
-    mcq(5, 'An async handler throws. In Express 5…', ['The error goes to the error middleware', 'The server crashes', 'It is ignored', 'The request hangs'], 'Promises are handled.'),
+    mcq(1, 'What are middleware’s arguments?', ['(req, res, next)', '(req, res)', '(err, req)', '(app, next)'], 'next is the third one. Error handlers have err in front.', { mono: true, hint: 'It sits in the middle, so it must be able to pass the request on.' }),
+    mcq(2, 'What does next() do?', ['Goes on to the next one', 'Ends the response', 'Restarts the server', 'Skips all routes'], 'If you do not call it, the request stops there.', { mono: true, hint: 'The word says it: who is next?' }),
+    mcq(3, 'Which fills req.body from JSON?', ['express.json()', 'express.body()', 'JSON.parse(req)', 'bodyParser.text()'], 'Add it with app.use before your routes.', { mono: true, hint: 'Express has its own helper for JSON.' }),
+    mcq(4, 'How does Express know a middleware handles errors?', ['It has four arguments', 'Its name ends in Error', 'It is added last', 'It throws'], 'That is the only sign, so always write all of them.', { hint: 'Count the names in the brackets: (err, req, res, next).' }),
+    mcq(5, 'An async handler throws. In Express 5…', ['The error goes to the error middleware', 'The whole server crashes at once', 'It is ignored and nothing happens', 'The request waits for ever'], 'Express 5 waits for the promise and passes the error on.', { hint: 'In older versions you had to catch it yourself.' }),
     swipe([
       ['Middleware runs in the order it was added', true, 'Top to bottom.'],
       ['A 404 handler goes before the routes', false, 'After them.'],
@@ -379,7 +379,7 @@ export const NODE_M7: Lesson[] = [
       ['Send stack traces to users', false, 'Log them; keep messages short.'],
     ]),
     pairs([['app.use(fn)', 'Every request'], ['express.json()', 'Read JSON bodies'], ['(err, req, res, next)', 'Error handler'], ['next()', 'Pass it on']], 'Middleware.'),
-    pickCode('Which protects one route?', ['app.post("/menu", needsKey, addDish);', 'app.use(needsKey, "/menu");', 'app.post("/menu", addDish, needsKey);', 'needsKey(app.post);'], 'Middleware before the handler.'),
+    pickCode('Which protects one route?', ['app.post("/menu", needsKey, addDish);', 'app.use(needsKey, "/menu");', 'app.post("/menu", addDish, needsKey);', 'needsKey(app.post);'], 'needsKey runs first, and addDish runs only if it calls next.', 'The guard must stand before the door.'),
     bugTask(['app.use((req, res, next) => { console.log(req.url); });', 'app.use((err, req, res) => res.status(500).end());'], [[1, 'console.log(req.url); });', 'console.log(req.url); next(); });'], [2, '(err, req, res)', '(err, req, res, next)']], 'Call next(), and give error handlers four arguments.'),
     xray('<div class="c">$ curl -X POST localhost:3000/menu</div><div class="l">→ POST /menu</div><div class="r">POST /menu 401</div>', [
       ['.l', 'A log line', 'app.use(logger)', ['app.use(logger)', 'needsKey', 'express.json()']],
@@ -436,11 +436,11 @@ export const NODE_M7: Lesson[] = [
   ]),
 
   challenge('n-b-10-ch', 'Module 10 Challenge', { icon: '🧾', name: 'Data Guard' }, ['Turn data into JSON and back', 'Check every field of a request', 'Answer bad input with a clear 400'], [
-    mcq(1, 'Which turns an object into JSON text?', ['JSON.stringify', 'JSON.parse', 'JSON.text', 'toJSON()'], 'stringify.', { mono: true }),
-    mcq(2, 'Which is valid JSON?', ['{ "name": "Sam" }', "{ name: 'Sam' }", '{ name: "Sam" }', "{ 'name': 'Sam' }"], 'Double quotes everywhere.', { mono: true }),
-    mcq(3, 'What does a Date become in JSON?', ['A string', 'A number', 'A Date', 'null'], 'An ISO string.'),
-    mcq(4, 'Which status for invalid input?', ['400', '201', '401', '500'], 'Bad request.', { mono: true }),
-    mcq(5, 'Why list every problem at once?', ['So the user can fix them all in one go', 'It is faster for the server', 'HTTP requires it', 'To save data'], 'Kinder and quicker.'),
+    mcq(1, 'Which turns an object into JSON text?', ['JSON.stringify', 'JSON.parse', 'JSON.text', 'toJSON()'], 'parse does the opposite.', { mono: true, hint: 'To make a string of it …' }),
+    mcq(2, 'Which is valid JSON?', ['{ "name": "Sam" }', "{ name: 'Sam' }", '{ name: "Sam" }', "{ 'name': 'Sam' }"], 'Keys and text both need double quotes.', { mono: true, hint: 'JSON is strict about the quotes, also round the key.' }),
+    mcq(3, 'What does a Date become in JSON?', ['A string', 'A number', 'A Date', 'null'], 'You get a text such as "2026-11-02T03:45:00.000Z".', { hint: 'JSON has no type for dates.' }),
+    mcq(4, 'Which status for invalid input?', ['400', '201', '401', '500'], '400 means “bad request”.', { mono: true, hint: 'Is it the fault of the sender or of the server?' }),
+    mcq(5, 'Why list every problem at once?', ['The user can fix all at once', 'The server is faster', 'HTTP requires it', 'It saves data'], 'The user sees everything at once and can correct it all.', { hint: 'Would you like to send a form five times?' }),
     swipe([
       ['JSON.parse can throw', true, 'Catch it.'],
       ['Checking the type is enough', false, 'Check ranges and lengths too.'],
@@ -448,7 +448,7 @@ export const NODE_M7: Lesson[] = [
       ['JSON can store undefined', false, 'It is left out.'],
     ]),
     pairs([['JSON.stringify', 'Data to text'], ['JSON.parse', 'Text to data'], ['400', 'Bad input'], ['Zod', 'Validation rules']], 'JSON and validation.'),
-    pickCode('Which checks seats is a whole number from 1 to 6?', ['Number.isInteger(s) && s >= 1 && s <= 6', 'typeof s === "number"', 's > 0', 'Number(s)'], 'Type and range.'),
+    pickCode('Which checks seats is a whole number from 1 to 6?', ['Number.isInteger(s) && s >= 1 && s <= 6', 'typeof s === "number" && s < 6', 's > 0 && Number(s) !== 6', 'Number(s) >= 1 || s <= 6'], 'It checks the type and both ends.', 'Three things: a whole number, not too small, not too big.'),
     bugTask(['const order = JSON.parse(text);', 'if (!order.name) res.status(400).json({ error: "name needed" });'], [[1, 'JSON.parse(text);', 'JSON.parse(text); // inside try/catch'], [2, 'if (!order.name) res.status', 'if (!order.name) return res.status']], 'Guard JSON.parse, and return after the 400.'),
     xray('<div class="c">$ curl -X POST localhost:3000/bookings</div><div class="r">POST /bookings 400</div><div class="b">{"errors":["name: at least 2 letters","seats: a whole number from 1 to 6"]}</div>', [
       ['.r', 'The status', 'res.status(400)', ['res.status(400)', 'checkBooking(req.body)', 'express.json()']],

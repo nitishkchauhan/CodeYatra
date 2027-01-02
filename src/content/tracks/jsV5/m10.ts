@@ -16,7 +16,7 @@ export const JS_M10: Lesson[] = [
     ], { page: { html: '<p>An Order object: { dish: "Tea", price: 40, cups: 1 }</p>' }, minTaps: 3 }),
     run('Make some orders', 'Pick what to do with a new Order.', [...ORDER, 'const o = new Order("Coffee", 60);', '{{v}};', 'console.log(o.dish, o.cups, o.total());'], ['o.add()', 'o.add(); o.add()', 'o.price = 50', 'o.cups = 0'], { caption: 'Each new Order(…) is its own object. Changing o never changes the class.' }),
     predict('Two orders, one blueprint', [...ORDER, 'const a = new Order("Tea", 40);', 'const b = new Order("Toast", 80);', 'a.add();', 'const ta = a.total();', 'const tb = b.total();', 'const both = `${ta} ${tb}`;', 'console.log(both);'], [
-      [19, 'a had a cup added; b didn’t. What will both be?', ['"80 80"', '"40 80"', '"80 160"'], 'a has 2 cups of ₹40 tea; b still has 1 toast at ₹80. Each object keeps its own cups.', { var: 'both' }],
+      [19, 'a had a cup added; b didn’t. What will both be?', ['"80 80"', '"40 80"', '"80 160"'], 'a has 2 cups for ₹40, and b still has 1 toast for ₹80. Each object keeps its own cups.', { var: 'both' }, 'a has one cup more now. And b?'],
     ]),
     place('Write the constructor', 'Fill the gaps so each Table remembers its number.', [['class Table {'], ['  ', { gap: 0 }, '(num) {'], ['    ', { gap: 1 }, '.num = num;'], ['  }'], ['}'], ['const t = ', { gap: 2 }, ' Table(4);'], ['console.log(t.num);']], ['constructor', 'this', 'new', 'function', 'self'], ['constructor', 'this', 'new'], 'constructor runs when you write new, and this is the new object.'),
     tapbug('TypeError: Class constructor Order cannot be invoked without \'new\'', ['const o = Order("Tea", 40);'], [[1, 'Order("Tea", 40)', 'new Order("Tea", 40)']], 'Make objects from a class with new.'),
@@ -38,7 +38,7 @@ export const JS_M10: Lesson[] = [
       ['Combo', [...ORDER, 'class Combo extends Order {', '  total() {', '    return super.total() + 30;', '  }', '}', 'const c = new Combo("Tea", 40);', 'console.log(c.total(), c.cups);'], 'Combo adds a ₹30 snack. super.total() reuses the parent’s maths, and cups came from the parent constructor.', ['70 1']],
     ]),
     predict('Who answers?', ['class Drink {', '  label() { return "drink"; }', '}', 'class Tea extends Drink {', '  label() { return "tea, a " + super.label(); }', '}', 'const t = new Tea();', 'const words = t.label();', 'console.log(words);'], [
-      [9, 'What will it print?', ['tea, a drink', 'drink', 'tea'], 'Tea’s own label runs and asks the parent for “drink”.', { out: true }],
+      [9, 'What will it print?', ['tea, a drink', 'drink', 'tea'], 'Tea’s own label runs, and it asks the parent for “drink”.', { out: true }, 'Tea has its own label. What does super.label() add?'],
     ]),
     check('What must a child constructor call before using this?', ['super(…)', 'this()', 'parent()', 'new()'], 'The parent sets up the object first.', 'The keyword for the parent.'),
     tapbug('ReferenceError: Must call super constructor', ['class Combo extends Order {', '  constructor(dish, price) {', '    this.snack = "Cookie";', '  }', '}'], [[3, 'this.snack = "Cookie";', 'super(dish, price); this.snack = "Cookie";']], 'In a child class, call super(…) before touching this.'),
@@ -78,7 +78,7 @@ export const JS_M10: Lesson[] = [
       ['class', ['class Order {', '  constructor(dish) { this.dish = dish; }', '  hello() { return "One " + this.dish; }', '}', 'console.log(new Order("Tea").hello());'], 'Modern.', ['One Tea']],
       ['prototype', ['function Order(dish) { this.dish = dish; }', 'Order.prototype.hello = function () {', '  return "One " + this.dish;', '};', 'console.log(new Order("Tea").hello());'], 'The older way. Same object, same method.', ['One Tea']],
     ]),
-    check('Where do class methods actually live?', ['On the prototype, shared by all objects', 'Copied into every object', 'In a separate file', 'On the page'], 'One copy, shared through the prototype chain.', 'Shared, not copied.'),
+    check('Where do class methods actually live?', ['On the prototype, shared by all objects', 'In every object, as its own copy', 'In a separate file for the class', 'In the HTML of the page'], 'One copy, shared through the prototype chain.', 'Shared, not copied.'),
     truth([
       ['Classes are built on prototypes', true, 'They are friendlier writing for the same thing.'],
       ['Every object gets its own copy of each method', false, 'Methods are shared on the prototype.'],
@@ -101,7 +101,7 @@ export const JS_M10: Lesson[] = [
       ['Date.now()', 'Milliseconds since 1970: handy for timing.'],
     ], { mono: true }),
     predict('A week later', ['const d = new Date(2026, 9, 29);', 'd.setDate(d.getDate() + 7);', 'const day = d.getDate();', 'const month = d.getMonth() + 1;', 'console.log(`${day}/${month}`);'], [
-      [5, '29 October plus 7 days. What will it print?', ['5/11', '36/10', '5/10'], 'Dates roll over into the next month by themselves.', { out: true }],
+      [5, '29 October plus 7 days. What will it print?', ['5/11', '36/10', '5/10'], 'The date rolls over into the next month by itself.', { out: true }, 'October has 31 days. What comes after the 31st?'],
     ]),
     reveal('Temporal, the new date API', [
       ['Why', 'Date has quirks: months from 0, confusing time zones.'],
@@ -117,11 +117,11 @@ export const JS_M10: Lesson[] = [
   ]),
 
   challenge('js-10-ch', 'Module 10 Challenge', { icon: '🏛', name: 'Class Act' }, ['Write classes with constructors and methods', 'Extend classes and use static, get and set', 'Create and format dates'], [
-    mcq(1, 'What does new do?', ['Makes an object from a class', 'Makes a class', 'Deletes an object', 'Starts a loop'], 'new Order(…) builds one order.'),
-    mcq(2, 'What is this inside a constructor?', ['The new object being made', 'The class', 'The page', 'undefined'], 'You set its keys there.'),
-    mcq(3, 'Which keyword builds on another class?', ['extends', 'super', 'inherits', 'static'], 'class Combo extends Order.', { mono: true }),
-    mcq(4, 'What month is new Date(2026, 0, 1)?', ['January', 'February', 'December', 'No month'], 'Months count from 0.'),
-    mcq(5, 'A static method belongs to…', ['The class itself', 'Each object', 'The page', 'Nothing'], 'Call it as Order.method().'),
+    mcq(1, 'What does new do?', ['Makes an object from a class', 'Makes a new class from an object', 'Deletes the old object first', 'Starts a loop over the class'], 'new Order(…) builds one order from the class.', { hint: 'The class is the plan. What do you build from a plan?' }),
+    mcq(2, 'What is this inside a constructor?', ['The new object being made', 'The class that was written', 'The page the code runs on', 'undefined, until it is set'], 'You give the object its first values there.', { hint: 'The constructor runs while something is being made.' }),
+    mcq(3, 'Which keyword builds on another class?', ['extends', 'super', 'inherits', 'static'], 'class Combo extends Order gets all that Order has.', { mono: true, hint: 'The child makes the parent longer.' }),
+    mcq(4, 'What month is new Date(2026, 0, 1)?', ['January', 'February', 'December', 'No month'], '0 is January and 11 is December. Days count from 1.', { hint: 'Arrays count from 0, and so do months here.' }),
+    mcq(5, 'A static method belongs to…', ['The class itself', 'Each object', 'The page', 'Nothing'], 'You write Order.method(), with the name of the class.', { hint: 'You can call it without making any object.' }),
     swipe([
       ['A class must be used with new', true, 'Calling it plainly is an error.'],
       ['super(…) can come after using this', false, 'Call super first.'],
@@ -129,7 +129,7 @@ export const JS_M10: Lesson[] = [
       ['#fields can be read from outside the class', false, 'They are private.'],
     ]),
     pairs([['constructor', 'Sets up a new object'], ['extends', 'Child of another class'], ['get', 'Read like a property'], ['toLocaleDateString', 'Format a date']], 'Class and date tools.'),
-    pickCode('Which makes a Tea class that builds on Drink?', ['class Tea extends Drink {}', 'class Tea super Drink {}', 'class Tea(Drink) {}', 'class Tea = new Drink {}'], 'extends links the child to the parent.'),
+    pickCode('Which makes a Tea class that builds on Drink?', ['class Tea extends Drink {}', 'class Tea super Drink {}', 'class Tea(Drink) {}', 'class Tea = new Drink {}'], 'Tea now has everything that Drink has.', 'One word links the child to the parent.'),
     bugTask(['class Order {', '  constuctor(price) { this.price = price; }', '}', 'const o = Order(40);'], [[2, 'constuctor', 'constructor'], [4, 'Order(40)', 'new Order(40)']], 'A misspelt constructor never runs, and classes need new.'),
     predictTask([...ORDER, 'const o = new Order("Coffee", 60);', 'o.add();', 'o.add();', 'console.log(o.cups, o.total());'], 'What does it print?', ['3 180', '2 120', '1 60', '3 60'], 'Starts at 1 cup, add() twice makes 3, and 3 × ₹60 is ₹180.'),
     arrange(['class Cup {\n  constructor(size) { this.size = size; }\n}', 'const c = new Cup("large");', 'const label = `A ${c.size} cup`;', 'console.log(label);'], 'write the class, make a cup, build the label, then print it', ['A large cup']),

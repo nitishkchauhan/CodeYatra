@@ -121,11 +121,11 @@ export const HTML_M7: Lesson[] = [
   ]),
 
   challenge('html-7-ch', 'Module 7 Challenge', { icon: '📝', name: 'Form Builder' }, ['Build a form that sends data the right way', 'Choose the right element and input type for each field', 'Let the browser check answers before sending'], [
-    mcq(1, 'Which attribute decides where form data is sent?', ['action', 'method', 'name', 'target'], 'action holds the destination address.', { mono: true }),
-    mcq(2, 'Which method should a login form use?', ['POST', 'GET', 'SEND', 'LOGIN'], 'POST keeps data out of the address bar.'),
-    mcq(3, 'How do radio buttons become one group?', ['The same name', 'The same id', 'The same value', 'The same label'], 'Radios that share a name allow only one choice.'),
-    mcq(4, 'Which input type shows a slider?', ['range', 'slider', 'number', 'scale'], 'type="range" draws a slider.', { mono: true }),
-    mcq(5, 'What is the difference between readonly and disabled?', ['readonly values are sent; disabled values are not', 'There is no difference', 'disabled values are sent; readonly values are not', 'readonly hides the field'], 'Both stop editing, but only readonly fields are sent.'),
+    mcq(1, 'Which attribute decides where form data is sent?', ['action', 'method', 'name', 'target'], 'action holds the address that gets the data.', { mono: true, hint: 'It says what to do with the form, and where.' }),
+    mcq(2, 'Which method should a login form use?', ['POST', 'GET', 'SEND', 'LOGIN'], 'POST sends the data inside the request, not in the address.', { hint: 'With one of them the password would be in the address bar.' }),
+    mcq(3, 'How do radio buttons become one group?', ['The same name', 'The same id', 'The same value', 'The same label'], 'Radio buttons that share a name allow only one choice.', { hint: 'The browser must know that they belong together.' }),
+    mcq(4, 'Which input type shows a slider?', ['range', 'slider', 'number', 'scale'], 'type="range" draws a slider.', { mono: true, hint: 'You choose a value between a low and a high one.' }),
+    mcq(5, 'What is the difference between readonly and disabled?', ['Only readonly values are sent', 'There is no difference', 'Only disabled values are sent', 'readonly hides the field'], 'Both stop editing, but the browser leaves disabled fields out.', { hint: 'You cannot edit either of them. But what arrives at the server?' }),
     swipe([
       ['An input without a name is still sent', false, 'Only named inputs are sent.'],
       ['<textarea> has a closing tag', true, 'Unlike <input>.'],
@@ -133,7 +133,7 @@ export const HTML_M7: Lesson[] = [
       ['GET shows form data in the address', true, 'Like ?q=shoes.'],
     ]),
     pairs([['<select>', 'Dropdown list'], ['<fieldset>', 'Groups related fields'], ['type="password"', 'Hides the characters'], ['pattern', 'Checks the value against a rule']], 'Each one shapes how a form works.'),
-    pickCode('Which label is connected to its input?', ['<label for="age">Age</label><input id="age" name="age">', '<label id="age">Age</label><input for="age">', '<label name="age">Age</label><input name="age">'], 'The label’s for matches the input’s id.'),
+    pickCode('Which label is connected to its input?', ['<label for="age">Age</label><input id="age" name="age">', '<label id="age">Age</label><input for="age">', '<label name="age">Age</label><input name="age">'], 'for in the label is the same as id in the input, so a tap on the label works.', 'The label says which input it is for.'),
     bugTask(['<form action="/order" method="post">', '  <input type="radio" name="size" value="s"> Small', '  <input type="radio" name="sizes" value="l"> Large', '  <button type="submit">Order</button>', '</form>'], [[3, 'name="sizes"', 'name="size"']], 'Radios need the same name, or both sizes can be picked at once.'),
     xray(
       { html: '<form onsubmit="return false"><input class="who" type="text" placeholder="Your name"><br><input type="date"><br><select><option>Paris</option><option>Jersey</option></select><br><input type="radio" name="g" id="r1"><label for="r1">Day batch</label><br><input type="checkbox" id="c1"><label for="c1">I agree</label><br><textarea rows="2">Message</textarea><br><button type="submit">Send</button></form>', css: 'input,select,textarea,button{margin:4px 0;font:14px sans-serif}' },

@@ -118,11 +118,11 @@ export const HTML_M8: Lesson[] = [
   ]),
 
   challenge('html-8-ch', 'Module 8 Challenge', { icon: '🎬', name: 'Media Maker' }, ['Add video and audio with the right settings', 'Embed a YouTube video', 'Draw with SVG and canvas'], [
-    mcq(1, 'Which attribute shows play and pause buttons on a video?', ['controls', 'buttons', 'play', 'player'], 'controls adds the player’s built-in buttons.', { mono: true }),
-    mcq(2, 'What do most browsers need before a video can autoplay?', ['The muted attribute', 'The loop attribute', 'A poster picture', 'An Ogg file'], 'Autoplay with sound is usually blocked.'),
-    mcq(3, 'Which video format is the safest choice for every browser?', ['MP4', 'AVI', 'MOV', 'FLV'], 'MP4 works in every major browser.'),
-    mcq(4, 'Which address do you use to embed a YouTube video?', ['youtube.com/embed/ID', 'youtube.com/watch?v=ID', 'youtube.com/video/ID', 'youtube.com/play/ID'], 'The embed address works inside an iframe.', { mono: true }),
-    mcq(5, 'Which is true about SVG?', ['It stays sharp at any size', 'It is drawn pixel by pixel with JavaScript', 'It can only draw rectangles', 'It needs a plug-in'], 'SVG describes shapes, so it scales without blurring.'),
+    mcq(1, 'Which attribute shows play and pause buttons on a video?', ['controls', 'buttons', 'play', 'player'], 'controls adds the browser’s own buttons.', { mono: true, hint: 'You need something to control the video with.' }),
+    mcq(2, 'What do most browsers need before a video can autoplay?', ['The muted attribute', 'The loop attribute', 'A poster picture', 'An Ogg file'], 'Browsers block autoplay with sound, so the video must be silent.', { hint: 'Would you like a page that starts to shout?' }),
+    mcq(3, 'Which video format is the safest choice for every browser?', ['MP4', 'AVI', 'MOV', 'FLV'], 'MP4 works in every major browser.', { hint: 'It is the format that phones and most cameras use on the web.' }),
+    mcq(4, 'Which address do you use to embed a YouTube video?', ['youtube.com/embed/ID', 'youtube.com/watch?v=ID', 'youtube.com/video/ID', 'youtube.com/play/ID'], 'The normal watch address does not work inside an iframe, but this one does.', { mono: true, hint: 'To put one page into another is called “to embed”.' }),
+    mcq(5, 'Which is true about SVG?', ['It stays sharp at any size', 'It is drawn pixel by pixel with JavaScript', 'It can only draw rectangles', 'It needs a plug-in'], 'SVG describes shapes, so it can be any size without blur.', { hint: 'It is made of shapes, not of dots.' }),
     swipe([
       ['<audio> without controls shows nothing on the page', true, 'There is no player to see.'],
       ['Flash still works in modern browsers', false, 'It was switched off years ago.'],
@@ -130,7 +130,7 @@ export const HTML_M8: Lesson[] = [
       ['<track> adds subtitles to a video', true, 'From a .vtt file.'],
     ]),
     pairs([['poster', 'Picture shown before the video plays'], ['audio/mpeg', 'Type for MP3 files'], ['getContext("2d")', 'Gets the canvas drawing tool'], ['<circle r="40">', 'SVG shape with a radius of 40']], 'Media settings and drawing tools.'),
-    pickCode('Which video starts by itself, silently, and repeats?', ['<video autoplay muted loop>', '<video autoplay loop>', '<video play silent repeat>'], 'autoplay needs muted; loop repeats.'),
+    pickCode('Which video starts by itself, silently, and repeats?', ['<video autoplay muted loop>', '<video autoplay loop>', '<video play silent repeat>'], 'autoplay needs muted, and loop plays it again and again.', 'Silent, in HTML, is the word on your TV remote.'),
     bugTask(['<audio controls>', '  <source src="song.mp3" type="audio/mp3">', '</audio>'], [[2, 'audio/mp3', 'audio/mpeg']], 'MP3 files use the type audio/mpeg.'),
     xray(
       { html: `<video controls width="260" height="120"></video><br><audio controls></audio><br><iframe srcdoc="<p style=&quot;font-family:sans-serif&quot;>▶ YouTube player</p>" width="260" height="70" title="YouTube player"></iframe><br><svg width="60" height="60"><circle cx="30" cy="30" r="26" fill="#FF9F1C"/></svg>${CANVAS_JS}`, css: PLAYER_CSS },

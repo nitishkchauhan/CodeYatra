@@ -168,11 +168,11 @@ export const HTML_M1: Lesson[] = [
   ]),
 
   challenge('html-1-ch', 'Module 1 Challenge', { icon: '🏷', name: 'First Tag' }, ['Explain what HTML is and how a page is built', 'Write elements that open, close and nest correctly', 'Add attributes like href, src and alt'], [
-    mcq(1, 'What does HTML stand for?', ['HyperText Markup Language', 'HighText Machine Language', 'HyperTool Multi Language', 'Home Text Making Language'], 'HyperText means linked text; Markup means labelling content.'),
-    mcq(2, 'Which part of a page holds the content the user sees?', ['<body>', '<head>', '<title>', '<!DOCTYPE html>'], 'The head holds page information; the body holds visible content.', { mono: true }),
-    mcq(3, 'Which file name will open as a web page?', ['home.html', 'home.txt', 'home.docx', 'home.css'], 'HTML files end in .html.', { mono: true }),
-    mcq(4, 'Which of these is an empty element (no closing tag)?', ['<br>', '<p>', '<h1>', '<body>'], '<br>, <hr> and <img> have no content and no closing tag.', { mono: true }),
-    mcq(5, 'Where are attributes written?', ['In the opening tag', 'In the closing tag', 'Between the tags, with the content', 'In a separate file'], 'Attributes always go inside the opening tag.'),
+    mcq(1, 'What does HTML stand for?', ['HyperText Markup Language', 'HighText Machine Language', 'HyperTool Multi Language', 'Home Text Making Language'], 'HyperText means linked text, and Markup means labelling the content.', { hint: 'Text that links to other text, and labels (marks) round the content.' }),
+    mcq(2, 'Which part of a page holds the content the user sees?', ['<body>', '<head>', '<title>', '<!DOCTYPE html>'], 'The head holds information about the page, and the body holds what you see.', { mono: true, hint: 'One part is for information about the page. The other is what you look at.' }),
+    mcq(3, 'Which file name will open as a web page?', ['home.html', 'home.txt', 'home.docx', 'home.css'], 'Web pages end in .html, so the browser knows how to show them.', { mono: true, hint: 'The ending of the name says what is in the file.' }),
+    mcq(4, 'Which of these is an empty element (no closing tag)?', ['<br>', '<p>', '<h1>', '<body>'], '<br>, <hr> and <img> have no content, so they have no closing tag.', { mono: true, hint: 'Which one has nothing to put inside?' }),
+    mcq(5, 'Where are attributes written?', ['In the opening tag', 'In the closing tag', 'Between the tags, with the content', 'In a separate file'], 'Attributes always go inside the opening tag.', { hint: 'A link is written <a href="…">. Where is href?' }),
     swipe([
       ['HTML is a programming language', false, 'It is a markup language: it labels content and doesn’t calculate.'],
       ['The browser shows tags on the screen', false, 'It reads the tags and shows only the content.'],
@@ -180,7 +180,7 @@ export const HTML_M1: Lesson[] = [
       ['The alt attribute describes an image', true, 'It is read aloud and shown when the image fails.'],
     ]),
     pairs([['<title>', 'Text on the browser tab'], ['<body>', 'Visible content'], ['href', 'Where a link goes'], ['src', 'Where an image file is']], 'title names the tab, body holds the page, href and src point to places and files.'),
-    pickCode('Which line nests correctly?', ['<p><strong>Hi</strong></p>', '<p><strong>Hi</p></strong>', '<strong><p>Hi</strong></p>'], 'Last opened, first closed: </strong> before </p>.'),
+    pickCode('Which line nests correctly?', ['<p><strong>Hi</strong></p>', '<p><strong>Hi</p></strong>', '<strong><p>Hi</strong></p>'], 'Last opened, first closed: </strong> comes before </p>.', 'Think of boxes: the small box must be closed before the big one.'),
     bugTask(['<html>', '  <body>', '    <h1>My Shop</h1>', '    <p>Open today</p>', '  </bdy>', '</html>'], [[5, '</bdy>', '</body>']], 'A misspelt closing tag doesn’t close anything: </bdy> should be </body>.'),
     xray(
       { html: `<div class="tab">🐾 Pet Shop</div><h1>Welcome</h1><p>We sell happy pets.</p><img src="${pic(220, 110, 'Puppy')}" alt="A puppy" width="220">`, css: '.tab{display:inline-block;background:#E4E1F5;border-radius:8px 8px 0 0;padding:6px 12px;font:13px sans-serif;margin-bottom:8px}' },

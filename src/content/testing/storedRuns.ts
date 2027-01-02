@@ -17,7 +17,7 @@ export type Program = { key: string; kind: StoredKind; code: string; program: st
 const CHANGES = /\b(import|from)\s+(random|secrets|uuid|time|datetime|os|threading|asyncio)\b|\bid\(|\bhash\(|\binput\(/;
 
 /** Steps that show a set, an object's address or Python's own inner workings, which differ by run or version. They still run on the phone. */
-export const RUNS_FOR_REAL = ['py-i-1-2#2', 'py-generators#2', 'py-a-4-2#2', 'dsa-hash#2', 'dsa-b-7-ch#9', 'dsa2-dfs#1', 'py-i-project#9'];
+export const RUNS_FOR_REAL = ['py-i-1-2#2', 'py-generators#3', 'py-a-4-2#2', 'dsa-hash#3', 'dsa-b-7-ch#9', 'dsa2-dfs#2', 'py-i-project#9'];
 
 export function lessonPrograms(): Program[] {
   const found = new Map<string, Program>();

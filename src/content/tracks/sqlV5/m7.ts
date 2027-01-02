@@ -35,7 +35,7 @@ export const SQL_M7: Lesson[] = [
       ['Self join', ['SELECT a.name AS train, b.name AS same_route', 'FROM trains a', 'JOIN trains b ON a.to_city = b.to_city AND a.id < b.id;'], 'A table joined to itself: pairs of trains to the same city.', ['train | same_route', 'Harbour Royal | Keystone Express', 'Harbour Royal | Royal', 'Keystone Express | Royal']],
     ]),
     tapbug('Error: ambiguous column name: name', ['SELECT name, passenger', 'FROM bookings b JOIN trains t ON b.train_id = t.id', 'JOIN passengers p ON p.name = b.passenger;'], [[1, 'SELECT name, passenger', 'SELECT t.name, b.passenger']], 'Two tables have a name column. Say which: t.name.'),
-    check('Why use a.id < b.id in the self join?', ['So each pair shows once, not twice or with itself', 'To sort the trains', 'Because ids must be numbers', 'It joins faster'], 'Royal–Keystone, not Keystone–Royal too.', 'What would a.id <> b.id give?'),
+    check('Why use a.id < b.id in the self join?', ['So each pair shows once, not twice or with itself', 'So the trains come out sorted by id', 'Because a join works only with numbers', 'So that the join needs no ON'], 'Royal–Keystone, not Keystone–Royal too.', 'What would a.id <> b.id give?'),
     truth([
       ['You can join more than two tables', true, 'One JOIN at a time.'],
       ['A table can be joined to itself', true, 'A self join, with two aliases.'],
@@ -49,11 +49,11 @@ export const SQL_M7: Lesson[] = [
   ]),
 
   challenge('sql-b-7-ch', 'Module 7 Challenge', { icon: '🔗', name: 'Join Builder' }, ['Combine tables with JOIN', 'Use aliases and join several tables', 'Group joined rows'], [
-    mcq(1, 'What does ON say?', ['Which columns match', 'Which rows to delete', 'How to sort', 'Which table is first'], 'The join condition.', { mono: true }),
-    mcq(2, 'Which rows does INNER JOIN keep?', ['Rows that match on both sides', 'All rows', 'Left rows only', 'Rows that don’t match'], 'Matches only.'),
-    mcq(3, 'What happens with JOIN and no ON?', ['Every row pairs with every row', 'An empty result', 'Only matches', 'The same as LEFT JOIN'], 'A cross join.'),
-    mcq(4, 'Why write t.name instead of name?', ['Two tables have a name column', 'It is faster', 'name is a keyword', 'It sorts by name'], 'Avoid ambiguity.'),
-    mcq(5, 'What is a self join?', ['A table joined to itself', 'A join with one column', 'A join without ON', 'A join to a view'], 'With two aliases.'),
+    mcq(1, 'What does ON say?', ['Which columns match', 'Which rows to delete', 'How to sort', 'Which table is first'], 'It says how a row of one table finds its partner in the other.', { mono: true, hint: 'The two tables must be put together by something they share.' }),
+    mcq(2, 'Which rows does INNER JOIN keep?', ['Rows that match on both sides', 'All rows', 'Left rows only', 'Rows that don’t match'], 'INNER JOIN shows only pairs that fit.', { hint: 'A row without a partner is left out.' }),
+    mcq(3, 'What happens with JOIN and no ON?', ['Every row pairs with every row', 'An empty result', 'Only matches', 'The same as LEFT JOIN'], '5 rows and 4 rows make 20 pairs. You almost never want this.', { hint: 'Nothing says which rows belong together.' }),
+    mcq(4, 'Why write t.name instead of name?', ['Two tables have a name column', 'It makes the query run faster', 'name is a special word in SQL', 'It sorts the rows by name'], 't. says which table you mean.', { hint: 'What if you ask for “name”, and the database finds it in two places?' }),
+    mcq(5, 'What is a self join?', ['A table joined to itself', 'A join with one column', 'A join without ON', 'A join to a view'], 'You use the same table twice, with two short names.', { hint: 'Think of a table of people where each row also says who the boss is.' }),
     swipe([
       ['Aliases make joins shorter', true, 'FROM trains t.'],
       ['A join can be followed by GROUP BY', true, 'Totals per train.'],
@@ -61,7 +61,7 @@ export const SQL_M7: Lesson[] = [
       ['ON can use AND', true, 'Several conditions.'],
     ]),
     pairs([['JOIN', 'Combine tables'], ['ON', 'How they match'], ['t.name', 'Which table’s column'], ['a.id < b.id', 'Each pair once']], 'Joins.'),
-    pickCode('Which joins bookings to trains?', ['FROM bookings b JOIN trains t ON b.train_id = t.id', 'FROM bookings, trains', 'FROM bookings JOIN trains WHERE id', 'FROM bookings b ON trains t'], 'JOIN … ON keys.'),
+    pickCode('Which joins bookings to trains?', ['FROM bookings b JOIN trains t ON b.train_id = t.id', 'FROM bookings, trains', 'FROM bookings JOIN trains WHERE id', 'FROM bookings b ON trains t'], 'The train_id of a booking is the id of its train.', 'JOIN names the second table, and ON says what must be equal.'),
     bugTask(['SELECT name, seats FROM bookings b', 'JOIN trains t;'], [[1, 'SELECT name, seats', 'SELECT t.name, b.seats'], [2, 'JOIN trains t;', 'JOIN trains t ON b.train_id = t.id;']], 'Say which table’s columns, and how the tables match.'),
     xray(['name | booked', 'Royal | 5', 'Valley Express | 3'], [
       ['tr:nth-child(2) td:nth-child(2)', 'Royal’s booked seats', 'SUM(b.seats)', ['SUM(b.seats)', 'JOIN bookings b ON b.train_id = t.id', 'ORDER BY booked DESC']],
@@ -83,7 +83,7 @@ export const SQL_M7: Lesson[] = [
       ['Support', 'Both work in PostgreSQL, SQL Server and newer SQLite; MySQL has no FULL OUTER JOIN.'],
     ]),
     tapbug('Zoey disappears from the list', ['SELECT p.name, COUNT(b.id)', 'FROM passengers p JOIN bookings b ON b.passenger = p.name', 'GROUP BY p.name;'], [[2, 'passengers p JOIN bookings', 'passengers p LEFT JOIN bookings']], 'An inner join drops passengers with no bookings. Use LEFT JOIN.'),
-    check('Why COUNT(b.id) and not COUNT(*) after a LEFT JOIN?', ['COUNT(*) would count the NULL row as 1', 'COUNT(*) is slower', 'COUNT(b.id) is shorter', 'They are the same'], 'A passenger with no bookings still has one row.', 'What does COUNT(column) skip?'),
+    check('Why COUNT(b.id) and not COUNT(*) after a LEFT JOIN?', ['COUNT(*) would count the NULL row as 1', 'COUNT(*) is slower on a big table', 'COUNT(b.id) also counts the repeats', 'There is no reason, both give the same'], 'A passenger with no bookings still has one row.', 'What does COUNT(column) skip?'),
     recap([
       ['⬅', 'LEFT JOIN keeps every left row'],
       ['∅', 'No match: right columns are NULL'],
@@ -108,11 +108,11 @@ export const SQL_M7: Lesson[] = [
   ]),
 
   challenge('sql-b-8-ch', 'Module 8 Challenge', { icon: '⬅', name: 'Gap Finder' }, ['Keep unmatched rows with LEFT JOIN', 'Find what’s missing', 'Stack results with UNION'], [
-    mcq(1, 'Which keeps every row of the first table?', ['LEFT JOIN', 'INNER JOIN', 'UNION', 'CROSS JOIN'], 'With NULLs for no match.', { mono: true }),
-    mcq(2, 'How do you find trains with no bookings?', ['LEFT JOIN, then WHERE b.id IS NULL', 'INNER JOIN, then WHERE b.id IS NULL', 'WHERE trains = NULL', 'UNION bookings'], 'Keep, then filter.'),
-    mcq(3, 'What does UNION do with repeats?', ['Removes them', 'Keeps them', 'Counts them', 'Sorts them only'], 'UNION ALL keeps.', { mono: true }),
-    mcq(4, 'What must both sides of UNION have?', ['The same number of columns', 'The same table', 'An ORDER BY', 'A JOIN'], 'Matching shapes.'),
-    mcq(5, 'Which gives 0 for passengers with no bookings?', ['LEFT JOIN with COUNT(b.id)', 'JOIN with COUNT(*)', 'LEFT JOIN with COUNT(*)', 'UNION with COUNT'], 'COUNT(column) skips NULLs.'),
+    mcq(1, 'Which keeps every row of the first table?', ['LEFT JOIN', 'INNER JOIN', 'UNION', 'CROSS JOIN'], 'The first table is on the left, and missing partners become NULL.', { mono: true, hint: 'The name says which side is kept in full.' }),
+    mcq(2, 'How do you find trains with no bookings?', ['LEFT JOIN, then WHERE b.id IS NULL', 'INNER JOIN, then WHERE b.id IS NULL', 'WHERE trains = NULL', 'UNION bookings'], 'Trains without a booking have NULL on the right side, and the WHERE finds them.', { hint: 'First keep all trains, also those without a partner.' }),
+    mcq(3, 'What does UNION do with repeats?', ['Removes them', 'Keeps them', 'Counts them', 'Sorts them only'], 'Each row is shown once. UNION ALL keeps every row.', { mono: true, hint: 'It is like a set in maths.' }),
+    mcq(4, 'What must both sides of UNION have?', ['The same number of columns', 'An ORDER BY on each SELECT', 'The very same table in both', 'A JOIN between the two'], 'Each column must have a partner in the same place.', { hint: 'The results are put one under the other.' }),
+    mcq(5, 'Which gives 0 for passengers with no bookings?', ['LEFT JOIN with COUNT(b.id)', 'JOIN with COUNT(*)', 'LEFT JOIN with COUNT(*)', 'UNION with COUNT'], 'COUNT(b.id) skips NULL and gives 0. COUNT(*) would count the empty row and give 1.', { hint: 'The passenger must stay in the list, and the empty row must not be counted.' }),
     swipe([
       ['RIGHT JOIN can be written as LEFT JOIN with the tables swapped', true, 'Same result.'],
       ['UNION puts tables side by side', false, 'On top of each other.'],
@@ -120,7 +120,7 @@ export const SQL_M7: Lesson[] = [
       ['MySQL supports FULL OUTER JOIN', false, 'It doesn’t.'],
     ]),
     pairs([['LEFT JOIN', 'Keep all left rows'], ['IS NULL', 'No match'], ['UNION', 'Stack, no repeats'], ['UNION ALL', 'Stack, with repeats']], 'Outer joins and unions.'),
-    pickCode('Which lists passengers with no bookings?', ['SELECT p.name FROM passengers p LEFT JOIN bookings b ON b.passenger = p.name WHERE b.id IS NULL;', 'SELECT p.name FROM passengers p JOIN bookings b ON b.passenger = p.name WHERE b.id IS NULL;', 'SELECT name FROM passengers WHERE bookings = 0;', 'SELECT name FROM passengers UNION SELECT passenger FROM bookings;'], 'LEFT JOIN, then IS NULL.'),
+    pickCode('Which lists passengers with no bookings?', ['SELECT p.name FROM passengers p LEFT JOIN bookings b ON b.passenger = p.name WHERE b.id IS NULL;', 'SELECT p.name FROM passengers p JOIN bookings b ON b.passenger = p.name WHERE b.id IS NULL;', 'SELECT name FROM passengers WHERE bookings = 0;', 'SELECT name FROM passengers UNION SELECT passenger FROM bookings;'], 'After a LEFT JOIN, a passenger without bookings has NULL in b.id.', 'Keep all passengers first, and then look for the empty ones.'),
     bugTask(['SELECT t.name FROM trains t', 'JOIN bookings b ON b.train_id = t.id', 'WHERE b.id = NULL;'], [[2, 'JOIN bookings', 'LEFT JOIN bookings'], [3, 'b.id = NULL', 'b.id IS NULL']], 'Keep unmatched trains, and test for NULL with IS.'),
     xray(['name | bookings', 'Ava | 2', 'Zoey | 0'], [
       ['tr:nth-child(3) td:nth-child(2)', 'Zoey’s zero', 'COUNT(b.id)', ['COUNT(b.id)', 'LEFT JOIN bookings b', 'GROUP BY p.name']],
@@ -158,7 +158,7 @@ export const SQL_M7: Lesson[] = [
       [5, 'Use it like a table.'],
     ]),
     tapbug('Error: no such table: totals', ['WITH totals (', '  SELECT passenger, SUM(seats) AS seats FROM bookings GROUP BY passenger', ')', 'SELECT * FROM totals;'], [[1, 'WITH totals (', 'WITH totals AS (']], 'WITH name AS ( … ).'),
-    check('Why use a CTE?', ['To name a step so the query reads top to bottom', 'It is always faster', 'To change data', 'To make a permanent table'], 'Readability.', 'What does it give the step?'),
+    check('Why use a CTE?', ['To name a step so the query reads top to bottom', 'To make the query faster in every case', 'To change the data while you read it', 'To make a table that stays for good'], 'Readability.', 'What does it give the step?'),
     recap([
       ['🏷', 'WITH name AS (query)'],
       ['📖', 'Read top to bottom'],
@@ -167,11 +167,11 @@ export const SQL_M7: Lesson[] = [
   ]),
 
   challenge('sql-b-9-ch', 'Module 9 Challenge', { icon: '🪆', name: 'Query Nester' }, ['Use subqueries for values and lists', 'Check for rows with EXISTS', 'Name steps with WITH'], [
-    mcq(1, 'Which runs first?', ['The subquery', 'The outer query', 'Both at once', 'Neither'], 'Inside out.'),
-    mcq(2, 'A subquery gives a list. Which operator?', ['IN', '=', 'LIKE', 'BETWEEN'], '= needs one value.', { mono: true }),
-    mcq(3, 'What does NOT EXISTS (…) check?', ['That the subquery finds no rows', 'That a column is NULL', 'That a table exists', 'That a value is 0'], 'Any rows at all?', { mono: true }),
-    mcq(4, 'What does WITH totals AS (…) make?', ['A named step for this query', 'A permanent table', 'A view', 'An index'], 'Only for this query.', { mono: true }),
-    mcq(5, 'Which finds trains dearer than average?', ['WHERE fare > (SELECT AVG(fare) FROM trains)', 'WHERE fare > AVG(fare)', 'HAVING fare > AVG', 'WHERE AVG(fare) < fare'], 'A subquery gives the average.', { mono: true }),
+    mcq(1, 'Which runs first?', ['The subquery', 'The outer query', 'Both at once', 'Neither'], 'The inner query gives a value or a list, and the outer one uses it.', { hint: 'The outer one needs its answer.' }),
+    mcq(2, 'A subquery gives a list. Which operator?', ['IN', '=', 'LIKE', 'BETWEEN'], 'IN is true when the value is somewhere in the list.', { mono: true, hint: '= can compare with one value only.' }),
+    mcq(3, 'What does NOT EXISTS (…) check?', ['That the subquery finds no rows', 'That a column is NULL', 'That a table exists', 'That a value is 0'], 'With NOT it is true when there is nothing to find.', { mono: true, hint: 'EXISTS is true when at least one row is found.' }),
+    mcq(4, 'What does WITH totals AS (…) make?', ['A named step for this query', 'A table that stays for good', 'A copy of the whole database', 'An index on a column'], 'You can use the name totals in this query, and then it is gone.', { mono: true, hint: 'It is called a CTE. How long does it live?' }),
+    mcq(5, 'Which finds trains dearer than average?', ['WHERE fare > (SELECT AVG(fare) FROM trains)', 'WHERE fare > AVG(fare) GROUP BY name', 'HAVING fare > (SELECT fare FROM trains)', 'WHERE AVG(fare) < fare ORDER BY fare'], 'The small query gives the average, and then each fare is compared with it.', { mono: true, hint: 'An aggregate cannot stand alone in WHERE. Put it in its own query.' }),
     swipe([
       ['A subquery can go in WHERE', true, 'And in FROM.'],
       ['A CTE is saved in the database', false, 'Only for this query.'],
@@ -179,7 +179,7 @@ export const SQL_M7: Lesson[] = [
       ['= works with a list of values', false, 'Use IN.'],
     ]),
     pairs([['(SELECT AVG…)', 'One value'], ['IN (SELECT…)', 'A list'], ['EXISTS', 'Any rows?'], ['WITH', 'A named step']], 'Nesting queries.'),
-    pickCode('Which lists trains Ava booked?', ["SELECT name FROM trains WHERE id IN (SELECT train_id FROM bookings WHERE passenger = 'Ava');", "SELECT name FROM trains WHERE id = (SELECT train_id FROM bookings);", "SELECT name FROM trains WHERE 'Ava' IN trains;", 'SELECT name FROM trains, Ava;'], 'IN with a subquery.'),
+    pickCode('Which lists trains Ava booked?', ["SELECT name FROM trains WHERE id IN (SELECT train_id FROM bookings WHERE passenger = 'Ava');", "SELECT name FROM trains WHERE id = (SELECT train_id FROM bookings);", "SELECT name FROM trains WHERE 'Ava' IN trains;", 'SELECT name FROM trains, Ava;'], 'The inner query gives a list of train ids, and IN looks for the train in it.', 'Ava may have booked more than one train.'),
     bugTask(['WITH totals (SELECT passenger, SUM(seats) AS s FROM bookings GROUP BY passenger)', 'SELECT * FROM totals WHERE s => 2;'], [[1, 'WITH totals (', 'WITH totals AS ('], [2, 's => 2', 's >= 2']], 'WITH name AS, and >= for “at least”.'),
     xray(['name', 'Zoey'], [
       ['tr:nth-child(2) td', 'The passenger with no bookings', 'NOT EXISTS (SELECT 1 FROM bookings …)', ['NOT EXISTS (SELECT 1 FROM bookings …)', 'IN (SELECT …)', 'WITH totals AS (…)']],
@@ -230,11 +230,11 @@ export const SQL_M7: Lesson[] = [
   ]),
 
   challenge('sql-b-10-ch', 'Module 10 Challenge', { icon: '🔀', name: 'Shape Shifter' }, ['Choose values with CASE', 'Use text and date functions', 'Replace NULLs'], [
-    mcq(1, 'Which WHEN wins in a CASE?', ['The first one that is true', 'The last one', 'Every true one', 'The ELSE'], 'In order.'),
-    mcq(2, 'What ends a CASE?', ['END', 'STOP', 'ESAC', ')'], 'Then AS name.', { mono: true }),
-    mcq(3, 'Which joins text in SQLite?', ['||', '+', '&', 'JOIN'], 'CONCAT in MySQL.', { mono: true }),
-    mcq(4, "What does LENGTH('Reed') give?", ['4', '3', '5', "'Reed'"], 'Four letters.', { mono: true }),
-    mcq(5, 'What does COALESCE(a, b) give?', ['a, or b when a is NULL', 'Always b', 'a + b', 'NULL'], 'The first non-NULL.', { mono: true }),
+    mcq(1, 'Which WHEN wins in a CASE?', ['The first one that is true', 'The last one that is true', 'Every one that is true', 'The ELSE, every time'], 'The first WHEN that is true decides, and the rest are skipped.', { hint: 'It works like if and elif, from top to bottom.' }),
+    mcq(2, 'What ends a CASE?', ['END', 'STOP', 'ESAC', ')'], 'END closes it, and then you can give the column a name with AS.', { mono: true, hint: 'CASE opens it. What closes it?' }),
+    mcq(3, 'Which joins text in SQLite?', ['||', '+', '&', 'JOIN'], '\'a\' || \'b\' gives \'ab\'. MySQL uses CONCAT.', { mono: true, hint: 'In many languages this sign means “or”.' }),
+    mcq(4, "What does LENGTH('Reed') give?", ['4', '3', '5', "'Reed'"], 'LENGTH counts characters, so the answer is a number.', { mono: true, hint: 'Count the letters.' }),
+    mcq(5, 'What does COALESCE(a, b) give?', ['a, or b when a is NULL', 'Always b, never a', 'a and b added up', 'NULL if either is NULL'], 'If a has a value you get a. If not, you get b.', { mono: true, hint: 'It gives the first value that is not missing.' }),
     swipe([
       ['CASE can be used in GROUP BY', true, 'Group by the band.'],
       ['Text joined with NULL is NULL', true, 'Use COALESCE.'],
@@ -242,7 +242,7 @@ export const SQL_M7: Lesson[] = [
       ['Date functions are the same in every database', false, 'Names vary.'],
     ]),
     pairs([['CASE', 'If-else'], ['UPPER', 'Capitals'], ['||', 'Join text'], ['IFNULL', 'Stand-in for NULL']], 'Functions.'),
-    pickCode('Which labels trains with no seats as Full?', ["CASE WHEN seats = 0 THEN 'Full' ELSE 'Open' END", "IF seats = 0 'Full'", "CASE seats = 0 'Full' END", "WHEN seats = 0 THEN 'Full'"], 'CASE WHEN … THEN … ELSE … END.'),
+    pickCode('Which labels trains with no seats as Full?', ['CASE WHEN seats = 0 THEN \'Full\' ELSE \'Open\' END', 'IF seats = 0 THEN \'Full\' ELSE \'Open\' FI', 'CASE seats = 0 \'Full\' ELSE \'Open\' END', 'WHEN seats = 0 THEN \'Full\' OR \'Open\''], 'Each row gets one of two words, depending on its seats.', 'It starts with CASE and finishes with END.'),
     bugTask(["CASE WHEN fare < 1000 'Budget' ELSE 'Other'", "SELECT name + ' from ' + from_city FROM trains;"], [[1, "fare < 1000 'Budget' ELSE 'Other'", "fare < 1000 THEN 'Budget' ELSE 'Other' END"], [2, "name + ' from ' + from_city", "name || ' from ' || from_city"]], 'CASE needs THEN and END; join text with ||.'),
     xray(['name | fare | band', 'Coastal Express | 850 | Budget', 'Royal | 2900 | Premium'], [
       ['tr:nth-child(2) td:nth-child(3)', 'Budget', "WHEN fare < 1000 THEN 'Budget'", ["WHEN fare < 1000 THEN 'Budget'", "ELSE 'Premium'", 'ORDER BY fare']],
@@ -285,7 +285,7 @@ export const SQL_M7: Lesson[] = [
       [3, 'Number the trains in each city, cheapest first.'],
       [7, 'Keep the first of each city.'],
     ]),
-    check('Why rank in a CTE first?', ['Window functions can’t be used in WHERE directly', 'CTEs are faster', 'ROW_NUMBER only works in CTEs', 'To save the ranks'], 'Name the step, then filter it.', 'Where can’t window functions go?'),
+    check('Why rank in a CTE first?', ['Window functions can’t be used in WHERE directly', 'A CTE always runs faster than a WHERE', 'ROW_NUMBER works only inside a CTE', 'To save the ranks for the next query'], 'Name the step, then filter it.', 'Where can’t window functions go?'),
     recap([
       ['🥇', 'Rank per group, then keep r = 1'],
       ['🧱', 'CTE first, filter after'],
@@ -294,11 +294,11 @@ export const SQL_M7: Lesson[] = [
   ]),
 
   challenge('sql-b-11-ch', 'Module 11 Challenge', { icon: '🪟', name: 'Window Watcher' }, ['Rank rows with window functions', 'Make running totals', 'Find the top row per group'], [
-    mcq(1, 'What does a window function keep that GROUP BY doesn’t?', ['Every row', 'Only one row', 'Only NULLs', 'Nothing'], 'It calculates across rows.'),
-    mcq(2, 'What comes after the function?', ['OVER (…)', 'WINDOW', 'GROUP', 'BY'], 'OVER ( ).', { mono: true }),
-    mcq(3, 'Which gives 1, 1, 3 for a tie?', ['RANK()', 'ROW_NUMBER()', 'DENSE_RANK()', 'COUNT()'], 'A gap after ties.', { mono: true }),
-    mcq(4, 'What does PARTITION BY do?', ['Restarts the window per group', 'Deletes groups', 'Joins tables', 'Limits rows'], 'Like groups, keeping rows.', { mono: true }),
-    mcq(5, 'Which makes a running total?', ['SUM(seats) OVER (ORDER BY id)', 'SUM(seats)', 'COUNT(*) OVER ()', 'RANK() OVER (seats)'], 'Ordered window.', { mono: true }),
+    mcq(1, 'What does a window function keep that GROUP BY doesn’t?', ['Every row', 'Only one row', 'Only NULLs', 'Nothing'], 'You get the total next to each row, and no row disappears.', { hint: 'GROUP BY makes one row out of many.' }),
+    mcq(2, 'What comes after the function?', ['OVER (…)', 'WINDOW', 'GROUP', 'BY'], 'The brackets say which rows, and in which order.', { mono: true, hint: 'The function works “over” a group of rows.' }),
+    mcq(3, 'Which gives 1, 1, 3 for a tie?', ['RANK()', 'ROW_NUMBER()', 'DENSE_RANK()', 'COUNT()'], 'The next one is third, so there is a gap. DENSE_RANK would give 2.', { mono: true, hint: 'Two share first place. Who comes next in a race?' }),
+    mcq(4, 'What does PARTITION BY do?', ['Restarts the window per group', 'Deletes the smaller groups', 'Joins the two tables on it', 'Limits how many rows you get'], 'The counting starts again in each part, and all rows stay.', { mono: true, hint: 'To partition means to divide into parts.' }),
+    mcq(5, 'Which makes a running total?', ['SUM(seats) OVER (ORDER BY id)', 'SUM(seats) GROUP BY id', 'COUNT(seats) OVER ()', 'RANK(seats) OVER (id)'], 'Each row gets the sum of all rows up to it.', { mono: true, hint: 'The total must grow row by row, so an order is needed.' }),
     swipe([
       ['ROW_NUMBER never gives ties', true, 'Each row its own number.'],
       ['Window functions can go in WHERE', false, 'Use a CTE.'],
@@ -306,7 +306,7 @@ export const SQL_M7: Lesson[] = [
       ['DENSE_RANK leaves gaps after ties', false, 'RANK does.'],
     ]),
     pairs([['ROW_NUMBER', '1, 2, 3'], ['RANK', '1, 1, 3'], ['DENSE_RANK', '1, 1, 2'], ['LAG', 'Previous row']], 'Window functions.'),
-    pickCode('Which numbers trains within each destination by fare?', ['ROW_NUMBER() OVER (PARTITION BY to_city ORDER BY fare)', 'ROW_NUMBER() GROUP BY to_city', 'RANK(to_city, fare)', 'COUNT(*) OVER (fare)'], 'PARTITION, then ORDER.'),
+    pickCode('Which numbers trains within each destination by fare?', ['ROW_NUMBER() OVER (PARTITION BY to_city ORDER BY fare)', 'ROW_NUMBER() OVER (ORDER BY to_city, fare)', 'ROW_NUMBER(to_city) GROUP BY to_city, fare', 'COUNT(*) OVER (PARTITION BY fare)'], 'The numbers start again at 1 for each to_city.', '“Within each destination” makes the parts, and “by fare” makes the order.'),
     bugTask(['SELECT name, RANK() OVER ORDER BY fare AS r FROM trains;', 'SELECT name FROM trains WHERE RANK() OVER (ORDER BY fare) = 1;'], [[1, 'OVER ORDER BY fare', 'OVER (ORDER BY fare)'], [2, 'WHERE RANK() OVER (ORDER BY fare) = 1;', 'ORDER BY fare LIMIT 1;']], 'OVER needs brackets; window functions can’t filter in WHERE.'),
     xray(['id | seats | running_total', '1 | 2 | 2', '2 | 1 | 3'], [
       ['tr:nth-child(3) td:nth-child(3)', 'The total so far', 'SUM(seats) OVER (ORDER BY id)', ['SUM(seats) OVER (ORDER BY id)', 'ROW_NUMBER()', 'PARTITION BY']],
@@ -324,7 +324,7 @@ export const SQL_M7: Lesson[] = [
     ]),
     place('Raise one fare', 'Make the Royal’s fare 3000.', [[{ gap: 0 }, ' trains ', { gap: 1 }, ' fare = 3000'], ['WHERE id = 12951;']], ['UPDATE', 'SET', 'INSERT', 'INTO'], ['UPDATE', 'SET'], 'UPDATE table SET column = value WHERE …'),
     tapbug('Every train now costs 999', ['UPDATE trains SET fare = 999;'], [[1, 'SET fare = 999;', 'SET fare = 999 WHERE id = 11013;']], 'Without WHERE, every row changes. Write the WHERE first.'),
-    check('What should you run before an UPDATE or DELETE?', ['A SELECT with the same WHERE, to see which rows change', 'Nothing', 'DROP TABLE', 'An INSERT'], 'Check first.', 'How can you see what will change?'),
+    check('What should you run before an UPDATE or DELETE?', ['A SELECT with the same WHERE, to see which rows change', 'A DROP TABLE, so you start with an empty table', 'An INSERT, to see that the table works', 'Nothing, both can be undone later'], 'Check first.', 'How can you see what will change?'),
     recap([
       ['➕', 'INSERT INTO t (cols) VALUES (…)'],
       ['✏', 'UPDATE t SET col = … WHERE …'],
@@ -344,7 +344,7 @@ export const SQL_M7: Lesson[] = [
       ['Isolated', 'Others don’t see half-finished changes.'],
       ['Durable', 'Once committed, it survives a crash.'],
     ]),
-    check('A payment fails after the seat was taken. What should happen?', ['ROLLBACK, so the seat is given back', 'COMMIT anyway', 'Delete the train', 'Nothing'], 'All or nothing.', 'Which undoes the changes?', { mono: false }),
+    check('A payment fails after the seat was taken. What should happen?', ['ROLLBACK, so the seat is given back', 'COMMIT, as the seat is taken already', 'DELETE the train from the table', 'Nothing, the payment comes later'], 'All or nothing.', 'Which undoes the changes?', { mono: false }),
     truth([
       ['ROLLBACK undoes changes since BEGIN', true, 'All of them.'],
       ['COMMIT can be undone with ROLLBACK', false, 'Committed is permanent.'],
@@ -358,11 +358,11 @@ export const SQL_M7: Lesson[] = [
   ]),
 
   challenge('sql-b-12-ch', 'Module 12 Challenge', { icon: '✏', name: 'Data Changer' }, ['Add, change and remove rows', 'Never forget WHERE', 'Group changes in transactions'], [
-    mcq(1, 'Which adds a row?', ['INSERT INTO', 'ADD ROW', 'UPDATE', 'CREATE'], 'With VALUES.', { mono: true }),
-    mcq(2, 'What does UPDATE without WHERE do?', ['Changes every row', 'Changes nothing', 'Changes the first row', 'Fails'], 'Always check WHERE.'),
-    mcq(3, 'Which keeps a transaction’s changes?', ['COMMIT', 'ROLLBACK', 'BEGIN', 'SAVE'], 'ROLLBACK undoes.', { mono: true }),
-    mcq(4, 'Which undoes changes since BEGIN?', ['ROLLBACK', 'COMMIT', 'UNDO', 'DELETE'], 'All of them.', { mono: true }),
-    mcq(5, 'What does the A in ACID stand for?', ['Atomic: all or nothing', 'Available', 'Accurate', 'Automatic'], 'All the changes, or none.'),
+    mcq(1, 'Which adds a row?', ['INSERT INTO', 'ADD ROW', 'UPDATE', 'CREATE'], 'INSERT INTO trains VALUES (…) adds a row.', { mono: true, hint: 'In English: put something into something.' }),
+    mcq(2, 'What does UPDATE without WHERE do?', ['Changes every row', 'Changes nothing', 'Changes the first row', 'Fails'], 'All rows get the new value. Write the WHERE first, and check it.', { hint: 'Nothing says which row you mean.' }),
+    mcq(3, 'Which keeps a transaction’s changes?', ['COMMIT', 'ROLLBACK', 'BEGIN', 'SAVE'], 'After COMMIT the changes stay. ROLLBACK takes them back.', { mono: true, hint: 'It means “to promise for good”.' }),
+    mcq(4, 'Which undoes changes since BEGIN?', ['ROLLBACK', 'COMMIT', 'UNDO', 'DELETE'], 'All changes since BEGIN are gone.', { mono: true, hint: 'Everything rolls back to where it was.' }),
+    mcq(5, 'What does the A in ACID stand for?', ['Atomic: all or nothing', 'Available: it is always on', 'Accurate: no wrong values', 'Automatic: no typing needed'], 'All the changes happen, or none of them.', { hint: 'It comes from an old word for something that cannot be cut.' }),
     swipe([
       ['DELETE FROM t; removes every row', true, 'No WHERE.'],
       ['Missing columns in INSERT become NULL (or their default)', true, 'Like phone.'],
@@ -370,7 +370,7 @@ export const SQL_M7: Lesson[] = [
       ['Run a SELECT first to check which rows will change', true, 'Same WHERE.'],
     ]),
     pairs([['INSERT', 'Add'], ['UPDATE', 'Change'], ['DELETE', 'Remove'], ['ROLLBACK', 'Undo']], 'Changing data.'),
-    pickCode('Which changes only the Royal’s fare?', ['UPDATE trains SET fare = 3000 WHERE id = 12951;', 'UPDATE trains SET fare = 3000;', 'UPDATE fare = 3000 IN trains;', 'SET trains.fare = 3000;'], 'With WHERE.'),
+    pickCode('Which changes only the Royal’s fare?', ['UPDATE trains SET fare = 3000 WHERE id = 12951;', 'UPDATE trains SET fare = 3000 ORDER BY id;', 'UPDATE fare = 3000 IN trains WHERE id = 12951;', 'SET trains.fare = 3000 WHERE id = 12951;'], 'The WHERE picks one row by its id.', 'Without a condition, all trains would change.'),
     bugTask(["INSERT INTO passengers VALUES ('Noah', 28);", 'DELETE FROM bookings;'], [[1, "VALUES ('Noah', 28)", "(name, age) VALUES ('Noah', 28)"], [2, 'DELETE FROM bookings;', "DELETE FROM bookings WHERE passenger = 'Noah';"]], 'Name the columns you fill, and never DELETE without WHERE.'),
     xray(['seats', '3'], [
       ['tr:nth-child(2) td', 'Seats left after booking', 'UPDATE trains SET seats = seats - 2', ['UPDATE trains SET seats = seats - 2', 'ROLLBACK', 'DELETE FROM bookings']],
@@ -394,7 +394,7 @@ export const SQL_M7: Lesson[] = [
       ['DEFAULT', 'The value when none is given.'],
     ], { mono: true }),
     tapbug('Two passengers can have the same email', ['CREATE TABLE users (', '  id INTEGER PRIMARY KEY,', '  email TEXT NOT NULL', ');'], [[3, 'email TEXT NOT NULL', 'email TEXT NOT NULL UNIQUE']], 'UNIQUE stops repeats.'),
-    check('What does a FOREIGN KEY on bookings.train_id do?', ['Makes sure it matches a real train id', 'Makes it unique', 'Makes it a number', 'Sorts bookings'], 'It points at another table.', 'Where must the id exist?'),
+    check('What does a FOREIGN KEY on bookings.train_id do?', ['Makes sure it matches a real train id', 'Gives each booking a different train', 'Lets the column hold only numbers', 'Sorts the bookings by their train'], 'It points at another table.', 'Where must the id exist?'),
     recap([
       ['🏗', 'CREATE TABLE with types and rules'],
       ['🔑', 'PRIMARY KEY and FOREIGN KEY link tables'],
@@ -415,7 +415,7 @@ export const SQL_M7: Lesson[] = [
     ]),
     chat(['One danger to know: SQL injection. If an app glues user text straight into SQL, someone can type SQL of their own.', 'Always pass values separately, as parameters: the database never treats them as SQL.'], { code: ["-- Never: \"SELECT * FROM users WHERE name = '\" + input + \"'\"", '-- Typing   x\' OR \'1\'=\'1   would return every user.', '-- Always: db.query("SELECT * FROM users WHERE name = ?", [input])'] }),
     tapbug('Anyone can log in by typing x’ OR ’1’=’1', ['db.query("SELECT * FROM users WHERE name = \'" + name + "\'")'], [[1, '"SELECT * FROM users WHERE name = \'" + name + "\'"', '"SELECT * FROM users WHERE name = ?", [name]']], 'Never build SQL from user text. Use parameters.'),
-    check('What is a view?', ['A saved query used like a table', 'A copy of a table', 'An index', 'A backup'], 'It holds no data of its own.', 'What does CREATE VIEW save?'),
+    check('What is a view?', ['A saved query used like a table', 'A second copy of a table', 'A list that speeds up searches', 'A backup made each night'], 'It holds no data of its own.', 'What does CREATE VIEW save?'),
     recap([
       ['⚡', 'Indexes speed up searches and joins'],
       ['👁', 'Views save queries; ALTER TABLE changes tables'],
@@ -424,11 +424,11 @@ export const SQL_M7: Lesson[] = [
   ]),
 
   challenge('sql-b-13-ch', 'Module 13 Challenge', { icon: '🏗', name: 'Database Designer' }, ['Create tables with keys and rules', 'Speed up queries with indexes', 'Keep queries safe from injection'], [
-    mcq(1, 'What must a PRIMARY KEY be?', ['Unique and not NULL', 'A number', 'Text', 'Indexed by hand'], 'One per row.'),
-    mcq(2, 'Which rule makes a column required?', ['NOT NULL', 'UNIQUE', 'DEFAULT', 'CHECK'], 'A value must be given.', { mono: true }),
-    mcq(3, 'What does an index speed up?', ['Searching, joining and sorting on its columns', 'Every insert', 'Deleting tables', 'Backups'], 'With a small cost on writes.'),
-    mcq(4, 'How do you stop SQL injection?', ['Pass values as parameters', 'Remove quotes from input', 'Use capital letters', 'Use a view'], 'Never glue text into SQL.'),
-    mcq(5, 'Which adds a column to an existing table?', ['ALTER TABLE … ADD COLUMN', 'UPDATE TABLE', 'INSERT COLUMN', 'CREATE COLUMN'], 'Existing rows get NULL.', { mono: true }),
+    mcq(1, 'What must a PRIMARY KEY be?', ['Unique and not NULL', 'A number', 'Text', 'Indexed by hand'], 'Two rows never share a key, and no key is empty.', { hint: 'It must lead to exactly one row, every time.' }),
+    mcq(2, 'Which rule makes a column required?', ['NOT NULL', 'UNIQUE', 'DEFAULT', 'CHECK'], 'The database refuses a row with no value in that column.', { mono: true, hint: 'An empty value has a special name in SQL.' }),
+    mcq(3, 'What does an index speed up?', ['Searching, joining and sorting on its columns', 'Adding new rows to the table', 'Deleting the whole table', 'Making a backup each night'], 'It finds rows fast. Each insert gets a little slower, because the index must change too.', { hint: 'Think of the index at the back of a book.' }),
+    mcq(4, 'How do you stop SQL injection?', ['Pass values as parameters', 'Remove quotes from input', 'Use capital letters', 'Use a view'], 'A parameter is always treated as a value, even if it looks like SQL.', { hint: 'The user’s text must never become part of the command.' }),
+    mcq(5, 'Which adds a column to an existing table?', ['ALTER TABLE … ADD COLUMN', 'UPDATE TABLE … SET COLUMN', 'INSERT COLUMN … INTO TABLE', 'CREATE COLUMN … ON TABLE'], 'Old rows get NULL in the new column, or the default value if you give one.', { mono: true, hint: 'To alter means to change.' }),
     swipe([
       ['A FOREIGN KEY must match a row in another table', true, 'It points there.'],
       ['Views store their own copy of the data', false, 'They are saved queries.'],
@@ -436,7 +436,7 @@ export const SQL_M7: Lesson[] = [
       ['CHECK can enforce rules like seats >= 0', true, 'Any condition.'],
     ]),
     pairs([['PRIMARY KEY', 'Row id'], ['FOREIGN KEY', 'Points elsewhere'], ['UNIQUE', 'No repeats'], ['INDEX', 'Fast lookups']], 'Design.'),
-    pickCode('Which is safe from injection?', ['db.query("SELECT * FROM users WHERE email = ?", [email])', 'db.query("SELECT * FROM users WHERE email = \'" + email + "\'")', 'db.query(`SELECT * FROM users WHERE email = ${email}`)', 'db.query("SELECT * FROM users WHERE email = " + email.trim())'], 'A parameter.'),
+    pickCode('Which is safe from injection?', ['db.query("SELECT * FROM users WHERE email = ?", [email])', 'db.query("SELECT * FROM users WHERE email = \'" + email + "\'")', 'db.query(`SELECT * FROM users WHERE email = ${email}`)', 'db.query("SELECT * FROM users WHERE email = " + email.trim())'], 'The ? is filled in safely by the database. The other three put the text into the SQL.', 'Which one keeps the email separate from the SQL?'),
     bugTask(['CREATE TABLE users (id INTEGER, email TEXT);', 'SELECT * FROM users WHERE email = \'" + input + "\''], [[1, 'id INTEGER, email TEXT', 'id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE'], [2, '\'" + input + "\'', '? -- with [input] as a parameter']], 'Add keys and rules, and use parameters.'),
     xray(['code | name | platforms', 'DUB | Dublin Central | 1'], [
       ['tr:nth-child(2) td:nth-child(3)', 'The 1 nobody typed', 'DEFAULT 1', ['DEFAULT 1', 'PRIMARY KEY', 'NOT NULL']],

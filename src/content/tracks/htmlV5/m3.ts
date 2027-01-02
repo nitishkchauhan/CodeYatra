@@ -93,11 +93,11 @@ export const HTML_M3: Lesson[] = [
   ]),
 
   challenge('html-3-ch', 'Module 3 Challenge', { icon: '🎨', name: 'Colour Painter' }, ['Style an element with the style attribute', 'Write colours as names, RGB, HEX and HSL', 'Choose inline, internal or external CSS'], [
-    mcq(1, 'Which attribute adds CSS directly to one element?', ['style', 'class', 'css', 'font'], 'Inline CSS uses the style attribute.', { mono: true }),
-    mcq(2, 'Which code is pure red?', ['rgb(255, 0, 0)', 'rgb(0, 255, 0)', '#0000ff', 'hsl(120, 100%, 50%)'], 'Red is at full strength (255); green and blue are 0.', { mono: true }),
-    mcq(3, 'Where does the <style> element go?', ['Inside <head>', 'After </html>', 'Inside every <p>', 'Inside the title'], 'Internal CSS goes in the head.'),
-    mcq(4, 'Which line links an external stylesheet?', ['<link rel="stylesheet" href="styles.css">', '<style src="styles.css">', '<css href="styles.css">', '<script href="styles.css">'], 'External CSS uses <link> with rel and href.', { mono: true }),
-    mcq(5, 'What does the alpha value in rgba() control?', ['Transparency', 'Brightness', 'Font size', 'Hue'], '0 is fully transparent, 1 is solid.'),
+    mcq(1, 'Which attribute adds CSS directly to one element?', ['style', 'class', 'css', 'font'], 'The style attribute holds CSS for this one element only.', { mono: true, hint: 'The C in CSS has an S after it. What does the first S stand for?' }),
+    mcq(2, 'Which code is pure red?', ['rgb(255, 0, 0)', 'rgb(0, 255, 0)', '#0000ff', 'hsl(120, 100%, 50%)'], 'Red is at full strength, 255, and the other two are 0.', { mono: true, hint: 'The three numbers are red, green and blue.' }),
+    mcq(3, 'Where does the <style> element go?', ['Inside <head>', 'After </html>', 'Inside every <p>', 'Inside the title'], 'Internal CSS is information about the page, so it goes in the head.', { hint: 'The user should not see the CSS as text on the page.' }),
+    mcq(4, 'Which line links an external stylesheet?', ['<link rel="stylesheet" href="styles.css">', '<style src="styles.css" type="link">', '<css href="styles.css" rel="page">', '<script href="styles.css"></script>'], 'External CSS uses <link> with rel and href.', { mono: true, hint: 'CSS files are linked, with the right rel and the address.' }),
+    mcq(5, 'What does the alpha value in rgba() control?', ['Transparency', 'Brightness', 'Font size', 'Hue'], 'Alpha says how much of the background shows through.', { hint: 'With 0 you see nothing, and with 1 you see a solid colour.' }),
     swipe([
       ['font-color is a CSS property', false, 'Text colour is just color.'],
       ['#000000 is black', true, 'All zeros means no light: black.'],
@@ -105,7 +105,7 @@ export const HTML_M3: Lesson[] = [
       ['Padding is the space outside the border', false, 'Padding is inside; margin is outside.'],
     ]),
     pairs([['text-align', 'Left, centre or right'], ['font-size', 'How big the text is'], ['background-color', 'Colour behind the content'], ['margin', 'Space outside the border']], 'Each property changes one thing about how an element looks.'),
-    pickCode('Which makes a centred, blue heading?', ['<h1 style="color:blue; text-align:center;">', '<h1 style="color=blue, align=center">', '<h1 color="blue" center>'], 'Colons between property and value, semicolons between rules.'),
+    pickCode('Which makes a centred, blue heading?', ['<h1 style="color:blue; text-align:center;">', '<h1 style="color=blue, align=center">', '<h1 color="blue" center>'], 'color: blue and text-align: center are two rules, with a semicolon between them.', 'A style needs a colon after each property and a semicolon after each rule.'),
     bugTask(['<style>', '  p { color: green }', '  h1 ( color: navy; )', '</style>'], [[3, '( color: navy; )', '{ color: navy; }']], 'CSS rules go inside curly braces { }. (The missing semicolon after green is fine for the last rule.)'),
     xray(
       { html: '<div class="card"><h1>Garden Club</h1><p>Meets every Sunday.</p><div class="box">Join today</div></div>', css: '.card{background-color:#FFF3CD;padding:12px} h1{text-align:center} p{color:gray} .box{border:4px solid #4B3FD8;padding:8px}' },

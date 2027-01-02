@@ -60,11 +60,11 @@ export const JAVA_M1: Lesson[] = [
   ]),
 
   challenge('jv-b-1-ch', 'Module 1 Challenge', { icon: '☕', name: 'Java Starter' }, ['Write and run a Java program', 'Print with println and printf', 'Comment code'], [
-    mcq(1, 'What must the file holding public class Main be called?', ['Main.java', 'main.java', 'Program.java', 'Any name'], 'It matches the class.', { mono: true }),
-    mcq(2, 'Which command compiles Main.java?', ['javac Main.java', 'java Main', 'run Main.java', 'compile Main'], 'javac makes bytecode.', { mono: true }),
-    mcq(3, 'What runs Java bytecode?', ['The JVM', 'The browser', 'gcc', 'Python'], 'Java Virtual Machine.'),
-    mcq(4, 'What is the difference between print and println?', ['println ends the line', 'print is faster', 'println prints twice', 'None'], 'A new line.'),
-    mcq(5, 'What does "Total: " + 2 + 3 give?', ['Total: 23', 'Total: 5', '5', 'An error'], 'Once text starts, + joins.', { mono: true }),
+    mcq(1, 'What must the file holding public class Main be called?', ['Main.java', 'main.java', 'Program.java', 'Any name'], 'The class is Main, so the file must be Main.java. Java cares about capitals.', { mono: true, hint: 'The file and the public class must have the same name, with the same capitals.' }),
+    mcq(2, 'Which command compiles Main.java?', ['javac Main.java', 'java Main', 'run Main.java', 'compile Main'], 'javac turns Main.java into bytecode. After that, java runs it.', { mono: true, hint: 'The last letter of the command stands for “compiler”.' }),
+    mcq(3, 'What runs Java bytecode?', ['The JVM', 'The browser', 'gcc', 'Python'], 'JVM means Java Virtual Machine. The same bytecode runs on every computer that has one.', { hint: 'It is a machine made of software, and its name has Java in it.' }),
+    mcq(4, 'What is the difference between print and println?', ['println ends the line', 'print is faster', 'println prints twice', 'None'], 'After println the next text starts on a new line. After print it stays on the same line.', { hint: 'The two extra letters are short for “line”.' }),
+    mcq(5, 'What does "Total: " + 2 + 3 give?', ['Total: 23', 'Total: 5', '5', 'An error'], '"Total: " + 2 is text, so the 3 is added as text as well.', { mono: true, hint: 'Go from left to right. The first + already meets text.' }),
     swipe([
       ['Java code must be inside a class', true, 'Always.'],
       ['Java is compiled to bytecode first', true, 'Then the JVM runs it.'],
@@ -72,7 +72,7 @@ export const JAVA_M1: Lesson[] = [
       ['Statements can skip the semicolon at the end of a line', false, 'Always ;'],
     ]),
     pairs([['javac', 'Compile'], ['java', 'Run'], ['println', 'Print a line'], ['%d', 'Whole number']], 'Java basics.'),
-    pickCode('Which prints “Seats: 12” on its own line?', ['System.out.println("Seats: " + 12);', 'System.out.print(Seats: 12);', 'print("Seats: 12")', 'System.out.println("Seats: " - 12);'], 'Join with +.'),
+    pickCode('Which prints “Seats: 12” on its own line?', ['System.out.println("Seats: " + 12);', 'System.out.print(Seats: 12);', 'print("Seats: 12")', 'System.out.println("Seats: " - 12);'], 'println prints the joined text and ends the line.', 'Text goes in quotes, and + puts the number after it.'),
     bugTask(['System.out.println("Hi")', 'system.out.println("Bye");'], [[1, '("Hi")', '("Hi");'], [2, 'system.out', 'System.out']], 'A semicolon, and Java is case-sensitive: System.'),
     xray('<div class="c">$ java Main.java</div><div class="a">Harbour Express has 40 seats</div><div class="b">4.50</div>', [
       ['.a', 'A sentence with values', 'printf("%s has %d seats%n", …)', ['printf("%s has %d seats%n", …)', 'printf("%.2f%n", 4.5)', 'print("Rosa’s Café, ")']],
@@ -103,11 +103,11 @@ export const JAVA_M1: Lesson[] = [
   ]),
 
   challenge('jv-b-2-ch', 'Module 2 Challenge', { icon: '📦', name: 'Type Keeper' }, ['Pick the right type', 'Cast between types', 'Spot overflow'], [
-    mcq(1, 'Which type holds 85.5?', ['double', 'int', 'char', 'boolean'], 'A decimal.', { mono: true }),
-    mcq(2, 'Which is a class, not a primitive?', ['String', 'int', 'double', 'char'], 'Capital S.', { mono: true }),
-    mcq(3, '(int) 7.9 is…', ['7', '8', '7.9', 'An error'], 'Cast drops the decimals.', { mono: true }),
-    mcq(4, 'What does final int MAX = 40; mean?', ['MAX can’t be changed', 'MAX is the last variable', 'MAX is private', 'Nothing'], 'A constant.', { mono: true }),
-    mcq(5, 'Integer.MAX_VALUE + 1 gives…', ['A large negative number', 'An error', '2147483648', '0'], 'It wraps around.'),
+    mcq(1, 'Which type holds 85.5?', ['double', 'int', 'char', 'boolean'], 'double is the usual type for decimals. int keeps whole numbers only.', { mono: true, hint: 'Which one can keep the part after the point?' }),
+    mcq(2, 'Which is a class, not a primitive?', ['String', 'int', 'double', 'char'], 'String is a class with methods, such as length(). The others are simple values.', { mono: true, hint: 'Look at the first letters. Classes begin with a capital.' }),
+    mcq(3, '(int) 7.9 is…', ['7', '8', '7.9', 'An error'], 'The part after the point is dropped.', { mono: true, hint: 'A cast to int does not round. It cuts.' }),
+    mcq(4, 'What does final int MAX = 40; mean?', ['MAX can’t be changed', 'MAX is the last variable', 'MAX is private', 'MAX is a decimal'], 'A final variable gets its value once, and that is its only value.', { mono: true, hint: 'In life, what does “final” say about a decision?' }),
+    mcq(5, 'Integer.MAX_VALUE + 1 gives…', ['A large negative number', 'An error, and the program stops', '2147483648, the next number', '0, it starts again from zero'], 'The int wraps round to its smallest value, and Java gives no error.', { hint: 'The number is already the biggest one. Think of a car’s meter after 999999.' }),
     swipe([
       ['A variable’s type can change later', false, 'Fixed.'],
       ['var still gives a fixed type', true, 'Java works it out once.'],
@@ -115,7 +115,7 @@ export const JAVA_M1: Lesson[] = [
       ['long numbers can end with L', true, '2_147_483_648L.'],
     ]),
     pairs([['int', 'Whole number'], ['double', 'Decimal'], ['boolean', 'true/false'], ['char', 'One character']], 'Types.'),
-    pickCode('Which stores 99.99 and then the whole part 99?', ['double p = 99.99; int w = (int) p;', 'int p = 99.99; int w = p;', 'double p = 99.99; int w = p;', 'int w = int(99.99);'], 'Cast down.'),
+    pickCode('Which stores 99.99 and then the whole part 99?', ['double p = 99.99; int w = (int) p;', 'int p = 99.99; int w = p;', 'double p = 99.99; int w = p;', 'int w = int(99.99);'], 'Java wants you to write (int) when something can be lost.', 'First a type for decimals, then a cast to cut the fraction.'),
     bugTask(['int seats = 40', 'String name = \'Sam\';'], [[1, '40', '40;'], [2, "'Sam'", '"Sam"']], 'A semicolon, and Strings use double quotes.'),
     xray('<div class="c">$ java Main.java</div><div class="a">40 85.5 true A</div><div class="b">99</div>', [
       ['.a', 'Four types', 'seats + " " + fare + …', ['seats + " " + fare + …', '(int) price', 'big + 1']],
@@ -149,11 +149,11 @@ export const JAVA_M1: Lesson[] = [
   ]),
 
   challenge('jv-b-3-ch', 'Module 3 Challenge', { icon: '➕', name: 'Operator Pro' }, ['Calculate with operators', 'Combine conditions', 'Read input with Scanner'], [
-    mcq(1, 'What is 7 / 2 in Java when both are int?', ['3', '3.5', '4', '3.0'], 'Whole numbers.', { mono: true }),
-    mcq(2, 'Which means “or”?', ['||', '&&', '|', 'or'], '&& is and.', { mono: true }),
-    mcq(3, 'Which reads a whole number with a Scanner in?', ['in.nextInt()', 'in.readInt()', 'in.next()', 'Scanner.int()'], 'next + type.', { mono: true }),
-    mcq(4, 'After int x = 3; x *= 4; x is…', ['12', '7', '3', '34'], 'Multiply and store.', { mono: true }),
-    mcq(5, 'Math.sqrt(16) prints…', ['4.0', '4', '16', '256'], 'It returns a double.', { mono: true }),
+    mcq(1, 'What is 7 / 2 in Java when both are int?', ['3', '3.5', '4', '3.0'], 'Dividing two ints gives an int, so the .5 is dropped.', { mono: true, hint: 'Both numbers are ints. What happens to the .5?' }),
+    mcq(2, 'Which means “or”?', ['||', '&&', '|', 'or'], 'It is true when at least one side is true. && needs both.', { mono: true, hint: 'It is a sign written twice, like &&.' }),
+    mcq(3, 'Which reads a whole number with a Scanner in?', ['in.nextInt()', 'in.readInt()', 'in.next()', 'Scanner.int()'], 'nextInt reads a whole number, nextDouble a decimal and nextLine a line.', { mono: true, hint: 'The name is made of “next” and the type.' }),
+    mcq(4, 'After int x = 3; x *= 4; x is…', ['12', '7', '3', '34'], '3 × 4 = 12, and the result is stored in x.', { mono: true, hint: 'x *= 4 is a short way to write x = x * 4.' }),
+    mcq(5, 'Math.sqrt(16) prints…', ['4.0', '4', '16', '256'], 'sqrt gives a double, so you see the .0 as well.', { mono: true, hint: 'Which type does sqrt always give back?' }),
     swipe([
       ['5 > 3 gives true', true, 'A boolean.'],
       ['Scanner must be imported', true, 'java.util.Scanner.'],
@@ -161,7 +161,7 @@ export const JAVA_M1: Lesson[] = [
       ['x++ subtracts one', false, 'Adds one.'],
     ]),
     pairs([['%', 'Remainder'], ['&&', 'And'], ['||', 'Or'], ['!', 'Not']], 'Operators.'),
-    pickCode('Which checks an age between 13 and 19?', ['age >= 13 && age <= 19', '13 <= age <= 19', 'age >= 13 || age <= 19', 'age in 13..19'], 'Both must be true.'),
+    pickCode('Which checks an age between 13 and 19?', ['age >= 13 && age <= 19', '13 <= age <= 19', 'age >= 13 || age <= 19', 'age in 13..19'], 'Java cannot read 13 <= age <= 19, so write two tests with && between them.', 'The age must pass two tests at the same time.'),
     bugTask(['int a = 5, b = 2;', 'double half = a / b;', 'System.out.println(half)'], [[2, 'a / b', '(double) a / b'], [3, '(half)', '(half);']], 'Cast before dividing, and end with ;'),
     xray('<div class="c">$ java Main.java</div><div class="a">22 12 85 3 2</div><div class="b">9 7 7.0</div>', [
       ['.a', 'Five results', 'a + b, a - b, a * b, a / b, a % b', ['a + b, a - b, a * b, a / b, a % b', 'Math.max, Math.abs, Math.sqrt', 'n *= 2']],
@@ -195,11 +195,11 @@ export const JAVA_M1: Lesson[] = [
   ]),
 
   challenge('jv-b-4-ch', 'Module 4 Challenge', { icon: '🔀', name: 'Decision Maker' }, ['Write if-else chains', 'Use both kinds of switch', 'Compare Strings properly'], [
-    mcq(1, 'Which compares two ints?', ['==', '=', 'equals', '==='], '= assigns.', { mono: true }),
-    mcq(2, 'Which compares two Strings’ text?', ['a.equals(b)', 'a == b', 'a.same(b)', 'a = b'], 'Text, not objects.', { mono: true }),
-    mcq(3, 'What does default do in a switch?', ['Runs when no case matches', 'Runs first', 'Ends the program', 'Nothing'], 'Like else.', { mono: true }),
-    mcq(4, 'x > 0 ? "yes" : "no" with x = -1 gives…', ['"no"', '"yes"', '-1', 'false'], 'Ternary.', { mono: true }),
-    mcq(5, 'Which switch form gives back a value with no fall-through?', ['case "S" -> "Small";', 'case "S": "Small"; break;', 'if case "S"', 'switch -> "S"'], 'The arrow.', { mono: true }),
+    mcq(1, 'Which compares two ints?', ['==', '=', 'equals', '==='], '= stores a value. == asks whether two ints are equal.', { mono: true, hint: 'A single = already has another job.' }),
+    mcq(2, 'Which compares two Strings’ text?', ['a.equals(b)', 'a == b', 'a.same(b)', 'a = b'], 'equals compares the text itself, letter by letter.', { mono: true, hint: '== asks “is it the same object?”. You want to ask about the letters.' }),
+    mcq(3, 'What does default do in a switch?', ['Runs when no case matches', 'Runs first', 'Ends the program', 'Nothing'], 'It catches every value that no case mentions.', { mono: true, hint: 'It does the same job as else.' }),
+    mcq(4, 'x > 0 ? "yes" : "no" with x = -1 gives…', ['"no"', '"yes"', '-1', 'false'], 'The test is false, so you get the value after the colon.', { mono: true, hint: 'Is -1 more than 0?' }),
+    mcq(5, 'Which switch form gives back a value with no fall-through?', ['case "S" -> "Small";', 'case "S": "Small"; break;', 'if case "S"', 'switch -> "S"'], 'With -> only that one case runs, and no break is needed.', { mono: true, hint: 'The new form has a sign that looks like an arrow.' }),
     swipe([
       ['Java accepts if (x = 5) for an int x', false, 'A compile error.'],
       ['switch works on Strings in Java', true, 'Since Java 7.'],
@@ -207,7 +207,7 @@ export const JAVA_M1: Lesson[] = [
       ['An if condition must be a boolean', true, 'Not a number.'],
     ]),
     pairs([['if', 'Test'], ['else if', 'Next test'], ['switch', 'Pick a case'], ['default', 'No match']], 'Decisions.'),
-    pickCode('Which prints Adult for age 30?', ['if (age >= 18) System.out.println("Adult");', 'if age >= 18: System.out.println("Adult");', 'if (age => 18) System.out.println("Adult");', 'if (age = 18) System.out.println("Adult");'], 'Brackets and >=.'),
+    pickCode('Which prints Adult for age 30?', ['if (age >= 18) System.out.println("Adult");', 'if age >= 18: System.out.println("Adult");', 'if (age => 18) System.out.println("Adult");', 'if (age = 18) System.out.println("Adult");'], '30 >= 18 is true, so Adult is printed.', 'Java needs round brackets, and > comes before =.'),
     bugTask(['String city = "Sutton";', 'if (city == "Sutton") System.out.println("Home");', 'if (open = true) System.out.println("Open");'], [[2, 'city == "Sutton"', 'city.equals("Sutton")'], [3, 'open = true', 'open']], 'equals for text; a boolean is already a condition.'),
     xray('<div class="c">$ java Main.java</div><div class="a">Child fare</div><div class="b">Large</div>', [
       ['.a', 'The fare chosen', 'else if (age < 18)', ['else if (age < 18)', 'default -> "Large"', 'seats > 0 ? "Open" : "Full"']],
@@ -238,11 +238,11 @@ export const JAVA_M1: Lesson[] = [
   ]),
 
   challenge('jv-b-5-ch', 'Module 5 Challenge', { icon: '🔁', name: 'Loop Runner' }, ['Write for, while and for-each loops', 'Use break and continue', 'Avoid endless loops'], [
-    mcq(1, 'How many times does for (int i = 0; i < 4; i++) run?', ['4', '3', '5', 'Forever'], '0 to 3.', { mono: true }),
-    mcq(2, 'What does break do?', ['Leaves the loop', 'Skips one round', 'Ends the program', 'Restarts'], 'continue skips.', { mono: true }),
-    mcq(3, 'Which loops over every item without an index?', ['for (String s : items)', 'for (i in items)', 'foreach items', 'while (items)'], 'for-each.', { mono: true }),
-    mcq(4, 'What makes a loop endless?', ['A condition that never becomes false', 'A break', 'A for-each', 'println'], 'Change the variable.'),
-    mcq(5, '3 rows × 4 seats in nested loops runs the inner body…', ['12 times', '7 times', '4 times', '3 times'], '3 × 4.'),
+    mcq(1, 'How many times does for (int i = 0; i < 4; i++) run?', ['4', '3', '5', 'Forever'], 'i is 0, 1, 2, 3, so that is 4 rounds.', { mono: true, hint: 'Write down the values of i: it starts at 0, and 4 does not pass.' }),
+    mcq(2, 'What does break do?', ['Leaves the loop', 'Skips one round', 'Ends the program', 'Restarts'], 'The program goes on with the first line after the loop.', { mono: true, hint: 'Its friend continue skips one round. This one is stronger.' }),
+    mcq(3, 'Which loops over every item without an index?', ['for (String s : items)', 'for (i in items)', 'foreach items', 'while (items)'], 'Read the colon as “in”: for each String s in items.', { mono: true, hint: 'Java writes it as type, name, colon, list.' }),
+    mcq(4, 'What makes a loop endless?', ['A condition that never becomes false', 'A break inside the loop body', 'A for-each loop over a list', 'A println on the last line'], 'Something in the loop must change the variable in the test.', { hint: 'A loop goes on while its test is true. When would it never stop?' }),
+    mcq(5, '3 rows × 4 seats in nested loops runs the inner body…', ['12 times', '7 times', '4 times', '3 times'], '3 × 4 = 12.', { hint: 'For each row, the inner loop runs completely.' }),
     swipe([
       ['for-each can change which item comes next', false, 'It walks them all in order.'],
       ['do while runs at least once', true, 'It checks at the end.'],
@@ -250,7 +250,7 @@ export const JAVA_M1: Lesson[] = [
       ['A for loop’s variable exists after the loop', false, 'Only inside it.'],
     ]),
     pairs([['for', 'Counting'], ['while', 'Until false'], ['do while', 'At least once'], ['for-each', 'Every item']], 'Loops.'),
-    pickCode('Which prints 10, 8, 6, 4, 2?', ['for (int i = 10; i > 0; i -= 2) System.out.println(i);', 'for (int i = 10; i > 0; i++) System.out.println(i);', 'for (int i = 10; i < 0; i -= 2) System.out.println(i);', 'while (10 > 0) System.out.println(i);'], 'Count down by 2.'),
+    pickCode('Which prints 10, 8, 6, 4, 2?', ['for (int i = 10; i > 0; i -= 2) System.out.println(i);', 'for (int i = 10; i > 0; i++) System.out.println(i);', 'for (int i = 10; i < 0; i -= 2) System.out.println(i);', 'while (10 > 0) System.out.println(i);'], 'i goes 10, 8, 6, 4, 2 and stops at 0.', 'Start at 10 and go down. Which one also takes away 2 each time?'),
     bugTask(['for (int i = 0; i < 5; i--) {', '    System.out.println(i)', '}'], [[1, 'i--', 'i++'], [2, 'println(i)', 'println(i);']], 'Step towards the end; end with ;'),
     xray('<div class="c">$ java Main.java</div><div class="a">Soup</div><div class="b">7</div>', [
       ['.a', 'The last item', 'for (String item : menu)', ['for (String item : menu)', 'if (i > 7) break;', 'cups--']],
@@ -271,7 +271,7 @@ export const JAVA_M1: Lesson[] = [
       ['Return it', ['public class Main {', '    static int addOne(int n) {', '        return n + 1;', '    }', '', '    public static void main(String[] args) {', '        int seats = 5;', '        seats = addOne(seats);', '        System.out.println(seats);', '    }', '}'], 'Return the new value and store it.', ['6']],
     ]),
     tapbug('error: missing return statement', ['static int square(int n) {', '    int s = n * n;', '}'], [[2, 'int s = n * n;', 'return n * n;']], 'A method with a return type must return a value.'),
-    check('What does void mean?', ['The method returns nothing', 'It returns 0', 'It returns null', 'It is empty'], 'No value back.', 'What comes back?', { mono: false }),
+    check('What does void mean?', ['The method returns nothing', 'It always returns 0', 'It always returns null', 'It has no code inside'], 'No value back.', 'What comes back?', { mono: false }),
     recap([
       ['🧩', 'static type name(params) { … return …; }'],
       ['🔀', 'Overloading: same name, different parameters'],
@@ -280,11 +280,11 @@ export const JAVA_M1: Lesson[] = [
   ]),
 
   challenge('jv-b-6-ch', 'Module 6 Challenge', { icon: '🧩', name: 'Method Builder' }, ['Write methods with parameters and returns', 'Overload methods', 'Understand pass by value'], [
-    mcq(1, 'Which declares a method taking an int and returning an int?', ['static int twice(int n)', 'static twice(int n) int', 'int twice(n)', 'function twice(int n)'], 'Return type before the name.', { mono: true }),
-    mcq(2, 'What is overloading?', ['Methods with the same name but different parameters', 'A method that calls itself', 'Too many methods', 'A long method'], 'Java picks by the arguments.'),
-    mcq(3, 'Java passes an int to a method…', ['As a copy', 'By reference', 'As text', 'Not at all'], 'By value.'),
-    mcq(4, 'Why static on methods called from main (for now)?', ['main is static, so it can call static methods directly', 'It makes them faster', 'It hides them', 'It is required for all methods'], 'Objects come later.'),
-    mcq(5, 'Which is a correct call to static int add(int a, int b)?', ['add(2, 3)', 'add(2)', 'add[2, 3]', 'int add(2, 3)'], 'One argument per parameter.', { mono: true }),
+    mcq(1, 'Which declares a method taking an int and returning an int?', ['static int twice(int n)', 'static twice(int n) int', 'int twice(n)', 'function twice(int n)'], 'int comes back, twice is the name, and int n goes in.', { mono: true, hint: 'The type you get back is written just before the name.' }),
+    mcq(2, 'What is overloading?', ['One name, different parameters', 'A method that calls itself', 'A class with many methods', 'A very long method'], 'Java looks at the arguments you pass, and picks the method that fits.', { hint: 'println(5) and println("hi") both work. How can that be?' }),
+    mcq(3, 'Java passes an int to a method…', ['As a copy', 'By reference', 'As text', 'Not at all'], 'The method gets its own copy, so the original stays safe.', { hint: 'Change the parameter inside the method. Does the caller’s variable change?' }),
+    mcq(4, 'Why static on methods called from main (for now)?', ['main has no object yet', 'It makes them faster', 'It hides them', 'All methods need it'], 'main is static too, so it can call them without making an object first.', { hint: 'main runs before any object exists.' }),
+    mcq(5, 'Which is a correct call to static int add(int a, int b)?', ['add(2, 3)', 'add(2)', 'add[2, 3]', 'int add(2, 3)'], 'You write the types only when you make the method, not when you call it.', { mono: true, hint: 'Two numbers, in round brackets, with no types.' }),
     swipe([
       ['return ends the method', true, 'With a value.'],
       ['A void method can return a value', false, 'Nothing comes back.'],
@@ -292,7 +292,7 @@ export const JAVA_M1: Lesson[] = [
       ['Changing an int parameter changes the caller’s variable', false, 'Only the copy.'],
     ]),
     pairs([['Parameter', 'Input'], ['return', 'Output'], ['void', 'No value'], ['Overloading', 'Same name']], 'Methods.'),
-    pickCode('Which returns the bigger of two ints?', ['static int max2(int a, int b) { return a > b ? a : b; }', 'static max2(a, b) { return a > b; }', 'static void max2(int a, int b) { return a; }', 'int max2 = (a, b) -> a;'], 'Types and a return.'),
+    pickCode('Which returns the bigger of two ints?', ['static int max2(int a, int b) { return a > b ? a : b; }', 'static max2(a, b) { return a > b; }', 'static void max2(int a, int b) { return a; }', 'int max2 = (a, b) -> a;'], 'The ternary picks the bigger one, and return sends it back.', 'Each parameter needs its type, and the answer must be returned.'),
     bugTask(['static double area(double r) {', '    double a = Math.PI * r * r;', '}'], [[2, '    double a = Math.PI * r * r;', '    return Math.PI * r * r;']], 'Return the value.'),
     xray('<div class="c">$ java Main.java</div><div class="a">84.00</div><div class="b">16 15</div>', [
       ['.a', 'Price with tax', 'withTax(80)', ['withTax(80)', 'area(4) and area(3, 5)', 'greet("Sam")']],

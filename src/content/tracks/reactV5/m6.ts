@@ -43,7 +43,7 @@ export const R_M6: Lesson[] = [
       ['(dish) => (<li>…</li>)', 'Round brackets give the JSX straight back.'],
       ['(dish) => { return <li>…</li>; }', 'With curly braces, you must write return.'],
     ], { mono: true }),
-    check('What does MENU.map((d) => <li>{d.name}</li>) give?', ['An array of <li> elements, one per dish', 'One <li> with every name', 'A string of names', 'Nothing'], 'One new item for each old one.', 'map changes each item.', { mono: true }),
+    check('What does MENU.map((d) => <li>{d.name}</li>) give?', ['An array of <li> elements, one per dish', 'One <li> element with every name in it', 'A string with all the names', 'Nothing, map only runs the code'], 'One new item for each old one.', 'map changes each item.', { mono: true }),
     tapbug('The list is empty', ['{MENU.map((d) => { <li>{d.name}</li> })}'], [[1, '{ <li>{d.name}</li> }', '<li>{d.name}</li>']], 'With curly braces an arrow function needs return. Leave them out to give the JSX back.'),
     recap([
       ['🗂', 'Keep list data in an array'],
@@ -84,7 +84,7 @@ export const R_M6: Lesson[] = [
       [2, 'Copy before sorting: sort changes the array it is called on.'],
       [3, 'Show whatever is left.'],
     ], { minTaps: 3 }),
-    check('Why [...shown].sort(…) instead of shown.sort(…)?', ['sort changes the array; the copy keeps the original menu safe', 'It is faster', 'sort needs a copy to work', 'It removes repeats'], 'Never change data you didn’t make.', 'What does sort do to its array?'),
+    check('Why [...shown].sort(…) instead of shown.sort(…)?', ['sort changes the array; the copy keeps the original menu safe', 'A copy is sorted faster than the original menu', 'sort works only on an array with no name', 'The three dots also remove the repeats'], 'Never change data you didn’t make.', 'What does sort do to its array?'),
     tapbug('Sorting changes the menu for every screen', ['const shown = MENU.sort((a, b) => a.price - b.price);'], [[1, 'MENU.sort(', '[...MENU].sort(']], 'Sort a copy, not the shared menu.'),
     chat(['Filters and sort orders are usually state; the shown list is worked out from them.', 'That way the list is never out of step with the buttons.']),
     recap([
@@ -95,11 +95,11 @@ export const R_M6: Lesson[] = [
   ]),
 
   challenge('r-b-6-ch', 'Module 6 Challenge', { icon: '📋', name: 'List Builder' }, ['Turn arrays into lists with map', 'Give every item a stable key', 'Filter and sort what is shown'], [
-    mcq(1, 'Which turns an array into JSX items?', ['map', 'forEach', 'reduce', 'join'], 'map gives back a new array of JSX.', { mono: true }),
-    mcq(2, 'What should a key be?', ['Stable and unique, like an id', 'The position in the list', 'A random number', 'The same for every item'], 'It names each item.'),
-    mcq(3, 'Where does the key go?', ['On the element returned by map', 'Inside the child component', 'On the <ul>', 'In the CSS'], '<Dish key={d.id} … />.'),
-    mcq(4, 'Which keeps only the veg dishes?', ['MENU.filter((d) => d.veg)', 'MENU.map((d) => d.veg)', 'MENU.find((d) => d.veg)', 'MENU.sort((d) => d.veg)'], 'filter keeps matches.', { mono: true }),
-    mcq(5, 'Why copy before sort?', ['sort changes the original array', 'sort is slow', 'It removes keys', 'It is required by React'], 'Keep shared data safe.'),
+    mcq(1, 'Which turns an array into JSX items?', ['map', 'forEach', 'reduce', 'join'], 'map makes one piece of JSX from each item.', { mono: true, hint: 'Which one gives back a new array?' }),
+    mcq(2, 'What should a key be?', ['Stable and unique, like an id', 'The position in the list', 'A random number', 'The same for every item'], 'An id always belongs to the same item, so React knows which is which.', { hint: 'If the list is sorted, which one still fits the same item?' }),
+    mcq(3, 'Where does the key go?', ['On the element returned by map', 'Inside the child component', 'On the <ul>', 'In the CSS'], 'You write <Dish key={d.id} … /> inside map.', { hint: 'React looks at the outermost thing in each round.' }),
+    mcq(4, 'Which keeps only the veg dishes?', ['MENU.filter((d) => d.veg)', 'MENU.map((d) => d.veg)', 'MENU.find((d) => d.veg)', 'MENU.sort((d) => d.veg)'], 'filter keeps the dishes that pass the test.', { mono: true, hint: 'You want fewer dishes, not changed ones.' }),
+    mcq(5, 'Why copy before sort?', ['sort changes the original array', 'sort is slow', 'It removes keys', 'It is required by React'], 'sort works on the array itself, so make a copy first.', { hint: 'Other parts of the page may use the same array.' }),
     swipe([
       ['map needs a return when you use curly braces', true, 'Or leave the braces out.'],
       ['key={index} is always fine', false, 'It breaks when items move.'],
@@ -107,7 +107,7 @@ export const R_M6: Lesson[] = [
       ['The shown list can be worked out from state', true, 'On every draw.'],
     ]),
     pairs([['map', 'Array to JSX'], ['key', 'Name each item'], ['filter', 'Keep some'], ['[...list].sort()', 'Sort a copy']], 'List tools.'),
-    pickCode('Which draws the menu as a list?', ['{MENU.map((d) => <li key={d.id}>{d.name}</li>)}', '{MENU.forEach((d) => <li>{d.name}</li>)}', '{for (const d of MENU) <li>{d.name}</li>}', '{MENU.map((d) => { <li>{d.name}</li> })}'], 'map, with the JSX given back and a key.'),
+    pickCode('Which draws the menu as a list?', ['{MENU.map((d) => <li key={d.id}>{d.name}</li>)}', '{MENU.forEach((d) => <li>{d.name}</li>)}', '{for (const d of MENU) <li>{d.name}</li>}', '{MENU.map((d) => { <li>{d.name}</li> })}'], 'The JSX is given back directly, and the key is the id. Curly brackets would need return.', 'map must give something back, and each item needs a key.'),
     bugTask(['{MENU.map((d) => <Dish name={d.name} />)}', '{MENU.map((d) => { <li>{d.name}</li> })}', 'const shown = MENU.sort(byPrice);'], [[1, '<Dish name', '<Dish key={d.id} name'], [2, '{ <li>{d.name}</li> }', '<li>{d.name}</li>'], [3, 'MENU.sort(', '[...MENU].sort(']], 'Add a key, give the JSX back, and sort a copy.'),
     xray('<div class="card"><button>Veg only</button><ul><li>Lemon Tea: ₹40</li><li>Cheese Toast: ₹80</li></ul></div>', [
       ['ul', 'The whole list', '{shown.map(…)}', ['{shown.map(…)}', 'key={d.id}', 'MENU.filter((d) => d.veg)']],

@@ -14,8 +14,8 @@ export const JS_M3: Lesson[] = [
     ], { mono: true }),
     run('Split the bill', 'Pick a sum. The bill is 3 lemon teas and 1 cheese toast.', ['const bill = {{v}};', 'console.log("Bill: ₹" + bill);'], ['3 * 40 + 80', '3 * (40 + 80)', '(3 * 40 + 80) / 2', '200 % 3'], { caption: 'Without brackets, * happens before +. (3 * 40 + 80) / 2 splits the ₹200 bill between two friends.' }),
     predict('Order of operations', ['const total = 2 + 3 * 4;', 'const shared = (2 + 3) * 4;', 'console.log(total, shared);'], [
-      [1, 'What will total be?', ['14', '20', '24'], '* comes first: 3 * 4 = 12, then 2 + 12 = 14.', { var: 'total' }],
-      [2, 'And shared?', ['20', '14', '9'], 'Brackets first: 2 + 3 = 5, then 5 * 4 = 20.', { var: 'shared' }],
+      [1, 'What will total be?', ['14', '20', '24'], '3 * 4 = 12, and then 2 + 12 = 14.', { var: 'total' }, '* comes before +.'],
+      [2, 'And shared?', ['20', '14', '9'], '2 + 3 = 5, and 5 * 4 = 20.', { var: 'shared' }, 'The brackets go first.'],
     ]),
     check('What is 10 % 3?', ['1', '3', '3.33', '0'], '3 goes into 10 three times, with 1 left over.', '% is the remainder.'),
     recap([
@@ -34,8 +34,8 @@ export const JS_M3: Lesson[] = [
       ['x++', 'Same as x = x + 1.'],
     ], { mono: true }),
     predict('Watch the total change', ['let total = 0;', 'total += 40;', 'total += 80;', 'total *= 2;', 'console.log(total);'], [
-      [3, 'total is 40. What is it after this line?', ['120', '80', '40'], '40 + 80 = 120.', { var: 'total' }],
-      [4, 'And after doubling?', ['240', '122', '120'], 'total *= 2 makes 120 into 240.', { var: 'total' }],
+      [3, 'total is 40. What is it after this line?', ['120', '80', '40'], '40 + 80 = 120.', { var: 'total' }, '+= adds to what is there already.'],
+      [4, 'And after doubling?', ['240', '122', '120'], '120 × 2 = 240.', { var: 'total' }, '*= 2 makes it twice as big.'],
     ]),
     run('Try each one', 'cups starts at 2. Pick an update.', ['let cups = 2;', 'cups {{v}};', 'console.log("Cups:", cups);'], ['+= 3', '-= 1', '*= 4', '++'], { caption: 'Each short form reads cups, changes it and stores it back.' }),
     place('Add a coffee to the bill', 'Use the short way to add 60.', [['let bill = 120;'], ['bill ', { gap: 0 }, ' 60;'], ['console.log(bill);']], ['+=', '=+', '=', '++'], ['+='], 'bill += 60 adds 60 to what is already there: 180.'),
@@ -103,7 +103,7 @@ export const JS_M3: Lesson[] = [
       ['"false" is falsy', false, 'It is a non-empty string, so truthy.'],
       ['An empty array [] is truthy', true, 'Only the short falsy list is false-ish.'],
     ]),
-    check('A customer leaves the name box empty: name is "". What does if (name) do?', ['Skips the block, because "" is falsy', 'Runs the block', 'Crashes'], 'An empty string is falsy, so the if is skipped. A neat way to check “did they type anything?”', 'Is "" on the falsy list?', { mono: false }),
+    check('A customer leaves the name box empty: name is "". What does if (name) do?', ['Skips the block, because "" is falsy', 'Runs the block, because name exists', 'Crashes, because "" has no value'], 'An empty string is falsy, so the if is skipped. A neat way to check “did they type anything?”', 'Is "" on the falsy list?', { mono: false }),
     recap([
       ['❌', 'Falsy: false, 0, "", null, undefined, NaN'],
       ['✅', 'Everything else is truthy'],
@@ -112,11 +112,11 @@ export const JS_M3: Lesson[] = [
   ]),
 
   challenge('js-3-ch', 'Module 3 Challenge', { icon: '➕', name: 'Calculator' }, ['Do maths in the right order', 'Compare safely with === and friends', 'Combine conditions with && || ! and ??'], [
-    mcq(1, 'What is 2 + 4 * 10?', ['42', '60', '24', '2410'], '* before +.', { mono: true }),
-    mcq(2, 'What does x += 5 mean?', ['x = x + 5', 'x = 5', 'x is greater than 5', 'x = +5'], 'A short form for adding to x.'),
-    mcq(3, 'What is 5 === "5"?', ['false', 'true', 'undefined', 'Error'], 'Different types.', { mono: true }),
-    mcq(4, 'What is null ?? "Takeaway"?', ['"Takeaway"', 'null', 'false', 'undefined'], '?? falls back when the left side is null or undefined.', { mono: true }),
-    mcq(5, 'Which value is falsy?', ['0', '"0"', '"no"', '[]'], 'Only the number 0 is on the falsy list here.', { mono: true }),
+    mcq(1, 'What is 2 + 4 * 10?', ['42', '60', '24', '2410'], '4 * 10 is 40, and 2 + 40 is 42.', { mono: true, hint: 'Which comes first, + or *?' }),
+    mcq(2, 'What does x += 5 mean?', ['x = x + 5', 'x = 5', 'x is greater than 5', 'x = +5'], 'It is a short form that you will see everywhere.', { hint: 'Take the old x and add to it.' }),
+    mcq(3, 'What is 5 === "5"?', ['false', 'true', 'undefined', 'Error'], 'One is a number and the other is text, so they are not the same.', { mono: true, hint: '=== also compares the types.' }),
+    mcq(4, 'What is null ?? "Takeaway"?', ['"Takeaway"', 'null', 'false', 'undefined'], 'The left side is null, so you get the right side.', { mono: true, hint: '?? is used when the left side is missing.' }),
+    mcq(5, 'Which value is falsy?', ['0', '"0"', '"no"', '[]'], '"0" and "no" are text with something in it, and an empty array counts as true.', { mono: true, hint: 'Falsy means that it counts as “no”. Text with letters in it does not.' }),
     swipe([
       ['% gives the remainder', true, '7 % 2 is 1.'],
       ['== is safer than ===', false, '=== doesn’t convert types.'],
@@ -124,7 +124,7 @@ export const JS_M3: Lesson[] = [
       ['"" is truthy', false, 'An empty string is falsy.'],
     ]),
     pairs([['**', 'Power'], ['!==', 'Strictly not equal'], ['&&', 'Both true'], ['?.', 'Read safely if it exists']], 'Operators for maths, comparing and logic.'),
-    pickCode('Which gives free delivery for bills of ₹300 or more?', ['if (bill >= 300)', 'if (bill = 300)', 'if (bill => 300)', 'if (bill > 300)'], '>= includes 300 itself. => is an arrow, not a comparison.'),
+    pickCode('Which gives free delivery for bills of ₹300 or more?', ['if (bill >= 300)', 'if (bill = 300)', 'if (bill => 300)', 'if (bill > 300)'], '>= includes 300. => is for arrow functions.', '300 itself must count. And > comes before =.'),
     bugTask(['let total = 0;', 'total =+ 40;', 'if (total == "40") {', '  console.log("ok");', '}'], [[2, '=+', '+='], [3, '==', '===']], '=+ throws away the old total, and == compares loosely.'),
     predictTask(['let bill = 3 * 40;', 'bill += 80;', 'const free = bill >= 200;', 'console.log(bill, free);'], 'What does it print?', ['200 true', '200 false', '120 false', '320 true'], '3 × 40 = 120, plus 80 is 200, and 200 >= 200 is true.'),
     arrange(['let bill = 120;', 'bill += 80;', 'const free = bill >= 200;', 'console.log(free ? "Free delivery" : "₹30 delivery");'], 'start the bill, add a toast, check it, then print the delivery', ['Free delivery']),

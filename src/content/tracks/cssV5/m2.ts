@@ -114,11 +114,11 @@ export const CSS_M2: Lesson[] = [
   ]),
 
   challenge('css-2-ch', 'Module 2 Challenge', { icon: '🎯', name: 'Sharp Shooter' }, ['Pick elements by tag, class, id and attribute', 'Use family selectors to aim precisely', 'Predict the winner with specificity and inheritance'], [
-    mcq(1, 'Which selector picks elements with class="offer"?', ['.offer', '#offer', 'offer', '[offer]'], 'Classes start with a dot.', { mono: true }),
-    mcq(2, 'What does .menu > li pick?', ['li elements directly inside .menu', 'Every li anywhere in .menu', 'The li right after .menu', 'All li on the page'], '> means direct child.'),
-    mcq(3, 'Which wins: #top p or .menu p?', ['#top p', '.menu p', 'The one written later', 'Neither'], 'An id beats a class.', { mono: true }),
-    mcq(4, 'Which of these is inherited?', ['font-family', 'border', 'margin', 'padding'], 'Text styles flow down; box styles don’t.'),
-    mcq(5, 'Which picks inputs where type is exactly "email"?', ['input[type="email"]', 'input.email', 'input#email', 'input:email'], 'Square brackets check attributes.', { mono: true }),
+    mcq(1, 'Which selector picks elements with class="offer"?', ['.offer', '#offer', 'offer', '[offer]'], 'The dot is for a class, and the hash is for an id.', { mono: true, hint: 'A class has one sign, and an id has another.' }),
+    mcq(2, 'What does .menu > li pick?', ['li elements directly inside .menu', 'Every li anywhere in .menu', 'The li right after .menu', 'All li on the page'], 'Without the >, all li inside would be picked, also the deep ones.', { hint: '> looks only one step down, like from a parent to a child.' }),
+    mcq(3, 'Which wins: #top p or .menu p?', ['#top p', '.menu p', 'The one written later', 'Neither'], 'One id beats any number of classes.', { mono: true, hint: 'An id is there only once on a page, so it is stronger.' }),
+    mcq(4, 'Which of these is inherited?', ['font-family', 'border', 'margin', 'padding'], 'Text styles go down to the children, and box styles do not.', { hint: 'Would you like every child to get its own border from the parent?' }),
+    mcq(5, 'Which picks inputs where type is exactly "email"?', ['input[type="email"]', 'input.email', 'input#email', 'input:email'], 'It picks every input whose type is email.', { mono: true, hint: 'Attributes go in square brackets.' }),
     swipe([
       ['An id should be used only once per page', true, 'Classes are for groups.'],
       ['h1, h2 styles both h1 and h2', true, 'Commas group selectors.'],
@@ -126,7 +126,7 @@ export const CSS_M2: Lesson[] = [
       ['!important is a good everyday fix', false, 'It makes styles hard to change. Use it rarely.'],
     ]),
     pairs([['*', 'Every element'], ['h2 + p', 'Next sibling'], ['a[href^="https"]', 'Starts with'], ['#logo', 'One element by id']], 'Each symbol aims the selector a different way.'),
-    pickCode('Which turns only the links inside the nav orange?', ['nav a { color: orange; }', 'nav, a { color: orange; }', 'a nav { color: orange; }', '.nav.a { color: orange; }'], 'A space means “inside”. A comma would style every nav and every link.'),
+    pickCode('Which turns only the links inside the nav orange?', ['nav a { color: orange; }', 'nav, a { color: orange; }', 'a nav { color: orange; }', '.nav.a { color: orange; }'], 'With a comma, all navs and all links would be orange.', 'In CSS, a space means “inside”.'),
     bugTask(['.Price { color: green; }', '#special, { border: 2px solid gold; }', '<p class="price">₹40</p>'], [[1, '.Price', '.price'], [2, '#special,', '#special']], 'Class names are case-sensitive, and a trailing comma makes the whole selector invalid.'),
     xray(
       { html: '<nav><a href="#">Menu</a> <a href="#">Visit</a></nav><h2 id="today">Today’s special</h2><p class="price">₹60</p><input type="email" placeholder="Email">', css: 'body{font-family:system-ui,sans-serif;margin:14px} nav a{color:#C2410C} #today{text-decoration:underline} .price{color:green;font-weight:bold} input[type="email"]{border:2px solid teal;padding:6px}' },

@@ -83,7 +83,7 @@ export const CSS_M6: Lesson[] = [
       ['Later on top', 'With no z-index, the element written later in the HTML is drawn on top.'],
       ['Stacks inside stacks', 'A child can never rise above its parent’s whole stack, however big its number.'],
     ]),
-    check('Two absolute boxes overlap, neither has a z-index. Which is on top?', ['The one later in the HTML', 'The first one', 'The bigger one', 'Neither shows'], 'Later in the source paints on top.', 'Think about drawing order.', { mono: false }),
+    check('Two absolute boxes overlap, neither has a z-index. Which is on top?', ['The one later in the HTML', 'The one earlier in the HTML', 'The one that is bigger', 'Neither, both are hidden'], 'Later in the source paints on top.', 'Think about drawing order.', { mono: false }),
     tapbug('z-index does nothing', ['.badge {', '  z-index: 10;', '}'], [[2, 'z-index: 10;', 'position: relative; z-index: 10;']], 'A normal (static) element ignores z-index. Give it a position first.'),
     truth([
       ['z-index works on a static element', false, 'It needs a position (or a flex or grid parent).'],
@@ -147,11 +147,11 @@ export const CSS_M6: Lesson[] = [
   ]),
 
   challenge('css-6-ch', 'Module 6 Challenge', { icon: '🧭', name: 'Placer' }, ['Switch elements between block, inline and inline-block', 'Place elements with relative, absolute, fixed and sticky', 'Layer, float and centre with confidence'], [
-    mcq(1, 'Which hides an element but keeps its space?', ['visibility: hidden', 'display: none', 'opacity: 1', 'position: absolute'], 'visibility hides but keeps the space.', { mono: true }),
-    mcq(2, 'An absolute element is placed against…', ['Its nearest positioned ancestor', 'Its next sibling', 'The first paragraph', 'Its own margin'], 'Usually the parent you gave position: relative.'),
-    mcq(3, 'What does sticky need to work?', ['An offset like top: 0', 'A z-index', 'A width', 'display: block'], 'Without an offset there is nowhere to stick.'),
-    mcq(4, 'Which is the modern way to put text around a picture?', ['float', 'z-index', 'sticky', 'display: none'], 'float still does this job well.'),
-    mcq(5, 'Which centres a child across and down in one line?', ['place-items: center (on a grid)', 'text-align: middle', 'vertical-align: center', 'align: center'], 'Grid’s place-items does both.'),
+    mcq(1, 'Which hides an element but keeps its space?', ['visibility: hidden', 'display: none', 'opacity: 1', 'position: absolute'], 'display: none takes the space away too.', { mono: true, hint: 'You cannot see it, but its chair stays empty for it.' }),
+    mcq(2, 'An absolute element is placed against…', ['Its nearest positioned ancestor', 'The element right after it', 'The first paragraph on the page', 'Its own margin and padding'], 'This is usually the parent that you gave position: relative.', { hint: 'It looks up through its parents until it finds one with a position.' }),
+    mcq(3, 'What does sticky need to work?', ['An offset like top: 0', 'A z-index', 'A width', 'display: block'], 'Without an offset, it does not know where to stop.', { hint: 'Where should it stick?' }),
+    mcq(4, 'Which is the modern way to put text around a picture?', ['float', 'z-index', 'sticky', 'display: none'], 'float is old, but it is still the right tool for this.', { hint: 'The picture swims to one side, and the text flows round it.' }),
+    mcq(5, 'Which centres a child across and down in one line?', ['place-items: center (on a grid)', 'text-align: middle', 'vertical-align: center', 'align: center'], 'It puts the child in the middle, across and down.', { hint: 'Grid has one property for both directions at once.' }),
     swipe([
       ['span is inline by default', true, 'It flows inside text.'],
       ['Inline elements respect width', false, 'They ignore width and height.'],
@@ -159,7 +159,7 @@ export const CSS_M6: Lesson[] = [
       ['A higher z-index sits on top', true, 'When both are positioned.'],
     ]),
     pairs([['display: none', 'Gone, no space kept'], ['position: relative', 'Nudge from its own spot'], ['position: fixed', 'Pinned to the screen'], ['clear: both', 'Start below floats']], 'Display, position and float each place things differently.'),
-    pickCode('Which pins a “Call us” button to the bottom-right of the screen?', ['position: fixed; bottom: 16px; right: 16px;', 'position: sticky; right: 16px;', 'float: right; bottom: 16px;', 'position: absolute; z-index: right;'], 'fixed with bottom and right offsets.'),
+    pickCode('Which pins a “Call us” button to the bottom-right of the screen?', ['position: fixed; bottom: 16px; right: 16px;', 'position: sticky; right: 16px;', 'float: right; bottom: 16px;', 'position: absolute; z-index: right;'], 'fixed holds on to the screen, and bottom and right say where.', 'It must stay in the same place on the screen, even when you scroll.'),
     bugTask(['.card {', '  position: relativ;', '}', '.tag {', '  position: absolute;', '  top: 0;', '  z-index: high;', '}'], [[2, 'relativ', 'relative'], [7, 'high', '5']], 'A misspelt value is skipped, and z-index takes a whole number.'),
     xray(
       { html: '<header class="top">Rosa’s Café</header><div class="card"><span class="new">NEW</span><h2>Cold Coffee</h2></div><p><span class="tag">Tea</span><span class="tag">Coffee</span></p>', css: 'body{font-family:system-ui,sans-serif;margin:0} .top{position:sticky;top:0;background:#C2410C;color:white;padding:10px} .card{position:relative;margin:24px 14px;padding:14px;background:#FFF1D6;border-radius:12px} .card h2{margin:0} .new{position:absolute;top:-10px;right:-10px;background:#0F766E;color:white;padding:3px 8px;border-radius:10px;font-size:12px} p{margin:14px} .tag{display:inline-block;width:80px;padding:6px;margin-right:6px;background:#FFE08A;text-align:center}' },

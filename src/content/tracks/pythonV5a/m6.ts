@@ -110,7 +110,7 @@ export const PY_A_M6: Lesson[] = [
       ['except: pass', ['def parse_seats(text):', '    try:', '        return int(text)', '    except:', '        pass', 'print(parse_seats("two"))'], 'The mistake disappears: None, and nobody knows why.', ['None']],
       ['Specific', ['def parse_seats(text):', '    try:', '        return int(text)', '    except ValueError as err:', '        raise ValueError(f"seats must be a number, got {text!r}") from err', 'print(parse_seats("two"))'], 'A clear message, and the original cause is kept.', ["ValueError: seats must be a number, got 'two'"]],
     ]),
-    check('Why catch SoldOutError before BookingError?', ['SoldOutError is a kind of BookingError, so the general one would catch it first', 'Alphabetical order', 'Python requires it', 'It is faster'], 'The first matching except wins.', 'Which one matches first?', { mono: false }),
+    check('Why catch SoldOutError before BookingError?', ['SoldOutError is a kind of BookingError, so the general one would catch it first', 'Python wants the names of errors in alphabetical order', 'The shorter block must always come first in the code', 'Checking SoldOutError takes less time'], 'The first matching except wins.', 'Which one matches first?', { mono: false }),
     tapbug('A typo in the code is silently ignored', ['try:', '    book(seats, free)', 'except:', '    pass'], [[3, 'except:', 'except BookingError as e:'], [4, 'pass', 'show(e)']], 'A bare except hides every error, even bugs. Catch only what you expect, and tell the user.'),
     recap([
       ['👪', 'Your own exceptions, in a family'],
@@ -132,7 +132,7 @@ export const PY_A_M6: Lesson[] = [
       [7, 'Use it just like open().'],
     ], { minTaps: 3 }),
     run('with and files', 'Pick one.', ['import io', 'with io.StringIO("90101,2\\n90102,3\\n") as f:', '    rows = f.read().splitlines()', 'print({{v}})'], ['rows', 'len(rows)', 'f.closed', 'rows[1].split(",")'], { caption: 'After the with block, the file is closed for you: f.closed is True.' }),
-    check('When does __exit__ run?', ['At the end of the with block, even after an error', 'Only if there was no error', 'Before __enter__', 'Never; you call it yourself'], 'That is the whole point of with.', 'Even after an error?'),
+    check('When does __exit__ run?', ['At the end of the with block, even after an error', 'Only if the block had no error', 'Just before the __enter__ method runs', 'Never, you have to call it yourself'], 'That is the whole point of with.', 'Even after an error?'),
     tapbug('ValueError: I/O operation on closed file', ['with open("bookings.csv") as f:', '    header = f.readline()', 'rows = f.read()'], [[3, 'rows = f.read()', '    rows = f.read()']], 'The file closes when the with block ends. Read inside the block.'),
     recap([
       ['🚪', 'with always runs the clean-up'],
@@ -142,11 +142,11 @@ export const PY_A_M6: Lesson[] = [
   ]),
 
   challenge('py-a-project', 'Final: a tested booking service', { icon: '🏆', name: 'Python Expert' }, ['Model data that rejects bad input with clear errors', 'Write a service that protects its rules', 'Prove it works with tests, the way a team ships code'], [
-    mcq(1, 'What should a failing test tell you?', ['Clearly what broke', 'Nothing', 'Only that something is wrong somewhere', 'How to fix it automatically'], 'One behaviour per test, with a clear name.'),
-    mcq(2, 'What should SoldOutError inherit from?', ['BookingError, the family of booking problems', 'object', 'print', 'int'], 'So it can be caught on its own or with the family.'),
-    mcq(3, 'Why use with for files and connections?', ['The clean-up happens even after an error', 'It is shorter', 'It makes files faster', 'Python needs it to read'], 'finally, built in.'),
-    mcq(4, 'What makes a name good?', ['It says what the thing is or does', 'It is short, like x', 'It has numbers in it', 'It is in capitals'], 'Code is read far more than it is written.'),
-    mcq(5, 'Which uses the least memory for a huge file?', ['A generator', 'A list', 'A dictionary', 'A set'], 'One line at a time.'),
+    mcq(1, 'What should a failing test tell you?', ['Clearly what broke', 'Nothing', 'Only that something is wrong somewhere', 'How to fix it automatically'], 'Test one thing at a time, and give the test a clear name.', { hint: 'Somebody reads it at night and wants to fix the problem fast.' }),
+    mcq(2, 'What should SoldOutError inherit from?', ['BookingError, its family', 'ValueError, and int', 'print, its helper', 'str, the message'], 'You can catch it alone, or catch all booking problems at once.', { hint: 'It is one of several problems that can happen with a booking.' }),
+    mcq(3, 'Why use with for files and connections?', ['It cleans up, even after errors', 'It is a shorter word', 'It makes files faster', 'Files can’t be read without it'], 'The file is closed in every case. You cannot forget it.', { hint: 'What if the code stops in the middle?' }),
+    mcq(4, 'What makes a name good?', ['It says what the thing is', 'It is short, like x', 'It has numbers in it', 'It is in capitals'], 'We read code much more often than we write it.', { hint: 'Can a new person understand it without asking you?' }),
+    mcq(5, 'Which uses the least memory for a huge file?', ['A generator', 'A list', 'A dictionary', 'A set'], 'It holds one line, gives it to you, and forgets it.', { hint: 'Which one does not keep everything at the same time?' }),
     swipe([
       ['except: pass is a good way to stop crashes', false, 'It hides bugs.'],
       ['A decorator can add logging without changing the function', true, 'It wraps it.'],
@@ -154,7 +154,7 @@ export const PY_A_M6: Lesson[] = [
       ['Magic numbers make code clearer', false, 'Give them names.'],
     ]),
     pairs([['unittest', 'Tests'], ['logging', 'A record of events'], ['yield', 'One at a time'], ['with', 'Always clean up']], 'The Advanced toolbox.'),
-    pickCode('Which is the best first line for a family of booking errors?', ['class BookingError(Exception):', 'class BookingError:', 'def BookingError(Exception):', 'BookingError = Exception()'], 'A class that inherits from Exception.'),
+    pickCode('Which is the best first line for a family of booking errors?', ['class BookingError(Exception):', 'class BookingError:', 'def BookingError(Exception):', 'BookingError = Exception()'], 'Now you can raise it, and make children of it such as SoldOutError.', 'It must be a class, and it must be a kind of Exception.'),
     bugTask(['class SoldOutError:', 'except:', 'if seats > 5:'], [[1, 'SoldOutError:', 'SoldOutError(BookingError):'], [2, 'except:', 'except SoldOutError:'], [3, 'seats > 5', 'seats >= 5']], 'Errors inherit from an exception class, catch only what you expect, and “5 or more” is >= 5.'),
     predictTask(['class BookingError(Exception):', '    pass', 'class SoldOutError(BookingError):', '    pass', 'try:', '    raise SoldOutError("full")', 'except BookingError as e:', '    print(type(e).__name__, e)'], 'What does it print?', ['SoldOutError full', 'BookingError full', 'full', 'SoldOutError'], 'The family catches it, but it is still a SoldOutError.'),
     project(1, {

@@ -63,7 +63,7 @@ export const PY_B_M12: Lesson[] = [
       [5, '"Lemon Tea" and 40 go into name and price.'],
     ], { minTaps: 3 }),
     predict('Two objects, their own values', [...DISH, 'tea = Dish("Tea", 40)', 'cake = Dish("Cake", 60)', 'tea.price = 45', 'print(tea.price, cake.price)'], [
-      [8, 'What will it print?', ['45 60', '45 45', '40 60'], 'Changing tea doesn’t touch cake.', { out: true }],
+      [8, 'What will it print?', ['45 60', '45 45', '40 60'], 'tea has its own price, so cake stays at 60.', { out: true }, 'They are two different objects. Which one was changed?'],
     ]),
     run('Change an attribute', 'Pick a change.', [...DISH, 'tea = Dish("Lemon Tea", 40)', '{{v}}', 'print(tea.name, tea.price)'], ['pass', 'tea.price = 45', 'tea.name = "Iced Tea"', 'tea.price = tea.price * 2'], { caption: 'Attributes are read and changed with a dot.' }),
     check('What is self?', ['The object being made or used', 'The class name', 'A keyword for loops', 'The first value you type'], 'Python passes the object in as self.', 'It means “this object”.'),
@@ -78,7 +78,7 @@ export const PY_B_M12: Lesson[] = [
   lesson('p-b-12-3', 'Methods', 5, [
     run('Objects that do things', 'Pick a call.', [...DISH, '    def with_tax(self):', '        return round(self.price * 1.05)', '    def label(self):', '        return f"{self.name}: ₹{self.price}"', 'tea = Dish("Lemon Tea", 40)', 'print({{v}})'], ['tea.label()', 'tea.with_tax()', 'Dish("Veg Sandwich", 90).label()'], { caption: 'A method is a function inside a class. It uses self to reach the object’s values.' }),
     predict('A shopping cart', ['class Cart:', '    def __init__(self):', '        self.items = []', '    def add(self, price):', '        self.items.append(price)', '    def total(self):', '        return sum(self.items)', 'cart = Cart()', 'cart.add(40)', 'cart.add(80)', 'print(cart.total())'], [
-      [11, 'What will it print?', ['120', '80', '2'], 'Two prices went into the cart’s list.', { out: true }],
+      [11, 'What will it print?', ['120', '80', '2'], 'sum adds both prices.', { out: true }, 'The cart keeps the prices 40 and 80 in a list.'],
     ]),
     matchUp('Words for classes', [['class', 'The template'], ['object', 'One thing made from it'], ['attribute', 'A value it stores'], ['method', 'An action it can do']], 'The four words you need.'),
     check('How do you call the method label on tea?', ['tea.label()', 'label(tea.)', 'tea.label', 'Dish.label'], 'Object, dot, method, brackets.', 'Like "Tea".upper().', { mono: true }),
@@ -91,11 +91,11 @@ export const PY_B_M12: Lesson[] = [
   ]),
 
   challenge('p-project', 'Final: Rosa’s billing app', { icon: '🏆', name: 'Python Starter' }, ['Write a real program from small functions', 'Use dictionaries, loops and decisions together', 'Print a receipt people can read'], [
-    mcq(1, 'Which shows text on the screen?', ['print()', 'input()', 'show()', 'len()'], 'print.', { mono: true }),
-    mcq(2, 'Which stores a value?', ['cups = 2', 'cups == 2', 'cups(2)', '2 = cups'], 'One = stores.', { mono: true }),
-    mcq(3, 'Which repeats for each item?', ['for', 'if', 'def', 'class'], 'A for loop.', { mono: true }),
-    mcq(4, 'Which is best for looking up a price by dish name?', ['A dictionary', 'A list', 'A string', 'A number'], 'Keys and values.'),
-    mcq(5, 'Which hands back an answer from a function?', ['return', 'print', 'break', 'input'], 'return.', { mono: true }),
+    mcq(1, 'Which shows text on the screen?', ['print()', 'input()', 'show()', 'len()'], 'print puts text on the screen. input asks for it.', { mono: true, hint: 'You learned it in the very first lesson.' }),
+    mcq(2, 'Which stores a value?', ['cups = 2', 'cups == 2', 'cups(2)', '2 = cups'], 'One = puts a value into a name, and two == compare.', { mono: true, hint: 'Is it one = or two?' }),
+    mcq(3, 'Which repeats for each item?', ['for', 'if', 'def', 'class'], 'A for loop takes the items one by one.', { mono: true, hint: 'You say: … each item in the list.' }),
+    mcq(4, 'Which is best for looking up a price by dish name?', ['A dictionary', 'A list', 'A string', 'A number'], 'The dish is the key, and the price is its value.', { hint: 'You know a name and want to find the value that belongs to it.' }),
+    mcq(5, 'Which hands back an answer from a function?', ['return', 'print', 'break', 'input'], 'return gives the answer to the line that called the function.', { mono: true, hint: 'Showing the answer on the screen is not the same as handing it back.' }),
     swipe([
       ['input() gives back text', true, 'Convert it for maths.'],
       ['List positions start at 1', false, 'At 0.'],
@@ -103,7 +103,7 @@ export const PY_B_M12: Lesson[] = [
       ['A class is one single object', false, 'It is the template.'],
     ]),
     pairs([['if', 'Decide'], ['for', 'Repeat'], ['def', 'Make a function'], ['class', 'Make a template']], 'Your Python Basic toolkit.'),
-    pickCode('Which gives the price of tea from prices?', ['prices["tea"]', 'prices[tea]', 'prices.tea', 'prices(0)'], 'A dictionary lookup with the key in quotes.'),
+    pickCode('Which gives the price of tea from prices?', ['prices["tea"]', 'prices[tea]', 'prices.tea', 'prices(0)'], 'Square brackets with the key in quotes. Without quotes, Python looks for a variable called tea.', 'The key is a piece of text.'),
     bugTask(['print("Total: " + 168)', 'for item in order', 'def total(order)'], [[1, '+ 168', '+ str(168)'], [2, 'order', 'order:'], [3, '(order)', '(order):']], 'Numbers become text before joining, and for and def lines end with a colon.'),
     predictTask(['prices = {"tea": 40, "toast": 80}', 'order = {"tea": 3}', 'total = 0', 'for item in order:', '    total += prices[item] * order[item]', 'print(total)'], 'What does it print?', ['120', '40', '3', '240'], '3 teas at 40.'),
     project(1, {

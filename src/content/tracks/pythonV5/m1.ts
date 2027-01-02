@@ -14,7 +14,7 @@ export const PY_B_M1: Lesson[] = [
     ]),
     run('Your first line', 'Pick what to print. Can you make it print 120?', ['print({{v}})'], ['"Hello"', '"Welcome to Rosa’s Café"', '"40" + "80"', '40 + 80'], { goal: '120', caption: 'Text in quotes is printed as it is. Numbers without quotes are worked out.' }),
     predict('Top to bottom', ['print("Good morning")', 'print("Lemon Tea: ₹40")', 'print(40 * 2)'], [
-      [3, 'What will the last line print?', ['80', '40 * 2', '4040'], 'Without quotes, Python works it out.', { out: true }],
+      [3, 'What will the last line print?', ['80', '40 * 2', '4040'], '40 * 2 is worked out first, and then print shows the result.', { out: true }, 'There are no quotes here, so Python does the sum.'],
     ]),
     check('Which line prints Hello?', ['print("Hello")', 'Print("Hello")', 'print(Hello)', 'echo "Hello"'], 'print is in small letters, and text needs quotes.', 'Capitals matter in Python.', { mono: true }),
     recap([
@@ -41,7 +41,7 @@ export const PY_B_M1: Lesson[] = [
       ['An error message tells you the line number', true, 'Look there first.'],
       ['print and Print are the same', false, 'Capitals matter.'],
     ]),
-    check('What does Python do with # Prices in rupees?', ['Skips it: it is a comment', 'Prints it', 'Shows an error', 'Saves it'], 'Comments are for people.', 'Look at the first character.'),
+    check('What does Python do with # Prices in rupees?', ['Skips it: it is a comment', 'Prints it on the screen', 'Shows an error and stops', 'Saves it in a variable'], 'Comments are for people.', 'Look at the first character.'),
     recap([
       ['💬', '# starts a comment'],
       ['🧭', 'Errors name the problem and the line'],
@@ -53,8 +53,8 @@ export const PY_B_M1: Lesson[] = [
     chat(['A variable is a labelled box that holds a value.', 'price = 40 puts 40 in a box called price. Later, price gives you 40 back.']),
     run('Use the boxes', 'Pick how many cups. Can you make the bill 200?', ['price = 40', 'cups = {{v}}', 'print("Bill:", price * cups)'], ['1', '2', '3', '5'], { goal: 'Bill: 200', caption: 'Change one value, and everything that uses it changes too.' }),
     predict('A box can change', ['cups = 2', 'cups = cups + 1', 'price = 40', 'bill = cups * price', 'print(bill)'], [
-      [2, 'What will cups be?', ['3', '2', '21'], 'Take the old value, add 1, and put it back in the box.', { var: 'cups' }],
-      [4, 'What will bill be?', ['120', '80', '160'], '3 cups at 40.', { var: 'bill' }],
+      [2, 'What will cups be?', ['3', '2', '21'], 'Take the old value, 2, add 1, and put it back in the box.', { var: 'cups' }, 'The right side is worked out first, with the old value.'],
+      [4, 'What will bill be?', ['120', '80', '160'], '3 cups at 40 each make 120.', { var: 'bill' }, 'Use the new number of cups, not the old one.'],
     ]),
     matchUp('Good name or not?', [['total_bill', 'A good name'], ['2cups', 'Can’t start with a number'], ['my price', 'No spaces allowed'], ['Price and price', 'Two different names']], 'Names use letters, digits and _, and don’t start with a digit.'),
     tapbug("NameError: name 'Price' is not defined", ['price = 40', 'print(Price * 2)'], [[2, 'Price', 'price']], 'Names must match exactly, capitals too.'),
@@ -87,11 +87,11 @@ export const PY_B_M1: Lesson[] = [
   ]),
 
   challenge('p-b-1-ch', 'Module 1 Challenge', { icon: '🐣', name: 'First Steps' }, ['Write and run your first Python', 'Store values in variables', 'Read errors and ask the user for input'], [
-    mcq(1, 'What does print("Hi") do?', ['Shows Hi', 'Saves Hi', 'Deletes Hi', 'Asks for Hi'], 'print shows things.', { mono: true }),
-    mcq(2, 'Which is a comment?', ['# total for today', '// total for today', '<!-- total -->', '"total"'], 'Python comments start with #.', { mono: true }),
-    mcq(3, 'Which variable name is allowed?', ['total_bill', '2bill', 'total bill', 'total-bill'], 'Letters, digits and _, not starting with a digit.', { mono: true }),
-    mcq(4, 'After x = 5 and then x = x + 2, what is x?', ['7', '5', '2', '52'], 'The old value plus 2.', { mono: true }),
-    mcq(5, 'What does input() always give back?', ['Text', 'A number', 'A list', 'Nothing'], 'Convert it if you need a number.'),
+    mcq(1, 'What does print("Hi") do?', ['Shows Hi', 'Saves Hi', 'Deletes Hi', 'Asks for Hi'], 'The text appears on the screen, without the quotes.', { mono: true, hint: 'To print means to put words where people can see them.' }),
+    mcq(2, 'Which is a comment?', ['# total for today', '// total for today', '<!-- total -->', '"total"'], 'Python skips everything after the #.', { mono: true, hint: 'In Python a comment begins with one sign, and it is not a slash.' }),
+    mcq(3, 'Which variable name is allowed?', ['total_bill', '2bill', 'total bill', 'total-bill'], 'The underscore joins two words, so it is a good name.', { mono: true, hint: 'No spaces, no hyphens, and no digit at the start.' }),
+    mcq(4, 'After x = 5 and then x = x + 2, what is x?', ['7', '5', '2', '52'], '5 + 2 = 7, and the 7 goes back into x.', { mono: true, hint: 'Work out the right side with the old x.' }),
+    mcq(5, 'What does input() always give back?', ['Text', 'A number', 'A list', 'Nothing'], 'input gives a string every time. Use int() when you need a number.', { hint: 'Even if the person types 5, what do you get?' }),
     swipe([
       ['Python runs from top to bottom', true, 'Line by line.'],
       ['print and Print are the same', false, 'Capitals matter.'],
@@ -99,7 +99,7 @@ export const PY_B_M1: Lesson[] = [
       ['input() gives a number if you type digits', false, 'It is still text.'],
     ]),
     pairs([['print()', 'Show something'], ['#', 'A comment'], ['=', 'Put a value in a variable'], ['input()', 'Ask the user']], 'Your first tools.'),
-    pickCode('Which prints the bill for 3 teas at ₹40?', ['print(3 * 40)', 'print("3 * 40")', 'Print(3 * 40)', 'print 3 * 40'], 'No quotes around the sum, small p, brackets.'),
+    pickCode('Which prints the bill for 3 teas at ₹40?', ['print(3 * 40)', 'print("3 * 40")', 'Print(3 * 40)', 'print 3 * 40'], 'Without quotes Python works out 3 * 40 and prints 120.', 'You want the answer, not the sum as text. Also check the small p and the brackets.'),
     bugTask(['Print("Welcome")', 'print("Lemon Tea)', 'cups = input("Cups? ") + 1'], [[1, 'Print', 'print'], [2, '"Lemon Tea)', '"Lemon Tea")'], [3, 'input("Cups? ")', 'int(input("Cups? "))']], 'print is in small letters, text needs both quotes, and input() gives text.'),
     predictTask(['price = 40', 'cups = 3', 'price = 45', 'print(price * cups)'], 'What does it print?', ['135', '120', '40', '45'], 'price was changed to 45 before the sum.'),
     arrange(['price = 80', 'toasts = 2', 'print("Bill:", price * toasts)'], 'set the price, set the count, then print', ['Bill: 160']),

@@ -28,7 +28,7 @@ export const CSS_M12: Lesson[] = [
       ['Missing', 'Added'],
     ),
     resize('Phone first', 'Tap each width. One column on a phone; two side by side from 700px.', { html: LAYOUT, css: `${LAYOUT_CSS}\n@media (min-width: 700px) {\n  .wrap {\n    display: grid;\n    grid-template-columns: 2fr 1fr;\n    gap: 8px;\n  }\n}` }, 'The phone layout needs no special rules. The media query only adds the wider layout.'),
-    check('What does “mobile first” mean?', ['Write the phone layout first, then add rules for bigger screens', 'Build a separate phone website', 'Hide content on phones', 'Only support phones'], 'Phone styles are the default; min-width queries add more.', 'Which screen is the starting point?', { mono: false }),
+    check('What does “mobile first” mean?', ['Write the phone layout first, then add rules for bigger screens', 'Build a second website that is only for phones', 'Hide the long texts when the screen is small', 'Show the page only to people on phones'], 'Phone styles are the default; min-width queries add more.', 'Which screen is the starting point?', { mono: false }),
     recap([
       ['📱', 'Add the viewport meta tag'],
       ['🧩', 'Use flexible layouts'],
@@ -187,11 +187,11 @@ export const CSS_M12: Lesson[] = [
   ]),
 
   challenge('c-project', 'Final: the CSS Pro challenge', { icon: '📱', name: 'CSS Pro' }, ['Build pages that fit every screen', 'Theme a site with variables and dark mode', 'Style a real client page from start to finish'], [
-    mcq(1, 'Which tag stops phones shrinking the page?', ['<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta charset="UTF-8">', '<link rel="stylesheet">', '<meta name="phone">'], 'The viewport tag uses the device’s real width.', { mono: true }),
-    mcq(2, 'Mobile first uses which kind of query to add the wide layout?', ['min-width', 'max-width', 'orientation', 'print'], 'Start small, add rules as the screen grows.', { mono: true }),
-    mcq(3, 'How do you read the variable --space?', ['var(--space)', '$space', 'var(space)', '--space()'], 'var() with both dashes.', { mono: true }),
-    mcq(4, 'Which keeps a video box 16:9 at any width?', ['aspect-ratio: 16 / 9', 'height: 16px', 'ratio: 16:9', 'object-fit: 16 / 9'], 'aspect-ratio keeps the shape.', { mono: true }),
-    mcq(5, 'Why choose breakpoints by content, not by phone model?', ['New phones keep coming; the content is what squashes', 'CSS only knows three phones', 'It loads faster', 'Phones ignore breakpoints'], 'Change the layout where it starts to look wrong.'),
+    mcq(1, 'Which tag stops phones shrinking the page?', ['<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="phone" content="width=small, zoom=1">', '<meta charset="UTF-8" content="width=device-width">', '<link rel="viewport" href="phone.css" media="screen">'], 'It makes the page as wide as the phone really is.', { mono: true, hint: 'The part of the page that you can see is called the viewport.' }),
+    mcq(2, 'Mobile first uses which kind of query to add the wide layout?', ['min-width', 'max-width', 'orientation', 'print'], 'min-width means “from this width up”.', { mono: true, hint: 'You begin with the small screen. Is the next one wider or narrower?' }),
+    mcq(3, 'How do you read the variable --space?', ['var(--space)', '$space', 'var(space)', '--space()'], 'var(--space) puts the value in this place.', { mono: true, hint: 'You need a function, and both dashes belong to the name.' }),
+    mcq(4, 'Which keeps a video box 16:9 at any width?', ['aspect-ratio: 16 / 9', 'height: 16px', 'ratio: 16:9', 'object-fit: 16 / 9'], 'The height follows the width, so the shape stays the same.', { mono: true, hint: 'The shape of a box is called its aspect ratio.' }),
+    mcq(5, 'Why choose breakpoints by content, not by phone model?', ['New phone sizes keep coming', 'CSS knows only three phones', 'The page loads faster', 'Phones ignore breakpoints'], 'Change the layout at the width where it begins to look bad.', { hint: 'How many new phones come out every year?' }),
     swipe([
       ['img { max-width: 100%; } stops images bursting out', true, 'They shrink to fit.'],
       ['Dark mode needs a second stylesheet', false, 'Swapping variables in one media query is enough.'],
@@ -199,7 +199,7 @@ export const CSS_M12: Lesson[] = [
       ['Minified CSS is the file you edit', false, 'Edit the readable one; publish the minified one.'],
     ]),
     pairs([['@media (min-width: 700px)', '700px and wider'], ['--brand: #C2410C', 'Set a variable'], ['prefers-color-scheme: dark', 'Dark mode is on'], ['aspect-ratio: 1', 'A square']], 'Responsive and modern CSS.'),
-    pickCode('Which switches to two columns from 800px?', ['@media (min-width: 800px) { .wrap { display: grid; grid-template-columns: 1fr 1fr; } }', '@media (max-width: 800px) { .wrap { columns: 2; } }', '@screen 800px { .wrap { grid: 2; } }', '.wrap:800px { display: grid; }'], 'min-width for “800 and up”, then a two-column grid.'),
+    pickCode('Which switches to two columns from 800px?', ['@media (min-width: 800px) { .wrap { display: grid; grid-template-columns: 1fr 1fr; } }', '@media (max-width: 800px) { .wrap { display: grid; grid-template-columns: 1fr 1fr; } }', '@screen (800px) { .wrap { display: grid; grid-columns: 2; } }', '.wrap:min-width(800px) { display: grid; grid-template-columns: 1fr 1fr; }'], 'From 800px the box becomes a grid with two equal columns.', '“From 800 and up” is a minimum.'),
     bugTask([':root {', '  --brand #C2410C;', '}', '@media (min-width 700px) {', '  .wrap { display: grid; }', '}'], [[2, '--brand #C2410C;', '--brand: #C2410C;'], [4, 'min-width 700px', 'min-width: 700px']], 'Variables and media conditions both need a colon.'),
     xray(
       { html: '<header class="top">Sutton Classes</header><div class="wrap"><main>Courses</main><aside>Enquire</aside></div><img src="banner.svg" alt="Our classroom">', css: ':root{--blue:#1E3A8A;--gold:#F59E0B} body{font-family:system-ui,sans-serif;margin:10px} .top{background:var(--blue);color:white;padding:10px;border-radius:8px;position:sticky;top:0} .wrap{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:8px 0} main{background:#EFF6FF;padding:12px;border-radius:8px} aside{background:var(--gold);padding:12px;border-radius:8px} img{max-width:100%;height:auto;border-radius:8px;display:block}' },

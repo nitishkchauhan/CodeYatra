@@ -126,11 +126,11 @@ export const HTML_I_M6: Lesson[] = [
   ]),
 
   challenge('h-i-project', 'Final: the Greenfield School website', { icon: '🏆', name: 'HTML Pro+' }, ['Build a multi-page site with shared, accurate navigation', 'Make pages fast, accessible and ready for search engines', 'Use forms and built-in interactive elements well'], [
-    mcq(1, 'Which element makes a tap-to-open FAQ without JavaScript?', ['<details> with <summary>', '<dialog>', '<section>', '<fieldset>'], 'details and summary.', { mono: true }),
-    mcq(2, 'Which marks the link to the current page?', ['aria-current="page"', 'class="active" only', 'target="_self"', 'rel="current"'], 'The standard way.', { mono: true }),
-    mcq(3, 'Which image should load first?', ['The hero at the top, with fetchpriority="high"', 'The footer logo', 'Every gallery image', 'None'], 'The LCP image.'),
-    mcq(4, 'What links an input to its hint for screen readers?', ['aria-describedby', 'placeholder', 'title', 'for'], 'aria-describedby.', { mono: true }),
-    mcq(5, 'What does a canonical link do?', ['Names the main address of the page', 'Loads the page faster', 'Opens a new tab', 'Hides the page from search'], 'One main address.'),
+    mcq(1, 'Which element makes a tap-to-open FAQ without JavaScript?', ['<details> with <summary>', '<dialog> with <form>', '<section> with <h2>', '<fieldset> with <legend>'], 'summary is what you always see, and the rest of details opens with a tap.', { mono: true, hint: 'A tap opens the details.' }),
+    mcq(2, 'Which marks the link to the current page?', ['aria-current="page"', 'class="active" only', 'target="_self"', 'rel="current"'], 'A class only changes the look. aria-current also has a meaning.', { mono: true, hint: 'Which one do screen readers understand?' }),
+    mcq(3, 'Which image should load first?', ['The big one at the top', 'The footer logo', 'Every gallery image', 'None of them'], 'It is usually the largest thing on the screen, so load it early.', { hint: 'Which picture does the user see first?' }),
+    mcq(4, 'What links an input to its hint for screen readers?', ['aria-describedby', 'placeholder', 'title', 'for'], 'The attribute holds the id of the hint, so both are read together.', { mono: true, hint: 'The hint describes the input.' }),
+    mcq(5, 'What does a canonical link do?', ['Names the main address of the page', 'Loads the page faster', 'Opens a new tab', 'Hides the page from search'], 'Search engines then know which address to show.', { hint: 'The same page can have more than one address.' }),
     swipe([
       ['Each page of a site should have its own title', true, 'Tabs, results and shares use it.'],
       ['The hero image should be lazy-loaded', false, 'It is seen first.'],
@@ -138,7 +138,7 @@ export const HTML_I_M6: Lesson[] = [
       ['meter is for showing how far a task has got', false, 'That is progress.'],
     ]),
     pairs([['aria-current', 'Current page'], ['loading="lazy"', 'Load later'], ['<legend>', 'Group title'], ['popovertarget', 'Open a popover']], 'Tools from the whole track.'),
-    pickCode('Which is the best admission phone field?', ['<input id="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-hint">', '<input placeholder="phone">', '<input type="number" id="phone">', '<input id="phone" aria-describedby="hint">'], 'Fills from the phone, shows the phone keyboard, and links its hint.'),
+    pickCode('Which is the best admission phone field?', ['<input id="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-hint">', '<input id="phone" type="number" placeholder="Phone" aria-describedby="hint">', '<input placeholder="phone" autocomplete="off" inputmode="text">', '<input id="phone" type="text" autocomplete="name" aria-label="hint">'], 'autocomplete, inputmode and aria-describedby do these three jobs.', 'It should fill itself, show the right keyboard, and read its hint.'),
     bugTask(['<nav>', '  <a href="index.html" aria-current="page">Home</a>', '  <a href="Fees Page.html">Fees</a>', '</nav>', '<img src="hero.jpg" alt="Gate" loading="lazy">'], [[3, 'Fees Page.html', 'fees.html'], [5, 'loading="lazy"', 'fetchpriority="high"']], 'File names without spaces, and the hero loads first.'),
     xray(
       { html: `${SCHOOL_PAGES['fees.html']}<details open><summary>Do you pay less for a second child?</summary><p>Yes: 20% off.</p></details><p><label for="m">Seats taken</label> <meter id="m" value="38" min="0" max="40" high="36"></meter></p>`, css: UI_CSS },

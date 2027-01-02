@@ -48,7 +48,7 @@ export const R_M2: Lesson[] = [
       [2, 'The component takes name and price straight out of its props.'],
       [6, '{...dish} passes every field as a prop.', '.card'],
     ], { page: app(SPREAD.join('\n')), minTaps: 2 }),
-    check('What does { veg = false } in the props mean?', ['If veg isn’t passed, it is false', 'veg is always false', 'veg must be passed', 'It hides veg dishes'], 'A default value.', 'What happens when it is missing?'),
+    check('What does { veg = false } in the props mean?', ['If veg isn’t passed, it is false', 'veg is false and can’t change', 'You always have to pass veg', 'Dishes that are veg are hidden'], 'A default value.', 'What happens when it is missing?'),
     tapbug('name and price are undefined', ['function MenuCard(name, price) {'], [[1, '(name, price)', '({ name, price })']], 'Props arrive as one object. Use braces to take fields out of it.'),
     recap([
       ['🎯', '{ name, price } takes props by name'],
@@ -83,11 +83,11 @@ export const R_M2: Lesson[] = [
   ]),
 
   challenge('r-b-2-ch', 'Module 2 Challenge', { icon: '📨', name: 'Prop Passer' }, ['Pass values into components with props', 'Use destructuring, defaults and spread', 'Keep components pure'], [
-    mcq(1, 'What are props?', ['Values passed into a component', 'Styles', 'A database', 'Only events'], 'Like arguments to a function.'),
-    mcq(2, 'In function Card(props), how do you read the name?', ['props.name', 'this.name', 'name()', 'Card.name'], 'Inside the props object.', { mono: true }),
-    mcq(3, 'Which passes text as a prop?', ['name="Tea"', 'name={Tea}', 'name=Tea', '{name: Tea}'], 'Text goes in quotes.', { mono: true }),
-    mcq(4, 'What is price inside function Card({ price = 0 }) when no price is passed?', ['0', 'undefined', 'An error', 'null'], 'The default.', { mono: true }),
-    mcq(5, 'Can a component change its own props?', ['No, they are read-only', 'Yes, any time', 'Only numbers', 'Only in the browser'], 'Use state for things that change.'),
+    mcq(1, 'What are props?', ['Values passed into a component', 'Styles for one component only', 'Tables kept in a database', 'Events that the user starts'], 'They work like the arguments of a function.', { hint: 'A function gets arguments. And a component?' }),
+    mcq(2, 'In function Card(props), how do you read the name?', ['props.name', 'this.name', 'name()', 'Card.name'], 'name is a key of the object props.', { mono: true, hint: 'All of them are together in one object.' }),
+    mcq(3, 'Which passes text as a prop?', ['name="Tea"', 'name={Tea}', 'name=Tea', '{name: Tea}'], 'Without quotes, Tea would be the name of a variable.', { mono: true, hint: 'Text goes in quotes.' }),
+    mcq(4, 'What is price inside function Card({ price = 0 }) when no price is passed?', ['0', 'undefined', 'An error', 'null'], 'It is the default value, used when nothing is passed.', { mono: true, hint: 'What is the = 0 for?' }),
+    mcq(5, 'Can a component change its own props?', ['No, they are read-only', 'Yes, any time', 'Only numbers', 'Only in the browser'], 'A component only reads its props. Use state for things that change.', { hint: 'They belong to the parent.' }),
     swipe([
       ['Props flow from parent to child', true, 'Down the tree.'],
       ['Numbers are passed in quotes', false, 'In braces: price={40}.'],
@@ -95,7 +95,7 @@ export const R_M2: Lesson[] = [
       ['A child can rewrite its props', false, 'They are read-only.'],
     ]),
     pairs([['props.name', 'Read a prop'], ['{ name, price }', 'Destructuring'], ['{ veg = false }', 'A default'], ['{...dish}', 'Spread an object']], 'Prop tools.'),
-    pickCode('Which card shows its price prop?', ['function Card({ price }) { return <p>₹{price}</p>; }', 'function Card(price) { return <p>₹{price}</p>; }', 'function Card() { return <p>₹{props.price}</p>; }', 'function Card({ price }) { return <p>₹price</p>; }'], 'Destructure price, then use it in braces.'),
+    pickCode('Which card shows its price prop?', ['function Card({ price }) { return <p>₹{price}</p>; }', 'function Card(price) { return <p>₹{price}</p>; }', 'function Card() { return <p>₹{props.price}</p>; }', 'function Card({ price }) { return <p>₹price</p>; }'], '{ price } takes it out, and {price} in the JSX shows it.', 'Take price out of the props, and put it in curly brackets.'),
     bugTask(['function Card(name, price) {', '  return <h3>{props.name}</h3>;', '<Card name="Tea" price="40" />'], [[1, '(name, price)', '({ name, price })'], [2, 'props.name', 'name'], [3, '"40"', '{40}']], 'Destructure the one props object, use the names you took out, and pass numbers in braces.'),
     xray('<div class="card"><h3>Lemon Tea 🌱</h3><p>₹40</p></div>', [
       ['h3', 'The name and the leaf', '{name} {veg ? "🌱" : ""}', ['{name} {veg ? "🌱" : ""}', '₹{price}', '<MenuCard />']],

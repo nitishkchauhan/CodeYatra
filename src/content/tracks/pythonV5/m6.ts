@@ -8,7 +8,7 @@ export const PY_B_M6: Lesson[] = [
     chat(['A for loop repeats a known number of times. A while loop repeats as long as a question stays True.', 'Like “keep stirring while the tea isn’t ready”.']),
     run('Count down', 'Pick a starting number.', ['n = {{v}}', 'while n > 0:', '    print(n)', '    n = n - 1', 'print("Go!")'], ['3', '5', '1', '0'], { caption: 'With 0, the question is False straight away, so the loop never runs.' }),
     predict('Savings jar', ['savings = 0', 'weeks = 0', 'while savings < 200:', '    savings += 60', '    weeks += 1', 'print(weeks, savings)'], [
-      [6, 'What will it print?', ['4 240', '3 180', '4 200'], 'After 3 weeks it is 180, still under 200; week 4 makes 240.', { out: true }],
+      [6, 'What will it print?', ['4 240', '3 180', '4 200'], '180 is still under 200, so there is a fourth week, and it makes 240.', { out: true }, 'Write down the savings: 60, 120, 180. Is 180 enough?'],
     ]),
     check('When does a while loop stop?', ['When its question becomes False', 'After 10 times', 'Never', 'When it prints something'], 'It checks before every pass.', 'It is a question.'),
     tapbug('The countdown never ends', ['n = 3', 'while n > 0:', '    print(n)', '    n = n + 1'], [[4, 'n + 1', 'n - 1']], 'n must get closer to 0, or the question stays True for ever.'),
@@ -33,7 +33,7 @@ export const PY_B_M6: Lesson[] = [
       ['A limit', 'Allow only 3 tries for a PIN, then stop.'],
     ], { mono: true }),
     predict('Three tries only', ['answers = ["1111", "2222", "3333", "4321"]', 'tries = 0', 'ok = False', 'while tries < 3 and not ok:', '    ok = answers[tries] == "4321"', '    tries += 1', 'print(ok, tries)'], [
-      [7, 'What will it print?', ['False 3', 'True 4', 'False 4'], 'The right PIN was the 4th try, but only 3 are allowed.', { out: true }],
+      [7, 'What will it print?', ['False 3', 'True 4', 'False 4'], 'The right PIN comes fourth, but the loop stops after three tries.', { out: true }, 'How many tries are allowed? And where is the right PIN in the list?'],
     ]),
     check('Which fits “keep asking until the PIN is right”?', ['while', 'for n in range(3)', 'if', 'print'], 'You don’t know how many tries it will take.', 'Repeat while it is wrong.', { mono: true }),
     recap([
@@ -68,11 +68,11 @@ export const PY_B_M6: Lesson[] = [
   ]),
 
   challenge('p-b-6-ch', 'Module 6 Challenge', { icon: '⏳', name: 'Loop Master' }, ['Repeat with while', 'Wait for the right answer', 'Avoid never-ending loops'], [
-    mcq(1, 'A while loop repeats…', ['As long as its question is True', 'Exactly 10 times', 'Once', 'Until it prints'], 'It checks every time.'),
-    mcq(2, 'What does a while True loop need to stop?', ['break', 'continue', 'pass', 'else'], 'break leaves the loop.', { mono: true }),
-    mcq(3, 'Which is better for “repeat 10 times”?', ['for n in range(10)', 'while True', 'if', 'input()'], 'You know how many times.', { mono: true }),
-    mcq(4, 'What is wrong with while n > 0: print(n)?', ['n never changes', 'print is wrong', '> should be <', 'Nothing'], 'It never ends.'),
-    mcq(5, 'Which leaves a loop at once?', ['break', 'continue', 'pass', 'stop'], 'break.', { mono: true }),
+    mcq(1, 'A while loop repeats…', ['As long as its question is True', 'Exactly 10 times, then it stops', 'Once, and then it moves on', 'Until it prints something'], 'The question is asked again before every round.', { hint: 'while means “during the time that”.' }),
+    mcq(2, 'What does a while True loop need to stop?', ['break', 'continue', 'pass', 'else'], 'break is the way out.', { mono: true, hint: 'The question is always true, so the exit must be inside the loop.' }),
+    mcq(3, 'Which is better for “repeat 10 times”?', ['for n in range(10)', 'while True', 'if', 'input()'], 'for with range counts for you, so you cannot forget the counter.', { mono: true, hint: 'You know the number of rounds already.' }),
+    mcq(4, 'What is wrong with while n > 0: print(n)?', ['n never changes', 'print is wrong', '> should be <', 'Nothing'], 'n stays the same, so the question is always true and the loop never ends.', { hint: 'n is 3. What is n after one round?' }),
+    mcq(5, 'Which leaves a loop at once?', ['break', 'continue', 'pass', 'stop'], 'The program goes on after the loop.', { mono: true, hint: 'continue ends only the round. Which one ends the loop?' }),
     swipe([
       ['while checks its question before each pass', true, 'Even before the first.'],
       ['A while loop always runs at least once', false, 'Not if the question starts False.'],
@@ -80,7 +80,7 @@ export const PY_B_M6: Lesson[] = [
       ['while False: runs once', false, 'It never runs.'],
     ]),
     pairs([['while', 'Repeat while True'], ['break', 'Leave now'], ['n -= 1', 'Count down'], ['while True', 'Repeat until break']], 'while loop tools.'),
-    pickCode('Which counts down and stops?', ['while n > 0: print(n); n -= 1', 'while n > 0: print(n)', 'while n < 0: n -= 1', 'while n: n += 1'], 'It prints and moves n towards 0.'),
+    pickCode('Which counts down and stops?', ['while n > 0: print(n); n -= 1', 'while n > 0: print(n)', 'while n < 0: n -= 1', 'while n: n += 1'], 'Each round prints n and takes 1 away.', 'n must become smaller, and the loop must stop at 0.'),
     bugTask(['    n = n + 1  # counting down', 'while pin = "4321":', 'while cups > 0'], [[1, 'n + 1', 'n - 1'], [2, 'pin = "4321"', 'pin != "4321"'], [3, 'cups > 0', 'cups > 0:']], 'Count the right way, compare (keep going while it is wrong), and end with a colon.'),
     predictTask(['n = 20', 'steps = 0', 'while n > 1:', '    n = n // 2', '    steps += 1', 'print(steps)'], 'What does it print?', ['4', '5', '10', '20'], '20 → 10 → 5 → 2 → 1: four halvings.'),
     arrange(['n = 3', 'while n > 0:', '    n -= 1', 'print("Done", n)'], 'start, loop while above 0, count down, then report', ['Done 0']),

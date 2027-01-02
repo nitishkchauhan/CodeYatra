@@ -146,11 +146,11 @@ export const HTML_M5: Lesson[] = [
   ]),
 
   challenge('html-5-ch', 'Module 5 Challenge', { icon: '🗂', name: 'Organiser' }, ['Organise content with lists and tables', 'Tell block and inline elements apart', 'Group and name elements with div, span, class and id'], [
-    mcq(1, 'Which tag makes a numbered list?', ['<ol>', '<ul>', '<li>', '<dl>'], 'ol = ordered list.', { mono: true }),
-    mcq(2, 'Which tag makes a header cell in a table?', ['<th>', '<td>', '<tr>', '<thead>'], 'th = table header cell; thead groups header rows.', { mono: true }),
-    mcq(3, 'Which attribute makes a cell span two columns?', ['colspan="2"', 'rowspan="2"', 'span="2"', 'cols="2"'], 'colspan merges across columns.', { mono: true }),
-    mcq(4, 'Which is an inline element?', ['<span>', '<div>', '<p>', '<h2>'], 'Inline elements stay in the line of text.', { mono: true }),
-    mcq(5, 'How do you select class="card" in CSS?', ['.card', '#card', 'card', '*card'], 'Dot for class, hash for id.', { mono: true }),
+    mcq(1, 'Which tag makes a numbered list?', ['<ol>', '<ul>', '<li>', '<dl>'], 'ol means ordered list, and ul means unordered list.', { mono: true, hint: 'Numbers put the list in order.' }),
+    mcq(2, 'Which tag makes a header cell in a table?', ['<th>', '<td>', '<tr>', '<thead>'], 'th is a header cell, so it is bold and tells you what the column is.', { mono: true, hint: 'td is a normal cell, d for data. What letter would a header have?' }),
+    mcq(3, 'Which attribute makes a cell span two columns?', ['colspan="2"', 'rowspan="2"', 'span="2"', 'cols="2"'], 'colspan joins cells across, and rowspan joins them down.', { mono: true, hint: 'A cell that is two columns wide. What is the short form of column?' }),
+    mcq(4, 'Which is an inline element?', ['<span>', '<div>', '<p>', '<h2>'], 'Inline elements stay in the line of text. The others start a new line.', { mono: true, hint: 'Which one can sit in the middle of a sentence?' }),
+    mcq(5, 'How do you select class="card" in CSS?', ['.card', '#card', 'card', '*card'], 'The dot is for a class, and the hash is for an id.', { mono: true, hint: 'A class has one sign and an id has another.' }),
     swipe([
       ['Two elements can share the same id', false, 'An id must be unique.'],
       ['One element can have more than one class', true, 'Separate them with spaces.'],
@@ -158,7 +158,7 @@ export const HTML_M5: Lesson[] = [
       ['A <div> is a block element', true, 'It starts on a new line.'],
     ]),
     pairs([['<li>', 'One list item'], ['<tr>', 'One table row'], ['<dt>', 'A term in a description list'], ['<span>', 'Inline container']], 'Each tag has one job.'),
-    pickCode('Which ordered list starts counting at 10?', ['<ol start="10">', '<ol begin="10">', '<ul start="10">'], 'start sets the first number of an ol.'),
+    pickCode('Which ordered list starts counting at 10?', ['<ol start="10">', '<ol begin="10">', '<ul start="10">'], 'start sets the first number. It works on ol only.', 'You want to say where the numbers start.'),
     bugTask(['<table>', '  <tr><th>Item</th><th>Price</th></tr>', '  <tr><td>Tea</td><th>20</td></tr>', '</table>'], [[3, '<th>20</td>', '<td>20</td>']], 'A data cell opens and closes with td.'),
     xray(
       { html: '<ul class="menu"><li>Home</li><li>Shop</li></ul><ol><li>Pick</li><li>Pay</li></ol><table><tr><th>Item</th><th>Price</th></tr><tr><td>Tea</td><td>20</td></tr></table><div class="card"><h3>Offer</h3><p>Two for one.</p></div>', css: `${BORDER} .card{background:#F3F1FF;border-radius:12px;padding:8px;margin-top:8px}` },

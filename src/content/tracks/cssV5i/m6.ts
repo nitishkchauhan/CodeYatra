@@ -93,7 +93,7 @@ export const CSS_I_M6: Lesson[] = [
       [3, 'The open class shows the links.'],
       [4, 'On wide screens the button hides and the links always show.'],
     ], { page: { html: NAV, css: NAV_CSS }, minTaps: 3 }),
-    check('Why use a <button> for the menu, not a <div>?', ['It works with the keyboard and screen readers', 'It looks nicer', 'divs can’t have text', 'It loads faster'], 'Buttons can be focused and pressed with Enter or Space.', 'Think about keyboards.', { mono: false }),
+    check('Why use a <button> for the menu, not a <div>?', ['It works with the keyboard and screen readers', 'It always looks nicer than a div', 'A div can’t have any text in it', 'It loads faster on a slow phone'], 'Buttons can be focused and pressed with Enter or Space.', 'Think about keyboards.', { mono: false }),
     recap([
       ['📱', 'A Menu button on phones, a row on laptops'],
       ['🔘', 'A real <button> with aria-expanded'],
@@ -147,11 +147,11 @@ export const CSS_I_M6: Lesson[] = [
   ]),
 
   challenge('c-i-project', 'Final: your own portfolio site', { icon: '🏆', name: 'CSS Pro+' }, ['Lay out a full site with modern patterns', 'Build themes and components that fit anywhere', 'Make navigation and forms work for everyone'], [
-    mcq(1, 'Which element should the phone Menu toggle be?', ['<button>', '<div>', '<span>', '<img>'], 'Real buttons work with keyboards.', { mono: true }),
-    mcq(2, 'What does aria-expanded tell a screen reader?', ['Whether the menu is open', 'The menu’s colour', 'How many links there are', 'The page title'], 'Open or closed.'),
-    mcq(3, 'Which makes a header stay at the top while scrolling?', ['position: sticky; top: 0', 'position: static', 'float: top', 'display: top'], 'Sticky with an offset.', { mono: true }),
-    mcq(4, 'Where should a skip link point?', ['The main content', 'The footer', 'The logo', 'Another site'], 'Usually <main id="main">.'),
-    mcq(5, 'Which hides a skip link but keeps it reachable by keyboard?', ['Moving it off screen', 'display: none', 'visibility: hidden', 'opacity: 0 with pointer-events: none'], 'Off screen, still in the Tab order.'),
+    mcq(1, 'Which element should the phone Menu toggle be?', ['<button>', '<div>', '<span>', '<img>'], 'It works with the keyboard and with screen readers, without extra code.', { mono: true, hint: 'Something that you press should be made for pressing.' }),
+    mcq(2, 'What does aria-expanded tell a screen reader?', ['Whether the menu is open', 'The menu’s colour', 'How many links there are', 'The page title'], 'The user hears “expanded” or “collapsed”.', { hint: 'Expanded means opened up.' }),
+    mcq(3, 'Which makes a header stay at the top while scrolling?', ['position: sticky; top: 0', 'position: static', 'float: top', 'display: top'], 'It scrolls with the page until it reaches the top, and then it stays.', { mono: true, hint: 'It should stick, and it must know where.' }),
+    mcq(4, 'Where should a skip link point?', ['The main content', 'The footer', 'The logo', 'Another site'], 'It jumps over the menu, usually to <main id="main">.', { hint: 'What does the user want to reach fast?' }),
+    mcq(5, 'Which hides a skip link but keeps it reachable by keyboard?', ['Moving it off screen', 'display: none', 'visibility: hidden', 'opacity: 0 with pointer-events: none'], 'It is outside the screen, and comes into view when it has the focus.', { hint: 'It must still be there for the Tab key. Which one does not really hide it?' }),
     swipe([
       ['A sticky header should be very tall on phones', false, 'Keep it short.'],
       ['The same HTML can be a row or a toggle menu', true, 'CSS changes the layout.'],
@@ -159,7 +159,7 @@ export const CSS_I_M6: Lesson[] = [
       ['aria-controls names the element the button opens', true, 'By its id.'],
     ]),
     pairs([['aria-expanded', 'Menu open or closed'], ['position: sticky', 'Stays in view'], ['.skip:focus', 'Show the skip link'], ['scroll-margin-top', 'Room above jump targets']], 'Navigation tools.'),
-    pickCode('Which shows the links in a row from 700px up?', ['@media (min-width: 700px) { #links { display: flex; } .menu { display: none; } }', '@media (max-width: 700px) { #links { display: flex; } }', '#links:700px { display: flex; }', '@container (700px) { .menu { display: none; } }'], 'min-width for “700 and wider”.'),
+    pickCode('Which shows the links in a row from 700px up?', ['@media (min-width: 700px) { #links { display: flex; } .menu { display: none; } }', '@media (max-width: 700px) { #links { display: flex; } }', '#links:700px { display: flex; }', '@container (700px) { .menu { display: none; } }'], 'The links become a row, and the Menu button goes away.', '“From 700 and up” is a minimum.'),
     bugTask(['<div class="menu" onclick="toggle()">Menu</div>', '.top { position: sticky; }'], [[1, '<div class="menu" onclick="toggle()">Menu</div>', '<button class="menu" aria-expanded="false">Menu</button>'], [2, 'position: sticky;', 'position: sticky; top: 0;']], 'Use a real button, and sticky needs an offset.'),
     xray(
       { html: NAV, css: `${NAV_CSS} .skip{left:8px;top:48px;background:white;color:#1F2937;padding:6px 10px;border-radius:8px}` },

@@ -120,11 +120,11 @@ export const HTML_M4: Lesson[] = [
   ]),
 
   challenge('html-4-ch', 'Module 4 Challenge', { icon: '🔗', name: 'Link Explorer' }, ['Link pages, email, phone and parts of a page', 'Write file paths that work', 'Add images with alt text, a title and a favicon'], [
-    mcq(1, 'Which attribute sets where a link goes?', ['href', 'src', 'link', 'target'], 'href holds the link address.', { mono: true }),
-    mcq(2, 'Which value opens a link in a new tab?', ['_blank', '_self', '_new', '_top'], 'target="_blank" opens a new tab.', { mono: true }),
-    mcq(3, 'From pages/about.html, how do you reach logo.png in the main folder?', ['../logo.png', 'logo.png', 'pages/logo.png', '/pages/logo.png'], '../ moves up one folder.', { mono: true }),
-    mcq(4, 'Why is the alt attribute important?', ['It describes the image for screen readers and shows if the image fails', 'It makes images load faster', 'It adds a border', 'It sets the file type'], 'alt makes images accessible.'),
-    mcq(5, 'What is a favicon?', ['A small icon shown on the browser tab', 'The main heading', 'A large background image', 'A type of link'], 'It is added with <link rel="icon"> in the head.'),
+    mcq(1, 'Which attribute sets where a link goes?', ['href', 'src', 'link', 'target'], 'href holds the address where the link goes.', { mono: true, hint: 'src is for pictures. What is the one for links?' }),
+    mcq(2, 'Which value opens a link in a new tab?', ['_blank', '_self', '_new', '_top'], 'target="_blank" opens the link in a new tab.', { mono: true, hint: 'The new page is empty, or blank, at first.' }),
+    mcq(3, 'From pages/about.html, how do you reach logo.png in the main folder?', ['../logo.png', 'logo.png', 'pages/logo.png', '/pages/logo.png'], '../ goes one folder up, and logo.png is there.', { mono: true, hint: 'First you must leave the folder pages.' }),
+    mcq(4, 'Why is the alt attribute important?', ['It describes the image in words', 'It makes images load faster', 'It adds a border', 'It sets the file type'], 'A screen reader reads it aloud, and you see it if the picture does not load.', { hint: 'Close your eyes. How do you learn what is in the picture?' }),
+    mcq(5, 'What is a favicon?', ['The small icon on the browser tab', 'The main heading of the page', 'A large background image', 'A kind of link'], 'You see it next to the page title. It is added with <link rel="icon"> in the head.', { hint: 'The name is short for “favourites icon”.' }),
     swipe([
       ['<img> needs a closing tag', false, '<img> is an empty element.'],
       ['Visited links are purple by default', true, 'Unvisited links are blue.'],
@@ -132,7 +132,7 @@ export const HTML_M4: Lesson[] = [
       ['The favicon link goes inside <body>', false, 'It goes in the head.'],
     ]),
     pairs([['mailto:', 'Opens the email app'], ['tel:', 'Opens the phone dialler'], ['../', 'One folder up'], ['loading="lazy"', 'Loads the image when needed']], 'Special links, paths and lazy images.'),
-    pickCode('Which makes an image a link?', ['<a href="shop.html"><img src="bag.png" alt="Shop"></a>', '<img href="shop.html" src="bag.png" alt="Shop">', '<a src="bag.png">shop.html</a>'], 'Put the <img> inside an <a>.'),
+    pickCode('Which makes an image a link?', ['<a href="shop.html"><img src="bag.png" alt="Shop"></a>', '<img href="shop.html" src="bag.png" alt="Shop">', '<a src="bag.png">shop.html</a>'], 'The <img> is inside the <a>, so a tap on it opens the page.', 'The link goes round the picture, like a frame.'),
     bugTask(['<a href="https://example.com" target="blank">Visit</a>', '<img src="images/dog.jpg">'], [[1, 'target="blank"', 'target="_blank"'], [2, '<img src="images/dog.jpg">', '<img src="images/dog.jpg" alt="My dog">']], 'The new-tab value needs its underscore, and every image needs alt text.'),
     xray(
       { html: `<div class="tab"><span class="icon">🐾</span> <span class="name">Paws Cafe</span></div><p><a class="menu" href="#">Menu</a></p><img src="${pic(200, 110, 'Coffee')}" alt="Coffee cup" width="200"><p><a class="mail" href="mailto:hi@example.com">Email us</a></p>`, css: '.tab{display:inline-block;background:#E4E1F5;border-radius:8px 8px 0 0;padding:6px 12px;font:14px sans-serif}' },

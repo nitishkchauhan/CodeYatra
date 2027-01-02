@@ -113,11 +113,11 @@ const step = (n: number, title: string, instructions: string, starter: string, s
 });
 
 export const R_PROJECT: Lesson = challenge('r-project', 'Final: a course enquiry app', { icon: '🏆', name: 'React Pro' }, ['Build an app from components, props and lists', 'Filter with state and check a controlled form', 'Load data from a server in an effect'], [
-  mcq(1, 'How should you show every course in an array?', ['courses.map((c) => <CourseCard key={c.id} course={c} />)', 'A for loop inside JSX', 'Copy the card once for each course', 'courses.forEach(…) inside JSX'], 'map gives back a list of elements, each with a key.', { mono: true }),
-  mcq(2, 'Why does each card need a key?', ['So React can tell the items apart when the list changes', 'For CSS', 'To sort the list', 'Keys are optional and do nothing'], 'A stable id from the data is best.'),
-  mcq(3, 'The shown courses depend on the chosen subject. What should be state?', ['Only the subject; the shown list is worked out from it', 'The subject and the shown list', 'Only the shown list', 'Nothing'], 'One source of truth.'),
-  mcq(4, 'What makes an input “controlled”?', ['Its value comes from state, and onChange updates the state', 'It has an id', 'It is inside a form', 'It has a label'], 'value={…} plus onChange.'),
-  mcq(5, 'Where should the batch times be fetched?', ['In a useEffect with an empty list', 'In the component body', 'In the button’s onClick', 'In the reducer'], 'Once, after the first draw.'),
+  mcq(1, 'How should you show every course in an array?', ['courses.map((c) => <CourseCard key={c.id} course={c} />)', 'for (const c of courses) <CourseCard course={c} />', 'courses.forEach((c) => <CourseCard key={c.id} course={c} />)', 'courses.filter((c) => <CourseCard course={c} />)'], 'map makes one card for each course.', { mono: true, hint: 'Which one gives back a new array, with a key for each item?' }),
+  mcq(2, 'Why does each card need a key?', ['So React can tell them apart', 'So that CSS works', 'So the list is sorted', 'They do nothing'], 'With an id as the key, each card keeps its own place and state.', { hint: 'A course is added at the top. How does React know which card is new?' }),
+  mcq(3, 'The shown courses depend on the chosen subject. What should be state?', ['Only the subject', 'The subject and the shown list', 'Only the shown list', 'Nothing'], 'The shown list follows from the subject, so it is always right.', { hint: 'Can you work out one of them from the other?' }),
+  mcq(4, 'What makes an input “controlled”?', ['Its value comes from state', 'It has an id', 'It is inside a form', 'It has a label'], 'value={…} and onChange work together.', { hint: 'Who decides what is in the box: the browser or React?' }),
+  mcq(5, 'Where should the batch times be fetched?', ['In a useEffect with an empty list', 'In the component body', 'In the button’s onClick', 'In the reducer'], 'The empty list means: only after the first draw.', { hint: 'You need them once, as soon as the page is there.' }),
   swipe([
     ['A form’s onSubmit should call e.preventDefault()', true, 'Or the page reloads.'],
     ['The index is always the best key', false, 'Use an id from the data.'],
@@ -125,7 +125,7 @@ export const R_PROJECT: Lesson = challenge('r-project', 'Final: a course enquiry
     ['Each input needs its own useState', false, 'One object in state can hold every field.'],
   ]),
   pairs([['COURSES.map', 'Every course'], ['useState("All")', 'The chosen subject'], ['value + onChange', 'A controlled input'], ['useEffect + fetch', 'Load from a server']], 'The app’s pieces.'),
-  pickCode('Which updates one field of the form object?', ['setForm({ ...form, [e.target.name]: e.target.value })', 'form[e.target.name] = e.target.value', 'setForm(e.target.value)', 'setForm({ [e.target.name]: e.target.value })'], 'Copy the form, then change one field by its name.'),
+  pickCode('Which updates one field of the form object?', ['setForm({ ...form, [e.target.name]: e.target.value })', 'form[e.target.name] = e.target.value', 'setForm(e.target.value)', 'setForm({ [e.target.name]: e.target.value })'], 'Copy the form, and then replace the field with this name.', 'The other fields must stay, and the name says which one changes.'),
   bugTask(['{COURSES.map((c) => <CourseCard course={c} />)}', 'const [shown, setShown] = useState(COURSES);', 'function send(e) { setMessage("Thanks!"); }'], [[1, '<CourseCard course={c} />', '<CourseCard key={c.id} course={c} />'], [2, 'const [shown, setShown] = useState(COURSES);', 'const shown = COURSES.filter((c) => subject === "All" || c.subject === subject);'], [3, '{ setMessage(', '{ e.preventDefault(); setMessage(']], 'Give each card a key, work out the shown list, and stop the form reloading the page.'),
   xray('<div><h2>Sutton Classes</h2><button>Science</button><p class="muted">2 courses</p><div class="card"><h3>Class 12 Physics</h3></div><form class="card"><input id="name"></form></div>', [
     ['button', 'A subject button', 'setSubject(s)', ['setSubject(s)', 'shown.length', '<CourseCard course={c} />', 'value={form.name}']],

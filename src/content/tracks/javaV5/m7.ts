@@ -28,11 +28,11 @@ export const JAVA_M7: Lesson[] = [
   ]),
 
   challenge('jv-i-7-ch', 'Module 7 Challenge', { icon: '🗃', name: 'Array Ace' }, ['Make and loop over arrays', 'Use the Arrays helper', 'Stay inside the bounds'], [
-    mcq(1, 'How do you get an array’s size?', ['a.length', 'a.length()', 'a.size()', 'len(a)'], 'A field, no brackets.', { mono: true }),
-    mcq(2, 'new int[4] starts as…', ['[0, 0, 0, 0]', 'Rubbish', '[null, null, null, null]', 'Empty'], 'Numbers start at 0.', { mono: true }),
-    mcq(3, 'What happens at a[10] when a has 5 items?', ['ArrayIndexOutOfBoundsException', 'It returns 0', 'It reads rubbish', 'The array grows'], 'Java checks.'),
-    mcq(4, 'How do you print an array’s contents?', ['Arrays.toString(a)', 'System.out.println(a)', 'a.print()', 'a.toString()'], 'Otherwise you see a code.', { mono: true }),
-    mcq(5, 'int[][] g = new int[3][4]; g.length is…', ['3', '4', '12', '7'], 'The number of rows.', { mono: true }),
+    mcq(1, 'How do you get an array’s size?', ['a.length', 'a.length()', 'a.size()', 'len(a)'], 'Arrays use length, Strings use length(), and lists use size().', { mono: true, hint: 'For an array it is a field, not a method. So no brackets.' }),
+    mcq(2, 'new int[4] starts as…', ['[0, 0, 0, 0]', 'Rubbish', '[null, null, null, null]', 'Empty'], 'Every place in a new int array holds 0.', { mono: true, hint: 'Java cleans the memory for you. C does not.' }),
+    mcq(3, 'What happens at a[10] when a has 5 items?', ['ArrayIndexOutOfBoundsException', 'It returns 0 and carries on', 'It reads whatever is in memory', 'The array grows by one place'], 'Java stops with an exception, so you see the mistake at once.', { hint: 'Java checks every index. C does not.' }),
+    mcq(4, 'How do you print an array’s contents?', ['Arrays.toString(a)', 'System.out.println(a)', 'a.print()', 'a.toString()'], 'Arrays.toString gives text like [1, 2, 3]. It is in java.util.', { mono: true, hint: 'The array itself prints something like [I@1b6d3586. You need a helper.' }),
+    mcq(5, 'int[][] g = new int[3][4]; g.length is…', ['3', '4', '12', '7'], 'g.length counts the rows. g[0].length gives 4, the columns.', { mono: true, hint: 'g is an array of rows. How many rows are there?' }),
     swipe([
       ['An array’s size can change after it is made', false, 'Use ArrayList (module 11).'],
       ['String arrays start full of null', true, 'Objects start as null.'],
@@ -40,7 +40,7 @@ export const JAVA_M7: Lesson[] = [
       ['Arrays.sort sorts the array in place', true, 'It returns nothing.'],
     ]),
     pairs([['a.length', 'Size'], ['a[0]', 'First item'], ['Arrays.sort', 'Sort in place'], ['Arrays.toString', 'Readable text']], 'Arrays.'),
-    pickCode('Which adds up int[] a?', ['for (int x : a) t += x;', 'for (int i = 1; i <= a.length; i++) t += a[i];', 't = a.sum();', 'for (x in a) t += x;'], 'for-each.'),
+    pickCode('Which adds up int[] a?', ['for (int x : a) t += x;', 'for (int i = 1; i <= a.length; i++) t += a[i];', 't = a.sum();', 'for (x in a) t += x;'], 'The for-each loop gives each item to x, and += adds it to t.', 'Arrays have no sum(). Go through the items one by one.'),
     bugTask(['int[] marks = {70, 85, 90};', 'System.out.println(marks[3]);', 'System.out.println(marks.length());'], [[2, 'marks[3]', 'marks[2]'], [3, 'length()', 'length']], 'The last index is 2, and length has no brackets for arrays.'),
     xray('<div class="c">$ java Main.java</div><div class="a">[40, 85, 120]</div><div class="b">0 7 null</div>', [
       ['.a', 'A sorted array', 'Arrays.sort(fares)', ['Arrays.sort(fares)', 'new int[3] and new String[2]', 'hall[1][2]']],
@@ -77,11 +77,11 @@ export const JAVA_M7: Lesson[] = [
   ]),
 
   challenge('jv-i-8-ch', 'Module 8 Challenge', { icon: '🔤', name: 'String Smith' }, ['Use String methods', 'Compare Strings with equals', 'Build text with StringBuilder'], [
-    mcq(1, '"Sutton".substring(1, 4) is…', ['"utt"', '"Sutt"', '"utto"', '"ut"'], 'From 1 up to (not including) 4.', { mono: true }),
-    mcq(2, 'Which gives the number of characters?', ['s.length()', 's.length', 's.size()', 'len(s)'], 'A method for Strings.', { mono: true }),
-    mcq(3, 'Why use StringBuilder in a loop?', ['It changes one buffer instead of making new Strings', 'It sorts text', 'It is required', 'It prints faster'], 'Strings are immutable.'),
-    mcq(4, '"a,b,c".split(",").length is…', ['3', '5', '2', '1'], 'Three parts.', { mono: true }),
-    mcq(5, 'Which turns "42" into the int 42?', ['Integer.parseInt("42")', '(int) "42"', '"42".toInt()', 'int("42")'], 'Parse it.', { mono: true }),
+    mcq(1, '"Sutton".substring(1, 4) is…', ['"utt"', '"Sutt"', '"utto"', '"ut"'], 'Positions 1, 2 and 3 are u, t, t.', { mono: true, hint: 'S is 0, u is 1. The end is left out.' }),
+    mcq(2, 'Which gives the number of characters?', ['s.length()', 's.length', 's.size()', 'len(s)'], 'Arrays have length as a field, without brackets.', { mono: true, hint: 'For a String it is a method. So with brackets.' }),
+    mcq(3, 'Why use StringBuilder in a loop?', ['No new String every round', 'It sorts the text', 'Java requires it', 'It prints faster'], 'StringBuilder adds to one buffer. + makes a whole new String in each round.', { hint: 'A String can never change. What does + have to do every time?' }),
+    mcq(4, '"a,b,c".split(",").length is…', ['3', '5', '2', '1'], 'The pieces are a, b and c.', { mono: true, hint: 'Cut at each comma and count the pieces.' }),
+    mcq(5, 'Which turns "42" into the int 42?', ['Integer.parseInt("42")', '(int) "42" + 0', '"42".toInteger()', 'int.parse("42")'], 'A cast works only between number types, so text must be parsed.', { mono: true, hint: 'The wrapper class for int has a method for it.' }),
     swipe([
       ['toUpperCase changes the original String', false, 'It returns a new one.'],
       ['equals compares the letters', true, 'Use it for text.'],
@@ -89,7 +89,7 @@ export const JAVA_M7: Lesson[] = [
       ['indexOf returns -1 when not found', true, 'Check for it.'],
     ]),
     pairs([['charAt', 'One character'], ['substring', 'A piece'], ['indexOf', 'Where'], ['trim', 'Remove outer spaces']], 'String methods.'),
-    pickCode('Which checks a name is “Sam”, ignoring case?', ['name.equalsIgnoreCase("Sam")', 'name == "Sam"', 'name.equals("sam".upper())', 'name.compare("Sam")'], 'Ignore case.'),
+    pickCode('Which checks a name is “Sam”, ignoring case?', ['name.equalsIgnoreCase("Sam")', 'name == "Sam"', 'name.equals("sam".upper())', 'name.compare("Sam")'], 'It is true for sam, SAM and Sam.', 'One method has the word “ignore” in its name.'),
     bugTask(['String code = "hbr";', 'code.toUpperCase();', 'if (code == "HBR") System.out.println("Harbour");'], [[2, 'code.toUpperCase();', 'code = code.toUpperCase();'], [3, 'code == "HBR"', 'code.equals("HBR")']], 'Keep the new String, and compare with equals.'),
     xray('<div class="c">$ java Main.java</div><div class="a">6 S 2 Sut</div><div class="b">3-2-1</div>', [
       ['.a', 'Facts about the city', 'length, charAt, indexOf, substring', ['length, charAt, indexOf, substring', 'sb.reverse()', 'trim().toUpperCase()']],
@@ -111,7 +111,7 @@ export const JAVA_M7: Lesson[] = [
       ['record', ['public class Main {', '    public static void main(String[] args) {', '        Stop s = new Stop("Central", 4);', '        System.out.println(s + " " + s.platform());', '    }', '}', '', 'record Stop(String name, int platform) {}'], 'Java 16+: a record makes the constructor, getters and toString for plain data.', ['Stop[name=Central, platform=4] 4']],
     ]),
     tapbug('The name is always null', ['Train(String name) {', '    name = name;', '}'], [[2, 'name = name;', 'this.name = name;']], 'Without this, the parameter is assigned to itself.'),
-    check('What does new Train("Harbour Express", 40) do?', ['Makes a Train object and runs its constructor', 'Defines the Train class', 'Copies a train', 'Calls a static method'], 'An object from the blueprint.', 'What does new make?', { mono: false }),
+    check('What does new Train("Harbour Express", 40) do?', ['Makes a Train object and runs its constructor', 'Defines the class Train for later use', 'Copies a Train object that exists', 'Calls a static method called Train'], 'An object from the blueprint.', 'What does new make?', { mono: false }),
     recap([
       ['🏗', 'class = blueprint; new makes objects'],
       ['🔧', 'Constructor sets fields; this.field'],
@@ -120,11 +120,11 @@ export const JAVA_M7: Lesson[] = [
   ]),
 
   challenge('jv-i-9-ch', 'Module 9 Challenge', { icon: '🏗', name: 'Object Maker' }, ['Write classes with fields and constructors', 'Make and use objects', 'Hide data with private'], [
-    mcq(1, 'What is a constructor?', ['The code that runs when an object is made', 'A static method', 'A field', 'The main method'], 'Sets things up.'),
-    mcq(2, 'What does this.seats mean?', ['This object’s seats field', 'A static field', 'The parameter', 'A new object'], 'The field.', { mono: true }),
-    mcq(3, 'Why make a field private?', ['So only the class can change it, safely', 'To make it faster', 'To share it', 'Java requires it'], 'Encapsulation.'),
-    mcq(4, 'A static field is…', ['Shared by every object of the class', 'One per object', 'Unchangeable', 'Private'], 'One copy.'),
-    mcq(5, 'What does println(obj) show if the class has toString?', ['What toString returns', 'The class name only', 'Nothing', 'An error'], 'Its text form.'),
+    mcq(1, 'What is a constructor?', ['The code that runs when an object is made', 'A static method that returns nothing', 'The first field of the class', 'The main method of the program'], 'It gives the new object its first values.', { hint: 'It has the same name as the class, and new calls it.' }),
+    mcq(2, 'What does this.seats mean?', ['This object’s seats field', 'The seats sent into the method', 'A field shared by all objects', 'A brand new object'], 'this. makes it clear that you mean the field, and not a parameter with the same name.', { mono: true, hint: '“this” is the object that is working now.' }),
+    mcq(3, 'Why make a field private?', ['Only the class can change it', 'It makes the field faster', 'To share it with all', 'Java requires it'], 'With a private field, every change goes through your methods, which can check it.', { hint: 'What could other code do to a public field?' }),
+    mcq(4, 'A static field is…', ['Shared by every object of the class', 'Each object has its own copy', 'It can never be changed', 'Only this class can see it'], 'There is one copy, and all objects use it.', { hint: 'It belongs to the class, not to an object.' }),
+    mcq(5, 'What does println(obj) show if the class has toString?', ['What toString returns', 'The class name only', 'Nothing', 'An error'], 'Without your own toString you see something like Rider@5e2de80c.', { hint: 'println asks the object for its text.' }),
     swipe([
       ['Each object has its own copy of normal fields', true, 'a.count vs b.count.'],
       ['A constructor has a return type', false, 'It has none, and the class’s name.'],
@@ -132,7 +132,7 @@ export const JAVA_M7: Lesson[] = [
       ['private fields can be read from Main directly', false, 'Use a getter.'],
     ]),
     pairs([['class', 'Blueprint'], ['new', 'Make an object'], ['private', 'Hidden'], ['static', 'Shared']], 'Classes.'),
-    pickCode('Which constructor sets the field name?', ['Rider(String name) { this.name = name; }', 'void Rider(String name) { name = name; }', 'Rider(name) { this.name; }', 'new Rider(String name) { }'], 'Same name as the class, no return type.'),
+    pickCode('Which constructor sets the field name?', ['Rider(String name) { this.name = name; }', 'void Rider(String name) { name = name; }', 'Rider(name) { this.name; }', 'new Rider(String name) { }'], 'this.name is the field, and name is the parameter.', 'It has the same name as the class, and no return type, not even void.'),
     bugTask(['class Rider {', '    private String name;', '    void Rider(String name) { this.name = name; }', '}'], [[3, 'void Rider', 'Rider']], 'A constructor has no return type, not even void.'),
     xray('<div class="c">$ java Main.java</div><div class="a">Harbour Express: 37 seats left</div><div class="b">500</div>', [
       ['.a', 'After booking 3', 't.book(3)', ['t.book(3)', 'acc.getBalance()', 'Ticket.made']],
@@ -159,7 +159,7 @@ export const JAVA_M7: Lesson[] = [
       ['Abstraction', 'Show what, hide how (interface, abstract).'],
     ]),
     tapbug('error: method does not override or implement a method from a supertype', ['class ACCoach extends Coach {', '    @Override', '    int seat() { return 64; }', '}'], [[3, 'seat()', 'seats()']], '@Override caught a typo: the name must match the parent’s method.'),
-    check('Can a Java class extend two classes?', ['No, but it can implement many interfaces', 'Yes', 'Only abstract ones', 'Only with super'], 'One parent class.', 'Single inheritance.', { mono: false }),
+    check('Can a Java class extend two classes?', ['No, but it can implement many interfaces', 'Yes, as many as you need', 'Yes, if one of them is abstract', 'Yes, if you call super() twice'], 'One parent class.', 'Single inheritance.', { mono: false }),
     recap([
       ['🧬', 'extends reuses; @Override changes'],
       ['🔁', 'A parent variable can hold any child'],
@@ -168,11 +168,11 @@ export const JAVA_M7: Lesson[] = [
   ]),
 
   challenge('jv-i-10-ch', 'Module 10 Challenge', { icon: '🧬', name: 'OOP Architect' }, ['Extend classes and override methods', 'Use polymorphism', 'Write interfaces and abstract classes'], [
-    mcq(1, 'Which keyword makes a child class?', ['extends', 'implements', 'inherits', 'super'], 'Classes extend.', { mono: true }),
-    mcq(2, 'What does super(name) do in a constructor?', ['Runs the parent’s constructor', 'Makes a new parent', 'Calls main', 'Nothing'], 'First line.', { mono: true }),
-    mcq(3, 'Coach c = new ACCoach(); c.seats() runs…', ['ACCoach’s seats()', 'Coach’s seats()', 'Both', 'Neither'], 'The object decides.'),
-    mcq(4, 'How many interfaces can a class implement?', ['Many', 'One', 'Two', 'None'], 'implements A, B.'),
-    mcq(5, 'Why write @Override?', ['The compiler checks you really override a method', 'It is required', 'It makes it faster', 'It hides the method'], 'Catches typos.'),
+    mcq(1, 'Which keyword makes a child class?', ['extends', 'implements', 'inherits', 'super'], 'class Bus extends Vehicle. implements is for interfaces.', { mono: true, hint: 'The child makes the parent class longer.' }),
+    mcq(2, 'What does super(name) do in a constructor?', ['Runs the parent’s constructor', 'Makes a second, separate object', 'Calls the main method again', 'Nothing, it is only a label'], 'It sets up the parent’s part, and it must be the first line.', { mono: true, hint: 'super means the class above.' }),
+    mcq(3, 'Coach c = new ACCoach(); c.seats() runs…', ['ACCoach’s seats()', 'Coach’s seats()', 'Both', 'Neither'], 'The object is an ACCoach, so its own method runs. This is polymorphism.', { hint: 'Look at what was made with new, not at the type of the variable.' }),
+    mcq(4, 'How many interfaces can a class implement?', ['Many', 'One', 'Two', 'None'], 'class A implements B, C is fine. But a class extends only one class.', { hint: 'You can write a list after implements.' }),
+    mcq(5, 'Why write @Override?', ['The compiler checks it for you', 'Java refuses to run without it', 'It makes the method run faster', 'It hides the parent’s method'], 'The compiler gives an error if there is nothing to override, so a typo is found early.', { hint: 'What if you spell the method name wrong by mistake?' }),
     swipe([
       ['An abstract class can be made with new', false, 'Only its children.'],
       ['A child class gets the parent’s methods', true, 'It inherits them.'],
@@ -180,7 +180,7 @@ export const JAVA_M7: Lesson[] = [
       ['A class can extend two classes', false, 'One parent.'],
     ]),
     pairs([['extends', 'Child class'], ['implements', 'Keep a promise'], ['super', 'Parent'], ['abstract', 'Not complete']], 'OOP words.'),
-    pickCode('Which makes Bus a kind of Vehicle?', ['class Bus extends Vehicle { }', 'class Bus implements Vehicle extends { }', 'class Bus : Vehicle { }', 'class Bus inherits Vehicle { }'], 'extends.'),
+    pickCode('Which makes Bus a kind of Vehicle?', ['class Bus extends Vehicle { }', 'class Bus implements Vehicle extends { }', 'class Bus : Vehicle { }', 'class Bus inherits Vehicle { }'], 'A Bus now has all that a Vehicle has.', 'It is the same word that you use for inheritance between classes.'),
     bugTask(['interface Payable { int price(); }', 'class Meal extends Payable {', '    int price() { return 120; }', '}'], [[2, 'extends Payable', 'implements Payable'], [3, '    int price()', '    public int price()']], 'Classes implement interfaces, and interface methods are public.'),
     xray('<div class="c">$ java Main.java</div><div class="a">Coach with 64 seats</div><div class="b">170</div>', [
       ['.a', 'An overridden method', '@Override int seats() { return 64; }', ['@Override int seats() { return 64; }', 'for (Payable p : bill)', 'super(name)']],
@@ -211,11 +211,11 @@ export const JAVA_M7: Lesson[] = [
   ]),
 
   challenge('jv-i-11-ch', 'Module 11 Challenge', { icon: '📋', name: 'Collector' }, ['Use ArrayList', 'Look up values with HashMap', 'Pick the right collection'], [
-    mcq(1, 'How do you get an ArrayList’s size?', ['list.size()', 'list.length', 'list.length()', 'size(list)'], 'A method.', { mono: true }),
-    mcq(2, 'Which reads item 2 of a list?', ['list.get(2)', 'list[2]', 'list.at(2)', 'list(2)'], 'get.', { mono: true }),
-    mcq(3, 'Putting a key that already exists in a HashMap…', ['Replaces its value', 'Adds a second copy', 'Throws an exception', 'Is ignored'], 'Keys are unique.'),
-    mcq(4, 'Which keeps keys in sorted order?', ['TreeMap', 'HashMap', 'ArrayList', 'Array'], 'Sorted keys.', { mono: true }),
-    mcq(5, 'Why List<Integer> and not List<int>?', ['Collections hold objects, not primitives', 'int is too small', 'Integer is faster', 'No reason'], 'Wrapper classes.'),
+    mcq(1, 'How do you get an ArrayList’s size?', ['list.size()', 'list.length', 'list.length()', 'size(list)'], 'size() gives the number of items.', { mono: true, hint: 'Arrays say length. Collections use another word.' }),
+    mcq(2, 'Which reads item 2 of a list?', ['list.get(2)', 'list[2]', 'list.at(2)', 'list(2)'], 'get(2) gives the third item, because the index starts at 0.', { mono: true, hint: 'Square brackets are for arrays only.' }),
+    mcq(3, 'Putting a key that already exists in a HashMap…', ['Replaces its value', 'Adds a second copy', 'Throws an exception', 'Is ignored'], 'Each key is there only once, so the new value takes the place of the old one.', { hint: 'Can one key have two values?' }),
+    mcq(4, 'Which keeps keys in sorted order?', ['TreeMap', 'HashMap', 'ArrayList', 'Array'], 'TreeMap keeps its keys sorted. HashMap promises no order.', { mono: true, hint: 'The data is kept in the shape of a tree.' }),
+    mcq(5, 'Why List<Integer> and not List<int>?', ['Collections hold only objects', 'int is too small', 'Integer is faster', 'Lists need capital letters'], 'int is a primitive, and Integer is the class around it. Collections take objects only.', { hint: 'What is the difference between int and Integer?' }),
     swipe([
       ['An ArrayList can grow', true, 'Unlike an array.'],
       ['HashMap keeps keys in the order you added them', false, 'No fixed order.'],
@@ -223,7 +223,7 @@ export const JAVA_M7: Lesson[] = [
       ['list.remove("Tea") removes the first "Tea"', true, 'By value.'],
     ]),
     pairs([['ArrayList', 'Growing list'], ['HashMap', 'Key → value'], ['TreeMap', 'Sorted keys'], ['Integer', 'int as an object']], 'Collections.'),
-    pickCode('Which counts how often word appears?', ['count.put(word, count.getOrDefault(word, 0) + 1);', 'count.put(word, count.get(word) + 1);', 'count[word]++;', 'count.add(word);'], 'Start from 0.'),
+    pickCode('Which counts how often word appears?', ['count.put(word, count.getOrDefault(word, 0) + 1);', 'count.put(word, count.get(word) + 1);', 'count[word]++;', 'count.add(word);'], 'getOrDefault gives 0 the first time. get would give null, and the program would stop.', 'What should you get for a word that is not in the map yet?'),
     bugTask(['ArrayList<String> menu = new ArrayList<>();', 'menu.add("Tea");', 'System.out.println(menu[0] + menu.length);'], [[3, 'menu[0] + menu.length', 'menu.get(0) + menu.size()']], 'Lists use get and size.'),
     xray('<div class="c">$ java Main.java</div><div class="a">[Soup, Tea, Toast] 3 Tea</div><div class="b">3 1</div>', [
       ['.a', 'A list after three adds', 'order.add(0, "Soup")', ['order.add(0, "Soup")', 'count.getOrDefault(o, 0) + 1', 'new TreeMap<>()']],
@@ -250,7 +250,7 @@ export const JAVA_M7: Lesson[] = [
       ['Order', 'Catch specific exceptions before general ones.'],
     ], { mono: true }),
     tapbug('The program stops: NumberFormatException', ['int age = Integer.parseInt(typed);'], [[1, 'int age = Integer.parseInt(typed);', 'int age; try { age = Integer.parseInt(typed); } catch (NumberFormatException e) { age = 0; }']], 'Typed text may not be a number: catch the exception.'),
-    check('When does a finally block run?', ['Always, whether or not an exception happened', 'Only after an exception', 'Only without one', 'Never'], 'Clean-up.', 'Either way.', { mono: false }),
+    check('When does a finally block run?', ['Always, whether or not an exception happened', 'Only after an exception has happened', 'Only when there was no exception', 'Never, unless you call it yourself'], 'Clean-up.', 'Either way.', { mono: false }),
     truth([
       ['An uncaught exception stops the program', true, 'With a stack trace.'],
       ['catch (Exception e) also catches ArithmeticException', true, 'It is a kind of Exception.'],
@@ -264,11 +264,11 @@ export const JAVA_M7: Lesson[] = [
   ]),
 
   challenge('jv-i-12-ch', 'Module 12 Challenge', { icon: '🛟', name: 'Safety Net' }, ['Catch exceptions', 'Throw your own', 'Know checked from unchecked'], [
-    mcq(1, 'What does 10 / 0 throw for ints?', ['ArithmeticException', 'NumberFormatException', 'NullPointerException', 'Nothing'], 'Divide by zero.', { mono: true }),
-    mcq(2, 'Integer.parseInt("abc") throws…', ['NumberFormatException', 'ArithmeticException', 'IOException', 'Nothing'], 'Not a number.', { mono: true }),
-    mcq(3, 'Which block always runs?', ['finally', 'catch', 'try', 'throw'], 'Clean-up.', { mono: true }),
-    mcq(4, 'How do you make your own exception type?', ['class MyException extends Exception', 'new Exception class', 'throw MyException', 'interface MyException'], 'Extend it.', { mono: true }),
-    mcq(5, 'IOException must be…', ['Caught or declared with throws', 'Ignored', 'Printed', 'Rethrown always'], 'It is checked.'),
+    mcq(1, 'What does 10 / 0 throw for ints?', ['ArithmeticException', 'NumberFormatException', 'NullPointerException', 'Nothing'], 'Java stops with this exception. With doubles you would get Infinity instead.', { mono: true, hint: 'The sum itself is impossible. What is the word for working with numbers?' }),
+    mcq(2, 'Integer.parseInt("abc") throws…', ['NumberFormatException', 'ArithmeticException', 'IOException', 'Nothing'], 'abc cannot become an int, so parseInt throws this exception.', { mono: true, hint: 'The text is not in the format of a number.' }),
+    mcq(3, 'Which block always runs?', ['finally', 'catch', 'try', 'throw'], 'It runs with or without an exception.', { mono: true, hint: 'It is for cleaning up, at the very end.' }),
+    mcq(4, 'How do you make your own exception type?', ['class MyException extends Exception', 'class MyException throws Exception', 'interface MyException implements Error', 'throw class MyException()'], 'Extend Exception, and then you can throw it like any other.', { mono: true, hint: 'Your type is a child of an existing class.' }),
+    mcq(5, 'IOException must be…', ['Caught or declared', 'Ignored', 'Printed', 'Thrown again'], 'Use try and catch, or write throws after the method name.', { hint: 'It is a checked exception. The compiler asks you to do something about it.' }),
     swipe([
       ['throw starts an exception', true, 'throw new …'],
       ['catch blocks run in order, first match wins', true, 'Specific first.'],
@@ -276,7 +276,7 @@ export const JAVA_M7: Lesson[] = [
       ['e.getMessage() gives the reason text', true, 'Show it to the user.'],
     ]),
     pairs([['try', 'Risky code'], ['catch', 'Handle'], ['finally', 'Always'], ['throw', 'Raise']], 'Exceptions.'),
-    pickCode('Which refuses a negative fare?', ['if (fare < 0) throw new IllegalArgumentException("Fare can’t be negative");', 'if (fare < 0) catch new Exception();', 'if (fare < 0) return Exception;', 'throw if (fare < 0);'], 'throw new.'),
+    pickCode('Which refuses a negative fare?', ['if (fare < 0) throw new IllegalArgumentException("Fare can’t be negative");', 'if (fare < 0) catch new IllegalArgumentException("Fare can’t be negative");', 'if (fare < 0) return Exception("Fare can’t be negative");', 'throw if (fare < 0) new Exception("Fare can’t be negative");'], 'throw new makes the exception and stops the method at once.', 'First the test, and then a new exception goes out.'),
     bugTask(['try {', '    int n = Integer.parseInt("x");', '} catch (ArithmeticException e) {', '    System.out.println("Bad");', '}'], [[3, 'ArithmeticException', 'NumberFormatException']], 'Catch the exception that is really thrown.'),
     xray('<div class="c">$ java Main.java</div><div class="a">Problem: / by zero</div><div class="b">Only 5 seats left</div>', [
       ['.a', 'A caught division', 'catch (ArithmeticException e)', ['catch (ArithmeticException e)', 'throw new IllegalArgumentException(…)', 'finally']],

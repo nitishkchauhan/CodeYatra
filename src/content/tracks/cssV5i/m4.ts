@@ -32,7 +32,7 @@ export const CSS_I_M4: Lesson[] = [
     ], { page: { html: CARD, css: UI }, minTaps: 3 }),
     live('Rebrand in one place', 'Change only the brand token.', [':root { --color-brand: {{v}}; }'], ['#4B3FD8', '#C2410C', '#15803D', '#BE185D'], { html: `${CARD}<p><button>Contact me</button></p>`, css: UI, caption: 'Every border, heading and button follows, because they all read the token.' }),
     matchUp('Good token names', [['--color-brand', 'The main brand colour'], ['--color-text', 'Normal text'], ['--space-4', 'A step on the spacing scale'], ['--radius', 'Corner roundness']], 'Name by job, not by look (not --purple).'),
-    check('Why name a token --color-brand instead of --purple?', ['A theme can change its colour without renaming it', 'Purple is not allowed', 'It is shorter', 'Browsers need it'], 'In dark mode the brand might be a lighter purple, or not purple at all.', 'Think about themes.', { mono: false }),
+    check('Why name a token --color-brand instead of --purple?', ['A theme can change its colour without renaming it', 'The word purple is not allowed in CSS', 'Browsers load a shorter name faster', 'Every token must begin with --color'], 'In dark mode the brand might be a lighter purple, or not purple at all.', 'Think about themes.', { mono: false }),
     recap([
       ['🎨', 'Tokens: named values defined once'],
       ['🏷', 'Name them by job, not by look'],
@@ -86,11 +86,11 @@ export const CSS_I_M4: Lesson[] = [
   ]),
 
   challenge('css-i-4-ch', 'Module 4 Challenge', { icon: '🎨', name: 'Theme Builder' }, ['Organise variables into design tokens', 'Switch light and dark themes with data-theme', 'Control which rules win with @layer'], [
-    mcq(1, 'What is a design token?', ['A named design value, defined once', 'A password', 'A CSS file', 'A font'], 'Like --color-brand.'),
-    mcq(2, 'Which name is best for a token?', ['--color-brand', '--purple', '--x1', '--myColor2'], 'By job, not look.', { mono: true }),
-    mcq(3, 'What does [data-theme="dark"] select?', ['An element with data-theme="dark"', 'Dark-coloured elements', 'The phone’s dark mode', 'All elements'], 'An attribute selector.'),
-    mcq(4, 'In @layer a, b; which wins?', ['b', 'a', 'The more specific selector', 'Neither'], 'Later layers win.', { mono: true }),
-    mcq(5, 'Which follows the phone’s dark mode by default?', ['@media (prefers-color-scheme: dark)', '[data-theme="dark"]', '@layer dark', ':root:dark'], 'A media query reads the setting.', { mono: true }),
+    mcq(1, 'What is a design token?', ['A named design value, defined once', 'A secret password for the site', 'A separate CSS file per page', 'A font that you have to load'], 'Change it in one place, and the whole site changes.', { hint: 'You give a colour a name and use the name everywhere.' }),
+    mcq(2, 'Which name is best for a token?', ['--color-brand', '--purple', '--x1', '--myColor2'], 'The name says the job and not the look, so it stays true.', { mono: true, hint: 'What if the brand changes from purple to green?' }),
+    mcq(3, 'What does [data-theme="dark"] select?', ['An element with data-theme="dark"', 'Dark-coloured elements', 'The phone’s dark mode', 'All elements'], 'It picks the element that has this attribute with this value.', { hint: 'Square brackets look at attributes.' }),
+    mcq(4, 'In @layer a, b; which wins?', ['b', 'a', 'The more specific selector', 'Neither'], 'A later layer beats an earlier one, whatever the selectors are.', { mono: true, hint: 'The order of the layers decides, as with equal rules.' }),
+    mcq(5, 'Which follows the phone’s dark mode by default?', ['@media (prefers-color-scheme: dark)', '@media (theme: dark)', '@layer dark-color-scheme', ':root:prefers(dark)'], 'prefers-color-scheme reads the setting of the phone.', { mono: true, hint: 'The user prefers a colour scheme, and CSS can ask for it.' }),
     swipe([
       ['Components should read tokens, not raw colours', true, 'So themes can change them.'],
       ['A dark theme needs a second set of components', false, 'Only the tokens change.'],
@@ -98,7 +98,7 @@ export const CSS_I_M4: Lesson[] = [
       ['@layer order doesn’t matter', false, 'Later layers win.'],
     ]),
     pairs([['--space-4', 'A spacing step'], ['data-theme', 'Which theme is on'], ['@layer', 'Order of style groups'], ['color-scheme', 'Dark browser parts']], 'Theme tools.'),
-    pickCode('Which defines the dark theme’s background?', ['[data-theme="dark"] { --color-bg: #0F172A; }', '.dark { background: #0F172A; }', '@dark { --bg: #0F172A; }', ':root { --dark-bg: #0F172A; }'], 'Redefine the same token under the theme attribute.'),
+    pickCode('Which defines the dark theme’s background?', ['[data-theme="dark"] { --color-bg: #0F172A; }', '.dark { background: #0F172A; }', '@dark { --bg: #0F172A; }', ':root { --dark-bg: #0F172A; }'], 'Every rule that uses the token changes by itself.', 'The same token gets another value when the theme is on.'),
     bugTask(['.card { border-color: #4B3FD8; }', 'h3 { color: var(--colour-brand); }'], [[1, '#4B3FD8', 'var(--color-brand)'], [2, '--colour-brand', '--color-brand']], 'Use the token instead of a raw colour, and spell the token’s name exactly.'),
     xray(
       { html: `${CARD}<p><button>Contact me</button></p>`, css: UI },
