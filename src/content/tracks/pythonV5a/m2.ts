@@ -31,7 +31,7 @@ export const PY_A_M2: Lesson[] = [
       ['4. Protect', 'Add a test, so the bug never comes back.', '🛡'],
     ]),
     predict('Follow the values', ['fares = [450, 300, 200]', 'total = 0', 'for f in fares:', '    total = f', 'print(total)'], [
-      [5, 'What will it print?', ['200', '950', '450'], 'total is replaced each time, so only the last fare is left.', { out: true }],
+      [5, 'What will it print?', ['200', '950', '450'], 'total is replaced in each round, so only the last fare is left.', { out: true }, 'Is there a + in front of the =?'],
     ]),
     run('Print to look inside', 'Pick a debug print.', ['fares = [450, 300, 200]', 'total = 0', 'for f in fares:', '    total = f', '    {{v}}', 'print("Total:", total)'], ['pass', 'print("f =", f)', 'print("total =", total)', 'print(f"f={f} total={total}")'], { caption: 'The prints show total never grows: the bug is total = f instead of total += f.' }),
     toggleRun('Fixed, with a test', [
@@ -72,11 +72,11 @@ export const PY_A_M2: Lesson[] = [
   ]),
 
   challenge('py-a-2-ch', 'Module 2 Challenge', { icon: '🐞', name: 'Bug Hunter' }, ['Read tracebacks from the bottom up', 'Find bugs calmly, then protect the fix', 'Record what happens with logging'], [
-    mcq(1, 'Which line of a traceback names the error?', ['The last line', 'The first line', 'The second line', 'None of them'], 'Start reading there.'),
-    mcq(2, '"2" + 2 raises…', ['TypeError', 'ValueError', 'KeyError', 'SyntaxError'], 'Text and a number can’t be added.', { mono: true }),
-    mcq(3, 'What is the first step in debugging?', ['Reproduce the bug', 'Rewrite the code', 'Add logging everywhere', 'Ask for a new laptop'], 'You can’t fix what you can’t see.'),
-    mcq(4, 'Which logging level is for normal events?', ['INFO', 'DEBUG', 'ERROR', 'CRITICAL'], 'A booking was made.', { mono: true }),
-    mcq(5, 'Why log instead of print on a server?', ['Logs are kept, with levels and times', 'print is slower', 'print is not allowed', 'Logs fix bugs'], 'Someone can read them later.'),
+    mcq(1, 'Which line of a traceback names the error?', ['The last line', 'The first line', 'The second line', 'None of them'], 'It says the type of the error and what was wrong.', { hint: 'Read a traceback from the bottom.' }),
+    mcq(2, '"2" + 2 raises…', ['TypeError', 'ValueError', 'KeyError', 'SyntaxError'], 'You cannot add text and a number. Change one of them first.', { mono: true, hint: 'Python does not know how to mix these two types.' }),
+    mcq(3, 'What is the first step in debugging?', ['Reproduce the bug', 'Rewrite the code', 'Add logging everywhere', 'Ask for a new laptop'], 'Find the steps that always show the bug. Then you can test your fix.', { hint: 'You cannot repair what you cannot see.' }),
+    mcq(4, 'Which logging level is for normal events?', ['INFO', 'DEBUG', 'ERROR', 'CRITICAL'], '“Booking made” is normal news, so it is INFO.', { mono: true, hint: 'DEBUG is for small details, and ERROR is for trouble. What is in the middle?' }),
+    mcq(5, 'Why log instead of print on a server?', ['Logs are kept, with the time', 'print is slower', 'print is not allowed', 'Logs fix bugs'], 'A log stays in a file, with the time and how serious it is.', { hint: 'The problem was last night, and nobody was looking at the screen.' }),
     swipe([
       ['Read a traceback from the bottom up', true, 'The error first.'],
       ['IndexError means a missing dictionary key', false, 'That is KeyError.'],
@@ -84,7 +84,7 @@ export const PY_A_M2: Lesson[] = [
       ['Logs are a good place for passwords', false, 'Never.'],
     ]),
     pairs([['KeyError', 'Missing key'], ['IndexError', 'Past the end of a list'], ['breakpoint()', 'Pause and look'], ['log.warning', 'Something to watch']], 'Debugging tools.'),
-    pickCode('Which records an error with its traceback?', ['except Exception: log.exception("Booking failed")', 'except: pass', 'print(Exception)', 'log.debug(traceback)'], 'log.exception inside except.'),
+    pickCode('Which records an error with its traceback?', ['except Exception: log.exception("Booking failed")', 'except: pass', 'print(Exception)', 'log.debug(traceback)'], 'log.exception writes your message and the whole traceback.', 'Which one writes down the error and hides nothing?'),
     bugTask(['    total = f', 'return sum(rows) / len(rows)', 'logging.basicConfig(level=logging.ERROR)'], [[1, 'total = f', 'total += f'], [2, '/ len(rows)', '/ len(rows) if rows else 0'], [3, 'logging.ERROR', 'logging.INFO']], 'Add instead of replacing, guard against empty lists, and INFO shows normal events.'),
     predictTask(['fares = [450, 300]', 'total = 0', 'for f in fares:', '    total = total + f', 'print(total / len(fares))'], 'What does it print?', ['375.0', '375', '750', '300.0'], '750 / 2. Dividing with / always gives a float.'),
     arrange(['import logging, sys', 'logging.basicConfig(stream=sys.stdout, format="%(levelname)s %(message)s", level=logging.INFO, force=True)', 'logging.info("Booked 2 seats")'], 'import, set up logging, then log', ['INFO Booked 2 seats']),

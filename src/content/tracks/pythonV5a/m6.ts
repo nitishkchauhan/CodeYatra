@@ -142,11 +142,11 @@ export const PY_A_M6: Lesson[] = [
   ]),
 
   challenge('py-a-project', 'Final: a tested booking service', { icon: '🏆', name: 'Python Expert' }, ['Model data that rejects bad input with clear errors', 'Write a service that protects its rules', 'Prove it works with tests, the way a team ships code'], [
-    mcq(1, 'What should a failing test tell you?', ['Clearly what broke', 'Nothing', 'Only that something is wrong somewhere', 'How to fix it automatically'], 'One behaviour per test, with a clear name.'),
-    mcq(2, 'What should SoldOutError inherit from?', ['BookingError, the family of booking problems', 'object', 'print', 'int'], 'So it can be caught on its own or with the family.'),
-    mcq(3, 'Why use with for files and connections?', ['The clean-up happens even after an error', 'It is shorter', 'It makes files faster', 'Python needs it to read'], 'finally, built in.'),
-    mcq(4, 'What makes a name good?', ['It says what the thing is or does', 'It is short, like x', 'It has numbers in it', 'It is in capitals'], 'Code is read far more than it is written.'),
-    mcq(5, 'Which uses the least memory for a huge file?', ['A generator', 'A list', 'A dictionary', 'A set'], 'One line at a time.'),
+    mcq(1, 'What should a failing test tell you?', ['Clearly what broke', 'Nothing', 'Only that something is wrong somewhere', 'How to fix it automatically'], 'Test one thing at a time, and give the test a clear name.', { hint: 'Somebody reads it at night and wants to fix the problem fast.' }),
+    mcq(2, 'What should SoldOutError inherit from?', ['BookingError, its family', 'object', 'print', 'int'], 'You can catch it alone, or catch all booking problems at once.', { hint: 'It is one of several problems that can happen with a booking.' }),
+    mcq(3, 'Why use with for files and connections?', ['It cleans up, even after errors', 'It is a shorter word', 'It makes files faster', 'Files can’t be read without it'], 'The file is closed in every case. You cannot forget it.', { hint: 'What if the code stops in the middle?' }),
+    mcq(4, 'What makes a name good?', ['It says what the thing is', 'It is short, like x', 'It has numbers in it', 'It is in capitals'], 'We read code much more often than we write it.', { hint: 'Can a new person understand it without asking you?' }),
+    mcq(5, 'Which uses the least memory for a huge file?', ['A generator', 'A list', 'A dictionary', 'A set'], 'It holds one line, gives it to you, and forgets it.', { hint: 'Which one does not keep everything at the same time?' }),
     swipe([
       ['except: pass is a good way to stop crashes', false, 'It hides bugs.'],
       ['A decorator can add logging without changing the function', true, 'It wraps it.'],
@@ -154,7 +154,7 @@ export const PY_A_M6: Lesson[] = [
       ['Magic numbers make code clearer', false, 'Give them names.'],
     ]),
     pairs([['unittest', 'Tests'], ['logging', 'A record of events'], ['yield', 'One at a time'], ['with', 'Always clean up']], 'The Advanced toolbox.'),
-    pickCode('Which is the best first line for a family of booking errors?', ['class BookingError(Exception):', 'class BookingError:', 'def BookingError(Exception):', 'BookingError = Exception()'], 'A class that inherits from Exception.'),
+    pickCode('Which is the best first line for a family of booking errors?', ['class BookingError(Exception):', 'class BookingError:', 'def BookingError(Exception):', 'BookingError = Exception()'], 'Now you can raise it, and make children of it such as SoldOutError.', 'It must be a class, and it must be a kind of Exception.'),
     bugTask(['class SoldOutError:', 'except:', 'if seats > 5:'], [[1, 'SoldOutError:', 'SoldOutError(BookingError):'], [2, 'except:', 'except SoldOutError:'], [3, 'seats > 5', 'seats >= 5']], 'Errors inherit from an exception class, catch only what you expect, and “5 or more” is >= 5.'),
     predictTask(['class BookingError(Exception):', '    pass', 'class SoldOutError(BookingError):', '    pass', 'try:', '    raise SoldOutError("full")', 'except BookingError as e:', '    print(type(e).__name__, e)'], 'What does it print?', ['SoldOutError full', 'BookingError full', 'full', 'SoldOutError'], 'The family catches it, but it is still a SoldOutError.'),
     project(1, {

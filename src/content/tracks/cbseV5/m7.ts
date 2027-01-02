@@ -25,7 +25,7 @@ export const CBSE_M7: Lesson[] = [
       ['choice(list)', 'One item picked at random.'],
     ], { mono: true }),
     predict('Find the output', ['import math', 'x = math.floor(7.9) + math.ceil(2.1)', 'print(x, math.fabs(-x))'], [
-      [3, 'What is printed?', ['10 10.0', '10 10', '9 9.0'], '7 + 3; fabs gives a float.', { out: true }],
+      [3, 'What is printed?', ['10 10.0', '10 10', '9 9.0'], '7 + 3 = 10. fabs takes the minus away and gives 10.0.', { out: true }, 'floor goes down, ceil goes up, and fabs always gives a float.'],
     ]),
     tapbug('NameError: name ’sqrt’ is not defined', ['import math', 'print(sqrt(25))'], [[2, 'sqrt(25)', 'math.sqrt(25)']], 'With import math, write math.sqrt (or use from math import sqrt).'),
     check('Which can random.randint(1, 6) return?', ['Any of 1 to 6', '1 to 5 only', '0 to 6', '2 to 5'], 'Both ends included.', 'Like a dice.', { mono: false }),
@@ -37,11 +37,11 @@ export const CBSE_M7: Lesson[] = [
   ]),
 
   challenge('cbse-i-7-ch', 'Module 7 Challenge', { icon: '📚', name: 'Module Master' }, ['Import modules three ways', 'Use math and statistics', 'Know random’s ranges'], [
-    mcq(1, 'math.ceil(3.01) is…', ['4', '3', '3.0', '4.0'], 'Round up to an int.', { mono: true }),
-    mcq(2, 'statistics.median([5, 1, 3]) is…', ['3', '1', '5', '9'], 'The middle when sorted.', { mono: true }),
-    mcq(3, 'random.randrange(1, 5) can never return…', ['5', '1', '3', '4'], 'Stop is left out.', { mono: true }),
-    mcq(4, 'After import math as m, sqrt is called as…', ['m.sqrt(9)', 'math.sqrt(9)', 'sqrt(9)', 'm::sqrt(9)'], 'The alias.', { mono: true }),
-    mcq(5, 'math.floor(-2.5) is…', ['-3', '-2', '-2.5', '2'], 'Down, towards minus infinity.', { mono: true }),
+    mcq(1, 'math.ceil(3.01) is…', ['4', '3', '3.0', '4.0'], 'The next whole number above 3.01 is 4.', { mono: true, hint: 'ceil comes from “ceiling”. It goes up, and gives a whole number.' }),
+    mcq(2, 'statistics.median([5, 1, 3]) is…', ['3', '1', '5', '9'], 'The median is the middle value of the sorted list.', { mono: true, hint: 'Put them in order first: 1, 3, 5.' }),
+    mcq(3, 'random.randrange(1, 5) can never return…', ['5', '1', '3', '4'], 'The second number is never included.', { mono: true, hint: 'It works like range.' }),
+    mcq(4, 'After import math as m, sqrt is called as…', ['m.sqrt(9)', 'math.sqrt(9)', 'sqrt(9)', 'm::sqrt(9)'], 'm is now the name of the module.', { mono: true, hint: 'After as, the old name is no longer there.' }),
+    mcq(5, 'math.floor(-2.5) is…', ['-3', '-2', '-2.5', '2'], 'floor always goes to the smaller number, and -3 is smaller than -2.', { mono: true, hint: 'Which way is down from -2.5 on a number line?' }),
     swipe([
       ['math.sqrt returns a float', true, '7.0.'],
       ['random.random() can return 1', false, 'Up to, not including, 1.'],
@@ -49,7 +49,7 @@ export const CBSE_M7: Lesson[] = [
       ['from math import * is the safest import', false, 'Names can clash.'],
     ]),
     pairs([['ceil', 'Up'], ['floor', 'Down'], ['mean', 'Average'], ['randint', 'Random whole number']], 'Module functions.'),
-    pickCode('Which prints a random dice roll?', ['import random; print(random.randint(1, 6))', 'import random; print(random.randint(0, 6))', 'print(random(6))', 'import math; print(math.random(6))'], '1 to 6.'),
+    pickCode('Which prints a random dice roll?', ['import random; print(random.randint(1, 6))', 'import random; print(random.randint(0, 6))', 'print(random(6))', 'import math; print(math.random(6))'], 'randint(1, 6) gives 1, 2, 3, 4, 5 or 6.', 'A dice has no 0. And randint includes both ends.'),
     bugTask(['import statistics', 'print(statistic.mean([2, 4]))'], [[2, 'statistic.mean', 'statistics.mean']], 'Use the module’s exact name.'),
     predictTask(['import math', 'print(math.gcd(24, 36), int(math.sqrt(50)))'], 'What does it print?', ['12 7', '6 7', '12 7.07', '12 8'], 'gcd 12; √50 ≈ 7.07, int drops the rest.'),
     task(OLD, 'cbse-modules', BOARD),
@@ -77,11 +77,11 @@ export const CBSE_M7: Lesson[] = [
   ]),
 
   challenge('cbse-i-8-ch', 'Module 8 Challenge', { icon: '🛟', name: 'Error Handler' }, ['Catch common exceptions', 'Use else and finally', 'Raise your own'], [
-    mcq(1, 'int("12.5") raises…', ['ValueError', 'TypeError', 'ZeroDivisionError', 'Nothing'], 'Not a whole number.', { mono: true }),
-    mcq(2, '[1, 2, 3][3] raises…', ['IndexError', 'KeyError', 'ValueError', 'Nothing'], 'Past the end.', { mono: true }),
-    mcq(3, 'When does the else of a try run?', ['When no exception happened', 'Always', 'After an exception', 'Never'], 'Success path.', { mono: true }),
-    mcq(4, 'Which starts an exception on purpose?', ['raise', 'throw', 'except', 'error'], 'Python’s keyword.', { mono: true }),
-    mcq(5, '"5" + 5 raises…', ['TypeError', 'ValueError', 'SyntaxError', 'Nothing'], 'Mixing types.', { mono: true }),
+    mcq(1, 'int("12.5") raises…', ['ValueError', 'TypeError', 'ZeroDivisionError', 'Nothing'], 'int cannot read a text with a point in it. float("12.5") works.', { mono: true, hint: 'The type is right, since it is text. But is the value a whole number?' }),
+    mcq(2, '[1, 2, 3][3] raises…', ['IndexError', 'KeyError', 'ValueError', 'Nothing'], 'There is no item at index 3.', { mono: true, hint: 'The indexes are 0, 1 and 2.' }),
+    mcq(3, 'When does the else of a try run?', ['When nothing went wrong', 'Always', 'After an exception', 'Never'], 'It runs only if the try block finished without an error.', { mono: true, hint: 'It is the good path.' }),
+    mcq(4, 'Which starts an exception on purpose?', ['raise', 'throw', 'except', 'error'], 'raise ValueError("…") starts an exception. Python has no throw.', { mono: true, hint: 'You lift it up, like a flag.' }),
+    mcq(5, '"5" + 5 raises…', ['TypeError', 'ValueError', 'SyntaxError', 'Nothing'], 'Python does not mix the types for you. Use int("5") + 5.', { mono: true, hint: 'The problem is that one is text and the other is a number.' }),
     swipe([
       ['A SyntaxError can be caught at run time', false, 'The program doesn’t start.'],
       ['One try can have several except blocks', true, 'One per kind.'],
@@ -89,7 +89,7 @@ export const CBSE_M7: Lesson[] = [
       ['except: with no name catches everything', true, 'But name the error when you can.'],
     ]),
     pairs([['try', 'Risky code'], ['except', 'Handle'], ['else', 'No error'], ['finally', 'Always']], 'The blocks.'),
-    pickCode('Which handler catches int("abc")?', ['except ValueError:', 'except TypeError:', 'except KeyError:', 'except ZeroDivisionError:'], 'A bad value for int.'),
+    pickCode('Which handler catches int("abc")?', ['except ValueError:', 'except TypeError:', 'except KeyError:', 'except ZeroDivisionError:'], 'The type is fine and the value is bad, so it is a ValueError.', 'int accepts text, but this text is not a number.'),
     bugTask(['try:', '    x = 10 / 0', 'except ValueError:', '    print("oops")'], [[3, 'ValueError', 'ZeroDivisionError']], 'Catch the error that is really raised.'),
     predictTask(['def f():', '    try:', '        return "try"', '    finally:', '        print("finally")', 'print(f())'], 'What is the last line printed?', ['try', 'finally', 'None', 'An error'], 'finally prints first, then the returned value is printed.'),
     task(OLD, 'cbse-exceptions', BOARD),
@@ -122,11 +122,11 @@ export const CBSE_M7: Lesson[] = [
   ]),
 
   challenge('cbse-i-9-ch', 'Module 9 Challenge', { icon: '📂', name: 'File Reader' }, ['Open files in the right mode', 'Read lines, words and characters', 'Write and append text'], [
-    mcq(1, 'What is the default mode of open()?', ['"r"', '"w"', '"a"', '"rb"'], 'Read text.', { mono: true }),
-    mcq(2, 'f.readlines() returns…', ['A list of lines', 'One string', 'The first line', 'The number of lines'], 'Each with its \\n.', { mono: true }),
-    mcq(3, 'Why use with open(…) as f?', ['It closes the file automatically', 'It is faster', 'It reads binary', 'It locks the file'], 'Even after errors.'),
-    mcq(4, 'Which adds text to the end of a file?', ['open(name, "a")', 'open(name, "w")', 'open(name, "r")', 'open(name, "x")'], 'Append.', { mono: true }),
-    mcq(5, 'f.tell() gives…', ['The pointer’s position', 'The file size', 'The number of lines', 'The file name'], 'Where you are.', { mono: true }),
+    mcq(1, 'What is the default mode of open()?', ['"r"', '"w"', '"a"', '"rb"'], 'The file is opened for reading, as text.', { mono: true, hint: 'If you give no mode, you cannot change the file.' }),
+    mcq(2, 'f.readlines() returns…', ['A list of lines', 'One string', 'The first line', 'The number of lines'], 'Each item is one line, with its \\n at the end.', { mono: true, hint: 'The name ends with s, so there is more than one.' }),
+    mcq(3, 'Why use with open(…) as f?', ['It closes the file for you', 'It reads the file faster', 'It reads binary files', 'It locks the file'], 'The file is closed even if an error happens inside.', { hint: 'What do people often forget to do at the end?' }),
+    mcq(4, 'Which adds text to the end of a file?', ['open(name, "a")', 'open(name, "w")', 'open(name, "r")', 'open(name, "x")'], 'a adds to the end. w would delete the old text first.', { mono: true, hint: 'The letter stands for “append”.' }),
+    mcq(5, 'f.tell() gives…', ['The pointer’s position', 'The file size', 'The number of lines', 'The file name'], 'It says how many bytes the pointer is from the start.', { mono: true, hint: 'The file has a pointer that moves as you read.' }),
     swipe([
       ['"r" fails if the file doesn’t exist', true, 'FileNotFoundError.'],
       ['write() adds a new line by itself', false, 'Add \\n yourself.'],
@@ -134,7 +134,7 @@ export const CBSE_M7: Lesson[] = [
       ['for line in f reads one line at a time', true, 'Memory-friendly.'],
     ]),
     pairs([['read()', 'Whole file'], ['readline()', 'One line'], ['readlines()', 'List of lines'], ['seek(0)', 'Back to start']], 'Reading.'),
-    pickCode('Which counts the lines in data.txt?', ['with open("data.txt") as f: print(len(f.readlines()))', 'print(len(open("data.txt")))', 'with open("data.txt") as f: print(f.count("\\n") + 1)', 'print(open("data.txt").lines)'], 'A list of lines, then len.'),
+    pickCode('Which counts the lines in data.txt?', ['with open("data.txt") as f: print(len(f.readlines()))', 'print(len(open("data.txt")))', 'with open("data.txt") as f: print(f.count("\\n") + 1)', 'print(open("data.txt").lines)'], 'len of that list is the number of lines.', 'readlines gives one item for every line.'),
     bugTask(['f = open("notes.txt", "w")', 'f.write(42)', 'f.close'], [[2, 'f.write(42)', 'f.write("42")'], [3, 'f.close', 'f.close()']], 'write needs a string, and close needs brackets.'),
     predictTask(['with open("t.txt", "w") as f:', '    f.write("ab\\ncd\\n")', 'with open("t.txt") as f:', '    f.readline()', '    print(f.readline().strip())'], 'What does it print?', ['cd', 'ab', 'abcd', 'An empty line'], 'The first readline takes “ab”; the next gives “cd”.'),
     task(OLD, 'cbse-files', BOARD),
@@ -165,11 +165,11 @@ export const CBSE_M7: Lesson[] = [
   ]),
 
   challenge('cbse-i-10-ch', 'Module 10 Challenge', { icon: '🥒', name: 'Record Keeper' }, ['Store records with pickle', 'Read records until EOFError', 'Write and read CSV files'], [
-    mcq(1, 'Which mode writes a binary file?', ['"wb"', '"w"', '"bw+"', '"b"'], 'Write binary.', { mono: true }),
-    mcq(2, 'Which writes an object to a binary file?', ['pickle.dump(obj, f)', 'pickle.load(f)', 'f.write(obj)', 'csv.dump(obj)'], 'dump writes.', { mono: true }),
-    mcq(3, 'What signals the end while loading records?', ['EOFError', 'None', 'StopIteration', 'An empty dict'], 'End of file.', { mono: true }),
-    mcq(4, 'Why newline="" with csv files?', ['To stop blank lines between rows', 'For speed', 'To read binary', 'It is required for pickle'], 'csv handles line endings.'),
-    mcq(5, 'csv.reader gives "82" for 82. To add it, use…', ['int(row[1])', 'row[1] + 0', 'float(row)', 'row[1].int()'], 'Convert.', { mono: true }),
+    mcq(1, 'Which mode writes a binary file?', ['"wb"', '"w"', '"bw+"', '"b"'], 'Use it with pickle.dump.', { mono: true, hint: 'Two letters: one for write and one for binary.' }),
+    mcq(2, 'Which writes an object to a binary file?', ['pickle.dump(obj, f)', 'pickle.load(f)', 'f.write(obj)', 'csv.dump(obj)'], 'pickle.dump writes the object, and pickle.load reads it back.', { mono: true, hint: 'One function dumps into the file, and the other loads from it.' }),
+    mcq(3, 'What signals the end while loading records?', ['EOFError', 'None', 'StopIteration', 'An empty dict'], 'load raises it when there is nothing left, so you catch it to stop the loop.', { mono: true, hint: 'The name is short for “end of file”, and it is an exception.' }),
+    mcq(4, 'Why newline="" with csv files?', ['It stops extra blank lines', 'It is faster', 'It reads binary files', 'pickle needs it'], 'The csv module makes its own line ends, so Python must not add more.', { hint: 'What would you see between the rows on Windows without it?' }),
+    mcq(5, 'csv.reader gives "82" for 82. To add it, use…', ['int(row[1])', 'row[1] + 0', 'float(row)', 'row[1].int()'], 'int changes "82" to 82, and then you can add it.', { mono: true, hint: 'A csv file is text, so every value is a string.' }),
     swipe([
       ['pickle files can be read in a text editor', false, 'They are bytes.'],
       ['writerows writes many rows at once', true, 'A list of rows.'],
@@ -177,7 +177,7 @@ export const CBSE_M7: Lesson[] = [
       ['load reads the whole file at once', false, 'One object per call.'],
     ]),
     pairs([['dump', 'Write object'], ['load', 'Read object'], ['writerow', 'One CSV row'], ['reader', 'CSV rows']], 'File functions.'),
-    pickCode('Which line reads one record from binary file f?', ['rec = pickle.load(f)', 'rec = f.readline()', 'rec = pickle.dump(f)', 'rec = csv.reader(f)'], 'load reads one object.'),
+    pickCode('Which line reads one record from binary file f?', ['rec = pickle.load(f)', 'rec = f.readline()', 'rec = pickle.dump(f)', 'rec = csv.reader(f)'], 'Each call of load reads the next object.', 'One function dumps, and the other one loads.'),
     bugTask(['import csv', 'with open("m.csv", "w") as f:', '    csv.writer(f).writerow("Ava", 82)'], [[2, '"w")', '"w", newline="")'], [3, 'writerow("Ava", 82)', 'writerow(["Ava", 82])']], 'newline="" for csv, and a row is one list.'),
     predictTask(['import pickle', 'with open("n.dat", "wb") as f:', '    for n in [4, 9, 2]:', '        pickle.dump(n, f)', 'total = 0', 'with open("n.dat", "rb") as f:', '    try:', '        while True:', '            total += pickle.load(f)', '    except EOFError:', '        pass', 'print(total)'], 'What does it print?', ['15', '4', '0', 'An error'], 'Three loads, then EOFError.'),
     task(OLD, 'cbse-binary', BOARD),
@@ -194,7 +194,7 @@ export const CBSE_M7: Lesson[] = [
       ['Balanced brackets', ['def balanced(s):', '    stack = []', '    for ch in s:', '        if ch == "(":', '            stack.append(ch)', '        elif ch == ")":', '            if not stack:', '                return False', '            stack.pop()', '    return not stack', 'print(balanced("(a(b)c)"), balanced("(()"), balanced(")("))'], 'Every ) must match an open (.', ['True False False']],
     ]),
     predict('Find the output', ['s = []', 'for n in [3, 7, 1, 8]:', '    if n % 2:', '        s.append(n)', 'print(s.pop() + s.pop())'], [
-      [5, 'What is printed?', ['8', '10', '4'], 'Odd numbers pushed: 3, 7, 1. Pop 1, then 7.', { out: true }],
+      [5, 'What is printed?', ['8', '10', '4'], 'pop gives 1, then 7, and 1 + 7 = 8.', { out: true }, 'Only odd numbers are pushed: 3, 7, 1. Take the last two.'],
     ]),
     tapbug('IndexError: pop from empty list', ['stack = []', 'print(stack.pop())'], [[2, 'print(stack.pop())', 'print(stack.pop() if stack else "Underflow")']], 'Check for an empty stack (underflow) first.'),
     check('Which order does a stack follow?', ['LIFO: last in, first out', 'FIFO: first in, first out', 'Sorted', 'Random'], 'Plates.', 'A queue is FIFO.'),
@@ -206,11 +206,11 @@ export const CBSE_M7: Lesson[] = [
   ]),
 
   challenge('cbse-i-11-ch', 'Module 11 Challenge', { icon: '🥞', name: 'Stack Builder' }, ['Push, pop and peek', 'Handle underflow', 'Use a stack to reverse and match'], [
-    mcq(1, 'Push 1, 2, 3, then pop. What comes out?', ['3', '1', '2', '[1, 2]'], 'Last in.', { mono: true }),
-    mcq(2, 'Which list method pushes?', ['append', 'insert(0)', 'push', 'add'], 'To the end.', { mono: true }),
-    mcq(3, 'What is underflow?', ['Popping an empty stack', 'A full stack', 'A sorted stack', 'Pushing None'], 'Nothing to pop.'),
-    mcq(4, 'How do you peek at the top of stack S?', ['S[-1]', 'S[0]', 'S.pop()', 'S.top'], 'The end of the list.', { mono: true }),
-    mcq(5, 'Which uses a stack?', ['Undo in an editor', 'A queue at a ticket counter', 'Sorting by name', 'A phone book'], 'Last action first.'),
+    mcq(1, 'Push 1, 2, 3, then pop. What comes out?', ['3', '1', '2', '[1, 2]'], 'Last in, first out. 3 went on last.', { mono: true, hint: 'Think of a pile of plates.' }),
+    mcq(2, 'Which list method pushes?', ['append', 'insert(0)', 'push', 'add'], 'append puts the item at the end, and pop takes it from there.', { mono: true, hint: 'The top of the stack is the end of the list.' }),
+    mcq(3, 'What is underflow?', ['Popping an empty stack', 'A full stack', 'A sorted stack', 'Pushing None'], 'Test that the stack is not empty before you pop.', { hint: 'Under means too low: there is nothing left.' }),
+    mcq(4, 'How do you peek at the top of stack S?', ['S[-1]', 'S[0]', 'S.pop()', 'S.top'], 'S[-1] shows the top, and pop would remove it.', { mono: true, hint: 'Look at the last item, but do not take it away.' }),
+    mcq(5, 'Which uses a stack?', ['Undo in an editor', 'A queue at a ticket counter', 'Sorting by name', 'A phone book'], 'Undo takes back the newest action first. A ticket line is a queue.', { hint: 'In which one is the last thing you did the first to go?' }),
     swipe([
       ['A stack is FIFO', false, 'LIFO.'],
       ['pop() removes and returns the top', true, 'The last item.'],
@@ -218,7 +218,7 @@ export const CBSE_M7: Lesson[] = [
       ['Function calls are tracked on a stack', true, 'The call stack.'],
     ]),
     pairs([['append', 'Push'], ['pop()', 'Pop'], ['S[-1]', 'Peek'], ['not S', 'Empty?']], 'Stack operations.'),
-    pickCode('Which pops safely?', ['item = S.pop() if S else None', 'item = S.pop(0)', 'item = S[-1]; S.pop(-2)', 'item = S.remove()'], 'Check first.'),
+    pickCode('Which pops safely?', ['item = S.pop() if S else None', 'item = S.pop(0)', 'item = S[-1]; S.pop(-2)', 'item = S.remove()'], 'The if tests the stack first, so there is no error.', 'What if the stack is empty?'),
     bugTask(['def push(S, x):', '    S.insert(0, x)', 'def pop(S):', '    return S.pop()'], [[2, 'S.insert(0, x)', 'S.append(x)']], 'Push and pop must use the same end of the list.'),
     predictTask(['S = []', 'for ch in "abc":', '    S.append(ch)', 'S.pop()', 'S.append("z")', 'print("".join(S))'], 'What does it print?', ['abz', 'zab', 'abcz', 'az'], 'c is popped, z pushed.'),
     task(OLD, 'cbse-stack', BOARD),
@@ -252,11 +252,11 @@ export const CBSE_M7: Lesson[] = [
   ]),
 
   sql.challenge('cbse-i-12-ch', 'Module 12 Challenge', { icon: '🔎', name: 'Query Writer' }, ['Filter rows with conditions', 'Group and count', 'Join two tables'], [
-    mcq(1, "WHERE name LIKE 'S%' matches names that…", ['Start with S', 'End with S', 'Contain S', 'Are exactly S'], '% after S.', { mono: true }),
-    mcq(2, 'Which is a DDL command?', ['ALTER TABLE', 'UPDATE', 'SELECT', 'INSERT'], 'Structure.', { mono: true }),
-    mcq(3, 'Cardinality of a table is its number of…', ['Rows', 'Columns', 'Keys', 'Tables'], 'Degree is columns.'),
-    mcq(4, 'Which removes rows but keeps the table?', ['DELETE FROM t', 'DROP TABLE t', 'ALTER TABLE t', 'REMOVE t'], 'DML.', { mono: true }),
-    mcq(5, 'COUNT(phone) skips…', ['NULL values', 'Duplicates', 'Zero', 'Strings'], 'Only real values count.', { mono: true }),
+    mcq(1, "WHERE name LIKE 'S%' matches names that…", ['Start with S', 'End with S', 'Contain S', 'Are exactly S'], 'S must come first, and anything may follow.', { mono: true, hint: '% stands for any text. Where is it?' }),
+    mcq(2, 'Which is a DDL command?', ['ALTER TABLE', 'UPDATE', 'SELECT', 'INSERT'], 'ALTER TABLE changes the columns. The others work with rows.', { mono: true, hint: 'DDL changes the structure of a table, not the data in it.' }),
+    mcq(3, 'Cardinality of a table is its number of…', ['Rows', 'Columns', 'Keys', 'Tables'], 'A table with 50 students has a cardinality of 50.', { hint: 'Degree is the number of columns. This is the other one.' }),
+    mcq(4, 'Which removes rows but keeps the table?', ['DELETE FROM t', 'DROP TABLE t', 'ALTER TABLE t', 'REMOVE t'], 'DELETE FROM takes the rows out, and the table stays.', { mono: true, hint: 'One command removes the whole table. You want only to empty it.' }),
+    mcq(5, 'COUNT(phone) skips…', ['NULL values', 'Duplicates', 'Zero', 'Strings'], 'COUNT of a column counts only rows with a value there.', { mono: true, hint: 'What is there to count when no value is written?' }),
     swipe([
       ['BETWEEN 1000 AND 2000 includes 2000', true, 'Both ends.'],
       ['ORDER BY sorts ascending by default', true, 'Add DESC to reverse.'],
@@ -264,7 +264,7 @@ export const CBSE_M7: Lesson[] = [
       ['HAVING filters groups', true, 'After GROUP BY.'],
     ]),
     pairs([['DISTINCT', 'No repeats'], ['LIKE', 'Pattern'], ['IN', 'In a list'], ['GROUP BY', 'Groups']], 'SQL keywords.'),
-    pickCode('Which shows trains from Madrid, cheapest first?', ["SELECT name FROM trains WHERE from_city = 'Madrid' ORDER BY fare;", "SELECT name FROM trains ORDER BY fare WHERE from_city = 'Madrid';", "SELECT name WHERE from_city = 'Madrid' FROM trains;", "SELECT name FROM trains WHERE from_city == Madrid;"], 'WHERE before ORDER BY.'),
+    pickCode('Which shows trains from Madrid, cheapest first?', ["SELECT name FROM trains WHERE from_city = 'Madrid' ORDER BY fare;", "SELECT name FROM trains ORDER BY fare WHERE from_city = 'Madrid';", "SELECT name WHERE from_city = 'Madrid' FROM trains;", "SELECT name FROM trains WHERE from_city == Madrid;"], 'WHERE comes before ORDER BY, and text goes in single quotes.', 'First choose the rows, and then put them in order.'),
     bugTask(['SELECT city, COUNT(*)', 'FROM passengers', 'WHERE COUNT(*) > 1', 'GROUP BY city;'], [[3, 'WHERE COUNT(*) > 1', 'HAVING COUNT(*) > 1']], 'Conditions on groups use HAVING (after GROUP BY).'),
     predictTask(['import sqlite3', 'db = sqlite3.connect(":memory:")', 'db.execute("CREATE TABLE s (name TEXT, marks INTEGER)")', 'db.executemany("INSERT INTO s VALUES (?, ?)", [("Ava", 82), ("Reed", 91), ("Zoey", 77)])', 'print(db.execute("SELECT COUNT(*) FROM s WHERE marks BETWEEN 77 AND 82").fetchone()[0])'], 'What does it print?', ['2', '1', '3', '0'], 'Both ends included.'),
     task(OLD, 'cbse-sql', BOARD),

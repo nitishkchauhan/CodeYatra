@@ -8,7 +8,7 @@ export const PY_I_M5: Lesson[] = [
     atWork('Felix', ['Ten scripts call fare(450). Now the desk wants an optional student discount.', 'Add the new parameter with a default, so all the old calls keep working.']),
     run('Call it different ways', 'Pick a call. Can you take ₹50 off?', ['def fare(base, fee=20, discount=0):', '    return base + fee - discount', 'print({{v}})'], ['fare(450)', 'fare(450, 30)', 'fare(450, discount=50)', 'fare(base=300, fee=0)', 'fare(fee=10)'], { goal: '420', caption: 'Defaults fill in what you leave out. Keyword arguments name what you pass, so the order doesn’t matter.' }),
     predict('Which value goes where?', ['def ticket(train, seats=1, seat="Any"):', '    return f"{train} x{seats} ({seat})"', 'a = ticket("90101")', 'b = ticket("90102", seat="Window")', 'print(a, b, sep=" | ")'], [
-      [5, 'What will it print?', ['90101 x1 (Any) | 90102 x1 (Window)', '90101 x1 (Any) | 90102 xWindow (Any)', '90101 x0 () | 90102 x1 (Window)'], 'seat="Window" skips seats, which keeps its default of 1.', { out: true }],
+      [5, 'What will it print?', ['90101 x1 (Any) | 90102 x1 (Window)', '90101 x1 (Any) | 90102 xWindow (Any)', '90101 x0 () | 90102 x1 (Window)'], 'seats keeps its default of 1 in both calls.', { out: true }, 'The second call names only seat. What happens to seats?'],
     ]),
     toggleRun('The list default trap', [
       ['Default []', ['def add(train, saved=[]):', '    saved.append(train)', '    return saved', 'print(add("90101"))', 'print(add("90102"))'], 'The same list is reused on every call, so 90101 is still there!', ["['90101']", "['90101', '90102']"]],
@@ -29,7 +29,7 @@ export const PY_I_M5: Lesson[] = [
     run('Any details by name', 'Pick a call. Can you log a cancelled train?', ['def log(event, **details):', '    extra = ", ".join(f"{k}={v}" for k, v in details.items())', '    print(f"[{event}] {extra}")', '{{v}}'], ['log("booked", train="90101", seats=2)', 'log("refund")', 'log("booked", **{"train": "90104", "seats": 1})', 'log("cancelled", train="90103")'], { goal: '[cancelled] train=90103', caption: '**details collects named values into a dictionary.' }),
     matchUp('Stars', [['def f(*args)', 'Collect extra values (a tuple)'], ['def f(**kwargs)', 'Collect extra named values (a dict)'], ['f(*items)', 'Spread a list into values'], ['f(**opts)', 'Spread a dict into names']], 'One star for values, two for names.'),
     predict('Collect and count', ['def count(*items, **opts):', '    return len(items) + len(opts)', 'n = count("a", "b", sep="-")', 'print(n)'], [
-      [4, 'What will it print?', ['3', '2', '1'], 'Two values in items, and one named value in opts.', { out: true }],
+      [4, 'What will it print?', ['3', '2', '1'], '"a" and "b" go into items, and sep goes into opts.', { out: true }, 'How many values have no name, and how many have one?'],
     ]),
     tapbug('TypeError: total() takes 1 positional argument but 3 were given', ['def total(fares):', '    return sum(fares)', 'print(total(450, 300, 120))'], [[1, '(fares)', '(*fares)']], 'A star lets the function take any number of values.'),
     recap([
@@ -46,7 +46,7 @@ export const PY_I_M5: Lesson[] = [
       ['global', ['fee = 20', 'def raise_fee():', '    global fee', '    fee = 30', 'raise_fee()', 'print(fee)'], 'global changes the outside one, but returning a value is usually clearer.', ['30']],
     ]),
     predict('Local or global?', ['total = 0', 'def add(x):', '    total = x * 2', '    return total', 'result = add(5)', 'print(total, result)'], [
-      [6, 'What will it print?', ['0 10', '10 10', '0 5'], 'The total inside add is a different, local variable.', { out: true }],
+      [6, 'What will it print?', ['0 10', '10 10', '0 5'], 'The outer total stays 0, and add returns 10.', { out: true }, 'The total inside the function is a new, local one.'],
     ]),
     reveal('Type hints', [
       ['def fare(base: int, fee: int = 20) -> int:', 'Hints say what goes in and what comes out.'],
@@ -65,11 +65,11 @@ export const PY_I_M5: Lesson[] = [
   ]),
 
   challenge('py-i-5-ch', 'Module 5 Challenge', { icon: '🛠', name: 'Function Pro' }, ['Add optional parameters with defaults', 'Take any number of values with * and **', 'Understand scope, and describe functions with type hints'], [
-    mcq(1, 'Why add new parameters with defaults?', ['Old calls keep working', 'It is faster', 'Python requires it', 'To hide them'], 'Nobody else has to change their code.'),
-    mcq(2, 'What does *args collect?', ['Extra values, as a tuple', 'Extra named values', 'Only the first value', 'Errors'], 'One star: values.'),
-    mcq(3, 'What does **kwargs collect?', ['Extra named values, as a dict', 'A list', 'Keywords like if and for', 'Nothing'], 'Two stars: names.'),
-    mcq(4, 'A variable set inside a function is…', ['Local to that function', 'Global', 'Shared by all functions', 'A constant'], 'It lives and dies with the call.'),
-    mcq(5, 'Do type hints stop wrong values when the code runs?', ['No, they are for people and tools', 'Yes, always', 'Only for int', 'Only in classes'], 'Python ignores them at run time.'),
+    mcq(1, 'Why add new parameters with defaults?', ['Old calls keep working', 'It is faster', 'Python requires it', 'To hide them'], 'They do not pass the new value, and the default fills it in.', { hint: 'Think of all the places that call the function already.' }),
+    mcq(2, 'What does *args collect?', ['Extra values, as a tuple', 'Extra named values', 'Only the first value', 'All the errors'], 'You can pass as many as you like, and they come as a tuple.', { hint: 'One star is for values without a name.' }),
+    mcq(3, 'What does **kwargs collect?', ['Extra named values, as a dict', 'Extra values, as a list', 'Words like if and for', 'Nothing at all'], 'Names and values come together as a dictionary.', { hint: 'kw is short for keyword. What do you write in front of each value?' }),
+    mcq(4, 'A variable set inside a function is…', ['Local to that function', 'Global', 'Shared by all functions', 'A constant'], 'It is made when the call starts and is gone when it ends.', { hint: 'Can you use it after the function has ended?' }),
+    mcq(5, 'Do type hints stop wrong values when the code runs?', ['No, they only help people and tools', 'Yes, in every call', 'Yes, but only for int', 'Yes, but only in classes'], 'Python does not check them when it runs. Tools like mypy do.', { hint: 'Who reads the hints: Python, or you and your editor?' }),
     swipe([
       ['A [] default is shared between calls', true, 'Use None instead.'],
       ['Keyword arguments can come before positional ones', false, 'Positional first.'],
@@ -77,7 +77,7 @@ export const PY_I_M5: Lesson[] = [
       ['Type hints change how Python runs code', false, 'They are only notes for tools.'],
     ]),
     pairs([['fee=20', 'A default'], ['*fares', 'Any number of values'], ['**details', 'Any named values'], ['-> int', 'What comes back']], 'Function tools.'),
-    pickCode('Which adds an optional discount without breaking fare(450)?', ['def fare(base, discount=0):', 'def fare(base, discount):', 'def fare(discount, base):', 'def fare(*discount, base):'], 'New parameters go last, with a default.'),
+    pickCode('Which adds an optional discount without breaking fare(450)?', ['def fare(base, discount=0):', 'def fare(base, discount):', 'def fare(discount, base):', 'def fare(*discount, base):'], 'The new parameter comes last and has a default.', 'The old call passes one value only.'),
     bugTask(['def add(train, saved=[]):', 'def total(fares): return sum(fares)', 'print(total(450, 300))', 'def fare(fee=20, base):'], [[1, 'saved=[]', 'saved=None'], [2, 'total(fares)', 'total(*fares)'], [4, 'fee=20, base', 'base, fee=20']], 'Lists make bad defaults, a star takes many values, and parameters with defaults come last.'),
     predictTask(['def fare(base, fee=20, discount=0):', '    return base + fee - discount', 'print(fare(300, discount=20))'], 'What does it print?', ['300', '280', '320', '260'], '300 + 20 (default fee) - 20.'),
     arrange(['def total(*fares):', '    return sum(fares)', 'print(total(450, 300))'], 'define the function, then call it', ['750']),

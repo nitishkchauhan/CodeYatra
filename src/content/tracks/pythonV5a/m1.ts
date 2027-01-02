@@ -14,8 +14,8 @@ export const PY_A_M1: Lesson[] = [
       ['Fast and repeatable', 'The same answer every run, in milliseconds.', '⚡'],
     ]),
     predict('Which check fails?', ['def with_fee(fare):', '    return fare + 20', 'checks = [with_fee(100) == 120, with_fee(0) == 0, with_fee(450) == 470]', 'failed = checks.index(False)', 'print("Check", failed + 1, "failed")'], [
-      [3, 'What will checks be?', ['[True, False, True]', '[True, True, True]', '[False, False, True]'], 'with_fee(0) is 20, not 0.', { var: 'checks' }],
-      [5, 'What will it print?', ['Check 2 failed', 'Check 1 failed', 'Check 3 failed'], 'index finds the first False, at position 1.', { out: true }],
+      [3, 'What will checks be?', ['[True, False, True]', '[True, True, True]', '[False, False, True]'], 'with_fee(0) is 20 and not 0, so the second check fails.', { var: 'checks' }, 'The function always adds 20, even to 0.'],
+      [5, 'What will it print?', ['Check 2 failed', 'Check 1 failed', 'Check 3 failed'], 'The first False is at position 1, and 1 + 1 = 2.', { out: true }, 'index counts from 0, and then 1 is added.'],
     ]),
     check('What does assert x == 5 do when x is 5?', ['Nothing; the program carries on', 'Prints True', 'Stops with an error', 'Sets x to 5'], 'assert only speaks up when something is wrong.', 'A silent check.'),
     tapbug('The test never fails, even when fare is wrong', ['def test_fare():', '    fare(2, 450) == 900'], [[2, 'fare(2, 450) == 900', 'assert fare(2, 450) == 900']], 'A comparison on its own works something out and throws it away. assert turns it into a check.'),
@@ -59,7 +59,7 @@ export const PY_A_M1: Lesson[] = [
     ]),
     run('Find the edge', 'Pick a group size. Where does the discount start?', ['def group_fare(seats, price):', '    total = seats * price', '    if seats >= 5:', '        total = round(total * 0.9)', '    return total', 'print({{v}})'], ['group_fare(4, 300)', 'group_fare(5, 300)', 'group_fare(6, 333)', 'group_fare(0, 300)'], { caption: 'Test right at the edges: 4 and 5 seats, rounding, and 0.' }),
     predict('A bug on the edge', ['def group_fare(seats, price):', '    total = seats * price', '    if seats > 5:', '        total = round(total * 0.9)', '    return total', 'at_four = group_fare(4, 100)', 'at_five = group_fare(5, 100)', 'print(at_four, at_five)'], [
-      [8, 'What will it print?', ['400 500', '400 450', '360 450'], 'The rule says 5 or more, but the code says more than 5. A test for exactly 5 catches it.', { out: true }],
+      [8, 'What will it print?', ['400 500', '400 450', '360 450'], 'The rule says 5 or more, but the code says more than 5. A test for exactly 5 catches it.', { out: true }, 'Is 5 “more than 5”?'],
     ]),
     check('Which seat counts best test “5 or more get 10% off”?', ['4, 5 and 6', 'Only 10', 'Only 5', '100 and 200'], 'Just below, on, and just above the edge.', 'Where could the rule go wrong?'),
     tapbug('A group of 5 pays full price', ['    if seats > 5:'], [[1, 'seats > 5', 'seats >= 5']], '“5 or more” is >= 5.'),
@@ -71,11 +71,11 @@ export const PY_A_M1: Lesson[] = [
   ]),
 
   challenge('py-a-1-ch', 'Module 1 Challenge', { icon: '🧪', name: 'Tester' }, ['Check code with assert', 'Write test cases with unittest', 'Find edge cases and write tests first'], [
-    mcq(1, 'What does assert do when its condition is False?', ['Raises AssertionError', 'Prints False', 'Nothing', 'Returns None'], 'It stops loudly.'),
-    mcq(2, 'Which unittest method checks two values are equal?', ['assertEqual', 'assertSame', 'equals', 'checkEqual'], 'assertEqual(a, b).', { mono: true }),
-    mcq(3, 'How do you test that code raises ValueError?', ['with self.assertRaises(ValueError):', 'self.assertError()', 'try: … except: pass', 'assert ValueError'], 'A with block around the code.', { mono: true }),
-    mcq(4, 'What is an edge case?', ['A value at the limit of a rule, like exactly 5 seats', 'A rare Python error', 'The last test in a file', 'Code at the end of a function'], 'Where rules switch.'),
-    mcq(5, 'In test-first, what comes first?', ['A failing test', 'The code', 'The refactor', 'The release'], 'Red, green, refactor.'),
+    mcq(1, 'What does assert do when its condition is False?', ['Raises AssertionError', 'Prints False', 'Nothing', 'Returns None'], 'The program stops at once, and you see which check failed.', { hint: 'To assert means to say that something is surely true. What if it is not?' }),
+    mcq(2, 'Which unittest method checks two values are equal?', ['assertEqual', 'assertSame', 'equals', 'checkEqual'], 'assertEqual(a, b) fails if a and b are different, and it shows both.', { mono: true, hint: 'All these methods begin with “assert”. What do you want to say about the values?' }),
+    mcq(3, 'How do you test that code raises ValueError?', ['with self.assertRaises(ValueError):', 'self.assertError()', 'try: … except: pass', 'assert ValueError'], 'The test passes only if the code inside the with block raises ValueError.', { mono: true, hint: 'You say before the call that an error must come.' }),
+    mcq(4, 'What is an edge case?', ['A value at the limit of a rule', 'A rare Python error', 'The last test in a file', 'The last line of a function'], 'The code often goes wrong right at the limit, so test it.', { hint: 'Where does the rule change from one answer to another?' }),
+    mcq(5, 'In test-first, what comes first?', ['A failing test', 'The code', 'The refactor', 'The release'], 'First write a test that fails, then the code that makes it pass.', { hint: 'The colours are red, green, and then tidy up. What is red?' }),
     swipe([
       ['Test method names start with test_', true, 'That is how unittest finds them.'],
       ['One test should check many behaviours', false, 'One behaviour each, so failures are clear.'],
@@ -83,7 +83,7 @@ export const PY_A_M1: Lesson[] = [
       ['A comparison on its own line checks something', false, 'Use assert.'],
     ]),
     pairs([['assert', 'A quick check'], ['TestCase', 'A group of tests'], ['assertRaises', 'Expect an error'], ['Red, green, refactor', 'Test first']], 'Testing tools.'),
-    pickCode('Which checks that fare(0, 450) raises ValueError?', ['with self.assertRaises(ValueError): fare(0, 450)', 'self.assertEqual(fare(0, 450), ValueError)', 'assert fare(0, 450) == ValueError', 'self.assertTrue(ValueError)'], 'assertRaises wraps the call.'),
+    pickCode('Which checks that fare(0, 450) raises ValueError?', ['with self.assertRaises(ValueError): fare(0, 450)', 'self.assertEqual(fare(0, 450), ValueError)', 'assert fare(0, 450) == ValueError', 'self.assertTrue(ValueError)'], 'The call is inside the with block, so the test can catch the error.', 'You do not compare anything. You wait for an error.'),
     bugTask(['def check_fare(self):', '    fare(2, 450) == 900', '    if seats > 5:'], [[1, 'check_fare', 'test_fare'], [2, 'fare(2, 450) == 900', 'self.assertEqual(fare(2, 450), 900)'], [3, 'seats > 5', 'seats >= 5']], 'Tests are named test_…, a comparison needs an assert, and “5 or more” is >= 5.'),
     predictTask(['results = [True, True, False, True]', 'passed = results.count(True)', 'print(f"{passed} of {len(results)} passed")'], 'What does it print?', ['3 of 4 passed', '4 of 4 passed', '1 of 4 passed', '3 of 3 passed'], 'Three True values out of four.'),
     arrange(['def fare(seats, price):', '    return seats * price', 'assert fare(2, 450) == 900', 'print("Test passed")'], 'write the function, check it, then report', ['Test passed']),

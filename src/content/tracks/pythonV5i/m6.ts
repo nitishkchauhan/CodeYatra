@@ -134,11 +134,11 @@ export const PY_I_M6: Lesson[] = [
   ]),
 
   challenge('py-i-project', 'Final: City Travel Desk’s booking report', { icon: '🏆', name: 'Python Pro+' }, ['Read real data and skip the broken rows', 'Model bookings with a dataclass and a property', 'Count, date and format a report people can read'], [
-    mcq(1, 'What does @dataclass write for you?', ['__init__, __repr__ and __eq__', 'Your tests', 'A JSON file', 'A main function'], 'From the fields you list.'),
-    mcq(2, 'How is a @property read?', ['b.total, without brackets', 'b.total()', 'b["total"]', 'total(b)'], 'Like a field.', { mono: true }),
-    mcq(3, 'Which makes a child class?', ['class Sleeper(Ticket):', 'class Sleeper extends Ticket:', 'class Sleeper: Ticket', 'Sleeper = Ticket()'], 'The parent goes in brackets.', { mono: true }),
-    mcq(4, 'What does super().__init__(…) do?', ['Runs the parent’s __init__', 'Deletes the parent', 'Makes a new parent', 'Calls __str__'], 'Reuse the parent’s set-up.'),
-    mcq(5, 'Which special method does len() use?', ['__len__', '__size__', '__count__', '__str__'], 'len → __len__.', { mono: true }),
+    mcq(1, 'What does @dataclass write for you?', ['__init__, __repr__, __eq__', 'Your tests', 'A JSON file', 'A main function'], 'It makes them from the list of fields.', { hint: 'You would have to write them by hand for every class with fields.' }),
+    mcq(2, 'How is a @property read?', ['b.total, without brackets', 'b.total()', 'b["total"]', 'total(b)'], 'You write no brackets. Python calls the method for you.', { mono: true, hint: 'It feels like a field, even though a method runs.' }),
+    mcq(3, 'Which makes a child class?', ['class Sleeper(Ticket):', 'class Sleeper extends Ticket:', 'class Sleeper: Ticket', 'Sleeper = Ticket()'], 'The parent is written in the brackets.', { mono: true, hint: 'In Python there is no word “extends”.' }),
+    mcq(4, 'What does super().__init__(…) do?', ['Runs the parent’s __init__', 'Deletes the parent', 'Makes a new parent', 'Calls __str__'], 'The parent sets up its own fields, and you don’t write that again.', { hint: 'super is the class above, and __init__ sets things up.' }),
+    mcq(5, 'Which special method does len() use?', ['__len__', '__size__', '__count__', '__str__'], 'len(x) calls x.__len__().', { mono: true, hint: 'The special name is made from the function’s own name.' }),
     swipe([
       ['Special methods have double underscores', true, 'Like __str__ and __eq__.'],
       ['A child class must copy the parent’s code', false, 'It inherits it.'],
@@ -146,7 +146,7 @@ export const PY_I_M6: Lesson[] = [
       ['A @property needs brackets to read', false, 'Read it like a field.'],
     ]),
     pairs([['@dataclass', 'Writes the boring methods'], ['@property', 'A worked-out field'], ['super()', 'Reach the parent'], ['__eq__', 'What == means']], 'Class tools.'),
-    pickCode('Which compares two tickets by their train and fare?', ['def __eq__(self, other): return (self.train, self.fare) == (other.train, other.fare)', 'def __equal__(self, other): return True', 'def eq(self): return self.train', 'def __str__(self, other): return self == other'], 'The method must be called __eq__, and compare the fields.'),
+    pickCode('Which compares two tickets by their train and fare?', ['def __eq__(self, other): return (self.train, self.fare) == (other.train, other.fare)', 'def __equal__(self, other): return True', 'def eq(self): return self.train', 'def __str__(self, other): return self == other'], 'Python calls __eq__ when you write a == b.', 'The method has a fixed name, and it must compare the fields.'),
     bugTask(['class Sleeper(Ticket)', '    def __str__(self): print(self.train)', 'print(b.total())'], [[1, '(Ticket)', '(Ticket):'], [2, 'print(self.train)', 'return self.train'], [3, 'b.total()', 'b.total']], 'A class line ends with a colon, __str__ returns text, and properties have no brackets.'),
     predictTask(['from dataclasses import dataclass', '@dataclass', 'class Seat:', '    row: int', '    letter: str', 'a = Seat(4, "A")', 'b = Seat(4, "A")', 'print(a == b, a is b)'], 'What does it print?', ['True False', 'False False', 'True True', 'False True'], 'The dataclass == compares the fields; is asks whether it is the very same object.'),
     project(1, {

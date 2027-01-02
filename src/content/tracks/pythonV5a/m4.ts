@@ -10,7 +10,7 @@ export const PY_A_M4: Lesson[] = [
       ['Generator', ['def squares(n):', '    for i in range(n):', '        yield i * i', 'gen = squares(5)', 'print(next(gen), next(gen), list(gen))'], 'yield hands out one value and pauses until the next one is asked for.', ['0 1 [4, 9, 16]']],
     ]),
     predict('Pause and carry on', ['def countdown(n):', '    while n > 0:', '        yield n', '        n -= 1', 'c = countdown(3)', 'first = next(c)', 'rest = list(c)', 'again = list(c)', 'print(first, rest, again)'], [
-      [9, 'What will it print?', ['3 [2, 1] []', '3 [2, 1] [2, 1]', '3 [3, 2, 1] []'], 'next takes the 3, list takes the rest, and then the generator is used up.', { out: true }],
+      [9, 'What will it print?', ['3 [2, 1] []', '3 [2, 1] [2, 1]', '3 [3, 2, 1] []'], 'next takes 3, list takes 2 and 1, and after that the generator is empty.', { out: true }, 'next takes one value. What is left for the first list, and what for the second?'],
     ]),
     run('A million lines, lazily', 'Pick what to do with the log.', ['def log_lines():', '    for i in range(1, 1_000_001):', '        yield f"line {i}: ERROR" if i % 3 == 0 else f"line {i}: booked"', 'lines = log_lines()', 'print({{v}})'], ['next(lines)', 'next(line for line in lines if "ERROR" in line)', 'sum(1 for line in lines if "ERROR" in line)'], { caption: 'A million lines go past, but only one is in memory at a time.' }),
     check('What does calling a function that contains yield give back?', ['A generator; nothing runs until you ask for a value', 'A list', 'The first value', 'None'], 'The body only runs when next() asks.', 'It is lazy.'),
@@ -31,8 +31,8 @@ export const PY_A_M4: Lesson[] = [
       [4, 'sum pulls values through the whole pipeline. Only now does anything run.'],
     ], { minTaps: 3 }),
     predict('Lazy until asked', ['log = ["a 1", "b 2", "c 3"]', 'nums = (int(x.split()[1]) for x in log)', 'first = next(nums)', 'left = sum(nums)', 'print(first, left)'], [
-      [3, 'What will first be?', ['1', '6', '3'], 'next takes just the first value.', { var: 'first' }],
-      [4, 'What will left be?', ['5', '6', '3'], 'Only 2 and 3 are left.', { var: 'left' }],
+      [3, 'What will first be?', ['1', '6', '3'], 'The first line is "a 1", so the value is 1.', { var: 'first' }, 'next takes one value and then stops.'],
+      [4, 'What will left be?', ['5', '6', '3'], '2 + 3 = 5.', { var: 'left' }, 'The 1 has been taken already.'],
     ]),
     check('Why use (x for x in …) instead of [x for x in …] for a huge file?', ['It doesn’t hold every value in memory', 'It is easier to read', 'It sorts the values', 'It can be used many times'], 'Round brackets make a generator.', 'Think about memory.'),
     truth([
@@ -52,8 +52,8 @@ export const PY_A_M4: Lesson[] = [
     run('Tools for streams', 'Pick a tool.', ['from itertools import chain, groupby, islice', 'monday = ["90101", "90102", "90101"]', 'tuesday = ["90104"]', 'print({{v}})'], ['list(chain(monday, tuesday))', 'list(islice(chain(monday, tuesday), 2))', '[(k, len(list(g))) for k, g in groupby(sorted(monday))]', 'list(islice(range(10**12), 3))'], { caption: 'chain joins streams, islice takes the first few (even from a huge range), groupby groups neighbours: sort first!' }),
     matchUp('Which tool?', [['chain', 'Join streams end to end'], ['islice', 'Take the first n'], ['groupby', 'Group neighbours with the same key'], ['count', 'Count up for ever']], 'Small tools that work on any stream.'),
     predict('groupby needs sorting', ['from itertools import groupby', 'trains = ["90101", "90102", "90101"]', 'unsorted = [k for k, g in groupby(trains)]', 'tidy = [k for k, g in groupby(sorted(trains))]', 'print(unsorted, tidy)'], [
-      [3, 'What will unsorted be?', ["['90101', '90102', '90101']", "['90101', '90102']", "['90101']"], 'groupby only joins neighbours, so 90101 appears twice.', { var: 'unsorted' }],
-      [4, 'What will tidy be?', ["['90101', '90102']", "['90101', '90102', '90101']", "['90102', '90101']"], 'After sorting, equal values sit together.', { var: 'tidy' }],
+      [3, 'What will unsorted be?', ["['90101', '90102', '90101']", "['90101', '90102']", "['90101']"], '90102 stands between them, so 90101 makes two groups.', { var: 'unsorted' }, 'groupby looks only at neighbours. Are the two 90101 side by side?'],
+      [4, 'What will tidy be?', ["['90101', '90102']", "['90101', '90102', '90101']", "['90102', '90101']"], 'Each train now makes one group.', { var: 'tidy' }, 'After sorting, equal values stand side by side.'],
     ]),
     check('What does list(islice(count(), 3)) give?', ['[0, 1, 2]', '[1, 2, 3]', '[3]', 'It never ends'], 'count() goes on for ever, but islice stops after 3.', 'islice takes the first few.', { mono: true }),
     tapbug('groupby splits 90101 into two groups', ['for train, rows in groupby(bookings, key=get_train):'], [[1, 'groupby(bookings,', 'groupby(sorted(bookings, key=get_train),']], 'groupby only joins neighbours. Sort by the same key first.'),
@@ -65,11 +65,11 @@ export const PY_A_M4: Lesson[] = [
   ]),
 
   challenge('py-a-4-ch', 'Module 4 Challenge', { icon: '🚰', name: 'Stream Master' }, ['Write generators with yield', 'Build lazy pipelines', 'Use itertools on streams'], [
-    mcq(1, 'What does yield do?', ['Hands out a value and pauses the function', 'Ends the function', 'Prints a value', 'Makes a list'], 'It carries on from there next time.'),
-    mcq(2, 'How many times can a generator be looped over?', ['Once', 'Twice', 'For ever', 'Ten times'], 'Then it is used up.'),
-    mcq(3, 'Which is a generator expression?', ['(x * 2 for x in xs)', '[x * 2 for x in xs]', '{x * 2 for x in xs}', 'x * 2 for x in xs'], 'Round brackets.', { mono: true }),
-    mcq(4, 'What does islice(stream, 5) give?', ['The first 5 values', 'The 5th value', 'Every 5th value', '5 random values'], 'Like slicing, for streams.'),
-    mcq(5, 'Before groupby, you usually…', ['Sort by the same key', 'Reverse the list', 'Make a set', 'Call next()'], 'So equal keys sit together.'),
+    mcq(1, 'What does yield do?', ['Gives a value, then pauses', 'Ends the function', 'Prints a value', 'Makes a list'], 'At the next call the function goes on from the same place.', { hint: 'return ends a function. yield is softer.' }),
+    mcq(2, 'How many times can a generator be looped over?', ['Once', 'Twice', 'For ever', 'Ten times'], 'After the last value it is empty. Make a new one if you need it again.', { hint: 'It does not keep its values.' }),
+    mcq(3, 'Which is a generator expression?', ['(x * 2 for x in xs)', '[x * 2 for x in xs]', '{x * 2 for x in xs}', 'x * 2 for x in xs'], 'With round brackets you get the values one by one, when you ask for them.', { mono: true, hint: 'It looks like a list comprehension, but with another kind of brackets.' }),
+    mcq(4, 'What does islice(stream, 5) give?', ['The first 5 values', 'The 5th value', 'Every 5th value', '5 random values'], 'It takes values from the start and then stops reading.', { hint: 'It works like a slice, but on a stream.' }),
+    mcq(5, 'Before groupby, you usually…', ['Sort by the same key', 'Reverse the list', 'Make a set', 'Call next()'], 'Sorting puts equal keys side by side.', { hint: 'It can only join equal neighbours.' }),
     swipe([
       ['Generators keep every value in memory', false, 'One at a time.'],
       ['next(gen) gets the next value', true, 'And pauses again.'],
@@ -77,7 +77,7 @@ export const PY_A_M4: Lesson[] = [
       ['groupby groups equal values anywhere in the list', false, 'Only neighbours.'],
     ]),
     pairs([['yield', 'Hand out one value'], ['next()', 'Ask for the next'], ['islice', 'The first few'], ['chain', 'Join streams']], 'Stream tools.'),
-    pickCode('Which counts ERROR lines without loading the whole file?', ['sum(1 for line in open("log.txt") if "ERROR" in line)', 'len([l for l in open("log.txt").readlines()])', 'open("log.txt").count("ERROR")', 'list(open("log.txt")).index("ERROR")'], 'A file is read line by line, and a generator expression counts.'),
+    pickCode('Which counts ERROR lines without loading the whole file?', ['sum(1 for line in open("log.txt") if "ERROR" in line)', 'len([l for l in open("log.txt").readlines()])', 'open("log.txt").count("ERROR")', 'list(open("log.txt")).index("ERROR")'], 'The file is read line by line, and each fitting line adds 1.', 'Which one never makes a list of all the lines?'),
     bugTask(['def countdown(n): return n', 'gen = (f for f in fares)', 'groups = groupby(trains)'], [[1, 'return n', 'yield n'], [2, '(f for f in fares)', '[f for f in fares]'], [3, 'groupby(trains)', 'groupby(sorted(trains))']], 'A generator needs yield, values used twice need a list, and groupby needs sorted input.'),
     predictTask(['def evens(limit):', '    for n in range(0, limit, 2):', '        yield n', 'print(sum(evens(10)))'], 'What does it print?', ['20', '25', '30', '10'], '0 + 2 + 4 + 6 + 8.'),
     arrange(['def squares(n):', '    for i in range(n):', '        yield i * i', 'print(list(squares(4)))'], 'write the generator, then use it', ['[0, 1, 4, 9]']),

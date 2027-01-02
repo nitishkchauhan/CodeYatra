@@ -34,7 +34,7 @@ export const PY_B_M10: Lesson[] = [
       [5, 'finally runs either way.'],
     ], { minTaps: 3 }),
     predict('Which lines run?', ['steps = []', 'try:', '    steps.append("start")', '    n = 10 / 0', '    steps.append("after")', 'except ZeroDivisionError:', '    steps.append("caught")', 'print(steps)'], [
-      [8, 'What will it print?', ["['start', 'caught']", "['start', 'after', 'caught']", "['caught']"], 'The line after the error is skipped; except runs instead.', { out: true }],
+      [8, 'What will it print?', ["['start', 'caught']", "['start', 'after', 'caught']", "['caught']"], 'The line after the error is skipped, and Python goes straight to except.', { out: true }, 'What happens to the rest of the try after an error?'],
     ]),
     tapbug('Typos in the code are hidden too', ['try:', '    cups = int(typed)', 'except:', '    print("Type a number")'], [[3, 'except:', 'except ValueError:']], 'Catch only the error you expect, so real bugs still show up.'),
     recap([
@@ -65,11 +65,11 @@ export const PY_B_M10: Lesson[] = [
   ]),
 
   challenge('p-b-10-ch', 'Module 10 Challenge', { icon: '🛡', name: 'Error Handler' }, ['Recognise common errors', 'Catch errors with try and except', 'Check input and raise clear errors'], [
-    mcq(1, 'What does a KeyError mean?', ['A dictionary key isn’t there', 'A wrong password', 'A typo in a keyword', 'The keyboard is broken'], 'A missing key.'),
-    mcq(2, 'Which catches only bad numbers?', ['except ValueError:', 'except:', 'catch ValueError:', 'if ValueError:'], 'Name the error.', { mono: true }),
-    mcq(3, 'When does finally run?', ['Always, error or not', 'Only after an error', 'Never', 'Only without an error'], 'Either way.'),
-    mcq(4, 'What does raise do?', ['Stops with an error you choose', 'Fixes an error', 'Hides an error', 'Prints a warning only'], 'Your own error.'),
-    mcq(5, '10 / 0 raises…', ['ZeroDivisionError', 'ValueError', 'TypeError', 'Nothing'], 'You can’t divide by 0.', { mono: true }),
+    mcq(1, 'What does a KeyError mean?', ['A dictionary key isn’t there', 'A wrong password', 'A typo in a keyword', 'The keyboard is broken'], 'The dictionary has no such key. Use get when you are not sure.', { hint: 'Think of a dictionary. You ask for something that it does not have.' }),
+    mcq(2, 'Which catches only bad numbers?', ['except ValueError:', 'except:', 'catch ValueError:', 'if ValueError:'], 'It catches a ValueError only, so other mistakes are not hidden.', { mono: true, hint: 'In Python the word is except. Which error comes from a bad number?' }),
+    mcq(3, 'When does finally run?', ['Always, error or not', 'Only after an error', 'Never', 'Only without an error'], 'finally runs at the end every time, so it is a good place to tidy up.', { hint: 'It is for cleaning up, in good and bad cases.' }),
+    mcq(4, 'What does raise do?', ['Starts an error you choose', 'Fixes an error', 'Hides an error', 'Only prints a warning'], 'You start an error yourself, for example when an age is below 0.', { hint: 'You lift up a flag to say that something is wrong.' }),
+    mcq(5, '10 / 0 raises…', ['ZeroDivisionError', 'ValueError', 'TypeError', 'Nothing'], 'Nobody can share 10 things between 0 people, so Python stops.', { mono: true, hint: 'The name of the error says exactly what you did.' }),
     swipe([
       ['except: with no error name is the safest choice', false, 'It hides real bugs.'],
       ['try and except let the program carry on', true, 'Instead of crashing.'],
@@ -77,7 +77,7 @@ export const PY_B_M10: Lesson[] = [
       ['Only Python can raise errors', false, 'You can too, with raise.'],
     ]),
     pairs([['try', 'The risky lines'], ['except', 'If it fails'], ['finally', 'Always'], ['raise', 'Make an error']], 'Error tools.'),
-    pickCode('Which turns typed text into a number safely?', ['int() inside try, with except ValueError', 'int(typed) with no checks', 'except: pass on its own', 'str(typed)'], 'Catch the error you expect.'),
+    pickCode('Which turns typed text into a number safely?', ['int() inside try, with except ValueError', 'int(typed) with no checks', 'except: pass on its own', 'str(typed)'], 'If the text is not a number, except catches it and the program goes on.', 'Try it, and be ready for the one error that may come.'),
     bugTask(['except:', 'raise "cups must be 1 to 10"', 'cups = int("two")'], [[1, 'except:', 'except ValueError:'], [2, '"cups must be 1 to 10"', 'ValueError("cups must be 1 to 10")'], [3, '"two"', '"2"']], 'Name the error you catch, raise an error (not text), and int() needs digits.'),
     predictTask(['def safe_int(text):', '    try:', '        return int(text)', '    except ValueError:', '        return 0', 'print(safe_int("7") + safe_int("seven"))'], 'What does it print?', ['7', '0', '14', 'An error'], '"seven" isn’t digits, so it becomes 0.'),
     arrange(['try:', '    n = int("forty")', 'except ValueError:', '    print("Not a number")'], 'try the risky line, catch the error, then explain', ['Not a number']),
