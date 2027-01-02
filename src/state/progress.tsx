@@ -8,6 +8,7 @@ import { setTelemetryEnabled, trackAppOpen } from '@/lib/telemetry';
 import { accuracyFor, applyStreakFreezes, countsAsLesson, INITIAL, isReplay, keepResults, lessonReward, mockReward, normalize, type Certificate, type InterviewRating, type LearnerLevel, type LessonKind, type MockResult, type Progress } from './model';
 import type { CheckpointResult } from '@/content/checkpoints';
 import { markKey } from '@/content/paths';
+import { endDuel, keepDuels, newKey, withFriend, type DuelFriend, type DuelRun } from '@/content/duel';
 import { markRun, WEEKLY, type WeeklyResult } from '@/content/weekly';
 import { firstReview, rateCard } from '@/content/review';
 import { dayKey, nextStreak, visibleStreak } from './streak';
@@ -70,6 +71,14 @@ type ProgressApi = {
   finishWeekly: () => void;
   /** Notes what the ranking knows about a Sunday. */
   updateWeekly: (day: string, patch: Pick<WeeklyResult, 'sent' | 'place' | 'of'>) => void;
+  /** Starts a friend challenge, unless one is already running or this one was already taken. There is one try. */
+  startDuel: (run: Pick<DuelRun, 'id' | 'kind' | 'asked' | 'host'>) => void;
+  /** Saves the option picked for a question of the running friend challenge. */
+  pickDuel: (index: number, option: number) => void;
+  /** Ends the running friend challenge and gives its XP. Safe to call twice. */
+  finishDuel: () => void;
+  /** Adds a friend's result to a challenge this learner sent. Safe to call twice. */
+  addDuelFriend: (id: string, friend: DuelFriend) => void;
   /** When the learner's placements start ("2027-03"), or 'unsure'. */
   setPlacementMonth: (month: string) => void;
   /** Change the learning plan answered in onboarding: who, why, interest, daily goal (and level from who). */
@@ -108,6 +117,19 @@ function finishedStageId(lessonId: string, completed: Progress['completed']): st
   if (!stage) return null;
   const written = stage.units.flatMap((u) => u.lessons).filter((l) => getLesson(l.id));
   return written.every((l) => completed[l.id]) ? stage.id : null;
+}
+
+/** The XP, coins and streak of a finished timed test with `score` right answers. */
+function timedTestPaid(s: Progress, score: number, today: string): Progress {
+  const { xp, coins } = mockReward(score);
+  return {
+    ...s,
+    xp: s.xp + xp,
+    coins: s.coins + coins,
+    streak: nextStreak(s.streak, s.lastActive, today).streak,
+    lastActive: today,
+    dailyXp: { ...s.dailyXp, [today]: (s.dailyXp[today] ?? 0) + xp },
+  };
 }
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
@@ -231,19 +253,26 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         if (!run) return s;
         if (s.weekly[run.day]) return { ...s, weeklyRun: null };
         const result = markRun(run, Date.now());
-        const { xp, coins } = mockReward(result.score);
-        return {
-          ...s,
-          weeklyRun: null,
-          weekly: { ...s.weekly, [run.day]: result },
-          xp: s.xp + xp,
-          coins: s.coins + coins,
-          streak: nextStreak(s.streak, s.lastActive, today).streak,
-          lastActive: today,
-          dailyXp: { ...s.dailyXp, [today]: (s.dailyXp[today] ?? 0) + xp },
-        };
+        return { ...timedTestPaid(s, result.score, today), weeklyRun: null, weekly: { ...s.weekly, [run.day]: result } };
       }),
     updateWeekly: (day, patch) => update((s) => (s.weekly[day] ? { ...s, weekly: { ...s.weekly, [day]: { ...s.weekly[day], ...patch } } } : s)),
+    startDuel: (run) =>
+      update((s) =>
+        s.duelRun || s.duels.some((d) => d.id === run.id) ? s : { ...s, duelRun: { ...run, startedAt: Date.now(), picks: Array(run.asked.length).fill(null) } },
+      ),
+    pickDuel: (index, option) =>
+      update((s) => (s.duelRun ? { ...s, duelRun: { ...s.duelRun, picks: s.duelRun.picks.map((p, i) => (i === index ? option : p)) } } : s)),
+    finishDuel: () => {
+      const key = newKey(6);
+      update((s) => {
+        const run = s.duelRun;
+        if (!run) return s;
+        if (s.duels.some((d) => d.id === run.id)) return { ...s, duelRun: null };
+        const done = endDuel(run, Date.now(), key);
+        return { ...timedTestPaid(s, done.picks.filter((p) => p === 0).length, today), duelRun: null, duels: keepDuels([done, ...s.duels]) };
+      });
+    },
+    addDuelFriend: (id, friend) => update((s) => ({ ...s, duels: s.duels.map((d) => (d.id === id ? withFriend(d, friend) : d)) })),
     setPlacementMonth: (placementMonth) => update((s) => ({ ...s, placementMonth })),
     updatePlan: ({ about, dailyGoal, level }) => update((s) => ({ ...s, about, dailyGoal, level })),
     setPath: (pathId) => update((s) => ({ ...s, pathId })),

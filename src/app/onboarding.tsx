@@ -31,7 +31,7 @@ export default function Onboarding() {
   const { enabled: accountsEnabled } = useAccount();
   const toast = useToast();
   const [step, setStep] = useState<Step>('hello');
-  const [name, setName] = useState('');
+  const [name, setName] = useState(state.name);
   const [who, setWho] = useState<Who | null>(null);
   const [year, setYear] = useState<Year | null>(null);
   const [goal, setGoal] = useState<Why | null>(null);

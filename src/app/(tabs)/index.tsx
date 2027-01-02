@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ChallengeCard } from '@/components/ChallengeCard';
 import { DailyCards } from '@/components/DailyCards';
 import { ForYouCard } from '@/components/ForYouCard';
 import { ModulePath } from '@/components/ModulePath';
@@ -206,6 +207,9 @@ export default function LearnScreen() {
               contentContainerStyle={{ paddingHorizontal: 16, gap: 10, alignItems: 'stretch' }}>
               <View style={{ width: TODAY_W }}>
                 <MyPathCard style={{ flex: 1 }} />
+              </View>
+              <View style={{ width: TODAY_W }}>
+                <ChallengeCard />
               </View>
               {revision.due || revision.weak ? (
                 <View style={{ width: TODAY_W }}>
