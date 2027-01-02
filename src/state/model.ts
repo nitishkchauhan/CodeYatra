@@ -2,6 +2,7 @@
 import { addDays } from './streak';
 import type { CheckpointResult } from '@/content/checkpoints';
 import { mergeDuels, type Duel, type DuelRun } from '@/content/duel';
+import { placeWithFilms } from '@/content/films';
 import { mergeReviews, type ReviewCard } from '@/content/review';
 import type { About } from '@/content/paths/recommend';
 import { mergeWeekly, type WeeklyResult, type WeeklyRun } from '@/content/weekly';
@@ -154,11 +155,21 @@ export const INITIAL: Progress = {
   syncedAs: null,
 };
 
+const withMovedSteps = (mistakes: Progress['mistakes']): Progress['mistakes'] =>
+  Object.fromEntries(
+    Object.entries(mistakes).map(([key, day]) => {
+      const [id, step] = key.split('#');
+      return [`${id}#${placeWithFilms(id, Number(step))}`, day];
+    }),
+  );
+
 /** Fills fields added in newer app versions when loading older saves. */
 export function normalize(raw: Partial<Progress> | null | undefined): Progress {
   const p: Progress = { ...INITIAL, ...(raw ?? {}), reminder: { ...INITIAL.reminder, ...(raw?.reminder ?? {}) } };
   // v1 had four broad stages; they became language tracks.
-  return { ...p, stageId: LEGACY_STAGES[p.stageId] ?? p.stageId };
+  // Saves from before 1.6.0 have no `duels`. Lessons got animations in 1.6.0, which moved the steps after them.
+  const mistakes = raw?.mistakes && !raw.duels ? withMovedSteps(raw.mistakes) : p.mistakes;
+  return { ...p, mistakes, stageId: LEGACY_STAGES[p.stageId] ?? p.stageId };
 }
 
 /** Lessons that count toward progress: daily challenges and reviews are extra practice. */

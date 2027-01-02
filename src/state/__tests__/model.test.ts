@@ -1,5 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { getLesson } from '@/content';
+import { FILM_LESSONS, placeWithFilms } from '@/content/films';
 import { applyStreakFreezes, INITIAL, keepResults, mergeProgress, normalize, weekStart, weekXp, type MockResult, type Progress } from '../model';
 
 const p = (over: Partial<Progress>): Progress => ({ ...INITIAL, ...over });
@@ -50,6 +52,23 @@ describe('mergeProgress', () => {
 
   it('fills fields missing from older saves', () => {
     expect(normalize({ xp: 10 } as Partial<Progress>).reminder).toEqual(INITIAL.reminder);
+  });
+
+  it('keeps saved mistakes of 1.5.0 on the same question after animations were added', () => {
+    const old = { mistakes: { 'c-loops#0': 'd', 'c-loops#4': 'd', 'c-pointers#1': 'd', 'c-pointers#2': 'd', 'c-vars#3': 'd' } };
+    const moved = { 'c-loops#0': 'd', 'c-loops#5': 'd', 'c-pointers#2': 'd', 'c-pointers#4': 'd', 'c-vars#3': 'd' };
+    const first = normalize(old);
+    expect(first.mistakes).toEqual(moved);
+    // Only once: a save from this version stays as it is.
+    expect(normalize(first).mistakes).toEqual(moved);
+  });
+  it('moves every step to the same step in the lesson with films', () => {
+    for (const [id, keys] of Object.entries(FILM_LESSONS)) {
+      const now = getLesson(id)!.steps;
+      const before = now.filter((x) => x.type !== 'watch');
+      expect(now.length - before.length).toBe(keys.length);
+      before.forEach((x, i) => expect(now[placeWithFilms(id, i)]).toBe(x));
+    }
   });
 });
 

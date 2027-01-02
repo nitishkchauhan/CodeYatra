@@ -46,6 +46,10 @@ export const FILM_LESSONS: Record<string, FilmKey[]> = {
 
 const watch = (film: FilmKey): WatchStep => ({ type: 'watch', film });
 
+/** Where a step of a lesson from before the films (version 1.5.0) is now. Saved mistakes name steps by their place. */
+export const placeWithFilms = (lessonId: string, step: number): number =>
+  (FILM_LESSONS[lessonId] ?? []).reduce((at, _, i) => (at >= 1 + i * 2 ? at + 1 : at), step);
+
 /** Adds a lesson's film after its opening screen (and a second film one screen later). */
 export function withFilms(l: Lesson): Lesson {
   const keys = FILM_LESSONS[l.id];

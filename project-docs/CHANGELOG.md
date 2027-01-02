@@ -7,6 +7,7 @@ The branches below (PRs 1 to 7) in one version, made ready for the Play Store. N
 - **C++ lessons now match the others:** a hint about the question for every quiz, fuller reasons, and 8 animations: loops, references, recursion, vectors, pointers, `new` and `delete`, `virtual`, and counting with a map. There are 81 animations now (`src/content/films/cpp.ts`).
 - **9 new C++ final test questions** in place of ones that repeated the lessons.
 - **Challenge a friend has C++ and Aptitude** as topics too. A C++ learner gets C++ first.
+- **Saved mistakes stay on the right question.** The review list names a step by its place in the lesson, and the animations moved those places. Lists from 1.5.0 are corrected once, when the app opens or syncs (`normalize` in `src/state/model.ts`).
 - **Certificate check page:** it now knows the name of the C++ track.
 - **One database file, `supabase/before-release.sql`:** the Sunday ranking and the lesson list with C++. Run it in the Supabase SQL Editor before 1.6.0 goes live. It is safe to run again, and the live version keeps working. It is made by `UPDATE_TRACK_SQL=1 npx jest trackLessons`.
 - **Before release:** merge to `main` first, so that `docs/challenge.html` is online. Friend links need it. A merge can start a store build.
@@ -36,7 +37,6 @@ The branches below (PRs 1 to 7) in one version, made ready for the Play Store. N
 - **30 coding tasks** at the end of the Module Challenges in DSA, DSA Advanced and SQL (`src/content/codeTasks.ts`), with the questions placement tests ask often: Kadane, Two Sum, next greater element, a cycle in a linked list, level order, Dijkstra, LCS, second highest fare and more.
 - **The SQL topic test shows its sample tables.** Before, six of its questions could not be answered without knowing the tables from the lessons. The same tables show in the placement test and in both reviews. No question in `mockBank.ts` was changed.
 - **Small mistakes fixed:** the string picture that said “Paris” but showed other letters, a merge sort that was slower than the lesson said, three “tap the bug” tasks, and an unclear question about `%.1f`.
-- **To know:** a lesson that someone had half finished may open one screen earlier or later than where they left it.
 - **To check on real phones:** the animations on a slow phone, and the coding tasks with the keyboard open.
 
 ## 28 Dec 2026 (branch `claude/sunday-challenge`): the Sunday challenge
