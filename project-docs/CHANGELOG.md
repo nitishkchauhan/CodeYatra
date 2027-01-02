@@ -2,6 +2,13 @@
 
 Newest first. Commit IDs refer to the Git history on GitHub (`nitishkchauhan/CodeYatra`).
 
+## 2 Jan 2027 (branch `claude/challenge-a-friend`): challenge a friend
+- **Two friends, the same 5 questions, 4 minutes.** The learner answers, sends a link on WhatsApp, and the friend sees who won and sends the result back. See [modules/02-practice.md](modules/02-practice.md).
+- **No database change.** The link carries the questions and the results.
+- **Before release:** `docs/challenge.html` and `docs/logo.png` must be on `main`, or the links open an empty page.
+- **To check on real phones:** tapping the link in WhatsApp with and without the app installed, pasting the message, and Android's back button during the questions.
+- The Sunday challenge and friend challenges share one question screen (`src/features/mock/ClockedTest.tsx`).
+
 ## 28 Dec 2026 (branch `claude/sunday-challenge`): the Sunday challenge
 - **Every Sunday, 7 AM to 9 PM: 10 questions in 8 minutes,** the same for every student. The ranking and the answers open at 9 PM. See [modules/02-practice.md](modules/02-practice.md).
 - **A road stone for each Sunday,** kept in “My Sunday stones” and ready to share as a picture.
