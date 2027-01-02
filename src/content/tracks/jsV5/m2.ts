@@ -70,8 +70,8 @@ export const JS_M2: Lesson[] = [
     chat(['A text box on a page always gives you a string, even when the customer types 3.', 'So you often need to turn text into a number before doing maths.']),
     run('Text to number', 'The customer typed this many cups. Pick a conversion.', ['const typed = "3";', 'console.log({{v}});'], ['typed + 1', 'Number(typed) + 1', 'parseInt(typed) + 1', 'Number("three") + 1'], { caption: 'Number("three") is NaN: “not a number”. Any maths with NaN gives NaN.' }),
     predict('JavaScript converts on its own', ['const a = "5" + 2;', 'const b = "5" - 2;', 'console.log(a, b);'], [
-      [1, 'What will a be?', ['"52"', '7', '"7"'], 'With a string, + joins text: "5" + "2".', { var: 'a' }],
-      [2, 'What will b be?', ['3', '"52"', 'NaN'], '- only works on numbers, so "5" becomes 5 first.', { var: 'b' }],
+      [1, 'What will a be?', ['"52"', '7', '"7"'], '+ joins text: "5" and "2" become "52".', { var: 'a' }, 'One of them is text. What does + do then?'],
+      [2, 'What will b be?', ['3', '"52"', 'NaN'], '- works with numbers only, so "5" becomes 5 first.', { var: 'b' }, 'You cannot take text away from text. So what does JavaScript do?'],
     ]),
     reveal('Converting on purpose', [
       ['Number("40")', '40. Text to number.'],
@@ -88,11 +88,11 @@ export const JS_M2: Lesson[] = [
   ]),
 
   challenge('js-2-ch', 'Module 2 Challenge', { icon: '📦', name: 'Value Keeper' }, ['Store values in let and const variables', 'Tell strings, numbers, booleans and empty values apart', 'Convert between text and numbers safely'], [
-    mcq(1, 'Which variable can’t be given a new value?', ['const', 'let', 'var', 'All of them can'], 'const keeps its first value.', { mono: true }),
-    mcq(2, 'What is typeof true?', ['"boolean"', '"string"', '"true"', '"number"'], 'true and false are booleans.', { mono: true }),
-    mcq(3, 'What does "7" + 1 give?', ['"71"', '8', '"8"', 'NaN'], 'With a string, + joins.', { mono: true }),
-    mcq(4, 'Which means “empty on purpose”?', ['null', 'undefined', '0', '""'], 'undefined means nothing was ever put there.', { mono: true }),
-    mcq(5, 'What does Number("ten") give?', ['NaN', '10', '0', '"ten"'], 'It can’t read words as numbers.', { mono: true }),
+    mcq(1, 'Which variable can’t be given a new value?', ['const', 'let', 'var', 'All of them can'], 'It keeps its first value, and a new one gives an error.', { mono: true, hint: 'One of them keeps its value for ever.' }),
+    mcq(2, 'What is typeof true?', ['"boolean"', '"string"', '"true"', '"number"'], 'true and false are booleans.', { mono: true, hint: 'It is named after a man called Boole.' }),
+    mcq(3, 'What does "7" + 1 give?', ['"71"', '8', '"8"', 'NaN'], 'With a piece of text, + joins.', { mono: true, hint: 'There are quotes round the 7.' }),
+    mcq(4, 'Which means “empty on purpose”?', ['null', 'undefined', '0', '""'], 'You write null to say “nothing here”. undefined means that nothing was ever put there.', { mono: true, hint: 'One means “nobody has filled this in yet”. The other you write yourself.' }),
+    mcq(5, 'What does Number("ten") give?', ['NaN', '10', '0', '"ten"'], 'NaN means “not a number”.', { mono: true, hint: 'Number reads digits, not words.' }),
     swipe([
       ['let can be changed later', true, 'That’s what let is for.'],
       ['"40" and 40 are the same type', false, 'One is a string, one is a number.'],
@@ -100,7 +100,7 @@ export const JS_M2: Lesson[] = [
       ['= checks whether two things are equal', false, '= stores. === compares.'],
     ]),
     pairs([['"Paris"', 'string'], ['2.5', 'number'], ['false', 'boolean'], ['null', 'empty on purpose']], 'Every value has a type.'),
-    pickCode('Which turns the typed text "4" into a number?', ['Number("4")', 'String("4")', 'typeof "4"', '"4".number'], 'Number() converts text to a number.'),
+    pickCode('Which turns the typed text "4" into a number?', ['Number("4")', 'String("4")', 'typeof "4"', '"4".number'], 'Number("4") gives 4, and then you can count with it.', 'The name of the function says what you want to get.'),
     bugTask(['const total = 0;', 'total = total + 40;', 'let 2cups = 2;'], [[1, 'const', 'let'], [3, '2cups', 'cups']], 'A total that changes must be let, and names can’t start with a digit.'),
     predictTask(['const typed = "2";', 'const cups = Number(typed) + 3;', 'console.log("Cups:", cups);'], 'What does it print?', ['Cups: 5', 'Cups: 23', 'Cups: NaN', 'Cups: "5"'], 'Number("2") is 2, plus 3 is 5.'),
     arrange(['const price = 40;', 'let cups = 2;', 'cups = cups + 1;', 'console.log(price * cups);'], 'a fixed price, a count of 2, one more cup, then the bill', ['120']),

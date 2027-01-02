@@ -148,11 +148,11 @@ export const R_M11: Lesson[] = [
   ], 'intermediate'),
 
   challenge('r-i-11-ch', 'Module 11 Challenge', { icon: '⚡', name: 'Effect Expert' }, ['Run effects after drawing, with the right dependencies', 'Load data with loading and error screens', 'Clean up, and skip effects you don’t need'], [
-    mcq(1, 'What is useEffect for?', ['Keeping a component in step with something outside React', 'Working out values to show', 'Handling button taps', 'Styling the page'], 'Titles, timers, servers.'),
-    mcq(2, 'When does useEffect(fn, []) run?', ['Once, after the first draw', 'After every draw', 'Never', 'Before the first draw'], 'An empty list: nothing to watch.'),
-    mcq(3, 'What should an effect return to stop a timer it started?', ['A clean-up function that clears it', 'null', 'The timer id', 'true'], 'return () => clearInterval(id).'),
-    mcq(4, 'Why use an ignore flag when fetching in an effect?', ['To skip an answer that arrives after the url has changed', 'To make fetch faster', 'To hide errors', 'To stop React drawing'], 'The clean-up sets it when url changes.'),
-    mcq(5, 'The cart total comes from the cart. How should you get it?', ['Work it out while drawing', 'useEffect and setTotal', 'Fetch it', 'Keep it in a timer'], 'You might not need an effect.'),
+    mcq(1, 'What is useEffect for?', ['Working with things outside React', 'Working out values to show', 'Handling button taps', 'Styling the page'], 'An effect keeps them in step with your component.', { hint: 'Think of things that React does not draw: a timer, the page title, a server.' }),
+    mcq(2, 'When does useEffect(fn, []) run?', ['Once, after the first draw', 'After every draw', 'Never', 'Before the first draw'], 'There is nothing to watch, so it does not run again.', { hint: 'The list says what to watch. Here it is empty.' }),
+    mcq(3, 'What should an effect return to stop a timer it started?', ['A clean-up function that clears it', 'null', 'The timer id', 'true'], 'return () => clearInterval(id) gives React a way to tidy up.', { hint: 'Who switches the timer off when the component is gone?' }),
+    mcq(4, 'Why use an ignore flag when fetching in an effect?', ['To skip answers that are too old', 'To make fetch faster', 'To hide errors', 'To stop React drawing'], 'The old answer is not wanted any more, so you skip it.', { hint: 'You ask for menu 1, then quickly for menu 2. What if answer 1 comes last?' }),
+    mcq(5, 'The cart total comes from the cart. How should you get it?', ['Work it out while drawing', 'useEffect and setTotal', 'Fetch it', 'Keep it in a timer'], 'A normal line of code is enough, and it is never out of date.', { hint: 'Everything you need is there already. Do you need to wait for anything?' }),
     swipe([
       ['Effects run after React has drawn', true, 'So the page is on screen first.'],
       ['An effect with no dependency list runs only once', false, 'It runs after every draw.'],
@@ -160,7 +160,7 @@ export const R_M11: Lesson[] = [
       ['Clean-up runs only when the app closes', false, 'Before the next run, and when the component is removed.'],
     ]),
     pairs([['useEffect(fn)', 'After every draw'], ['useEffect(fn, [])', 'Once'], ['useEffect(fn, [url])', 'When url changes'], ['return () => …', 'Clean up']], 'Effects and their lists.'),
-    pickCode('Which loads the menu again whenever url changes?', ['useEffect(() => { fetch(url).then(show); }, [url]);', 'useEffect(() => { fetch(url).then(show); });', 'useEffect(() => { fetch(url).then(show); }, []);', 'fetch(url).then(show); // in the component body'], 'Put url in the list.'),
+    pickCode('Which loads the menu again whenever url changes?', ['useEffect(() => { fetch(url).then(show); }, [url]);', 'useEffect(() => { fetch(url).then(show); });', 'useEffect(() => { fetch(url).then(show); }, []);', 'fetch(url).then(show); // in the component body'], 'With url in the list, it runs again when url changes.', 'The effect must watch something. What?'),
     bugTask(['useEffect(() => {', '  const id = setInterval(tick, 1000);', '}, []);', 'useEffect(() => { setTotal(cart.length * 40); }, [cart]);'], [[2, 'setInterval(tick, 1000);', 'setInterval(tick, 1000); return () => clearInterval(id);'], [4, 'useEffect(() => { setTotal(cart.length * 40); }, [cart]);', 'const total = cart.length * 40;']], 'Clean up the timer, and work out the total without an effect.'),
     xray('<div class="card"><button>Broken server</button><p class="muted">Loading…</p><p class="err">Server said 500</p><ul><li>Lemon Tea · ₹40</li></ul></div>', [
       ['button', 'The button', 'setUrl("/api/menu/broken")', ['setUrl("/api/menu/broken")', 'loading', 'error', 'dishes.map(…)']],

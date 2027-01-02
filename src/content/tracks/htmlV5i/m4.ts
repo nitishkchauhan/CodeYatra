@@ -72,11 +72,11 @@ export const HTML_I_M4: Lesson[] = [
   ]),
 
   challenge('html-i-4-ch', 'Module 4 Challenge', { icon: '🔎', name: 'Search Ready' }, ['Write titles, descriptions and share tags', 'Describe a page with JSON-LD', 'Use canonical links, robots.txt and sitemaps'], [
-    mcq(1, 'Which tag sets the line under a search result?', ['<meta name="description">', '<title>', '<h1>', '<meta charset>'], 'The description.', { mono: true }),
-    mcq(2, 'What do og: tags control?', ['Share cards in chat and social apps', 'Fonts', 'The page’s language', 'Image sizes'], 'Open Graph.'),
-    mcq(3, 'What kind of data is JSON-LD?', ['Facts about the page for search engines', 'A stylesheet', 'A list of images', 'A password'], 'Hidden, structured data.'),
-    mcq(4, 'What does rel="canonical" say?', ['This is the main address of this page', 'Open in a new tab', 'Load this first', 'Don’t follow this link'], 'It picks one address.'),
-    mcq(5, 'Which file lists every page you want found?', ['sitemap.xml', 'robots.txt', 'index.html', 'manifest.json'], 'A sitemap.'),
+    mcq(1, 'Which tag sets the line under a search result?', ['<meta name="description">', '<title>', '<h1>', '<meta charset>'], 'Search engines often show the description under the title.', { mono: true, hint: 'The blue line is the title. What is the text below it?' }),
+    mcq(2, 'What do og: tags control?', ['Share cards in chat and social apps', 'Fonts', 'The page’s language', 'Image sizes'], 'og stands for Open Graph, which chat and social apps read.', { hint: 'Think of the picture and title that you see when you send a link to a friend.' }),
+    mcq(3, 'What kind of data is JSON-LD?', ['Facts about the page for search engines', 'A stylesheet', 'A list of images', 'A password'], 'It tells search engines facts, such as your address and opening hours.', { hint: 'The user never sees it. Who reads it?' }),
+    mcq(4, 'What does rel="canonical" say?', ['This is the page’s main address', 'Open it in a new tab', 'Load this page first', 'Do not follow this link'], 'It tells search engines which address to show.', { hint: 'The same page can have two addresses. Which one should count?' }),
+    mcq(5, 'Which file lists every page you want found?', ['sitemap.xml', 'robots.txt', 'index.html', 'manifest.json'], 'Search engines read it to find all your pages.', { hint: 'It is a map of your site.' }),
     swipe([
       ['Every page should have its own title', true, 'Titles show in tabs, results and shares.'],
       ['og:image can be a short relative path', false, 'It needs the full address.'],
@@ -84,7 +84,7 @@ export const HTML_I_M4: Lesson[] = [
       ['robots.txt sits at the top of the site', true, '/robots.txt'],
     ]),
     pairs([['<title>', 'Tab and result heading'], ['og:image', 'Share picture'], ['@type', 'What the page is'], ['noindex', 'Keep out of results']], 'Search and share tags.'),
-    pickCode('Which share picture tag is right?', ['<meta property="og:image" content="https://greenfield.example/hall.jpg">', '<meta name="image" content="hall.jpg">', '<og:image src="hall.jpg">', '<link rel="og" href="hall.jpg">'], 'property="og:image" with a full address.'),
+    pickCode('Which share picture tag is right?', ['<meta property="og:image" content="https://greenfield.example/hall.jpg">', '<meta name="image" content="hall.jpg">', '<og:image src="hall.jpg">', '<link rel="og" href="hall.jpg">'], 'property="og:image" with a full https address is what the apps read.', 'These tags use property, not name. And the address must be complete.'),
     bugTask(['<title>Page</title>', '<meta name="description" content="Admissions are open for 2027.">', '<link rel="canonical" href="fees.html">'], [[1, 'Page', 'Greenfield School · Admissions'], [3, 'fees.html', 'https://greenfield.example/fees.html']], 'Titles should describe the page, and canonical links use the full address.'),
     xray(
       { html: '<div class="chat">greenfield.example<div class="card"><div class="img"></div><p class="t">Greenfield School · Admissions open</p><p class="site">Apply online for 2027.</p></div></div>', css: CARD_CSS },

@@ -144,11 +144,11 @@ export const R_PERF: Lesson[] = [
   ], 'intermediate'),
 
   challenge('r-i-p-ch', 'Faster React Challenge', { icon: '🚀', name: 'Speed Tuner' }, ['Skip redraws with memo', 'Keep worked-out values with useMemo', 'Keep functions the same with useCallback'], [
-    mcq(1, 'By default, when a parent draws again, its children…', ['Draw again too', 'Never draw again', 'Draw only if they have state', 'Are removed'], 'Even with the same props.'),
-    mcq(2, 'What does memo(Component) do?', ['Skips drawing again when its props are the same', 'Saves the component for later', 'Runs it only once', 'Lets it change its props'], 'It compares props.'),
-    mcq(3, 'What does useMemo keep?', ['A worked-out value, until its list changes', 'A function', 'An element on the page', 'State that redraws'], 'Like a filtered list.'),
-    mcq(4, 'What does useCallback keep?', ['The same function between draws', 'The answer a function gives', 'A timer', 'A list of props'], 'So memo sees the same prop.'),
-    mcq(5, 'When should you add memo, useMemo and useCallback?', ['When something is really slow, after measuring', 'On every component', 'Never', 'Only in old React'], 'Most drawing is fast.'),
+    mcq(1, 'By default, when a parent draws again, its children…', ['Draw again too', 'Never draw again', 'Draw only if they have state', 'Are removed'], 'They are drawn again, even with the same props. Most of the time this is fast.', { hint: 'Does React look at the props first? Not by default.' }),
+    mcq(2, 'What does memo(Component) do?', ['Skips a draw if props are the same', 'Saves the component for later', 'Runs it only once', 'Lets it change its props'], 'It remembers the last result, and compares the props.', { hint: 'A memo is a note that helps you remember.' }),
+    mcq(3, 'What does useMemo keep?', ['A worked-out value, until its list changes', 'A function', 'An element on the page', 'State that redraws'], 'It works the value out again only when something in its list changes.', { hint: 'Think of a long sum. You want to keep the answer.' }),
+    mcq(4, 'What does useCallback keep?', ['The same function between draws', 'The answer a function gives', 'A timer', 'A list of props'], 'With the same function, memo sees that nothing has changed.', { hint: 'Every draw makes a new function, even if it does the same.' }),
+    mcq(5, 'When should you add memo, useMemo and useCallback?', ['When something is slow', 'On every component', 'Never', 'Only in old React'], 'Most drawing is fast, and these tools make the code harder to read.', { hint: 'First find out where the time goes.' }),
     swipe([
       ['A new array written in JSX is a new prop on every draw', true, 'Keep it outside, or in useMemo.'],
       ['useMemo runs its function on every draw', false, 'Only when its list changes.'],
@@ -156,7 +156,7 @@ export const R_PERF: Lesson[] = [
       ['useCallback makes a function run faster', false, 'It keeps the same function.'],
     ]),
     pairs([['memo', 'Skip a child'], ['useMemo', 'Keep a value'], ['useCallback', 'Keep a function'], ['[query]', 'When to work it out again']], 'Speed tools.'),
-    pickCode('Which filters again only when query changes?', ['const shown = useMemo(() => filter(query), [query]);', 'const shown = useMemo(() => filter(query));', 'const shown = useCallback(filter(query), [query]);', 'const shown = memo(filter(query));'], 'useMemo with query in the list.'),
+    pickCode('Which filters again only when query changes?', ['const shown = useMemo(() => filter(query), [query]);', 'const shown = useMemo(() => filter(query));', 'const shown = useCallback(filter(query), [query]);', 'const shown = memo(filter(query));'], 'useMemo keeps the list until query changes.', 'You want to keep a value, and it depends on query.'),
     bugTask(['const Menu = memo(function Menu({ dishes }) { … });', '<Menu dishes={["Lemon Tea"]} />', 'const order = useCallback(() => add());', 'const shown = useMemo(() => filter(query), []);'], [[2, '{["Lemon Tea"]}', '{DISHES}'], [3, 'add());', 'add(), []);'], [4, 'filter(query), []', 'filter(query), [query]']], 'Keep props the same, give useCallback a list, and list what useMemo reads.'),
     xray('<div class="card"><input placeholder="Search"><button>Switch theme</button><ul><li>Lemon Tea</li><li>Iced Tea</li></ul></div>', [
       ['input', 'The search box', 'value={query}', ['value={query}', 'setDark(!dark)', 'useMemo(…, [query])']],

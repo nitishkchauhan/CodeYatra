@@ -157,11 +157,11 @@ export const JS_I_M4: Lesson[] = [
   ]),
 
   challenge('js-i-4-ch', 'Module 4 Challenge', { icon: '⏳', name: 'Async Pro' }, ['Run requests together with Promise.all', 'Keep what worked with Promise.allSettled', 'Retry with a growing wait'], [
-    mcq(1, 'Promise.all with 3 requests: about how long does it take?', ['As long as the slowest one', 'The three times added up', 'As long as the fastest one', 'Always 1 second'], 'They run at the same time.'),
-    mcq(2, 'Which never fails, and reports each result?', ['Promise.allSettled', 'Promise.all', 'Promise.race', 'Promise.any'], 'Settled means done, either way.', { mono: true }),
-    mcq(3, 'A result with status "fulfilled" keeps its answer in…', ['value', 'reason', 'result', 'data'], 'value for success, reason for failure.', { mono: true }),
-    mcq(4, 'Why wait longer before each retry?', ['To give a busy server time to recover', 'To make the app feel slow', 'Because fetch needs it', 'To save memory'], 'Growing waits are kinder to the server.'),
-    mcq(5, 'Which should not be retried?', ['404 Not found', '503 Busy', 'No internet', 'A timeout'], 'The train won’t appear by asking again.'),
+    mcq(1, 'Promise.all with 3 requests: about how long does it take?', ['As long as the slowest one', 'The three times added up', 'As long as the fastest one', 'Always 1 second'], 'They run at the same time, so you wait for the last one only.', { hint: 'They all start at the same moment.' }),
+    mcq(2, 'Which never fails, and reports each result?', ['Promise.allSettled', 'Promise.all', 'Promise.race', 'Promise.any'], 'You get one result for each request, even if some fail.', { mono: true, hint: 'To settle means to be finished, well or badly.' }),
+    mcq(3, 'A result with status "fulfilled" keeps its answer in…', ['value', 'reason', 'result', 'data'], 'value is the answer, and reason is the error.', { mono: true, hint: 'A failed one has a reason. And a good one?' }),
+    mcq(4, 'Why wait longer before each retry?', ['To let a busy server recover', 'To make the app feel slow', 'Because fetch needs it', 'To save memory'], 'Longer and longer waits give the server some air.', { hint: 'What if a thousand phones ask again at the same second?' }),
+    mcq(5, 'Which should not be retried?', ['404 Not found', '503 Busy', 'No internet', 'A timeout'], 'The train does not exist, so asking again does not help.', { hint: 'For which one will the answer be the same next time?' }),
     swipe([
       ['Promise.all gives answers in the order you asked', true, 'Whatever order they finish in.'],
       ['allSettled throws if one request fails', false, 'It reports it instead.'],
@@ -169,7 +169,7 @@ export const JS_I_M4: Lesson[] = [
       ['A retry loop needs a limit', true, 'Or it could go on and on.'],
     ]),
     pairs([['Promise.all', 'All or nothing'], ['Promise.allSettled', 'Every result, each marked'], ['2 ** n', 'A doubling wait'], ['503', 'Busy, try later']], 'Waiting tools.'),
-    pickCode('Which starts three requests at the same time?', ['await Promise.all(saved.map(getTrain))', 'for (const no of saved) await getTrain(no);', 'await getTrain(saved)', 'saved.forEach(await getTrain)'], 'map starts them all; Promise.all waits for them all.'),
+    pickCode('Which starts three requests at the same time?', ['await Promise.all(saved.map(getTrain))', 'for (const no of saved) await getTrain(no);', 'await getTrain(saved)', 'saved.forEach(await getTrain)'], 'map starts them all, and Promise.all waits for all of them.', 'With await inside a loop, they go one after another.'),
     bugTask(['const trains = Promise.all(saved.map(getTrain));', 'const ok = results.filter((r) => r.status === "done");', 'if (i = tries) throw err;'], [[1, '= Promise.all', '= await Promise.all'], [2, '"done"', '"fulfilled"'], [3, 'i = tries', 'i === tries']], 'Wait for Promise.all, the status is "fulfilled", and compare with ===.'),
     predictTask(['const waits = [];', 'for (let i = 1; i <= 3; i++) {', '  waits.push(100 * 2 ** (i - 1));', '}', 'const total = waits.reduce((a, b) => a + b, 0);', 'console.log(waits.join(" + ") + " = " + total);'], 'What does it print?', ['100 + 200 + 400 = 700', '100 + 100 + 100 = 300', '200 + 400 + 800 = 1400', '100 + 200 + 300 = 600'], 'The wait doubles: 2 ** 0, 2 ** 1, 2 ** 2 times 100.'),
     arrange(['const results = [{ status: "fulfilled", value: 90101 }, { status: "rejected", reason: "down" }];', 'const worked = results.filter((r) => r.status === "fulfilled");', 'console.log(worked.length + " of " + results.length + " worked");'], 'take the results, keep the ones that worked, then report', ['1 of 2 worked']),

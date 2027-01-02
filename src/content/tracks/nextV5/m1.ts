@@ -159,11 +159,11 @@ export const NX_M1: Lesson[] = [
   ]),
 
   challenge('nx-b-1-ch', 'Module 1 Challenge', { icon: '▲', name: 'Next Starter' }, ['Explain what Next.js adds to React', 'Find your way around a project', 'Run, build and style a site'], [
-    mcq(1, 'Next.js is…', ['A React framework for full websites', 'A CSS library', 'A database', 'A browser'], 'React plus routing, a server and more.'),
-    mcq(2, 'Which folder holds the pages in the App Router?', ['app/', 'pages/', 'public/', 'src/routes/'], 'pages/ is the older Pages Router.', { mono: true }),
-    mcq(3, 'Which file name makes a folder visitable?', ['page.js', 'index.html', 'route.js', 'layout.js'], 'route.js answers with data, not a page.', { mono: true }),
-    mcq(4, 'Which command prepares the site for real visitors?', ['npm run build', 'npm run dev', 'npm test', 'npm install'], 'Then npm run start runs it.', { mono: true }),
-    mcq(5, 'How do you use the price class from page.module.css?', ['className={styles.price}', 'className="price"', 'class={price}', 'style="price"'], 'Module classes are renamed.', { mono: true }),
+    mcq(1, 'Next.js is…', ['A React framework for full websites', 'A CSS library', 'A database', 'A browser'], 'It is React with routing, a server and more.', { hint: 'It is built on top of something you know already.' }),
+    mcq(2, 'Which folder holds the pages in the App Router?', ['app/', 'pages/', 'public/', 'src/routes/'], 'The older Pages Router used pages/.', { mono: true, hint: 'The name of the router is also the name of the folder.' }),
+    mcq(3, 'Which file name makes a folder visitable?', ['page.js', 'index.html', 'route.js', 'layout.js'], 'Without page.js the folder has no address. route.js answers with data.', { mono: true, hint: 'It makes a page that you can visit.' }),
+    mcq(4, 'Which command prepares the site for real visitors?', ['npm run build', 'npm run dev', 'npm test', 'npm install'], 'After that, npm run start runs the finished site.', { mono: true, hint: 'First you build the house, and then people move in.' }),
+    mcq(5, 'How do you use the price class from page.module.css?', ['className={styles.price}', 'className="price"', 'class={price}', 'style="price"'], 'The real names are changed, so that they never clash.', { mono: true, hint: 'The classes come in an object called styles.' }),
     swipe([
       ['public/logo.png is served at /logo.png', true, 'public/ files keep their names.'],
       ['Every file in app/ becomes a page', false, 'Only page.js (and route.js for data).'],
@@ -171,7 +171,7 @@ export const NX_M1: Lesson[] = [
       ['.env.local should be committed to Git', false, 'It holds secrets.'],
     ]),
     pairs([['page.js', 'A page'], ['layout.js', 'A frame around pages'], ['route.js', 'Data, not a page'], ['public/', 'Files as they are']], 'Special names in a Next.js project.'),
-    pickCode('Which file makes the page at /contact?', ['app/contact/page.js', 'app/contact.js', 'app/page/contact.js', 'public/contact.html'], 'A folder for the URL part, and page.js inside.'),
+    pickCode('Which file makes the page at /contact?', ['app/contact/page.js', 'app/contact.js', 'app/page/contact.js', 'public/contact.html'], 'The folder is contact, and the file in it is page.js.', 'Each part of the address is a folder, and the file always has the same name.'),
     bugTask(['app/menu/Menu.js', 'import styles from "./page.module.css";', '<p className="price">Lemon Tea</p>'], [[1, 'Menu.js', 'page.js'], [3, 'className="price"', 'className={styles.price}']], 'Name the page file page.js, and use module classes through styles.'),
     xray('<div><header><a href="/">Home</a><a href="/menu">Menu</a></header><h1>Our menu</h1><p class="price">Lemon Tea · ₹40</p></div>', [
       ['header', 'The header on every page', 'app/layout.js', ['app/layout.js', 'app/menu/page.js', 'page.module.css']],

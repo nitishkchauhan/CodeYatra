@@ -223,8 +223,8 @@ export const JS_I_M6: Lesson[] = [
       ['Change state, not the page', 'A tap changes state. Then the page is drawn again from it (next lesson).', '🔁'],
     ]),
     predict('Change state step by step', ['const state = { saved: [90101], filter: "all" };', 'state.saved = [...state.saved, 90102];', 'state.filter = "late";', 'const count = state.saved.length;', 'console.log(count, state.filter);'], [
-      [2, 'What will state be after this line?', ['{"saved":[90101,90102],"filter":"all"}', '{"saved":[90102],"filter":"all"}', '{"saved":[90101],"filter":"all"}'], 'A new list: the old trains, then 90102.', { var: 'state' }],
-      [4, 'What will count be?', ['2', '1', '3'], 'Worked out from the list, so it always matches.', { var: 'count' }],
+      [2, 'What will state be after this line?', ['{"saved":[90101,90102],"filter":"all"}', '{"saved":[90102],"filter":"all"}', '{"saved":[90101],"filter":"all"}'], 'The list is new: the old trains, and then 90102.', { var: 'state' }, 'The old trains are kept, and one more comes in.'],
+      [4, 'What will count be?', ['2', '1', '3'], 'It is worked out from the list, so it is always right.', { var: 'count' }, 'How many trains are in the list now?'],
     ]),
     run('Update without changing the old state', 'Pick an update.', ['const before = { saved: [90101], filter: "all" };', 'const after = {{v}};', 'console.log(before, after);'], ['{ ...before, filter: "late" }', '{ ...before, saved: [...before.saved, 90102] }', '{ ...before, saved: before.saved.filter((no) => no !== 90101) }'], { caption: 'The spread copies the old state and you replace only what changed. before stays as it was, which makes bugs easier to find.' }),
     check('Why work out the count from state.saved.length instead of storing it?', ['So it can never disagree with the list', 'Because numbers can’t go in objects', 'It is faster to store', 'JavaScript requires it'], 'One fact, one place.', 'What if they drifted apart?', { mono: false }),
@@ -282,11 +282,11 @@ export const JS_I_M6: Lesson[] = [
   ]),
 
   challenge('j-i-project', 'Final: Is my train on time?', { icon: '🏆', name: 'JavaScript Pro+' }, ['Build a real app screen from state', 'Talk to a server well: limits, outcomes and many requests', 'Check forms and save data safely'], [
-    mcq(1, 'What is “state”?', ['Everything the screen depends on, in one place', 'The HTML of the page', 'The server’s data', 'A CSS class'], 'One source of truth.'),
-    mcq(2, 'After changing state, what should a handler do?', ['Call render()', 'Reload the page', 'Edit the list by hand', 'Nothing'], 'render() redraws from state.'),
-    mcq(3, 'What does JSON.parse(null) give?', ['null', 'An error', '{}', 'undefined'], 'So spread it over defaults.', { mono: true }),
-    mcq(4, 'Which copies state with one change?', ['{ ...state, filter: "late" }', 'state.copy(filter)', 'Object.change(state)', '[...state, "late"]'], 'Spread, then the new value.', { mono: true }),
-    mcq(5, 'What should never go in localStorage?', ['Passwords and tokens', 'Saved train numbers', 'A theme choice', 'A version number'], 'Any script on the page can read it.'),
+    mcq(1, 'What is “state”?', ['All the data the screen needs', 'The HTML of the page', 'The data on the server', 'A kind of CSS class'], 'All the data is in one place, so the screen never shows two different things.', { hint: 'If you know it, you can draw the whole screen again.' }),
+    mcq(2, 'After changing state, what should a handler do?', ['Call render()', 'Reload the page', 'Edit the list by hand', 'Nothing'], 'render() draws the screen again from the state.', { hint: 'The data is new, but the screen is still old.' }),
+    mcq(3, 'What does JSON.parse(null) give?', ['null', 'An error', '{}', 'undefined'], 'You get null, so put your default values in first.', { mono: true, hint: 'null is a good JSON value.' }),
+    mcq(4, 'Which copies state with one change?', ['{ ...state, filter: "late" }', 'state.copy(filter)', 'Object.change(state)', '[...state, "late"]'], 'The later value wins, so filter comes last.', { mono: true, hint: 'Copy everything first, and then change one key.' }),
+    mcq(5, 'What should never go in localStorage?', ['Passwords and tokens', 'Saved train numbers', 'A theme choice', 'A version number'], 'What must be secret does not belong there.', { hint: 'Any script on the page can read it.' }),
     swipe([
       ['render() should only read state and draw', true, 'Changing state is the handler’s job.'],
       ['Storing the count next to the list keeps them in step', false, 'Work it out from the list.'],
@@ -294,7 +294,7 @@ export const JS_I_M6: Lesson[] = [
       ['replaceChildren keeps the old list items', false, 'It swaps them all for the new ones.'],
     ]),
     pairs([['state', 'One source of truth'], ['render()', 'Draw from state'], ['JSON.stringify', 'Save state as text'], ['try/catch', 'Load safely']], 'The app pattern.'),
-    pickCode('Which handler follows the pattern?', ['() => { state.filter = "late"; render(); }', '() => { list.innerHTML = ""; count.textContent = "2"; }', '() => { location.reload(); }', '() => { render(); state.filter = "late"; }'], 'Change state first, then redraw.'),
+    pickCode('Which handler follows the pattern?', ['() => { state.filter = "late"; render(); }', '() => { list.innerHTML = ""; count.textContent = "2"; }', '() => { location.reload(); }', '() => { render(); state.filter = "late"; }'], 'First change the state, and then draw from it.', 'Which comes first: the new data or the new drawing?'),
     bugTask(['state = { state, saved: [...state.saved, no] };', 'localStorage.setItem(KEY, state);', 'const results = await Promise.all(state.saved.map(getTrain));'], [[1, '{ state,', '{ ...state,'], [2, 'KEY, state)', 'KEY, JSON.stringify(state))'], [3, 'Promise.all', 'Promise.allSettled']], 'Spread the old state, save it as JSON, and keep what worked when one train fails.'),
     predictTask(['let state = { saved: [90101], filter: "all" };', 'const old = state;', 'state = { ...state, filter: "late" };', 'console.log(old.filter, state.filter, old === state);'], 'What does it print?', ['all late false', 'late late true', 'all late true', 'late late false'], 'The spread made a new object, so old still says all.'),
     project(1, 'Step 1 · Check the train number', 'Megan: “Before we ask the server, check the number.” Read the form with FormData, check for exactly 5 digits, set aria-invalid and the error text, and move focus to the field when it is wrong.', P0, P1, [

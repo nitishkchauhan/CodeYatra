@@ -120,11 +120,11 @@ export const R_STYLE: Lesson[] = [
   ]),
 
   challenge('r-b-s-ch', 'Styling Challenge', { icon: '🎨', name: 'Style Maker' }, ['Style with CSS files and className', 'Use the style prop with camelCase', 'Keep classes apart with CSS modules'], [
-    mcq(1, 'Which prop sets a class in JSX?', ['className', 'class', 'styleName', 'css'], 'class is a JavaScript word.', { mono: true }),
-    mcq(2, 'How is background-color written in a style object?', ['backgroundColor', 'background-color', 'BackgroundColor', 'bgColor'], 'camelCase.', { mono: true }),
-    mcq(3, 'What does style={{ fontSize: 20 }} mean?', ['20 pixels', '20 per cent', '20 em', 'Nothing: units are needed'], 'A number means pixels.'),
-    mcq(4, 'Why use a CSS module?', ['So class names don’t clash between components', 'To make CSS run faster', 'To write CSS inside JavaScript', 'To use inline styles'], 'Names are made unique.'),
-    mcq(5, 'How do you load a plain CSS file in a React app?', ['import "./App.css";', '<css src="App.css">', 'require.style("App.css")', 'useCss("App.css")'], 'Import it once.', { mono: true }),
+    mcq(1, 'Which prop sets a class in JSX?', ['className', 'class', 'styleName', 'css'], 'In JSX you write className, and the browser gets class.', { mono: true, hint: 'class is a word that JavaScript uses already.' }),
+    mcq(2, 'How is background-color written in a style object?', ['backgroundColor', 'background-color', 'BackgroundColor', 'bgColor'], 'The hyphen goes, and the next letter is a capital.', { mono: true, hint: 'A hyphen would be a minus in JavaScript.' }),
+    mcq(3, 'What does style={{ fontSize: 20 }} mean?', ['20 pixels', '20 per cent', '20 em', 'Nothing: units are needed'], 'A plain number means pixels here.', { hint: 'There is no unit. Which one does React add?' }),
+    mcq(4, 'Why use a CSS module?', ['Class names don’t clash', 'CSS runs faster', 'CSS goes inside JavaScript', 'It uses inline styles'], 'Each file gets its own names, so nobody breaks the other’s styles.', { hint: 'Two people both write a class called .card.' }),
+    mcq(5, 'How do you load a plain CSS file in a React app?', ['import "./App.css";', '<css src="App.css">', 'require.style("App.css")', 'useCss("App.css")'], 'Import it once, and its classes work on the page.', { mono: true, hint: 'You bring it in like any other file.' }),
     swipe([
       ['In JSX, style takes an object', true, 'style={{ … }}.'],
       ['class works just like className in JSX', false, 'React warns. Use className.'],
@@ -132,7 +132,7 @@ export const R_STYLE: Lesson[] = [
       ['Inline styles are best for everything', false, 'Classes are easier to reuse.'],
     ]),
     pairs([['className', 'Add classes'], ['style={{…}}', 'Inline styles'], ['fontSize: 20', '20 pixels'], ['styles.title', 'A CSS module class']], 'Styling in React.'),
-    pickCode('Which adds “sold-out” only when soldOut is true?', ['className={soldOut ? "card sold-out" : "card"}', 'class={soldOut && "sold-out"}', 'className="card {soldOut}"', 'style={soldOut ? "sold-out" : ""}'], 'Choose the class text with a condition.'),
+    pickCode('Which adds “sold-out” only when soldOut is true?', ['className={soldOut ? "card sold-out" : "card"}', 'class={soldOut && "sold-out"}', 'className="card {soldOut}"', 'style={soldOut ? "sold-out" : ""}'], 'The ternary gives one text or the other, and both keep card.', 'Choose between two texts.'),
     bugTask(['<div class="card">', '  <p style="color: grey">Sold out</p>', '  <span style={{ font-size: 18 }}>₹80</span>', '</div>'], [[1, 'class=', 'className='], [2, 'style="color: grey"', 'style={{ color: "grey" }}'], [3, 'font-size', 'fontSize']], 'className, an object for style, and camelCase names.'),
     xray('<div class="card sold-out"><h3>Cheese Toast</h3><span style="font-size:22px">Today’s special</span><button>Mark toast sold out</button></div>', [
       ['div.card', 'The card', 'className={soldOut ? "card sold-out" : "card"}', ['className={soldOut ? "card sold-out" : "card"}', 'style={badge}', 'onClick={toggle}']],

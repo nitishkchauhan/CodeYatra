@@ -68,11 +68,11 @@ export const CSS_I_M1: Lesson[] = [
   ]),
 
   challenge('css-i-1-ch', 'Module 1 Challenge', { icon: '🧱', name: 'Layout Pro' }, ['Build card grids with no media queries', 'Lay out pages with grid areas', 'Keep the footer at the bottom'], [
-    mcq(1, 'Which makes as many 200px+ columns as fit?', ['repeat(auto-fit, minmax(200px, 1fr))', 'repeat(200px)', 'columns: auto', 'grid: fit 200px'], 'auto-fit with minmax.', { mono: true }),
-    mcq(2, 'What is the difference between auto-fit and auto-fill?', ['auto-fit folds empty columns away; auto-fill keeps them', 'None', 'auto-fill is for flexbox', 'auto-fit needs JavaScript'], 'With few items, auto-fit stretches them.'),
-    mcq(3, 'How do you put an element in the "main" area?', ['grid-area: main', 'area: main', 'grid-template: main', 'place: main'], 'grid-area names the area.', { mono: true }),
-    mcq(4, 'Which rows keep the footer at the bottom?', ['auto 1fr auto', '1fr 1fr 1fr', 'auto auto auto', '100% auto'], 'The middle row takes the space.', { mono: true }),
-    mcq(5, 'On phones, which should come first in a stacked layout?', ['The main content', 'The sidebar', 'The footer', 'It doesn’t matter'], 'Content first.'),
+    mcq(1, 'Which makes as many 200px+ columns as fit?', ['repeat(auto-fit, minmax(200px, 1fr))', 'repeat(200px)', 'columns: auto', 'grid: fit 200px'], 'auto-fit counts for you, and minmax keeps them at 200px or more.', { mono: true, hint: 'The browser should count the columns and fit them in.' }),
+    mcq(2, 'What is the difference between auto-fit and auto-fill?', ['auto-fit removes empty columns', 'There is no difference', 'auto-fill is for flexbox', 'auto-fit needs JavaScript'], 'With auto-fit, the few cards grow and fill the row.', { hint: 'It matters only when there are few cards and much space.' }),
+    mcq(3, 'How do you put an element in the "main" area?', ['grid-area: main', 'area: main', 'grid-template: main', 'place: main'], 'The name must be the same as in grid-template-areas.', { mono: true, hint: 'The element says which area of the grid is its own.' }),
+    mcq(4, 'Which rows keep the footer at the bottom?', ['auto 1fr auto', '1fr 1fr 1fr', 'auto auto auto', '100% auto'], '1fr takes the rest, so the footer is pushed down.', { mono: true, hint: 'The middle should take all the space that is left.' }),
+    mcq(5, 'On phones, which should come first in a stacked layout?', ['The main content', 'The sidebar', 'The footer', 'It doesn’t matter'], 'The reason for the visit comes first, and the rest comes after it.', { hint: 'Why did the person open the page?' }),
     swipe([
       ['auto-fit + minmax needs media queries', false, 'It adapts on its own.'],
       ['grid-template-areas rows must have the same number of columns', true, 'Or the rule is ignored.'],
@@ -80,7 +80,7 @@ export const CSS_I_M1: Lesson[] = [
       ['A footer sticks to the bottom automatically', false, 'You need the layout trick.'],
     ]),
     pairs([['auto-fit', 'Fold empty columns'], ['minmax()', 'Smallest and largest size'], ['grid-area', 'Join a named area'], ['1fr', 'The spare space']], 'Layout tools.'),
-    pickCode('Which sticks a footer to the bottom of short pages?', ['.wrap { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }', '.wrap { height: 100%; }', 'footer { position: bottom; }', 'footer { margin-top: 100vh; }'], 'A full-height grid where the middle row grows.'),
+    pickCode('Which sticks a footer to the bottom of short pages?', ['.wrap { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }', '.wrap { height: 100%; }', 'footer { position: bottom; }', 'footer { margin-top: 100vh; }'], 'min-height gives the height, and the 1fr row takes the free space.', 'The page must be at least as high as the screen, and the middle must grow.'),
     bugTask(['.grid { grid-template-columns: repeat(auto-fit, minmax(160px 1fr)); }', '.page { grid-template-areas: "head head" "side main main"; }'], [[1, 'minmax(160px 1fr)', 'minmax(160px, 1fr)'], [2, '"side main main"', '"side main"']], 'minmax needs a comma, and every row of the map needs the same number of columns.'),
     xray(
       { html: `${cards(3)}<div class="foot">Footer</div>`, css: `${BASE} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px} .foot{margin-top:10px;background:#374151;color:white;padding:8px;border-radius:8px}` },

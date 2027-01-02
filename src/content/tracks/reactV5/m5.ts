@@ -114,11 +114,11 @@ export const R_M5: Lesson[] = [
   ]),
 
   challenge('r-b-5-ch', 'Module 5 Challenge', { icon: '🔀', name: 'Show and Hide' }, ['Choose what to show with if, && and ? :', 'Plan loading, empty and error screens', 'Hide components with return null'], [
-    mcq(1, 'Which shows <Badge /> only when veg is true?', ['{veg && <Badge />}', '{veg || <Badge />}', '{if (veg) <Badge />}', '{veg : <Badge />}'], '&& shows it or nothing.', { mono: true }),
-    mcq(2, 'Which picks between two texts?', ['{open ? "Open" : "Closed"}', '{open && "Open" : "Closed"}', '{open || "Closed"}', '{open ?? "Open"}'], 'The ternary ? :.', { mono: true }),
-    mcq(3, 'What does a component draw when it returns null?', ['Nothing', 'null', 'An empty box', 'An error'], 'Nothing at all.'),
-    mcq(4, 'Why might a 0 appear on the page?', ['{count && …} draws 0 when count is 0', 'React adds it', 'CSS shows it', 'A bug in the browser'], 'Compare first: count > 0 && ….'),
-    mcq(5, 'Data is still on its way. What should the user see?', ['A loading message', 'A blank page', 'An error', 'Old data forever'], 'Show something straight away.'),
+    mcq(1, 'Which shows <Badge /> only when veg is true?', ['{veg && <Badge />}', '{veg || <Badge />}', '{if (veg) <Badge />}', '{veg : <Badge />}'], 'If veg is false, nothing is drawn.', { mono: true, hint: 'a && b gives b only when a is true.' }),
+    mcq(2, 'Which picks between two texts?', ['{open ? "Open" : "Closed"}', '{open && "Open" : "Closed"}', '{open || "Closed"}', '{open ?? "Open"}'], 'The ternary gives one of the two texts.', { mono: true, hint: 'You need both a yes part and a no part.' }),
+    mcq(3, 'What does a component draw when it returns null?', ['Nothing', 'null', 'An empty box', 'An error'], 'React draws no box and no text.', { hint: 'It is JavaScript’s word for “empty on purpose”.' }),
+    mcq(4, 'Why might a 0 appear on the page?', ['{count && …} draws 0 when count is 0', 'React adds it', 'CSS shows it', 'A bug in the browser'], 'React draws the number 0. Write count > 0 && … in place of it.', { hint: 'The left side of && is a number here. What is shown if it is 0?' }),
+    mcq(5, 'Data is still on its way. What should the user see?', ['A loading message', 'A blank page', 'An error', 'Old data forever'], 'The user sees at once that something is happening.', { hint: 'An empty page looks broken.' }),
     swipe([
       ['false in JSX draws nothing', true, 'Like null.'],
       ['if can be used inside JSX braces', false, 'Use it before the return, or use ? :.'],
@@ -126,7 +126,7 @@ export const R_M5: Lesson[] = [
       ['return null hides a component', true, 'It draws nothing.'],
     ]),
     pairs([['&&', 'Show or nothing'], ['? :', 'Choose between two'], ['return null', 'Draw nothing'], ['status', 'Which screen to show']], 'Conditional tools.'),
-    pickCode('Which shows “Sold out” only when stock is 0?', ['{stock === 0 && <p>Sold out</p>}', '{stock && <p>Sold out</p>}', '{stock ? <p>Sold out</p> : null}', '{if (stock === 0) <p>Sold out</p>}'], 'Compare, then &&.'),
+    pickCode('Which shows “Sold out” only when stock is 0?', ['{stock === 0 && <p>Sold out</p>}', '{stock && <p>Sold out</p>}', '{stock ? <p>Sold out</p> : null}', '{if (stock === 0) <p>Sold out</p>}'], 'stock === 0 is true or false, and && shows the text only for true.', 'First compare, and then show.'),
     bugTask(['{cart.length && <p>In cart</p>}', '  if (show) return null;  // hide when not shown', '{open && "Open" : "Closed"}'], [[1, 'cart.length &&', 'cart.length > 0 &&'], [2, 'if (show)', 'if (!show)'], [3, '&&', '?']], 'Compare before &&, hide when show is false, and use ? : to choose between two.'),
     xray('<div class="card"><p class="ok">🌱 Veg only</p><p>2 veg dishes</p><button>Toggle veg</button></div>', [
       ['.ok', 'The veg badge', '{vegOnly && <p>…</p>}', ['{vegOnly && <p>…</p>}', '{vegOnly ? "2 veg dishes" : "3 dishes"}', 'onClick={() => setVegOnly(!vegOnly)}']],

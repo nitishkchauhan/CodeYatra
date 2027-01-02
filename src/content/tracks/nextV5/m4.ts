@@ -245,11 +245,11 @@ export const NX_M4: Lesson[] = [
   ]),
 
   challenge('nx-b-4-ch', 'Module 4 Challenge', { icon: '📡', name: 'Data Fetcher' }, ['Split work between server and client', 'Fetch and stream data on the server', 'Cache data and refresh it'], [
-    mcq(1, 'By default, a component in app/ is…', ['A Server Component', 'A Client Component', 'Static HTML only', 'Cached for a day'], 'Add "use client" to change it.'),
-    mcq(2, 'Which can a Server Component do?', ['Read the database directly', 'Use useState', 'Handle onClick', 'Read localStorage'], 'Data and secrets on the server.'),
-    mcq(3, 'Why check res.ok after fetch?', ['fetch doesn’t throw on a 404 or 500', 'fetch never fails', 'To cache the result', 'To make it parallel'], 'Check it yourself.'),
-    mcq(4, 'What does Promise.all do with two requests?', ['Runs them at the same time', 'Runs them one after another', 'Caches both', 'Cancels the slower one'], 'Parallel fetching.'),
-    mcq(5, 'Which marks a function’s result to be cached?', ['"use cache"', '"use client"', '"use server"', '"use strict"'], 'Caching is on purpose in Next.js 16.', { mono: true }),
+    mcq(1, 'By default, a component in app/ is…', ['A Server Component', 'A Client Component', 'Static HTML only', 'Cached for a day'], 'Write "use client" if it has to run in the browser.', { hint: 'Nothing is written at the top of the file.' }),
+    mcq(2, 'Which can a Server Component do?', ['Read the database directly', 'Use useState', 'Handle onClick', 'Read localStorage'], 'It runs on the server, so it is near the data, and secrets stay there.', { hint: 'Which of them does not need a browser?' }),
+    mcq(3, 'Why check res.ok after fetch?', ['fetch doesn’t throw on a 404 or 500', 'fetch never fails', 'To cache the result', 'To make it parallel'], 'fetch throws only when there is no answer at all, so check it yourself.', { hint: 'The server did answer. Is that an error for fetch?' }),
+    mcq(4, 'What does Promise.all do with two requests?', ['Runs them at the same time', 'Runs them one after another', 'Caches both', 'Cancels the slower one'], 'Both start at once, so you wait only for the slower one.', { hint: 'You do not want to wait twice.' }),
+    mcq(5, 'Which marks a function’s result to be cached?', ['"use cache"', '"use client"', '"use server"', '"use strict"'], 'In Next.js 16, nothing is cached unless you ask for it.', { mono: true, hint: 'The words say what you want: to use the cache.' }),
     swipe([
       ['Suspense lets fast parts show before slow ones', true, 'Streaming.'],
       ['Client Components can use useEffect to fetch', true, 'In the browser.'],
@@ -257,7 +257,7 @@ export const NX_M4: Lesson[] = [
       ['updateTag refreshes tagged cached data', true, 'Use it in a Server Action.'],
     ]),
     pairs([['"use client"', 'Runs in the browser too'], ['<Suspense>', 'Stream a slow part'], ['"use cache"', 'Keep a result'], ['updateTag', 'Throw it away']], 'Data fetching tools.'),
-    pickCode('Which loads two things at once?', ['const [a, b] = await Promise.all([getA(), getB()]);', 'const a = await getA(); const b = await getB();', 'const a = getA(); const b = getB();', 'await getA(getB());'], 'Both start together.'),
+    pickCode('Which loads two things at once?', ['const [a, b] = await Promise.all([getA(), getB()]);', 'const a = await getA(); const b = await getB();', 'const a = getA(); const b = getB();', 'await getA(getB());'], 'With two awaits, one after the other, the second would start late.', 'Both must be started before you wait.'),
     bugTask(['export default function Search() {', '  const [q, setQ] = useState("");', 'async function getMenu() { const res = await fetch(url); return res; }'], [[1, 'export default function Search', '"use client"; export default function Search'], [3, 'return res;', 'return res.json();']], 'useState needs a Client Component, and read the data with res.json().'),
     xray('<div><h1>Lemon Tea · ₹40</h1><p class="muted">Loading reviews…</p><button id="fav">☆ Lemon Tea</button><p class="card">Special #1: Mango Tea</p></div>', [
       ['.muted', 'Shown while reviews load', '<Suspense fallback>', ['<Suspense fallback>', '"use client"', '"use cache"']],

@@ -103,11 +103,11 @@ export const CSS_M8: Lesson[] = [
   ]),
 
   challenge('css-8-ch', 'Module 8 Challenge', { icon: '🧱', name: 'Grid Builder' }, ['Build grids with columns, rows and gaps', 'Make grids that fit every screen', 'Place items by line, span and named area'], [
-    mcq(1, 'What does grid-template-columns: 1fr 2fr make?', ['Two columns; the second twice as wide', 'Three equal columns', 'One column, two rows', 'Two rows'], 'One value per column; fr shares the space.'),
-    mcq(2, 'Which gives as many 120px-or-wider columns as fit?', ['repeat(auto-fill, minmax(120px, 1fr))', 'repeat(120px)', 'auto-columns: 120px', 'columns: fit 120px'], 'auto-fill with minmax.', { mono: true }),
-    mcq(3, 'What does grid-column: span 2 do?', ['Makes the item two columns wide', 'Moves it to column 2', 'Adds two columns', 'Makes two copies'], 'span = stretch across.'),
-    mcq(4, 'In a grid, what does -1 refer to?', ['The last line', 'Nothing', 'The first line', 'A hidden column'], 'Negative numbers count from the end.'),
-    mcq(5, 'Why is a 12-column grid popular?', ['12 divides into halves, thirds, quarters and sixths', 'Phones have 12 columns', 'CSS requires it', 'It loads faster'], 'It splits up many ways.'),
+    mcq(1, 'What does grid-template-columns: 1fr 2fr make?', ['Two columns; the second twice as wide', 'Three equal columns', 'One column, two rows', 'Two rows'], 'There are two values, so two columns, and 2fr is twice as much as 1fr.', { hint: 'Count the values. fr is a share of the space.' }),
+    mcq(2, 'Which gives as many 120px-or-wider columns as fit?', ['repeat(auto-fill, minmax(120px, 1fr))', 'repeat(120px)', 'auto-columns: 120px', 'columns: fit 120px'], 'auto-fill makes as many as fit, and minmax keeps them at 120px or more.', { mono: true, hint: 'The browser should count for you. Look for “fill”.' }),
+    mcq(3, 'What does grid-column: span 2 do?', ['Makes the item two columns wide', 'Moves it to column 2', 'Adds two columns', 'Makes two copies'], 'The item reaches over two columns.', { hint: 'To span means to reach across.' }),
+    mcq(4, 'In a grid, what does -1 refer to?', ['The last line', 'Nothing', 'The first line', 'A hidden column'], '1 / -1 goes from the first line to this one, so over the full width.', { hint: 'Negative numbers count from the other side.' }),
+    mcq(5, 'Why is a 12-column grid popular?', ['12 divides in many ways', 'Phones have 12 columns', 'CSS requires it', 'It loads faster'], 'You can make halves, thirds, quarters and sixths with the same grid.', { hint: 'Try to divide 12 by 2, 3, 4 and 6.' }),
     swipe([
       ['Grid works in two directions at once', true, 'Rows and columns.'],
       ['gap adds space around the outside of the grid', false, 'Only between cells.'],
@@ -115,7 +115,7 @@ export const CSS_M8: Lesson[] = [
       ['fr is the same as px', false, 'fr is a share of the free space.'],
     ]),
     pairs([['repeat(3, 1fr)', 'Three equal columns'], ['grid-row: 1 / 3', 'From row line 1 to 3'], ['grid-area: main', 'Join the main area'], ['place-items: center', 'Centre in every cell']], 'Grid properties for the container and its items.'),
-    pickCode('Which makes a header span the full width of a 4-column grid?', ['header { grid-column: 1 / -1; }', 'header { grid-column: 4; }', 'header { width: 4fr; }', 'header { grid-row: span 4; }'], 'From the first line to the last.'),
+    pickCode('Which makes a header span the full width of a 4-column grid?', ['header { grid-column: 1 / -1; }', 'header { grid-column: 4; }', 'header { width: 4fr; }', 'header { grid-row: span 4; }'], '1 / -1 works for any number of columns.', 'Go from the first line to the last one.'),
     bugTask(['.menu {', '  display: grid;', '  grid-template-columns: 1fr, 1fr, 1fr;', '  grid-gap 10px;', '}'], [[3, '1fr, 1fr, 1fr', '1fr 1fr 1fr'], [4, 'grid-gap 10px', 'gap: 10px']], 'Track sizes are separated by spaces, not commas. And every declaration needs a colon (gap is the modern name).'),
     xray(
       { html: '<div class="page"><header>Rosa’s Café</header><nav>Menu</nav><main><div class="dishes"><div>Tea</div><div class="wide">★ Special</div><div>Coffee</div><div>Toast</div></div></main></div>', css: 'body{font-family:system-ui,sans-serif;margin:10px} .page{display:grid;grid-template-columns:1fr 3fr;grid-template-areas:"head head" "side main";gap:6px} header{grid-area:head;background:#C2410C;color:white;padding:8px;border-radius:8px} nav{grid-area:side;background:#0F766E;color:white;padding:8px;border-radius:8px} .dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .dishes>div{background:#FFF1D6;padding:10px 4px;border-radius:8px;text-align:center} .wide{grid-column:span 2;background:#FFE08A !important}' },

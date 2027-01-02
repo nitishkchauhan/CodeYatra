@@ -183,11 +183,11 @@ export const NX_M9: Lesson[] = [
   ]),
 
   challenge('nx-a-9-ch', 'Module 9 Challenge', { icon: '🔍', name: 'Speed and SEO' }, ['Give pages titles, descriptions and a sitemap', 'Optimise images and fonts', 'Load heavy code only when needed'], [
-    mcq(1, 'Which sets a page title from its data?', ['generateMetadata', 'metadata in a Client Component', 'useEffect', 'robots.js'], 'It can await params and data.', { mono: true }),
-    mcq(2, 'What does %s mean in a title template?', ['The page’s own title', 'The site name', 'The URL', 'Nothing'], '“Menu” becomes “Menu · Rosa’s Café”.', { mono: true }),
-    mcq(3, 'Which props must next/image have?', ['alt, and width with height (or fill)', 'Only src', 'className', 'priority'], 'For screen readers and no layout shift.'),
-    mcq(4, 'Where does next/font serve fonts from?', ['Your own site, prepared at build time', 'Google, on every visit', 'The visitor’s phone', 'A CDN you choose each time'], 'No extra requests.'),
-    mcq(5, 'What does next/dynamic do?', ['Loads a component’s code only when it is drawn', 'Makes a page dynamic', 'Renders on the server', 'Caches data'], 'Code splitting inside a page.'),
+    mcq(1, 'Which sets a page title from its data?', ['generateMetadata', 'metadata in a Client Component', 'useEffect', 'robots.js'], 'It can wait for params and for data.', { mono: true, hint: 'The title depends on the dish, so a function must make it.' }),
+    mcq(2, 'What does %s mean in a title template?', ['The page’s own title', 'The site name', 'The URL', 'Nothing'], '“Menu” becomes “Menu · Rosa’s Café”.', { mono: true, hint: 'It is a place that will be filled.' }),
+    mcq(3, 'Which props must next/image have?', ['alt, and width with height (or fill)', 'Only src', 'className', 'priority'], 'With them, nothing jumps while the picture loads.', { hint: 'Screen readers need words, and the browser needs the size.' }),
+    mcq(4, 'Where does next/font serve fonts from?', ['Your own site, prepared at build time', 'Google, on every visit', 'The visitor’s phone', 'A CDN you choose each time'], 'The fonts are downloaded at build time, so there are no extra requests.', { hint: 'The visitor’s browser should not have to ask anybody else.' }),
+    mcq(5, 'What does next/dynamic do?', ['Loads a part when it is needed', 'Makes the page dynamic', 'Renders on the server', 'Caches the data'], 'The first load gets smaller.', { hint: 'Dynamic means here: only when needed.' }),
     swipe([
       ['app/sitemap.js can list pages from the database', true, 'It runs on the server.'],
       ['Every image should use priority', false, 'Only the main one above the fold.'],
@@ -195,7 +195,7 @@ export const NX_M9: Lesson[] = [
       ['robots.js can ask search engines to skip /admin', true, 'disallow: "/admin".'],
     ]),
     pairs([['generateMetadata', 'Titles from data'], ['sitemap.js', 'A list of pages'], ['next/image', 'Lighter pictures'], ['next/dynamic', 'Load later']], 'Performance and SEO tools.'),
-    pickCode('Which loads the map only when needed?', ['const Map = dynamic(() => import("./Map"));', 'import Map from "./Map";', 'const Map = await import("./Map");', '<Map lazy />'], 'next/dynamic with import().'),
+    pickCode('Which loads the map only when needed?', ['const Map = dynamic(() => import("./Map"));', 'import Map from "./Map";', 'const Map = await import("./Map");', '<Map lazy />'], 'The code of the map is loaded when the map is drawn.', 'dynamic gets a function that does the import.'),
     bugTask(['<Image src="/dish.svg" />', 'export const metadata = { title: dish.name };'], [[1, '<Image src="/dish.svg" />', '<Image src="/dish.svg" alt="A dish" width={400} height={260} />'], [2, 'export const metadata = { title: dish.name };', 'export async function generateMetadata() { return { title: dish.name }; }']], 'Give the image alt, width and height, and use generateMetadata for data-based titles.'),
     xray('<div><h1 class="font-lora">Today’s special</h1><img alt="A bowl of mango sago" src="dish.svg" width="200"><p class="muted">Loading the chart…</p></div>', [
       ['h1', 'A heading in Lora', 'next/font', ['next/font', 'next/image', 'next/dynamic']],

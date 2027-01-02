@@ -167,11 +167,11 @@ export const HTML_M2: Lesson[] = [
   ]),
 
   challenge('html-2-ch', 'Module 2 Challenge', { icon: '✍️', name: 'Wordsmith' }, ['Structure text with headings and paragraphs', 'Format text with the right tag for the meaning', 'Use comments and entities'], [
-    mcq(1, 'How many heading levels does HTML have?', ['6', '3', '5', '10'], '<h1> to <h6>.'),
-    mcq(2, 'What does the browser do with extra spaces inside a <p>?', ['Collapses them into one space', 'Shows all of them', 'Turns them into line breaks', 'Shows an error'], 'Use <pre> or &nbsp; to keep extra spaces.'),
-    mcq(3, 'Which tag marks text as important, not just bold?', ['<strong>', '<b>', '<mark>', '<big>'], '<strong> adds meaning; <b> only changes the look.', { mono: true }),
-    mcq(4, 'Which tag shows the full form of a short form on hover?', ['<abbr> with a title', '<q>', '<cite>', '<address>'], 'The title attribute holds the full form.', { mono: true }),
-    mcq(5, 'Which entity displays the < sign?', ['&lt;', '&gt;', '&amp;', '&nbsp;'], 'lt means less than.', { mono: true }),
+    mcq(1, 'How many heading levels does HTML have?', ['6', '3', '5', '10'], 'They go from <h1>, the biggest, to <h6>.', { hint: 'The smallest heading is <h6>.' }),
+    mcq(2, 'What does the browser do with extra spaces inside a <p>?', ['Collapses them into one space', 'Shows all of them', 'Turns them into line breaks', 'Shows an error'], 'However many you type, you see one. Use <pre> or &nbsp; to keep more.', { hint: 'Ten spaces in your file: what do you see on the page?' }),
+    mcq(3, 'Which tag marks text as important, not just bold?', ['<strong>', '<b>', '<mark>', '<big>'], '<strong> adds meaning, and <b> changes only the look.', { mono: true, hint: 'One tag changes only the look. The other one also tells screen readers.' }),
+    mcq(4, 'Which tag shows the full form of a short form on hover?', ['<abbr> with a title', '<q>', '<cite>', '<address>'], 'You see the full form from title when the mouse is over it.', { mono: true, hint: 'A short form is also called an abbreviation.' }),
+    mcq(5, 'Which entity displays the < sign?', ['&lt;', '&gt;', '&amp;', '&nbsp;'], 'lt is short for “less than”, and gt for “greater than”.', { mono: true, hint: 'The sign means “less than”. Take the first letters.' }),
     swipe([
       ['<br> needs a closing tag', false, '<br> is an empty element.'],
       ['A page should have one main <h1>', true, 'One h1 for the main title.'],
@@ -179,7 +179,7 @@ export const HTML_M2: Lesson[] = [
       ['<pre> keeps spaces and line breaks', true, 'It shows text exactly as typed.'],
     ]),
     pairs([['<sub>', 'H₂O'], ['<sup>', 'x²'], ['<del>', 'Crossed-out text'], ['<blockquote>', 'Long quote from a source']], 'sub below, sup above, del crossed out, blockquote for long quotes.'),
-    pickCode('Which line is a correct comment?', ['<!-- Menu -->', '<-- Menu -->', '<!-- Menu ->'], 'A comment opens with <!-- and closes with -->.'),
+    pickCode('Which line is a correct comment?', ['<!-- Menu -->', '<-- Menu -->', '<!-- Menu ->'], 'A comment opens with <!-- and closes with -->.', 'It opens with four signs and closes with three.'),
     bugTask(['<h1>My Blog</h1>', '<h2>Latest Posts</h3>', '<p>Price: 5 &lt 10</p>'], [[2, '</h3>', '</h2>'], [3, '&lt', '&lt;']], 'The closing tag must match the opening one, and every entity ends with a semicolon.'),
     xray(
       { html: '<h1>Coding Diary</h1><h2>Day 1</h2><p>Today I learned <mark>HTML</mark>.</p><blockquote>Learning never exhausts the mind.</blockquote><p>Reading: <cite>The Art of Code</cite></p>' },

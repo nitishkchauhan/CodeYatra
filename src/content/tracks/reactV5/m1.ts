@@ -111,11 +111,11 @@ export const R_M1: Lesson[] = [
   ]),
 
   challenge('r-b-1-ch', 'Module 1 Challenge', { icon: '🧩', name: 'Component Maker' }, ['Write components that return JSX', 'Follow the rules of JSX', 'Build a page from small components'], [
-    mcq(1, 'What is a React component?', ['A function that returns what to show', 'A CSS rule', 'A database', 'An HTML file'], 'A function that returns JSX.'),
-    mcq(2, 'Component names must start with…', ['A capital letter', 'A number', 'The word use', 'A small letter'], 'MenuCard, not menuCard.'),
-    mcq(3, 'Which sets a CSS class in JSX?', ['className', 'class', 'cssClass', 'styleClass'], 'className.', { mono: true }),
-    mcq(4, 'What do curly braces { } do in JSX?', ['Put JavaScript inside', 'Make a comment', 'Close a tag', 'Add CSS'], '{price * 2}.'),
-    mcq(5, 'Which wraps two elements without adding a box?', ['<>…</>', '<wrap>…</wrap>', '[…]', '(…)'], 'A fragment.', { mono: true }),
+    mcq(1, 'What is a React component?', ['A function that returns what to show', 'A CSS rule', 'A database', 'An HTML file'], 'It is a function that returns JSX, and React draws that.', { hint: 'You write it in JavaScript, and it gives something back.' }),
+    mcq(2, 'Component names must start with…', ['A capital letter', 'A number', 'The word use', 'A small letter'], 'MenuCard is a component, and menuCard would be read as an HTML tag.', { hint: 'How does React tell <MenuCard> from a normal tag such as <p>?' }),
+    mcq(3, 'Which sets a CSS class in JSX?', ['className', 'class', 'cssClass', 'styleClass'], 'In JSX you write className, and the browser gets class.', { mono: true, hint: 'class is a word that JavaScript uses already.' }),
+    mcq(4, 'What do curly braces { } do in JSX?', ['Put JavaScript inside', 'Make a comment', 'Close a tag', 'Add CSS'], '{price * 2} is worked out, and the result is shown.', { hint: 'Outside them is text. And inside?' }),
+    mcq(5, 'Which wraps two elements without adding a box?', ['<>…</>', '<wrap>…</wrap>', '[…]', '(…)'], 'It is called a fragment, and it adds nothing to the page.', { mono: true, hint: 'It looks like a tag without a name.' }),
     swipe([
       ['JSX is plain HTML', false, 'It is JavaScript that looks like HTML.'],
       ['A component can be used many times', true, 'That is the point.'],
@@ -123,7 +123,7 @@ export const R_M1: Lesson[] = [
       ['Components return CSS', false, 'They return JSX.'],
     ]),
     pairs([['function MenuCard()', 'Make a component'], ['<MenuCard />', 'Use it'], ['className', 'A CSS class'], ['{price}', 'A JavaScript value']], 'Component basics.'),
-    pickCode('Which is a working component?', ['function Price() { return <p>₹40</p>; }', 'function Price() { <p>₹40</p> }', 'component Price = <p>₹40</p>', 'function Price() { return "<p>₹40</p>"; }'], 'A capitalised function that returns JSX (not a string).'),
+    pickCode('Which is a working component?', ['function Price() { return <p>₹40</p>; }', 'function Price() { <p>₹40</p> }', 'component Price = <p>₹40</p>', 'function Price() { return "<p>₹40</p>"; }'], 'It is a function with a capital letter that returns JSX. Quotes would make it text.', 'It needs a capital letter and the word return, and no quotes round the tags.'),
     bugTask(['function menuCard() {', '  return <div class="card">Tea</div>;', '}'], [[1, 'menuCard', 'MenuCard'], [2, 'class=', 'className=']], 'Capital first letter, and className in JSX.'),
     xray('<header class="card"><strong>Rosa’s Café</strong></header><div class="card"><h3>Lemon Tea</h3><p>₹40</p></div><footer class="muted">Open 8 am to 10 pm</footer>', [
       ['header', 'The top bar', '<Header />', ['<Header />', '<MenuCard />', '<Footer />']],

@@ -183,11 +183,11 @@ export const NX_M3: Lesson[] = [
   ]),
 
   challenge('nx-b-3-ch', 'Module 3 Challenge', { icon: '🏗', name: 'Render Planner' }, ['Tell SSR, SSG, ISR and CSR apart', 'Pre-build pages and refresh them', 'Choose a strategy for each page'], [
-    mcq(1, 'Which strategy makes a page once, at build time?', ['SSG', 'SSR', 'CSR', 'None'], 'Static site generation.'),
-    mcq(2, 'Which makes a page dynamic?', ['Calling cookies()', 'Using a <Link>', 'Importing CSS', 'Using metadata'], 'It differs per visitor.'),
-    mcq(3, 'What does export const revalidate = 60 do?', ['Remakes the static page at most once a minute', 'Reloads the browser every minute', 'Makes the page dynamic', 'Deletes the page after a minute'], 'ISR on a timer.', { mono: true }),
-    mcq(4, 'Where does client-side rendering fetch its data?', ['In the browser, after the page loads', 'On the server, before sending', 'At build time', 'In next.config.js'], 'In a Client Component.'),
-    mcq(5, 'What does dynamicParams = false do?', ['Ids not from generateStaticParams give a 404', 'Turns off params', 'Makes every page dynamic', 'Hides the URL'], 'Only the pre-built pages exist.', { mono: true }),
+    mcq(1, 'Which strategy makes a page once, at build time?', ['SSG', 'SSR', 'CSR', 'None'], 'The page is made once, and everybody gets the same file.', { hint: 'S for static, G for generation.' }),
+    mcq(2, 'Which makes a page dynamic?', ['Calling cookies()', 'Using a <Link>', 'Importing CSS', 'Using metadata'], 'Cookies are different for each person, so the page cannot be made before.', { hint: 'Is the answer the same for every visitor?' }),
+    mcq(3, 'What does export const revalidate = 60 do?', ['Remakes it once a minute at most', 'Reloads the browser each minute', 'Makes the page dynamic', 'Deletes it after a minute'], 'The page stays static, and gets fresh data about once a minute.', { mono: true, hint: 'The number is in seconds.' }),
+    mcq(4, 'Where does client-side rendering fetch its data?', ['In the browser, after the page loads', 'On the server, before sending', 'At build time', 'In next.config.js'], 'First an empty page arrives, and then the data.', { hint: 'The client is the browser.' }),
+    mcq(5, 'What does dynamicParams = false do?', ['Ids not from generateStaticParams give a 404', 'Turns off params', 'Makes every page dynamic', 'Hides the URL'], 'Only the pages from your list exist.', { mono: true, hint: 'You made a list of ids. What about one that is not on it?' }),
     swipe([
       ['Static pages are the fastest to serve', true, 'The HTML is ready.'],
       ['SSR pages can show the visitor’s name from a cookie', true, 'Made per request.'],
@@ -195,7 +195,7 @@ export const NX_M3: Lesson[] = [
       ['CSR is best for search engines', false, 'The first HTML is nearly empty.'],
     ]),
     pairs([['SSG', 'Build time'], ['SSR', 'Each request'], ['ISR', 'Static, refreshed later'], ['CSR', 'In the browser']], 'When each page is made.'),
-    pickCode('Which refreshes the static menu after adding a dish?', ['revalidatePath("/menu");', 'router.push("/menu");', 'export const dynamic = "error";', 'location.reload();'], 'On-demand ISR.'),
+    pickCode('Which refreshes the static menu after adding a dish?', ['revalidatePath("/menu");', 'router.push("/menu");', 'export const dynamic = "error";', 'location.reload();'], 'The next visitor gets a new page with the new dish.', 'The page was made before. What tells Next.js that it is old?'),
     bugTask(['async function addDish() {', '  "use server";', '  await db.dish.create({ data });', '}', 'export default function Live() { useEffect(load, []); }'], [[3, 'await db.dish.create({ data });', 'await db.dish.create({ data }); revalidatePath("/menu");'], [5, 'export default function Live()', '"use client"; export default function Live()']], 'Refresh the static page after a change, and mark the page that uses useEffect as a Client Component.'),
     xray('<div><p class="muted">Loading…</p><p class="today">Hello Sam, this page was made for visit 3.</p><p class="about">Rosa’s Café, since 2015.</p></div>', [
       ['.muted', 'Loading, then drawn in the browser', 'CSR', ['CSR', 'SSR', 'SSG']],

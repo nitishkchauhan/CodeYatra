@@ -76,11 +76,11 @@ export const HTML_I_M3: Lesson[] = [
   ]),
 
   challenge('html-i-3-ch', 'Module 3 Challenge', { icon: '🗺', name: 'Site Planner' }, ['Link pages and files with relative paths', 'Share one navigation and mark the current page', 'Plan a site’s folders and file names'], [
-    mcq(1, 'From blog/post.html, what is ../index.html?', ['The index.html one folder up', 'blog/index.html', 'A broken link', 'The current page'], '../ climbs up one folder.'),
-    mcq(2, 'Which link is relative?', ['images/gate.jpg', 'https://greenfield.example/images/gate.jpg', 'mailto:office@greenfield.example', 'tel:+911234567890'], 'It starts from the current file.', { mono: true }),
-    mcq(3, 'Which file does a server open for a folder address?', ['index.html', 'home.html', 'main.html', 'default.htm only'], 'index.html is the default.', { mono: true }),
-    mcq(4, 'What marks the link to the page you are on?', ['aria-current="page"', 'class="here"', 'rel="current"', 'target="_self"'], 'A standard attribute screen readers understand.', { mono: true }),
-    mcq(5, 'Why use the same nav on every page?', ['People always know where links are', 'It loads faster', 'Search engines require it', 'It hides the URL'], 'Predictable navigation.'),
+    mcq(1, 'From blog/post.html, what is ../index.html?', ['The index.html one folder up', 'blog/index.html', 'A broken link', 'The current page'], '../ goes up one folder, and index.html is there.', { hint: 'Start in the folder blog. What do the two dots do?' }),
+    mcq(2, 'Which link is relative?', ['images/gate.jpg', 'https://greenfield.example/images/gate.jpg', 'mailto:office@greenfield.example', 'tel:+911234567890'], 'It starts from the folder of the current file.', { mono: true, hint: 'Which one does not begin with https:, mailto: or tel:?' }),
+    mcq(3, 'Which file does a server open for a folder address?', ['index.html', 'home.html', 'main.html', 'default.htm only'], 'If you ask for a folder, the server sends index.html.', { mono: true, hint: 'It is the first page, like the index of a book.' }),
+    mcq(4, 'What marks the link to the page you are on?', ['aria-current="page"', 'class="here"', 'rel="current"', 'target="_self"'], 'Screen readers announce it as the current page.', { mono: true, hint: 'aria attributes are for screen readers. Which one says “you are here”?' }),
+    mcq(5, 'Why use the same nav on every page?', ['People know where links are', 'It loads faster', 'Search engines require it', 'It hides the address'], 'Nobody has to search for the links again.', { hint: 'Imagine that the light switch is in another place in every room.' }),
     swipe([
       ['../ goes into a folder', false, 'It goes up out of one.'],
       ['Spaces in file names cause problems', true, 'Use hyphens.'],
@@ -88,7 +88,7 @@ export const HTML_I_M3: Lesson[] = [
       ['Relative links break when the site moves', false, 'They keep working.'],
     ]),
     pairs([['../', 'Up one folder'], ['images/', 'Into a folder'], ['index.html', 'The default page'], ['aria-current', 'The current page']], 'Site structure tools.'),
-    pickCode('From pages/fees.html, which shows images/logo.png at the top level?', ['<img src="../images/logo.png" alt="Greenfield School">', '<img src="images/logo.png" alt="Greenfield School">', '<img src="pages/images/logo.png" alt="Greenfield School">', '<img src="logo.png" alt="Greenfield School">'], 'Climb up, then into images/.'),
+    pickCode('From pages/fees.html, which shows images/logo.png at the top level?', ['<img src="../images/logo.png" alt="Greenfield School">', '<img src="images/logo.png" alt="Greenfield School">', '<img src="pages/images/logo.png" alt="Greenfield School">', '<img src="logo.png" alt="Greenfield School">'], '../ leaves pages, and then images/logo.png is found.', 'You are in pages. First go up, and then into images.'),
     bugTask(['<!-- this page: admissions/apply.html -->', '<a href="Fees Page.html">Fees</a>', '<link rel="stylesheet" href="css/site.css">'], [[2, 'Fees Page.html', '../fees.html'], [3, 'css/site.css', '../css/site.css']], 'Avoid spaces in file names, and climb out of the folder first.'),
     xray(
       { html: SCHOOL_PAGES['admissions.html'], css: SITE_CSS },

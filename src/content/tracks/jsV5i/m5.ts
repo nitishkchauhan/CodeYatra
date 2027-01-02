@@ -131,11 +131,11 @@ export const JS_I_M5: Lesson[] = [
   ]),
 
   challenge('js-i-5-ch', 'Module 5 Challenge', { icon: '✅', name: 'Validator' }, ['Read whole forms with FormData', 'Add your own rules with setCustomValidity', 'Make errors that everyone can find and hear'], [
-    mcq(1, 'What does new FormData(form) collect?', ['Every field that has a name', 'Every field with an id', 'Only text inputs', 'Only required fields'], 'The name is the key.'),
-    mcq(2, 'What type are FormData values from text and number inputs?', ['Text (strings)', 'Numbers', 'True or false', 'It depends on the type'], 'Always text.'),
-    mcq(3, 'Which clears a custom error?', ['setCustomValidity("")', 'setCustomValidity(null)', 'checkValidity()', 'reset()'], 'An empty message.', { mono: true }),
-    mcq(4, 'Which attribute links a field to its error text?', ['aria-describedby', 'aria-label', 'for', 'role'], 'It points at the message’s id.', { mono: true }),
-    mcq(5, 'Which role reads new text out straight away?', ['alert', 'button', 'note', 'banner'], 'role="alert".', { mono: true }),
+    mcq(1, 'What does new FormData(form) collect?', ['Every field that has a name', 'Every field with an id', 'Only text inputs', 'Only required fields'], 'The name is the key, so a field without a name is left out.', { hint: 'What is used as the key?' }),
+    mcq(2, 'What type are FormData values from text and number inputs?', ['Text (strings)', 'Numbers', 'True or false', 'It depends on the type'], 'Even a number field gives text. Use Number() on it.', { hint: 'The user typed it with a keyboard.' }),
+    mcq(3, 'Which clears a custom error?', ['setCustomValidity("")', 'setCustomValidity(null)', 'checkValidity()', 'reset()'], 'An empty text means that there is no error.', { mono: true, hint: 'If there is a message, the field is wrong. So how do you say that it is fine?' }),
+    mcq(4, 'Which attribute links a field to its error text?', ['aria-describedby', 'aria-label', 'for', 'role'], 'It holds the id of the message, so a screen reader reads both.', { mono: true, hint: 'The message describes the field.' }),
+    mcq(5, 'Which role reads new text out straight away?', ['alert', 'button', 'note', 'banner'], 'A screen reader reads it at once, without waiting.', { mono: true, hint: 'It is like an alarm: everybody hears it at once.' }),
     swipe([
       ['Object.fromEntries(new FormData(form)) gives a plain object', true, 'Keys are the field names.'],
       ['setCustomValidity("") marks a field invalid', false, 'An empty message makes it valid.'],
@@ -143,7 +143,7 @@ export const JS_I_M5: Lesson[] = [
       ['Colour alone is enough to show an error', false, 'Add text, ARIA and focus.'],
     ]),
     pairs([['FormData', 'Read the whole form'], ['setCustomValidity', 'Your own rule'], ['aria-invalid', 'Mark it wrong'], ['role="alert"', 'Read it out now']], 'Form tools.'),
-    pickCode('Which turns a form into a plain object?', ['Object.fromEntries(new FormData(form))', 'form.values()', 'JSON.parse(form)', 'new Object(form)'], 'FormData, then fromEntries.'),
+    pickCode('Which turns a form into a plain object?', ['Object.fromEntries(new FormData(form))', 'form.values()', 'JSON.parse(form)', 'new Object(form)'], 'FormData gives pairs, and fromEntries makes an object of them.', 'First collect the fields, and then make an object from the pairs.'),
     bugTask(['const data = FormData(form);', 'field.setCustomValidity(true);', 'field.setAttribute("aria-invalid", ok);'], [[1, 'FormData(form)', 'new FormData(form)'], [2, 'true', '"9 passengers at most"'], [3, 'ok)', 'String(!ok))']], 'FormData needs new, setCustomValidity takes a message, and aria-invalid is "true" when the value is not ok.'),
     predictTask(['const entries = [["train", "90101"], ["passengers", "3"]];', 'const booking = Object.fromEntries(entries);', 'console.log(booking.passengers + 1);'], 'What does it print?', ['31', '4', 'NaN', '3 1'], '"3" is text, so + 1 joins them.'),
     arrange(['const booking = Object.fromEntries([["seat", "Window"], ["passengers", "2"]]);', 'booking.passengers = Number(booking.passengers);', 'console.log(booking.passengers + 1 + " seats, " + booking.seat);'], 'make the booking, convert the number, then add one seat', ['3 seats, Window']),

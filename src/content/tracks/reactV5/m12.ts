@@ -146,11 +146,11 @@ export const R_M12: Lesson[] = [
   ], 'intermediate'),
 
   challenge('r-i-12-ch', 'Module 12 Challenge', { icon: '🪝', name: 'Hook Crafter' }, ['Follow the rules of hooks', 'Write custom hooks to share logic', 'Use refs for elements and hidden values'], [
-    mcq(1, 'What must a custom hook’s name start with?', ['use', 'hook', 'get', 'my'], 'Like useCounter.'),
-    mcq(2, 'Where can hooks be called?', ['At the top level of components and custom hooks', 'Inside if statements', 'Inside loops', 'In any JavaScript function'], 'Same order, every draw.'),
-    mcq(3, 'Two components use the same custom hook. What do they share?', ['The logic, but each has its own state', 'The same state', 'Nothing at all', 'Only the props'], 'Each call has its own state.'),
-    mcq(4, 'What does changing ref.current do?', ['Keeps the new value without drawing again', 'Draws the component again', 'Resets all state', 'Nothing is kept'], 'Refs don’t redraw.'),
-    mcq(5, 'Which hook gives your code the real input element, to focus it?', ['useRef', 'useState', 'useEffect', 'useInput'], 'ref={input}, then input.current.focus().'),
+    mcq(1, 'What must a custom hook’s name start with?', ['use', 'hook', 'get', 'my'], 'With useCounter, React’s tools can see that it is a hook.', { hint: 'All the hooks that you know begin with the same word.' }),
+    mcq(2, 'Where can hooks be called?', ['At the top of a component or hook', 'Inside if statements', 'Inside loops', 'In any JavaScript function'], 'An if or a loop could skip one, so call hooks at the top.', { hint: 'React counts on the same order in every draw. What could change the order?' }),
+    mcq(3, 'Two components use the same custom hook. What do they share?', ['The logic, but not the state', 'The same state', 'Nothing at all', 'Only the props'], 'Each call makes its own state.', { hint: 'Two people cook from the same recipe. Do they share the soup?' }),
+    mcq(4, 'What does changing ref.current do?', ['Keeps the new value without drawing again', 'Draws the component again', 'Resets all state', 'Nothing is kept'], 'A ref is a quiet box: React does not notice a change in it.', { hint: 'State has a setter, and React listens to it. What about a ref?' }),
+    mcq(5, 'Which hook gives your code the real input element, to focus it?', ['useRef', 'useState', 'useEffect', 'useInput'], 'Write ref={input}, and then input.current.focus().', { hint: 'You need to refer to something on the page.' }),
     swipe([
       ['Hooks must run in the same order on every draw', true, 'That is how React matches them.'],
       ['A custom hook can call other hooks', true, 'Like useState inside useCounter.'],
@@ -158,7 +158,7 @@ export const R_M12: Lesson[] = [
       ['Changing a ref redraws the screen', false, 'Only state does.'],
     ]),
     pairs([['useState', 'Remember and redraw'], ['useEffect', 'Keep in step with outside'], ['useRef', 'Remember, no redraw'], ['useCounter', 'Your own hook']], 'Hooks.'),
-    pickCode('Which is a correct custom hook?', ['function useOpen() { const [open, setOpen] = useState(false); return [open, () => setOpen(!open)]; }', 'function open() { const [open, setOpen] = useState(false); return open; }', 'function useOpen(x) { if (x) { useState(false); } }', 'const useOpen = useState(false);'], 'Named use…, with hooks at the top level.'),
+    pickCode('Which is a correct custom hook?', ['function useOpen() { const [open, setOpen] = useState(false); return [open, () => setOpen(!open)]; }', 'function open() { const [open, setOpen] = useState(false); return open; }', 'function useOpen(x) { if (x) { useState(false); } }', 'const useOpen = useState(false);'], 'It is called useOpen, and its hook is at the top level.', 'The name starts with use, and the hook is not inside an if.'),
     bugTask(['function toggle(start) {', '  const [on, setOn] = useState(start);', '  return [on, () => setOn(!on)];', '}', 'function Dish({ name }) {', '  if (!name) return null;', '  const [open, flip] = toggle(false);', '}'], [[1, 'function toggle(', 'function useToggle('], [6, 'if (!name) return null;', 'const [open, flip] = useToggle(false);'], [7, 'const [open, flip] = toggle(false);', 'if (!name) return null;']], 'Name the hook use…, and call it before any early return.'),
     xray('<div class="card"><label>Name for the order</label><input id="who"><button>Type your name</button><h3>Lemon Tea: 2</h3></div>', [
       ['input', 'The name box', 'ref={input}', ['ref={input}', 'input.current.focus()', 'useCounter(0)']],

@@ -142,11 +142,11 @@ export const CSS_M11: Lesson[] = [
   ]),
 
   challenge('css-11-ch', 'Module 11 Challenge', { icon: '🎬', name: 'Motion Maker' }, ['Fit, shape and filter images', 'Move things with 2D and 3D transforms', 'Add transitions and animations that respect users'], [
-    mcq(1, 'Which keeps a photo’s shape while filling its box?', ['object-fit: cover', 'object-fit: fill', 'filter: cover', 'background-size: fill'], 'cover crops instead of stretching.', { mono: true }),
-    mcq(2, 'Which makes a photo black and white?', ['filter: grayscale(1)', 'color: gray', 'opacity: 0', 'mask: gray'], 'grayscale is a filter.', { mono: true }),
-    mcq(3, 'Which is smoothest to animate on a phone?', ['transform and opacity', 'width and height', 'margin and top', 'font-size'], 'They don’t make the page re-measure.'),
-    mcq(4, 'What links an animation to its @keyframes?', ['The same name', 'The same duration', 'A class', 'The order in the file'], 'animation: steam … uses @keyframes steam.'),
-    mcq(5, 'What does animation-iteration-count: infinite do?', ['Repeats forever', 'Plays once', 'Plays backwards', 'Pauses it'], 'It never stops.'),
+    mcq(1, 'Which keeps a photo’s shape while filling its box?', ['object-fit: cover', 'object-fit: fill', 'filter: cover', 'background-size: fill'], 'cover fills the box and crops the edges. fill would stretch the photo.', { mono: true, hint: 'You want to fill the box, and a little may be cut off.' }),
+    mcq(2, 'Which makes a photo black and white?', ['filter: grayscale(1)', 'color: gray', 'opacity: 0', 'mask: gray'], 'grayscale(1) takes all the colour out.', { mono: true, hint: 'Photo apps call this a filter too.' }),
+    mcq(3, 'Which is smoothest to animate on a phone?', ['transform and opacity', 'width and height', 'margin and top', 'font-size'], 'The browser does not have to measure the page again, so it stays smooth.', { hint: 'Which change does not move the other things on the page?' }),
+    mcq(4, 'What links an animation to its @keyframes?', ['The same name', 'The same duration', 'A class', 'The order in the file'], 'animation: steam … uses @keyframes steam.', { hint: 'How does the browser know which @keyframes you mean?' }),
+    mcq(5, 'What does animation-iteration-count: infinite do?', ['Repeats forever', 'Plays once', 'Plays backwards', 'Pauses it'], 'It plays again and again, until you take it away.', { hint: 'Infinite means without an end.' }),
     swipe([
       ['A transform pushes the boxes around it', false, 'Others act as if it hadn’t moved.'],
       ['transition needs a change to happen first, like :hover', true, 'It animates from one state to another.'],
@@ -154,7 +154,7 @@ export const CSS_M11: Lesson[] = [
       ['Endless motion is fine for everyone', false, 'Respect prefers-reduced-motion.'],
     ]),
     pairs([['rotate(45deg)', 'Turn'], ['scale(1.2)', 'Grow'], ['clip-path: circle()', 'Round crop'], ['ease-out', 'Fast start, gentle end']], 'Transforms, shapes and timing.'),
-    pickCode('Which makes a button grow smoothly on hover?', ['.btn { transition: transform 0.2s; } .btn:hover { transform: scale(1.05); }', '.btn:hover { animation: scale 1.05; }', '.btn { transform: hover 0.2s; }', '.btn:hover { transition: grow; }'], 'The transition on the button; the change on :hover.'),
+    pickCode('Which makes a button grow smoothly on hover?', ['.btn { transition: transform 0.2s; } .btn:hover { transform: scale(1.05); }', '.btn:hover { animation: scale 1.05; }', '.btn { transform: hover 0.2s; }', '.btn:hover { transition: grow; }'], 'The transition is on the button, so it is smooth both in and out.', 'The button needs the time, and the hover needs the new size.'),
     bugTask(['@keyframes fade {', '  from { opacity: 0 }', '  to { opacity: 1 }', '}', '.card { animation: fade; }', '.photo { object-fit: crop; }'], [[5, 'animation: fade;', 'animation: fade 0.5s;'], [6, 'crop', 'cover']], 'An animation needs a duration (the default is 0s), and object-fit has no crop value; cover crops.'),
     xray(
       { html: '<img class="round" src="portrait.svg" alt="Rosa"><img class="grey" src="dish.svg" alt="Toast"><span class="tag">SALE</span>', css: 'body{font-family:system-ui,sans-serif;margin:16px} img{width:110px;height:110px;object-fit:cover;margin:4px} .round{border-radius:50%} .grey{filter:grayscale(1);border-radius:10px} .tag{display:inline-block;margin:20px;padding:6px 14px;background:#C2410C;color:white;font-weight:bold;border-radius:8px;transform:rotate(-12deg)}' },

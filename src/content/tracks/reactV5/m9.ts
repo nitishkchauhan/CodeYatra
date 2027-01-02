@@ -146,11 +146,11 @@ export const R_M9: Lesson[] = [
   ], 'intermediate'),
 
   challenge('r-i-9-ch', 'Module 9 Challenge', { icon: '🧱', name: 'Composer' }, ['Wrap any content with children', 'Share a layout between screens', 'Pass JSX in props as slots'], [
-    mcq(1, 'What is the children prop?', ['What you put between a component’s opening and closing tags', 'The components it draws', 'Its state', 'The elements below it on the page'], 'Whatever goes between the tags.'),
-    mcq(2, 'Which draws children inside a card?', ['<div className="card">{children}</div>', '<div className="card">children</div>', '<div className="card">{props}</div>', '<children className="card" />'], 'In { }, so it is drawn, not shown as a word.', { mono: true }),
-    mcq(3, 'Why use a Layout component?', ['To write the shared parts of every screen once', 'To keep state', 'To load data', 'To style text'], 'Header and footer in one place.'),
-    mcq(4, 'What can a prop hold?', ['Text, numbers, functions and JSX', 'Only text', 'Only text and numbers', 'Only functions'], 'Any JavaScript value, JSX included.'),
-    mcq(5, 'What does <Card badge={<b>New</b>} /> pass?', ['A piece of JSX in the badge prop', 'The text "<b>New</b>"', 'A new component called badge', 'Nothing: JSX can’t be a prop'], 'JSX in { } is a value like any other.', { mono: true }),
+    mcq(1, 'What is the children prop?', ['What you put between a component’s opening and closing tags', 'The components it draws', 'Its state', 'The elements below it on the page'], 'React passes everything between the two tags as children.', { hint: '<Card> … </Card>: what is in the middle?' }),
+    mcq(2, 'Which draws children inside a card?', ['<div className="card">{children}</div>', '<div className="card">children</div>', '<div className="card">{props}</div>', '<children className="card" />'], 'Without them, the word “children” would be on the page.', { mono: true, hint: 'It is a value, so it needs curly brackets.' }),
+    mcq(3, 'Why use a Layout component?', ['To write shared parts once', 'To keep state', 'To load data', 'To style text'], 'If you change it in one place, all the screens change.', { hint: 'The header and the footer are the same on every page.' }),
+    mcq(4, 'What can a prop hold?', ['Text, numbers, functions and JSX', 'Only text', 'Only text and numbers', 'Only functions'], 'You can pass everything, even a piece of JSX.', { hint: 'Are there any JavaScript values that you cannot pass?' }),
+    mcq(5, 'What does <Card badge={<b>New</b>} /> pass?', ['A piece of JSX in the badge prop', 'The text "<b>New</b>"', 'A new component called badge', 'Nothing: JSX can’t be a prop'], 'JSX is a value like any other, so it can be a prop.', { mono: true, hint: 'There are no quotes, and it is in curly brackets.' }),
     swipe([
       ['children can be any JSX', true, 'Text, elements, other components.'],
       ['A component must use every prop it gets', false, 'Unused props are simply ignored.'],
@@ -158,7 +158,7 @@ export const R_M9: Lesson[] = [
       ['children only works with text', false, 'Any JSX works.'],
     ]),
     pairs([['{children}', 'Draw what was put inside'], ['<Layout>', 'The shared frame'], ['action={<button />}', 'JSX in a prop'], ['({ title, children })', 'Take children from props']], 'Composition.'),
-    pickCode('Which Panel draws whatever is put inside it?', ['function Panel({ children }) { return <div>{children}</div>; }', 'function Panel() { return <div>{children}</div>; }', 'function Panel({ children }) { return <div>children</div>; }', 'function Panel(children) { return <div>{children.text}</div>; }'], 'Take children from the props and draw it in { }.'),
+    pickCode('Which Panel draws whatever is put inside it?', ['function Panel({ children }) { return <div>{children}</div>; }', 'function Panel() { return <div>{children}</div>; }', 'function Panel({ children }) { return <div>children</div>; }', 'function Panel(children) { return <div>{children.text}</div>; }'], '{ children } takes it out, and {children} draws it.', 'Take children out of the props, and put it in curly brackets.'),
     bugTask(['function Card({ title }) {', '  return <div className="card"><h3>{title}</h3>children</div>;', '}', '<Card action="<button>Order</button>" />'], [[1, '{ title }', '{ title, children }'], [2, '</h3>children<', '</h3>{children}<'], [4, '"<button>Order</button>"', '{<button>Order</button>}']], 'Take children from the props, draw it in { }, and pass JSX in { }, not quotes.'),
     xray('<div class="card"><h3>Lemon Tea <span class="ok">New</span></h3><p class="muted">Fresh lemon, served hot</p><div><button>Order</button></div></div>', [
       ['h3', 'The title', '{title}', ['{title}', '{badge}', '{children}', '{action}']],

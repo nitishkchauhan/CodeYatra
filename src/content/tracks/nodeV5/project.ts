@@ -88,11 +88,11 @@ const step = (n: number, title: string, instructions: string, starter: string, s
   });
 
 export const NODE_PROJECT: Lesson = challenge('n-project', 'Final: a train booking API', { icon: '🏆', name: 'Node.js Pro' }, ['Build a REST API with Express', 'Validate input and answer with the right status', 'Handle missing routes and errors'], [
-  mcq(1, 'Which route lists trains?', ['GET /trains', 'POST /trains', 'GET /getTrains', 'GET /train/list'], 'A plural noun and GET.', { mono: true }),
-  mcq(2, 'How do you read ?from=Hillview?', ['req.query.from', 'req.params.from', 'req.body.from', 'req.from'], 'The query string.', { mono: true }),
-  mcq(3, 'Which status when the train is full?', ['409', '404', '400', '500'], 'It clashes with what exists.', { mono: true }),
-  mcq(4, 'Which status after cancelling a booking?', ['204', '200', '201', '404'], 'Done, nothing to send.', { mono: true }),
-  mcq(5, 'Where does the 404 handler go?', ['After all the routes', 'Before all the routes', 'Inside each route', 'In package.json'], 'It catches what is left.'),
+  mcq(1, 'Which route lists trains?', ['GET /trains', 'POST /trains', 'GET /getTrains', 'GET /train/list'], 'It is a plural noun, and GET means to read.', { mono: true, hint: 'The address names a thing, and the method says what to do.' }),
+  mcq(2, 'How do you read ?from=Hillview?', ['req.query.from', 'req.params.from', 'req.body.from', 'req.from'], 'The part after ? is called the query string.', { mono: true, hint: 'It comes after the question mark.' }),
+  mcq(3, 'Which status when the train is full?', ['409', '404', '400', '500'], '409 means “conflict”.', { mono: true, hint: 'The request is fine, but it clashes with the seats that are left.' }),
+  mcq(4, 'Which status after cancelling a booking?', ['204', '200', '201', '404'], '204 means “no content”.', { mono: true, hint: 'It worked, and there is nothing to send back.' }),
+  mcq(5, 'Where does the 404 handler go?', ['After all the routes', 'Before all the routes', 'Inside each route', 'In package.json'], 'It catches everything that no route has answered.', { hint: 'Express goes through the list from top to bottom.' }),
   swipe([
     ['express.json() is needed to read req.body', true, 'Or it is undefined.'],
     ['req.params.id is a number', false, 'Text.'],
@@ -100,7 +100,7 @@ export const NODE_PROJECT: Lesson = challenge('n-project', 'Final: a train booki
     ['Error middleware has three arguments', false, 'Four.'],
   ]),
   pairs([['GET /trains/:id', 'One train'], ['POST /bookings', 'Book'], ['DELETE /bookings/:id', 'Cancel'], ['(err, req, res, next)', 'Errors']], 'The API’s parts.'),
-  pickCode('Which checks seats from 1 to 6?', ['if (!Number.isInteger(seats) || seats < 1 || seats > 6) return res.status(400).json({ error: "seats: 1 to 6" });', 'if (seats) book();', 'if (seats > 6) seats = 6;', 'res.status(400);'], 'Type and range, then 400.'),
+  pickCode('Which checks seats from 1 to 6?', ['if (!Number.isInteger(seats) || seats < 1 || seats > 6) return res.status(400).json({ error: "seats: 1 to 6" });', 'if (seats) book();', 'if (seats > 6) seats = 6;', 'res.status(400);'], 'A wrong number gets a 400 and a clear message, and nothing is booked.', 'Check the type and both ends, and stop with return.'),
   bugTask(['const train = TRAINS.find((t) => t.id === req.params.id);', 'if (!train) res.status(404).json({ error: "No such train" });'], [[1, 't.id === req.params.id', 't.id === Number(req.params.id)'], [2, 'if (!train) res.status', 'if (!train) return res.status']], 'Compare numbers, and return after the 404.'),
   xray('<div class="c">$ curl -X POST localhost:3000/bookings</div><div class="r">POST /bookings 409</div><div class="b">{"error":"Only 2 seats left"}</div>', [
     ['.r', 'The status', 'res.status(409)', ['res.status(409)', 'train.seats', 'express.json()']],

@@ -176,11 +176,11 @@ export const R_M13: Lesson[] = [
   ], 'intermediate'),
 
   challenge('r-i-13-ch', 'Module 13 Challenge', { icon: '🏗', name: 'State Architect' }, ['Share values with context', 'Manage changes with a reducer', 'Combine context and a reducer'], [
-    mcq(1, 'What is prop drilling?', ['Passing a prop through layers that don’t use it', 'Changing a prop', 'Deleting a prop', 'Testing a prop'], 'Context avoids it.'),
-    mcq(2, 'Which reads a context?', ['useContext(ThemeContext)', 'ThemeContext.read()', 'useState(ThemeContext)', 'props.ThemeContext'], 'The closest value above.', { mono: true }),
-    mcq(3, 'What does a reducer receive?', ['The current state and an action', 'Only an action', 'The props', 'An element on the page'], '(state, action).'),
-    mcq(4, 'What must a reducer give back?', ['The next state, as a new value', 'Nothing', 'The action', 'A promise'], 'Never the old state changed in place.'),
-    mcq(5, 'In React 19, which gives a context a value for everything inside?', ['<ThemeContext value="dark">', '<ThemeContext set="dark">', 'ThemeContext.value = "dark"', 'useContext("dark")'], 'Older code writes <ThemeContext.Provider value="dark">.', { mono: true }),
+    mcq(1, 'What is prop drilling?', ['Passing it through many layers', 'Changing a prop', 'Deleting a prop', 'Testing a prop'], 'Components in between only hand it on. Context avoids that.', { hint: 'The prop goes through every floor of the house, like a drill.' }),
+    mcq(2, 'Which reads a context?', ['useContext(ThemeContext)', 'ThemeContext.read()', 'useState(ThemeContext)', 'props.ThemeContext'], 'It gives the value from the nearest provider above.', { mono: true, hint: 'It is a hook, and its name says what it does.' }),
+    mcq(3, 'What does a reducer receive?', ['The current state and an action', 'Only an action', 'The props', 'An element on the page'], 'It is called with (state, action).', { hint: '(state, …): it must know where you are, and what should happen.' }),
+    mcq(4, 'What must a reducer give back?', ['The next state, as a new value', 'Nothing', 'The action', 'A promise'], 'React draws again only if it gets a new value.', { hint: 'A reducer never changes the old state.' }),
+    mcq(5, 'In React 19, which gives a context a value for everything inside?', ['<ThemeContext value="dark">', '<ThemeContext set="dark">', 'ThemeContext.value = "dark"', 'useContext("dark")'], 'In older code you see <ThemeContext.Provider value="dark">.', { mono: true, hint: 'It is a tag with a value, and it goes round other things.' }),
     swipe([
       ['createContext takes a default value', true, 'Used when nothing above gives one.'],
       ['A reducer may change the old state and give it back', false, 'Give back a new value.'],
@@ -188,7 +188,7 @@ export const R_M13: Lesson[] = [
       ['Context is the best way to pass every prop', false, 'Use props first.'],
     ]),
     pairs([['createContext', 'Make a context'], ['<Ctx value>', 'Give it a value'], ['useContext', 'Read it'], ['dispatch', 'Send an action']], 'Context and reducers.'),
-    pickCode('Which reducer case adds a dish correctly?', ['case "add": return [...cart, action.dish];', 'case "add": cart.push(action.dish); return cart;', 'case "add": cart = action.dish;', 'case "add": dispatch(action.dish);'], 'A new array.'),
+    pickCode('Which reducer case adds a dish correctly?', ['case "add": return [...cart, action.dish];', 'case "add": cart.push(action.dish); return cart;', 'case "add": cart = action.dish;', 'case "add": dispatch(action.dish);'], 'The three dots copy the cart into a new array, and the dish is added.', 'The old cart must not be changed.'),
     bugTask(['const theme = useContext("ThemeContext");', 'case "add": cart.push(action.dish); return cart;', '<ThemeContext value="dark"><Menu /></ThemeContext>'], [[1, '"ThemeContext"', 'ThemeContext'], [2, 'cart.push(action.dish); return cart;', 'return [...cart, action.dish];']], 'Pass the context itself, and give back a new array.'),
     xray('<div><p class="ok">🛒 2 in cart</p><div class="card"><button>Add Lemon Tea</button></div><p class="card dark">Lemon Tea</p></div>', [
       ['.ok', 'The badge', 'useContext(CartContext)', ['useContext(CartContext)', 'dispatch({ type: "add", dish })', 'useContext(ThemeContext)']],

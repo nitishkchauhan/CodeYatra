@@ -211,11 +211,11 @@ export const NODE_M11: Lesson[] = [
   ]),
 
   challenge('n-b-11-ch', 'Module 11 Challenge', { icon: '🧩', name: 'API Designer' }, ['Design REST URLs and methods', 'Choose the right status codes', 'Organise routes with routers'], [
-    mcq(1, 'Which lists bookings, REST style?', ['GET /bookings', 'GET /getBookings', 'POST /bookings/list', 'GET /booking-list'], 'A plural noun and GET.', { mono: true }),
-    mcq(2, 'Which changes part of booking 3?', ['PATCH /bookings/3', 'POST /bookings/3/edit', 'GET /bookings/3?edit', 'DELETE /bookings/3'], 'PATCH for part.', { mono: true }),
-    mcq(3, 'Signed in, but not allowed?', ['403', '401', '404', '409'], '401 is not signed in.', { mono: true }),
-    mcq(4, 'What does express.Router help with?', ['Grouping routes for one resource', 'Speed', 'Security only', 'Reading files'], 'Then app.use mounts it.'),
-    mcq(5, 'Why /api/v1 in URLs?', ['So a v2 can change things without breaking old apps', 'Express needs it', 'It is faster', 'For SEO'], 'Versioning.'),
+    mcq(1, 'Which lists bookings, REST style?', ['GET /bookings', 'GET /getBookings', 'POST /bookings/list', 'GET /booking-list'], 'It is a plural noun, and GET means to read.', { mono: true, hint: 'The address names a thing, not an action. The method is the action.' }),
+    mcq(2, 'Which changes part of booking 3?', ['PATCH /bookings/3', 'POST /bookings/3/edit', 'GET /bookings/3?edit', 'DELETE /bookings/3'], 'The address says which booking, and PATCH says that only a part changes.', { mono: true, hint: 'One method means “change a part”.' }),
+    mcq(3, 'Signed in, but not allowed?', ['403', '401', '404', '409'], '403 means: I know you, and the answer is no.', { mono: true, hint: '401 means “I don’t know who you are”. But here we know.' }),
+    mcq(4, 'What does express.Router help with?', ['Grouping routes together', 'Making the app faster', 'Security only', 'Reading files'], 'app.use then connects it to an address.', { hint: 'All the routes for trains in one file, all for bookings in another.' }),
+    mcq(5, 'Why /api/v1 in URLs?', ['So old apps keep working', 'Express needs it', 'It is faster', 'Search engines like it'], 'v2 can work in a new way, and the old app goes on with v1.', { hint: 'Old phones still use the old app.' }),
     swipe([
       ['Verbs belong in the URL', false, 'The method is the verb.'],
       ['429 means too many requests', true, 'Rate limiting.'],
@@ -223,7 +223,7 @@ export const NODE_M11: Lesson[] = [
       ['5xx codes mean the client is wrong', false, 'The server.'],
     ]),
     pairs([['201', 'Created'], ['204', 'No content'], ['409', 'Conflict'], ['429', 'Slow down']], 'Status codes.'),
-    pickCode('Which mounts a router at /api/v1/trains?', ['app.use("/api/v1/trains", trains);', 'trains.use(app, "/api/v1/trains");', 'app.get("/api/v1/trains", trains.all);', 'app.router(trains);'], 'app.use with a path.'),
+    pickCode('Which mounts a router at /api/v1/trains?', ['app.use("/api/v1/trains", trains);', 'trains.use(app, "/api/v1/trains");', 'app.get("/api/v1/trains", trains.all);', 'app.router(trains);'], 'All routes in trains now start with /api/v1/trains.', 'The app uses the router, and says at which address.'),
     bugTask(['app.post("/deleteBooking/:id", remove);', 'res.status(500).send("error"); // seat taken'], [[1, 'app.post("/deleteBooking/:id"', 'app.delete("/bookings/:id"'], [2, 'res.status(500).send("error");', 'res.status(409).json({ error: "Seat taken", code: "SEAT_TAKEN" });']], 'Use DELETE on the resource, and a clear 409 for a clash.'),
     xray('<div class="c">$ curl -X GET localhost:3000/api/v1/trains/90101/seats</div><div class="r">GET /api/v1/trains/90101/seats 200</div><div class="b">{"train":90101,"free":12}</div>', [
       ['.c', 'The address', 'app.use("/api/v1/trains", trains)', ['app.use("/api/v1/trains", trains)', 'trains.get("/:id/seats", …)', 'res.json(…)']],
@@ -290,11 +290,11 @@ export const NODE_M11: Lesson[] = [
   ]),
 
   challenge('n-b-12-ch', 'Module 12 Challenge', { icon: '🗂', name: 'CRUD Builder' }, ['Build all four CRUD routes', 'Save data so it survives restarts', 'Choose between files and databases'], [
-    mcq(1, 'What does CRUD stand for?', ['Create, read, update, delete', 'Copy, run, undo, deploy', 'Create, return, upload, download', 'Cache, read, use, drop'], 'The four data actions.'),
-    mcq(2, 'Which status after a successful DELETE with no body?', ['204', '200', '201', '404'], 'No content.', { mono: true }),
-    mcq(3, 'What does PATCH do?', ['Changes part of an item', 'Replaces everything', 'Deletes it', 'Lists items'], 'PUT replaces.', { mono: true }),
-    mcq(4, 'If readFile throws ENOENT in loadAll…', ['Start with an empty list', 'Crash the server', 'Return 500', 'Delete the file'], 'No file yet.'),
-    mcq(5, 'Why save after each change?', ['So data survives a restart', 'To make it faster', 'Express requires it', 'To send the response'], 'Memory is lost.'),
+    mcq(1, 'What does CRUD stand for?', ['Create, read, update, delete', 'Copy, run, undo, deploy', 'Create, return, upload, download', 'Cache, read, use, drop'], 'They match POST, GET, PATCH and DELETE.', { hint: 'Four things that you can do with data. The first is to make it.' }),
+    mcq(2, 'Which status after a successful DELETE with no body?', ['204', '200', '201', '404'], '204 means “no content”.', { mono: true, hint: 'It worked, and there is nothing to send back.' }),
+    mcq(3, 'What does PATCH do?', ['Changes part of an item', 'Replaces everything', 'Deletes it', 'Lists items'], 'PUT replaces the whole item.', { mono: true, hint: 'A patch on your jeans covers only one place.' }),
+    mcq(4, 'If readFile throws ENOENT in loadAll…', ['Start with an empty list', 'Crash the server', 'Return 500', 'Delete the file'], 'There is no file yet, so there are no bookings yet.', { hint: 'ENOENT means that there is no such file. Is that bad on the first day?' }),
+    mcq(5, 'Why save after each change?', ['So data survives a restart', 'To make it faster', 'Express requires it', 'To send the response'], 'The file stays on the disk, and the memory does not.', { hint: 'What happens to the memory when the server stops?' }),
     swipe([
       ['Two writes to one JSON file can clash', true, 'Databases handle this.'],
       ['A new booking should get status 200', false, '201 Created.'],
@@ -302,7 +302,7 @@ export const NODE_M11: Lesson[] = [
       ['DELETE of a missing item should give 204', false, '404.'],
     ]),
     pairs([['POST /bookings', 'Create'], ['GET /bookings', 'Read'], ['PATCH /bookings/1', 'Update'], ['DELETE /bookings/1', 'Delete']], 'CRUD routes.'),
-    pickCode('Which finds booking :id?', ['list.find((b) => b.id === Number(req.params.id))', 'list[req.params.id]', 'list.find(req.params.id)', 'list.filter(b => b.id == id)[1]'], 'Compare numbers.'),
+    pickCode('Which finds booking :id?', ['list.find((b) => b.id === Number(req.params.id))', 'list[req.params.id]', 'list.find(req.params.id)', 'list.filter(b => b.id == id)[1]'], '=== needs the same type, so change the text with Number first.', 'The id in the address is text, and b.id is a number.'),
     bugTask(['app.delete("/bookings/:id", async (req, res) => {', '  const left = list.filter((b) => b.id !== Number(req.params.id));', '  res.json(left);'], [[2, '  const left', '  const list = await loadAll(); const left'], [3, 'res.json(left);', 'await saveAll(left); res.sendStatus(204);']], 'Load the list, save what is left, and answer 204.'),
     xray('<div class="c">$ curl -X DELETE localhost:3000/bookings/2</div><div class="r">DELETE /bookings/2 204</div><div class="c2">$ curl -X DELETE localhost:3000/bookings/9</div><div class="n">DELETE /bookings/9 404</div>', [
       ['.r', 'Cancelled', 'res.sendStatus(204)', ['res.sendStatus(204)', 'res.status(404).json(…)', 'saveAll(list)']],
@@ -364,11 +364,11 @@ export const NODE_M11: Lesson[] = [
   ]),
 
   challenge('n-b-13-ch', 'Module 13 Challenge', { icon: '🔐', name: 'Safe Server' }, ['Configure apps with environment variables', 'Keep secrets out of code', 'Protect an API'], [
-    mcq(1, 'Where should a payment key live?', ['In an environment variable', 'In app.js', 'In package.json', 'In a comment'], 'Never in code.'),
-    mcq(2, 'Which loads a .env file in Node.js 22?', ['node --env-file=.env app.js', 'node app.js .env', 'npm env', 'import ".env"'], 'Built in.', { mono: true }),
-    mcq(3, 'Should .env be committed?', ['No: add it to .gitignore', 'Yes', 'Only on Fridays', 'Only the values'], 'Commit .env.example instead.'),
-    mcq(4, 'Which status says “too many requests”?', ['429', '403', '503', '400'], 'Rate limiting.', { mono: true }),
-    mcq(5, 'A key leaked in a commit. First step?', ['Rotate (change) the key', 'Delete the commit', 'Rename the variable', 'Do nothing'], 'The old one is out there.'),
+    mcq(1, 'Where should a payment key live?', ['In an environment variable', 'In app.js', 'In package.json', 'In a comment'], 'The server gives it to the program when it starts.', { hint: 'It must not be in any file that others can see.' }),
+    mcq(2, 'Which loads a .env file in Node.js 22?', ['node --env-file=.env app.js', 'node app.js .env', 'npm env', 'import ".env"'], 'It is built in, so you need no package for it.', { mono: true, hint: 'The option starts with two hyphens and says what it loads.' }),
+    mcq(3, 'Should .env be committed?', ['No: add it to .gitignore', 'Yes', 'Only on Fridays', 'Only the values'], 'Commit .env.example, with the names but without the values.', { hint: 'Everyone with the code would see your passwords.' }),
+    mcq(4, 'Which status says “too many requests”?', ['429', '403', '503', '400'], 'It tells the other side to wait a little.', { mono: true, hint: 'Think of a shop that says: slow down, please.' }),
+    mcq(5, 'A key leaked in a commit. First step?', ['Rotate (change) the key', 'Delete the commit', 'Rename the variable', 'Do nothing'], 'The old key must stop working, so make a new one.', { hint: 'Somebody may have copied it already.' }),
     swipe([
       ['Environment values are always text', true, 'Convert them.'],
       ['err.stack is safe to send to users', false, 'Log it instead.'],
@@ -376,7 +376,7 @@ export const NODE_M11: Lesson[] = [
       ['npm audit finds known problems in packages', true, 'Then update.'],
     ]),
     pairs([['process.env', 'Settings'], ['.env', 'Local secrets'], ['.env.example', 'Names, no values'], ['429', 'Slow down']], 'Configuration and security.'),
-    pickCode('Which reads PORT as a number with a default?', ['const port = Number(process.env.PORT ?? 3000);', 'const port = process.env.PORT;', 'const port = 3000;', 'const port = env("PORT");'], 'Text to number, with a default.'),
+    pickCode('Which reads PORT as a number with a default?', ['const port = Number(process.env.PORT ?? 3000);', 'const port = process.env.PORT;', 'const port = 3000;', 'const port = env("PORT");'], '?? gives 3000 if PORT is not set, and Number makes it a number.', 'The value may be missing, and it is text.'),
     bugTask(['const key = "live_key_83jd92kd";', 'res.status(500).json({ error: err.stack });'], [[1, '"live_key_83jd92kd"', 'process.env.PAYMENT_KEY'], [2, 'err.stack', '"Something went wrong"']], 'Read secrets from the environment, and hide error details.'),
     xray('<div class="c">$ node --env-file=.env app.js</div><div class="s">Starting in development on port 4000</div><div class="k">Key ends in 9f3a</div>', [
       ['.c', 'The command', '--env-file=.env', ['--env-file=.env', 'process.env.PORT', 'key.slice(-4)']],
@@ -432,11 +432,11 @@ export const NODE_M11: Lesson[] = [
   ]),
 
   challenge('n-b-14-ch', 'Module 14 Challenge', { icon: '🧪', name: 'Test Pilot' }, ['Write tests with node:test', 'Use assert to check results', 'Test an API with fetch'], [
-    mcq(1, 'Which command runs every *.test.js file?', ['node --test', 'npm run tests', 'node test.js --all', 'npx jest'], 'Built in.', { mono: true }),
-    mcq(2, 'Where does test come from?', ['node:test', 'node:assert', 'jest', 'node:check'], 'assert comes from node:assert.', { mono: true }),
-    mcq(3, 'Which checks objects by content?', ['assert.deepEqual', 'assert.equal', 'assert.ok', 'assert.is'], 'Deep.', { mono: true }),
-    mcq(4, 'Which checks a function throws?', ['assert.throws', 'assert.fails', 'assert.error', 'try/catch only'], 'With a message pattern.', { mono: true }),
-    mcq(5, 'What should an API test check?', ['The status and the body', 'Only that fetch didn’t throw', 'The server’s memory', 'Nothing'], 'Both.'),
+    mcq(1, 'Which command runs every *.test.js file?', ['node --test', 'npm run tests', 'node test.js --all', 'npx jest'], 'It finds the test files and runs them all.', { mono: true, hint: 'It is built into node itself.' }),
+    mcq(2, 'Where does test come from?', ['node:test', 'node:assert', 'jest', 'node:check'], 'The checks come from node:assert.', { mono: true, hint: 'Its own name is in the module’s name.' }),
+    mcq(3, 'Which checks objects by content?', ['assert.deepEqual', 'assert.equal', 'assert.ok', 'assert.is'], 'deepEqual looks inside them, key by key.', { mono: true, hint: 'Two objects with the same content are still two objects.' }),
+    mcq(4, 'Which checks a function throws?', ['assert.throws', 'assert.fails', 'assert.error', 'try/catch only'], 'The test fails if nothing is thrown.', { mono: true, hint: 'You give it a function, and an error must come.' }),
+    mcq(5, 'What should an API test check?', ['The status and the body', 'Only that fetch didn’t throw', 'The server’s memory', 'Nothing'], 'Check the number, and also what was sent.', { hint: '200 with the wrong data is still wrong.' }),
     swipe([
       ['node:test needs npm install', false, 'Built in.'],
       ['A test without assert can still pass wrongly', true, 'It checks nothing.'],
@@ -444,7 +444,7 @@ export const NODE_M11: Lesson[] = [
       ['End-to-end tests should be the most common', false, 'Mostly small unit tests.'],
     ]),
     pairs([['test()', 'One check'], ['assert.equal', 'Same value'], ['assert.rejects', 'A promise fails'], ['node --test', 'Run them all']], 'Testing tools.'),
-    pickCode('Which tests that GET /menu answers 200?', ['const res = await fetch(url); assert.equal(res.status, 200);', 'fetch(url) === 200;', 'assert(fetch(url));', 'test(url, 200);'], 'Await, then assert.'),
+    pickCode('Which tests that GET /menu answers 200?', ['const res = await fetch(url); assert.equal(res.status, 200);', 'fetch(url) === 200;', 'assert(fetch(url));', 'test(url, 200);'], 'await gets the reply, and assert.equal compares its status.', 'You have to wait for the reply, and then compare.'),
     bugTask(['test("total", () => {', '  total([40, 80]) == 126;', '});'], [[2, 'total([40, 80]) == 126;', 'assert.equal(total([40, 80]), 126);']], 'Use assert, or the test can never fail.'),
     xray('<div class="c">$ node --test</div><div class="p">✔ adds 5% tax and rounds</div><div class="s">ℹ pass 3</div>', [
       ['.p', 'A passing test', 'test("adds 5% tax and rounds", …)', ['test("adds 5% tax and rounds", …)', 'node --test', 'assert.throws']],

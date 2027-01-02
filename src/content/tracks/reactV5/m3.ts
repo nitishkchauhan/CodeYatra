@@ -106,11 +106,11 @@ export const R_M3: Lesson[] = [
   ]),
 
   challenge('r-b-3-ch', 'Module 3 Challenge', { icon: '🔄', name: 'State Keeper' }, ['Give components memory with useState', 'Update state from its latest value', 'Use several pieces of state, and work out the rest'], [
-    mcq(1, 'What does useState(0) give back?', ['The value and a function to change it', 'Only the value', 'A number', 'Nothing'], 'A pair: [value, setValue].'),
-    mcq(2, 'What happens after setCups(3)?', ['React draws the component again', 'Nothing', 'The page reloads', 'The app restarts'], 'With the new value.'),
-    mcq(3, 'Which adds 1 using the latest value?', ['setCups((c) => c + 1)', 'setCups(cups++)', 'cups = cups + 1', 'setCups = cups + 1'], 'The updater form.', { mono: true }),
-    mcq(4, 'Where does state live?', ['Inside the component that owns it', 'In the props', 'In the CSS', 'In the HTML file'], 'It is the component’s own memory.'),
-    mcq(5, 'Which flips a true or false state?', ['setOpen(!open)', 'setOpen(open)', 'open = !open', 'setOpen(true)'], 'Not the old value.', { mono: true }),
+    mcq(1, 'What does useState(0) give back?', ['The value and a function to change it', 'Only the value', 'A number', 'Nothing'], 'You get a pair: the value now, and a function that changes it.', { hint: 'You write const [cups, setCups] = …' }),
+    mcq(2, 'What happens after setCups(3)?', ['React draws the component again', 'Nothing', 'The page reloads', 'The app restarts'], 'React calls the component again, and shows the new value.', { hint: 'The value is new. Is the screen still right?' }),
+    mcq(3, 'Which adds 1 using the latest value?', ['setCups((c) => c + 1)', 'setCups(cups++)', 'cups = cups + 1', 'setCups = cups + 1'], 'c is always the latest count, even after two quick taps.', { mono: true, hint: 'Give React a function that starts from the newest value.' }),
+    mcq(4, 'Where does state live?', ['Inside the component that owns it', 'In the props', 'In the CSS', 'In the HTML file'], 'No other component can change it, unless you pass the setter.', { hint: 'State is the component’s own memory.' }),
+    mcq(5, 'Which flips a true or false state?', ['setOpen(!open)', 'setOpen(open)', 'open = !open', 'setOpen(true)'], 'You set the opposite of the value now.', { mono: true, hint: '! turns true into false, and false into true.' }),
     swipe([
       ['Changing a normal variable draws the page again', false, 'Only state does.'],
       ['State keeps its value between draws', true, 'It is memory.'],
@@ -118,7 +118,7 @@ export const R_M3: Lesson[] = [
       ['Values worked out from state don’t need their own state', true, 'Work them out.'],
     ]),
     pairs([['useState', 'Make state'], ['setCups', 'Change it'], ['(c) => c + 1', 'Use the latest value'], ['!sugar', 'Flip true and false']], 'State tools.'),
-    pickCode('Which counter works?', ['const [n, setN] = useState(0); … onClick={() => setN(n + 1)}', 'let n = 0; … onClick={() => n++}', 'const n = useState(0); … onClick={() => n + 1}', 'useState(n = 0); … onClick={n}'], 'State, plus its setter in the handler.'),
+    pickCode('Which counter works?', ['const [n, setN] = useState(0); … onClick={() => setN(n + 1)}', 'let n = 0; … onClick={() => n++}', 'const n = useState(0); … onClick={() => n + 1}', 'useState(n = 0); … onClick={n}'], 'useState keeps the number, and setN draws the component again.', 'A normal variable does not make React draw again.'),
     bugTask(['const [cups, setCups] = useState();', '  cups = cups + 1;', '<button onClick={add()}>Add</button>'], [[1, 'useState()', 'useState(0)'], [2, 'cups = cups + 1;', 'setCups(cups + 1);'], [3, '{add()}', '{add}']], 'Give state a starting value, change it with the setter, and pass the function (don’t call it).'),
     xray('<div class="card"><h3>Teas: 2</h3><p>Bill: ₹80</p><button>Add tea</button></div>', [
       ['h3', 'The count', 'Teas: {cups}', ['Teas: {cups}', '₹{cups * 40}', 'onClick={add}']],

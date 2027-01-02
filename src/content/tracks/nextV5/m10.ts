@@ -201,11 +201,11 @@ export const NX_M10: Lesson[] = [
   ]),
 
   challenge('nx-a-10-ch', 'Module 10 Challenge', { icon: '🚀', name: 'Shipper' }, ['Build and check a production site', 'Configure environments safely', 'Deploy, monitor and log errors'], [
-    mcq(1, 'Which command makes the production build?', ['npm run build', 'npm run dev', 'npm test', 'npm run lint'], 'Then npm run start.', { mono: true }),
-    mcq(2, 'In the build output, what does ƒ mean?', ['Made on each request', 'Made at build time', 'An error', 'A Client Component'], 'Dynamic.', { mono: true }),
-    mcq(3, 'When are NEXT_PUBLIC_ values fixed?', ['At build time', 'At every request', 'When the server starts', 'Never'], 'Build again after changing them.'),
-    mcq(4, 'What can’t a static export do?', ['Run Server Actions', 'Show pages', 'Use CSS', 'Use images'], 'There is no server.'),
-    mcq(5, 'Which function in instrumentation.js sees every server error?', ['onRequestError', 'register', 'reportError', 'useReportWebVitals'], 'Send it to your log service.', { mono: true }),
+    mcq(1, 'Which command makes the production build?', ['npm run build', 'npm run dev', 'npm test', 'npm run lint'], 'Then npm run start runs the result.', { mono: true, hint: 'dev is for you while you work. This one is for the visitors.' }),
+    mcq(2, 'In the build output, what does ƒ mean?', ['Made on each request', 'Made at build time', 'An error', 'A Client Component'], 'The page is dynamic, so the server makes it for every visitor.', { mono: true, hint: 'f is for function. When does a function run?' }),
+    mcq(3, 'When are NEXT_PUBLIC_ values fixed?', ['At build time', 'At every request', 'When the server starts', 'Never'], 'If you change one, you have to build again.', { hint: 'They are written into the JavaScript that goes to the browser.' }),
+    mcq(4, 'What can’t a static export do?', ['Run Server Actions', 'Show pages', 'Use CSS', 'Use images'], 'There is no server, so nothing can run on it.', { hint: 'A static export is only files. What is missing?' }),
+    mcq(5, 'Which function in instrumentation.js sees every server error?', ['onRequestError', 'register', 'reportError', 'useReportWebVitals'], 'Send the error to your log service from there.', { mono: true, hint: 'The name says: on a request error.' }),
     swipe([
       ['Preview deployments let you check a branch online', true, 'Before going live.'],
       ['Production secrets belong in the repository', false, 'On the host.'],
@@ -213,7 +213,7 @@ export const NX_M10: Lesson[] = [
       ['Visitors should see the full error message and stack', false, 'A kind message; details to the team.'],
     ]),
     pairs([['npm run build', 'Prepare'], ['output: "export"', 'Plain files'], ['output: "standalone"', 'Docker'], ['onRequestError', 'Log server errors']], 'Deployment tools.'),
-    pickCode('Which reports an error from error.js?', ['useEffect(() => { report(error); }, [error]);', 'report(error) at the top of the file', 'throw error;', 'alert(error.stack);'], 'After it is shown, once per error.'),
+    pickCode('Which reports an error from error.js?', ['useEffect(() => { report(error); }, [error]);', 'report(error) at the top of the file', 'throw error;', 'alert(error.stack);'], 'The effect runs when error changes, and not in every draw.', 'Report it once for each error, after the page is shown.'),
     bugTask(['NEXT_PUBLIC_DB_PASSWORD=secret', 'const nextConfig = { output: "export" }; // the site uses Server Actions'], [[1, 'NEXT_PUBLIC_DB_PASSWORD', 'DB_PASSWORD'], [2, 'output: "export"', 'output: "standalone"']], 'Keep secrets server-only, and don’t export statically if you need a server.'),
     xray('<div><pre class="build">├ ƒ /account   1.1 kB</pre><p class="err">Something went wrong. We have been told.</p></div>', [
       ['.build', 'A route in the build output', 'npm run build', ['npm run build', 'error.js', 'next.config.js']],

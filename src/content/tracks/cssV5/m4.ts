@@ -138,11 +138,11 @@ export const CSS_M4: Lesson[] = [
   ]),
 
   challenge('css-4-ch', 'Module 4 Challenge', { icon: '🔤', name: 'Type Setter' }, ['Choose fonts with safe fallbacks', 'Set size, weight, spacing and alignment', 'Add text effects and icons'], [
-    mcq(1, 'What is the last font in a good font stack?', ['A generic family like sans-serif', 'The fanciest font', 'Arial, always', 'The font file name'], 'The generic family is the safety net.'),
-    mcq(2, 'Which weight is bold?', ['700', '400', '100', 'heavy'], '400 is normal, 700 is bold.', { mono: true }),
-    mcq(3, 'What does @font-face do?', ['Loads your own font file', 'Makes text bigger', 'Picks the heading font', 'Adds an icon'], 'It defines a font from a file.'),
-    mcq(4, 'Which removes a link’s underline?', ['text-decoration: none', 'underline: false', 'text-style: plain', 'font-decoration: none'], 'text-decoration controls underlines.', { mono: true }),
-    mcq(5, 'Which line height is most comfortable for long text?', ['About 1.5', '0.8', '3', '1px'], 'About 1.5 gives lines room to breathe.'),
+    mcq(1, 'What is the last font in a good font stack?', ['A generic family like sans-serif', 'The fanciest font', 'Arial, always', 'The font file name'], 'Every phone has some sans-serif font, so the text always looks fine.', { hint: 'What if the phone has none of your fonts?' }),
+    mcq(2, 'Which weight is bold?', ['700', '400', '100', 'heavy'], 'The numbers go from 100, thin, to 900, very thick.', { mono: true, hint: 'Normal is 400. Bold is more.' }),
+    mcq(3, 'What does @font-face do?', ['Loads your own font file', 'Makes text bigger', 'Picks the heading font', 'Adds an icon'], 'It gives the font a name, and says where the file is.', { hint: 'Your visitors do not have your font on their phone.' }),
+    mcq(4, 'Which removes a link’s underline?', ['text-decoration: none', 'underline: false', 'text-style: plain', 'font-decoration: none'], 'text-decoration is for lines under, over and through the text.', { mono: true, hint: 'The line is a decoration of the text.' }),
+    mcq(5, 'Which line height is most comfortable for long text?', ['About 1.5', '0.8', '3', '1px'], 'With one and a half lines, the eye finds the next line easily.', { hint: 'The lines need a little air, but not a whole empty line.' }),
     swipe([
       ['Font names with spaces should be in quotes', true, 'So they are read as one name.'],
       ['text-overflow: ellipsis works on its own', false, 'It needs nowrap and overflow: hidden.'],
@@ -150,7 +150,7 @@ export const CSS_M4: Lesson[] = [
       ['Using five different fonts looks professional', false, 'Two is plenty.'],
     ]),
     pairs([['text-transform', 'Capital letters'], ['letter-spacing', 'Gap between letters'], ['text-shadow', 'A shadow behind text'], ['text-align', 'Left, centre or right']], 'Each property controls one thing about text.'),
-    pickCode('Which gives a bold, italic, 20px Georgia heading?', ['font: italic 700 20px Georgia, serif;', 'font: Georgia 20px bold italic;', 'font-style: bold italic 20px;', 'text: italic bold 20px Georgia;'], 'The shorthand order: style, weight, size, family.'),
+    pickCode('Which gives a bold, italic, 20px Georgia heading?', ['font: italic 700 20px Georgia, serif;', 'font: Georgia 20px bold italic;', 'font-style: bold italic 20px;', 'text: italic bold 20px Georgia;'], 'font: takes all of them at once, with the size just before the family.', 'The order is style, weight, size, family.'),
     bugTask(['h1 {', '  font-family: Courier New, monospace;', '  text-decoration: line;', '}'], [[2, 'Courier New', '"Courier New"'], [3, 'line', 'underline']], 'Quote names with spaces; text-decoration takes underline, line-through, overline or none.'),
     xray(
       { html: '<h1>Rosa’s Café</h1><p class="tagline">open till nine</p><p class="old">₹50</p><p class="title">Extra-large cheese and corn toast with mint mayo</p>', css: 'body{font-family:system-ui,sans-serif;margin:14px} h1{font-family:Georgia,serif;text-shadow:2px 2px 0 #FDBA74;color:#C2410C} .tagline{text-transform:uppercase;letter-spacing:5px} .old{text-decoration:line-through} .title{width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' },

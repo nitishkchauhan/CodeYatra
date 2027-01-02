@@ -166,11 +166,11 @@ export const JS_M12: Lesson[] = [
   ]),
 
   challenge('js-12-ch', 'Module 12 Challenge', { icon: '🖱', name: 'Page Changer' }, ['Find and change elements on the page', 'Create, remove and animate elements', 'React to events and check forms'], [
-    mcq(1, 'What does document.querySelector(".dish") give?', ['The first element with class dish', 'Every dish', 'The dish text', 'A new element'], 'querySelector gives the first match.'),
-    mcq(2, 'Which is safe for text a user typed?', ['textContent', 'innerHTML', 'outerHTML', 'document.write'], 'textContent never runs HTML.', { mono: true }),
-    mcq(3, 'What does e.preventDefault() do in a submit handler?', ['Stops the page reloading', 'Deletes the form', 'Sends the form twice', 'Clears the inputs'], 'Your code checks first.'),
-    mcq(4, 'Which adds a new element to the end of a list?', ['list.append(li)', 'list.remove(li)', 'li.closest(list)', 'list.textContent = li'], 'append puts it inside, at the end.', { mono: true }),
-    mcq(5, 'Which is the smoothest way to animate on a phone?', ['Switch a class and let CSS animate', 'Change style.left with setInterval', 'Rebuild the page each time', 'Use alert'], 'CSS transitions are smooth.'),
+    mcq(1, 'What does document.querySelector(".dish") give?', ['The first element with class dish', 'Every dish', 'The dish text', 'A new element'], 'You get the first match, or null if there is none.', { hint: 'querySelectorAll gives them all. This one gives fewer.' }),
+    mcq(2, 'Which is safe for text a user typed?', ['textContent', 'innerHTML', 'outerHTML', 'document.write'], 'textContent shows every sign as plain text.', { mono: true, hint: 'The user may type HTML. It must be shown, not run.' }),
+    mcq(3, 'What does e.preventDefault() do in a submit handler?', ['Stops the page reloading', 'Deletes the form', 'Sends the form twice', 'Clears the inputs'], 'The page stays, so that your code can check the values first.', { hint: 'What does a form normally do after submit?' }),
+    mcq(4, 'Which adds a new element to the end of a list?', ['list.append(li)', 'list.remove(li)', 'li.closest(list)', 'list.textContent = li'], 'append puts the new element inside the list, as the last one.', { mono: true, hint: 'To append means to add at the end.' }),
+    mcq(5, 'Which is the smoothest way to animate on a phone?', ['Switch a class and let CSS animate', 'Change style.left with setInterval', 'Rebuild the page each time', 'Use alert'], 'The browser does the animation itself, so it stays smooth.', { hint: 'Who is better at smooth changes: a timer or the browser’s own CSS?' }),
     swipe([
       ['addEventListener("click", go()) passes the function', false, 'With () it runs straight away.'],
       ['closest() walks up the tree', true, 'Until a match.'],
@@ -178,7 +178,7 @@ export const JS_M12: Lesson[] = [
       ['One listener on a parent can handle many buttons', true, 'That’s event delegation.'],
     ]),
     pairs([['querySelectorAll', 'Find every match'], ['classList.toggle', 'Switch a class on and off'], ['createElement', 'Make a new element'], ['submit', 'A form was sent']], 'DOM and event tools.'),
-    pickCode('Which shows the typed name safely?', ['out.textContent = input.value;', 'out.innerHTML = input.value;', 'out = input.value;', 'out.value.textContent = input;'], 'textContent shows it as plain text.'),
+    pickCode('Which shows the typed name safely?', ['out.textContent = input.value;', 'out.innerHTML = input.value;', 'out = input.value;', 'out.value.textContent = input;'], 'textContent shows it as plain text, whatever it is.', 'Never put a user’s text into the page as HTML.'),
     bugTask(['const btn = document.querySelector("#add");', 'btn.addEventListener("click", addTea());', 'form.addEventListener("submit", (e) => {', '  save();', '});'], [[2, 'addTea()', 'addTea'], [4, 'save();', 'e.preventDefault(); save();']], 'Pass the function itself, and stop the reload before saving.'),
     xray(
       { html: '<h1 id="title">Rosa’s Café · Open</h1><ul id="menu"><li class="dish soldout">Cheese Toast</li><li class="dish">Lemon Tea</li></ul><p id="cart">🛒 2</p>', css: `${UI} .soldout { text-decoration: line-through; color: #999; }` },

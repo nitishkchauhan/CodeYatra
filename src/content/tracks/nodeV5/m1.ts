@@ -91,11 +91,11 @@ export const NODE_M1: Lesson[] = [
   ]),
 
   challenge('n-b-1-ch', 'Module 1 Challenge', { icon: '🟢', name: 'Node Starter' }, ['Explain what Node.js is for', 'Run files and print to the terminal', 'Read arguments and exit codes'], [
-    mcq(1, 'Which command runs app.js?', ['node app.js', 'run app.js', 'npm app.js', 'js app.js'], 'node and the file name.', { mono: true }),
-    mcq(2, 'What doesn’t Node.js have?', ['document and window', 'console', 'setTimeout', 'Math'], 'There is no web page.'),
-    mcq(3, 'Where do your own arguments start in process.argv?', ['At index 2', 'At index 0', 'At index 1', 'At the end'], 'After node and the file.'),
-    mcq(4, 'What does exit code 0 mean?', ['Success', 'Failure', 'Still running', 'No output'], 'Non-zero means failure.'),
-    mcq(5, 'Which shows an array of objects as a table?', ['console.table', 'console.log', 'console.grid', 'console.rows'], 'Rows and columns.', { mono: true }),
+    mcq(1, 'Which command runs app.js?', ['node app.js', 'run app.js', 'npm app.js', 'js app.js'], 'node reads the file and runs it.', { mono: true, hint: 'The name of the program comes first, then your file.' }),
+    mcq(2, 'What doesn’t Node.js have?', ['document and window', 'console', 'setTimeout', 'Math'], 'There is no page, so there is no document.', { hint: 'Node runs on a computer without a web page.' }),
+    mcq(3, 'Where do your own arguments start in process.argv?', ['At index 2', 'At index 0', 'At index 1', 'At the end'], 'Index 0 is node, and index 1 is the file.', { hint: 'The first two are node itself and your file.' }),
+    mcq(4, 'What does exit code 0 mean?', ['Success', 'Failure', 'Still running', 'No output'], 'Any other number means that something went wrong.', { hint: 'In the command line, 0 means “no problems”.' }),
+    mcq(5, 'Which shows an array of objects as a table?', ['console.table', 'console.log', 'console.grid', 'console.rows'], 'Each object becomes a row, and each key a column.', { mono: true, hint: 'The name says what you will see.' }),
     swipe([
       ['npm and Vite are Node.js programs', true, 'Tools run on Node.js.'],
       ['Arguments arrive as numbers when you type digits', false, 'Always text.'],
@@ -103,7 +103,7 @@ export const NODE_M1: Lesson[] = [
       ['console.log in Node.js prints in the browser', false, 'In the terminal.'],
     ]),
     pairs([['process.argv', 'Arguments'], ['process.env', 'Environment'], ['process.exit', 'Stop now'], ['node --watch', 'Rerun on save']], 'Running programs.'),
-    pickCode('Which reads a name argument with a default?', ['const name = process.argv[2] ?? "guest";', 'const name = process.argv[0];', 'const name = argv.name;', 'const name = process.env[2];'], 'Index 2, with ?? for a default.'),
+    pickCode('Which reads a name argument with a default?', ['const name = process.argv[2] ?? "guest";', 'const name = process.argv[0];', 'const name = argv.name;', 'const name = process.env[2];'], 'If nothing is typed, name is "guest".', 'Your words start at index 2, and ?? gives a second choice.'),
     bugTask(['const cups = process.argv[3];', 'console.log(cups * 40);', 'process.exit(0); // after an error'], [[1, 'process.argv[3]', 'Number(process.argv[3])'], [3, 'process.exit(0)', 'process.exit(1)']], 'Turn the text into a number, and exit with 1 after an error.'),
     xray('<div class="c">$ node app.js Sam 3</div><div>Order for Sam: 3 cup(s)</div><div class="e">Too many cups</div>', [
       ['.c', 'The command', 'process.argv', ['process.argv', 'console.log', 'console.error']],
@@ -184,11 +184,11 @@ export const NODE_M1: Lesson[] = [
   ]),
 
   challenge('n-b-2-ch', 'Module 2 Challenge', { icon: '📦', name: 'Module Maker' }, ['Split code into modules', 'Use require and import', 'Use built-in modules'], [
-    mcq(1, 'Which shares values in CommonJS?', ['module.exports', 'export default', 'share()', 'window.exports'], 'With an s.', { mono: true }),
-    mcq(2, 'Which turns on ES modules for .js files?', ['"type": "module" in package.json', '"modules": true', 'node --esm', 'A comment at the top'], 'Or name files .mjs.', { mono: true }),
-    mcq(3, 'How many default exports can a file have?', ['One', 'Any number', 'None', 'Two'], 'Named exports can be many.'),
-    mcq(4, 'What does the node: prefix mean?', ['A module built into Node.js', 'A module from npm', 'A local file', 'An old module'], 'node:fs, node:path…'),
-    mcq(5, 'What does path.basename("a/menu.json", ".json") give?', ['"menu"', '"menu.json"', '"a"', '".json"'], 'The ending is removed.', { mono: true }),
+    mcq(1, 'Which shares values in CommonJS?', ['module.exports', 'export default', 'share()', 'window.exports'], 'The other file gets them with require.', { mono: true, hint: 'It is about the exports of this module.' }),
+    mcq(2, 'Which turns on ES modules for .js files?', ['"type": "module" in package.json', '"modules": true', 'node --esm', 'A comment at the top'], 'After that, import and export work in all .js files. You can also name one file .mjs.', { mono: true, hint: 'You say it once for the whole project.' }),
+    mcq(3, 'How many default exports can a file have?', ['One', 'Any number', 'None', 'Two'], 'There is one default export, but as many named ones as you like.', { hint: 'The word default means the one you get if you say nothing.' }),
+    mcq(4, 'What does the node: prefix mean?', ['A module built into Node.js', 'A module from npm', 'A local file', 'An old module'], 'node:fs and node:path come with Node.js.', { hint: 'You do not have to install it.' }),
+    mcq(5, 'What does path.basename("a/menu.json", ".json") give?', ['"menu"', '"menu.json"', '"a"', '".json"'], 'The folder goes too, so only the name is left.', { mono: true, hint: 'The second value says which ending to take away.' }),
     swipe([
       ['Variables in one module are private unless exported', true, 'Each file has its own scope.'],
       ['import paths in ES modules need the .js ending', true, 'For your own files.'],
@@ -196,7 +196,7 @@ export const NODE_M1: Lesson[] = [
       ['path.join adds the right separator', true, 'For every system.'],
     ]),
     pairs([['require', 'CommonJS import'], ['export', 'ES modules share'], ['node:path', 'File paths'], ['node:os', 'Computer facts']], 'Modules.'),
-    pickCode('Which imports a default and a named export?', ['import format, { withTax } from "./prices.js";', 'import { format, default } from "./prices.js";', 'require format from "./prices";', 'import * format from "./prices.js";'], 'Default first, then { named }.'),
+    pickCode('Which imports a default and a named export?', ['import format, { withTax } from "./prices.js";', 'import { format, default } from "./prices.js";', 'require format from "./prices";', 'import * format from "./prices.js";'], 'Then come the named ones in curly brackets.', 'The default has no curly brackets, and it comes first.'),
     bugTask(['import { withTax } from "./prices";', 'module.export = { total };'], [[1, '"./prices"', '"./prices.js"'], [2, 'module.export', 'module.exports']], 'Include .js in ES module paths, and spell module.exports in full.'),
     xray('<div class="c">$ node app.js</div><div class="j">data/menu/drinks.json</div><div class="x">.json</div>', [
       ['.j', 'A joined path', 'path.join', ['path.join', 'path.extname', 'require']],
@@ -276,11 +276,11 @@ export const NODE_M1: Lesson[] = [
   ]),
 
   challenge('n-b-3-ch', 'Module 3 Challenge', { icon: '📦', name: 'Package Pro' }, ['Set up package.json', 'Install packages and choose versions', 'Run scripts and npx'], [
-    mcq(1, 'Which file lists a project’s packages and scripts?', ['package.json', 'node_modules', 'index.js', '.env'], 'The project’s description.', { mono: true }),
-    mcq(2, 'What should .gitignore always include?', ['node_modules/', 'package.json', 'app.js', 'README.md'], 'It is rebuilt by npm install.', { mono: true }),
-    mcq(3, 'In 5.1.0, which number changes for a breaking change?', ['5', '1', '0', 'None'], 'The major version.'),
-    mcq(4, 'Which command checks for known security problems?', ['npm audit', 'npm check', 'npm secure', 'npm test'], 'Then update.', { mono: true }),
-    mcq(5, 'How do you run the "dev" script?', ['npm run dev', 'npm dev', 'node dev', 'npx dev'], 'With run.', { mono: true }),
+    mcq(1, 'Which file lists a project’s packages and scripts?', ['package.json', 'node_modules', 'index.js', '.env'], 'npm reads it to know what to install and which commands there are.', { mono: true, hint: 'Its name has the word “package” in it.' }),
+    mcq(2, 'What should .gitignore always include?', ['node_modules/', 'package.json', 'app.js', 'README.md'], 'npm install builds it again from package.json.', { mono: true, hint: 'It is a very big folder, and npm can make it again.' }),
+    mcq(3, 'In 5.1.0, which number changes for a breaking change?', ['5', '1', '0', 'None'], 'A change in the first number says: careful, your code may break.', { hint: 'The order is major, minor, patch.' }),
+    mcq(4, 'Which command checks for known security problems?', ['npm audit', 'npm check', 'npm secure', 'npm test'], 'It lists the problems, and often tells you which update helps.', { mono: true, hint: 'An audit is a careful check.' }),
+    mcq(5, 'How do you run the "dev" script?', ['npm run dev', 'npm dev', 'node dev', 'npx dev'], 'Only a few, such as npm test and npm start, work without run.', { mono: true, hint: 'For your own scripts you need one more word.' }),
     swipe([
       ['package-lock.json should be committed', true, 'Same versions for everyone.'],
       ['~1.2.3 allows 1.3.0', false, 'Only 1.2.x.'],
@@ -288,7 +288,7 @@ export const NODE_M1: Lesson[] = [
       ['npx installs a package for good', false, 'It runs it once.'],
     ]),
     pairs([['npm init -y', 'New package.json'], ['npm install -D', 'Development package'], ['npm outdated', 'Newer versions'], ['npx', 'Run once']], 'npm commands.'),
-    pickCode('Which version range allows bug fixes only?', ['"~5.1.0"', '"^5.1.0"', '"*"', '"latest"'], '~ keeps the minor version.'),
+    pickCode('Which version range allows bug fixes only?', ['"~5.1.0"', '"^5.1.0"', '"*"', '"latest"'], '~ allows 5.1.1 but not 5.2.0. ^ allows 5.2.0 too.', 'One sign is small and careful, and the other allows more.'),
     bugTask(['"express": "*"', '$ git add node_modules'], [[1, '"*"', '"^5.1.0"'], [2, 'git add node_modules', 'echo node_modules/ >> .gitignore']], 'Pin a range, and keep node_modules out of Git.'),
     xray('<div class="c">$ npm start</div><div class="o">Welcome to Rosa’s Café</div>', [
       ['.c', 'The command', '"start": "node app.js"', ['"start": "node app.js"', 'console.log', '"test": "node --test"']],

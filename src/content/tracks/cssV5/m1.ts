@@ -135,11 +135,11 @@ export const CSS_M1: Lesson[] = [
   ]),
 
   challenge('css-1-ch', 'Module 1 Challenge', { icon: '🎨', name: 'First Style' }, ['Explain what CSS does next to HTML', 'Write a rule with a selector and declarations', 'Add CSS to a page and predict which rule wins'], [
-    mcq(1, 'What does CSS stand for?', ['Cascading Style Sheets', 'Creative Style System', 'Computer Styled Sections', 'Colourful Sheet Style'], 'Cascading Style Sheets: rules that flow down and stack.'),
-    mcq(2, 'Which line is a correct CSS rule?', ['p { color: red; }', 'p ( color = red )', '<p color="red">', 'p: color { red }'], 'Selector, then { property: value; }.', { mono: true }),
-    mcq(3, 'Where does a <link> to a stylesheet go?', ['Inside <head>', 'At the end of <body>', 'Inside every <p>', 'In the .css file'], 'The head, so styles load before the page shows.'),
-    mcq(4, 'What happens to a rule with a misspelt property?', ['The browser skips it', 'The page stops loading', 'An error box opens', 'The whole stylesheet breaks'], 'Browsers silently skip what they can’t read.'),
-    mcq(5, 'Two equal rules set different colours on h2. Which wins?', ['The one written later', 'The one written first', 'Neither', 'The darker colour'], 'Same strength, so order decides.'),
+    mcq(1, 'What does CSS stand for?', ['Cascading Style Sheets', 'Creative Style System', 'Computer Styled Sections', 'Colourful Sheet Style'], 'Rules flow down from one to the next, and later ones can change earlier ones.', { hint: 'The first word comes from a waterfall: rules flow down.' }),
+    mcq(2, 'Which line is a correct CSS rule?', ['p { color: red; }', 'p ( color = red )', '<p color="red">', 'p: color { red }'], 'It is the selector, and then { property: value; }.', { mono: true, hint: 'First say what you mean, and then put the rules in curly brackets.' }),
+    mcq(3, 'Where does a <link> to a stylesheet go?', ['Inside <head>', 'At the end of <body>', 'Inside every <p>', 'In the .css file'], 'In the head, styles load before the page shows.', { hint: 'The styles should be ready before the user sees anything.' }),
+    mcq(4, 'What happens to a rule with a misspelt property?', ['The browser skips it', 'The page stops loading', 'An error box opens', 'The whole stylesheet breaks'], 'The browser jumps over what it cannot read, and uses the rest.', { hint: 'CSS is very patient. It gives no errors.' }),
+    mcq(5, 'Two equal rules set different colours on h2. Which wins?', ['The one written later', 'The one written first', 'Neither', 'The darker colour'], 'When the strength is the same, the order decides.', { hint: 'Both are equally strong. Then what decides?' }),
     swipe([
       ['/* */ makes a comment in CSS', true, 'The browser ignores it.'],
       ['One external file can style every page of a site', true, 'Link it from each page.'],
@@ -147,7 +147,7 @@ export const CSS_M1: Lesson[] = [
       ['HTML decides the colours of a page', false, 'That is CSS’s job.'],
     ]),
     pairs([['h1', 'Selector'], ['color', 'Property'], ['tomato', 'Value'], ['color: tomato;', 'Declaration']], 'A rule is a selector plus declarations; each declaration is property: value;.'),
-    pickCode('Which makes every paragraph 18px?', ['p { font-size: 18px; }', 'p { font size: 18px; }', 'p = { font-size: 18px }', '.p { font-size 18px; }'], 'One hyphenated property, a colon, a value, a semicolon.'),
+    pickCode('Which makes every paragraph 18px?', ['p { font-size: 18px; }', 'p { font size: 18px; }', 'p = { font-size: 18px }', '.p { font-size 18px; }'], 'font-size, a colon, 18px and a semicolon.', 'The property is one word with a hyphen, and a colon comes after it.'),
     bugTask(['h1 {', '  color: navy', '  text-align: center;', '}', 'p {', '  font-sise: 16px;', '}'], [[2, 'navy', 'navy;'], [6, 'font-sise', 'font-size']], 'A missing semicolon and a misspelt property: both silently switch styles off.'),
     xray(
       { html: '<h1>Rosa’s Café</h1><p class="tag">Fresh tea all day</p><div class="card">Lemon Tea ₹40</div>', css: 'body{font-family:system-ui,sans-serif;margin:14px} h1{color:#C2410C} .tag{font-size:20px} .card{background:#FFF1D6;padding:12px}' },

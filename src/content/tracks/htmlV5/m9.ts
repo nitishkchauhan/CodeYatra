@@ -160,11 +160,11 @@ export const HTML_M9: Lesson[] = [
   ]),
 
   challenge('h-project', 'Final: the HTML Pro challenge', { icon: '🏆', name: 'HTML Pro' }, ['Write clean, professional HTML', 'Know what the browser’s built-in APIs can do', 'Build a complete portfolio page from scratch'], [
-    mcq(1, 'Which character set should modern pages use?', ['UTF-8', 'ASCII', 'ISO-8859-1', 'Windows-1252'], 'UTF-8 covers almost every character and is the HTML5 default.'),
-    mcq(2, 'Which line follows the clean-code rules?', ['<img src="photo.jpg" alt="Team photo">', '<IMG SRC=photo.jpg>', '<img src = "photo.jpg">', '<Img Src=\'photo.jpg\'>'], 'Lowercase, quoted, no spaces around =, and an alt.', { mono: true }),
-    mcq(3, 'How is a space written in a web address?', ['%20', '&nbsp;', '\\s', '#20'], 'Address encoding uses % and two hex digits.', { mono: true }),
-    mcq(4, 'What must happen before a site can get the user’s location?', ['The user must give permission', 'Nothing', 'The page must use canvas', 'The page must have a form'], 'Geolocation always asks first.'),
-    mcq(5, 'What happens to sessionStorage data when the tab is closed?', ['It is cleared', 'It is kept forever', 'It is sent to the server', 'It moves to localStorage'], 'sessionStorage lasts only as long as the tab.'),
+    mcq(1, 'Which character set should modern pages use?', ['UTF-8', 'ASCII', 'ISO-8859-1', 'Windows-1252'], 'UTF-8 covers almost every character, so text is never broken.', { hint: 'It knows the letters of nearly all languages, and emoji too.' }),
+    mcq(2, 'Which line follows the clean-code rules?', ['<img src="photo.jpg" alt="Team photo">', '<IMG SRC=photo.jpg>', '<img src = "photo.jpg">', '<Img Src=\'photo.jpg\'>'], 'It is clean, and it has an alt text.', { mono: true, hint: 'Small letters, quotes, no spaces around =, and words for people who cannot see it.' }),
+    mcq(3, 'How is a space written in a web address?', ['%20', '&nbsp;', '\\s', '#20'], '%20 is the code of a space. &nbsp; is for the page, not for the address.', { mono: true, hint: 'In an address, special characters start with %.' }),
+    mcq(4, 'What must happen before a site can get the user’s location?', ['The user must give permission', 'Nothing', 'The page must use canvas', 'The page must have a form'], 'The browser always asks first, and the user can say no.', { hint: 'Would you like every site to know where you are?' }),
+    mcq(5, 'What happens to sessionStorage data when the tab is closed?', ['It is cleared', 'It is kept forever', 'It is sent to the server', 'It moves to localStorage'], 'The data lives as long as the tab. localStorage keeps it longer.', { hint: 'The name says how long it lives: one session.' }),
     swipe([
       ['File names should be lowercase', true, 'And use hyphens instead of spaces.'],
       ['UTF-8 can display emojis', true, 'It covers almost every character.'],
@@ -172,7 +172,7 @@ export const HTML_M9: Lesson[] = [
       ['draggable="true" makes an element draggable', true, 'JavaScript handles the drop.'],
     ]),
     pairs([['%26', '& in an address'], ['Geolocation', 'Finds the user’s position'], ['Web Worker', 'Runs JavaScript in the background'], ['lang="en"', 'States the page language']], 'Clean code and browser superpowers.'),
-    pickCode('Which is the best start of a page?', ['<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">', '<html><body>', '<HTML><HEAD><META CHARSET=UTF-8>'], 'DOCTYPE first, a language, and UTF-8 early in the head.'),
+    pickCode('Which is the best start of a page?', ['<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">', '<html><body>', '<HTML><HEAD><META CHARSET=UTF-8>'], 'DOCTYPE comes first, then a language, and UTF-8 early in the head.', 'What comes before <html>? And which language is the page in?'),
     bugTask(['<!DOCTYPE html>', '<html lang="en">', '<head>', '  <meta charset="UTF-8">', '  <title>My Portfolio</title>', '</head>', '<body>', '  <img src="Profile Photo.JPG" alt="Rosa smiling">', '</body>', '</html>'], [[8, '"Profile Photo.JPG"', '"profile-photo.jpg"']], 'File names: lowercase, with hyphens instead of spaces.'),
     xray(
       { html: `<header><h1>Rosa Sutton</h1><nav><a href="#">About</a> · <a href="#">Skills</a></nav></header><img src="${pic(90, 90, 'Rosa')}" alt="Rosa" width="90"><ul class="skills"><li>HTML</li><li>CSS</li></ul><table><tr><th>Project</th><th>Year</th></tr><tr><td>Menu</td><td>2026</td></tr></table><form onsubmit="return false"><input placeholder="Email"> <button>Send</button></form><footer>© 2026 Rosa</footer>`, css: 'table,th,td{border:1px solid #999;border-collapse:collapse} header{background:#4B3FD8;color:#fff;padding:6px} footer{background:#16142B;color:#fff;padding:6px;margin-top:6px}' },

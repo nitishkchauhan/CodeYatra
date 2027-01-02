@@ -14,8 +14,8 @@ export const JS_M9: Lesson[] = [
     ], { mono: true }),
     run('Read the dish', 'Pick what to read.', ['const tea = { dish: "Lemon Tea", price: 40, veg: true };', 'const key = "price";', 'console.log({{v}});'], ['tea.dish', 'tea.price', 'tea[key]', 'tea.veg ? "🟢" : "🔴"', 'tea.size'], { caption: 'A key that isn’t there gives undefined.' }),
     predict('Change it', ['const order = { dish: "Coffee", cups: 1 };', 'order.cups = 3;', 'order.table = 5;', 'console.log(order);'], [
-      [2, 'What will order be now?', ['{"dish":"Coffee","cups":3}', '{"dish":"Coffee","cups":1}', '{"dish":"Coffee","cups":4}'], 'cups is replaced with 3.', { var: 'order' }],
-      [3, 'And after adding a table?', ['{"dish":"Coffee","cups":3,"table":5}', '{"dish":"Coffee","cups":3}', '{"table":5}'], 'Setting a new key adds it.', { var: 'order' }],
+      [2, 'What will order be now?', ['{"dish":"Coffee","cups":3}', '{"dish":"Coffee","cups":1}', '{"dish":"Coffee","cups":4}'], 'cups was 1, and now it is 3.', { var: 'order' }, '= replaces the old value.'],
+      [3, 'And after adding a table?', ['{"dish":"Coffee","cups":3,"table":5}', '{"dish":"Coffee","cups":3}', '{"table":5}'], 'A new key is simply added to the object.', { var: 'order' }, 'There was no table before. What happens to a new key?'],
     ]),
     place('Build a dish', 'Finish the object.', [['const toast = ', { gap: 0 }, ' dish', { gap: 1 }, ' "Cheese Toast", price: 80 ', { gap: 2 }, ';'], ['console.log(toast.dish);']], ['{', ':', '}', '=', '[', ']'], ['{', ':', '}'], 'Curly braces around key: value pairs.'),
     tapbug('It prints undefined', ['const tea = { dish: "Tea", price: 40 };', 'console.log(tea.Price);'], [[2, 'Price', 'price']], 'Keys are case-sensitive: price, not Price.'),
@@ -34,7 +34,7 @@ export const JS_M9: Lesson[] = [
     ], { mono: true }),
     run('Call a method', 'Pick a method to call.', ['const order = {', '  dish: "Coffee",', '  price: 60,', '  cups: 2,', '  total() { return this.price * this.cups; },', '  label() { return `${this.cups} × ${this.dish}`; },', '};', 'console.log({{v}});'], ['order.total()', 'order.label()', 'order.total', 'order.price'], { caption: 'Without ( ), you get the function itself, not its answer.' }),
     predict('Following this', ['const cart = {', '  items: 0,', '  add() {', '    this.items++;', '  },', '};', 'cart.add();', 'cart.add();', 'console.log(cart.items);'], [
-      [9, 'add() was called twice. What will it print?', ['2', '0', '1'], 'this is cart, so each call adds one to cart.items.', { out: true }],
+      [9, 'add() was called twice. What will it print?', ['2', '0', '1'], 'this is cart, so two calls make 2.', { out: true }, 'Each call adds 1 to items.'],
     ]),
     toggleRun('Arrows and this', [
       ['Method', ['const shop = {', '  title: "Rosa’s Café",', '  sign() { return this.title; },', '};', 'console.log(`Sign: ${shop.sign()}`);'], 'A normal method: this is shop.', ['Sign: Rosa’s Café']],
@@ -122,7 +122,7 @@ export const JS_M9: Lesson[] = [
       ['Map', ['for (const [dish, price] of new Map([["Tea", 40]])) console.log(dish, price);'], 'Each pair, unpacked.', ['Tea 40']],
     ]),
     predict('A token generator', ['function* tokens() {', '  yield 1;', '  yield 2;', '}', 'const gen = tokens();', 'const a = gen.next().value;', 'const b = gen.next().value;', 'console.log(a, b);'], [
-      [8, 'Each next() runs the generator up to the next yield. What will it print?', ['1 2', '1 1', '2 2'], 'The first next() pauses at yield 1, the second at yield 2.', { out: true }],
+      [8, 'Each next() runs the generator up to the next yield. What will it print?', ['1 2', '1 1', '2 2'], 'The first next() gives 1, and the second gives 2.', { out: true }, 'yield gives a value, and then waits for the next call.'],
     ]),
     check('Which of these can for…of NOT loop over directly?', ['A plain object { a: 1 }', 'An array', 'A string', 'A Set'], 'Plain objects aren’t iterable. Use Object.entries(obj).', 'Which one has keys, not order?'),
     tapbug('TypeError: order is not iterable', ['const order = { dish: "Tea", cups: 2 };', 'for (const part of order) {', '  console.log(part);', '}'], [[2, 'order', 'Object.entries(order)']], 'A plain object isn’t iterable. Loop over Object.entries(order) instead.'),
@@ -134,11 +134,11 @@ export const JS_M9: Lesson[] = [
   ]),
 
   challenge('js-9-ch', 'Module 9 Challenge', { icon: '🗂', name: 'Object Pro' }, ['Build and change objects', 'Use methods, this, copies and destructuring', 'Pick Sets and Maps when they fit'], [
-    mcq(1, 'How do you read the price key of tea?', ['tea.price', 'tea(price)', 'tea->price', 'price.tea'], 'Dot notation.', { mono: true }),
-    mcq(2, 'Inside a method, what is this?', ['The object the method was called on', 'The page', 'The function', 'Always undefined'], 'this follows the object before the dot.'),
-    mcq(3, 'What does Object.keys({ a: 1, b: 2 }) give?', ['["a", "b"]', '[1, 2]', '2', '"a,b"'], 'The keys, as an array.', { mono: true }),
-    mcq(4, 'What is new Set([1, 1, 2]).size?', ['2', '3', '1', '0'], 'Duplicates are dropped.', { mono: true }),
-    mcq(5, 'Which makes a real copy of an object?', ['{ ...obj }', 'const b = obj', 'obj.copy', 'new obj'], 'Spread copies the keys.', { mono: true }),
+    mcq(1, 'How do you read the price key of tea?', ['tea.price', 'tea(price)', 'tea->price', 'price.tea'], 'tea.price means: the price of tea.', { mono: true, hint: 'First the object, then a dot, then the key.' }),
+    mcq(2, 'Inside a method, what is this?', ['The object the method was called on', 'The page', 'The function', 'Always undefined'], 'In cart.add(), this is cart.', { hint: 'Look at what stands before the dot in the call.' }),
+    mcq(3, 'What does Object.keys({ a: 1, b: 2 }) give?', ['["a", "b"]', '[1, 2]', '2', '"a,b"'], 'The keys come back in an array.', { mono: true, hint: 'You ask for the keys, not for the values.' }),
+    mcq(4, 'What is new Set([1, 1, 2]).size?', ['2', '3', '1', '0'], '1 and 2 remain.', { mono: true, hint: 'A Set keeps each value once.' }),
+    mcq(5, 'Which makes a real copy of an object?', ['{ ...obj }', 'const b = obj', 'obj.copy', 'new obj'], 'The three dots copy the keys into a new object.', { mono: true, hint: 'With = you get only a second name for the same object.' }),
     swipe([
       ['Keys are case-sensitive', true, 'price and Price are different.'],
       ['const b = a copies an object', false, 'Both names share one object.'],
@@ -146,7 +146,7 @@ export const JS_M9: Lesson[] = [
       ['Plain objects work with for…of', false, 'Use Object.entries first.'],
     ]),
     pairs([['{ ...obj }', 'Copy'], ['new Set()', 'Unique values'], ['map.get(k)', 'Read from a Map'], ['function*', 'A generator']], 'Objects, Sets, Maps and generators.'),
-    pickCode('Which pulls dish and price out of tea into variables?', ['const { dish, price } = tea;', 'const [dish, price] = tea;', 'const dish, price = tea;', 'const { tea } = dish, price;'], 'Curly braces destructure objects.'),
+    pickCode('Which pulls dish and price out of tea into variables?', ['const { dish, price } = tea;', 'const [dish, price] = tea;', 'const dish, price = tea;', 'const { tea } = dish, price;'], 'Curly brackets take keys out of an object, and square ones take items out of an array.', 'tea is an object, so which brackets fit?'),
     bugTask(['const order = { price: 60, cups: 2,', '  total() { return price * cups; } };', 'console.log(order.Total());'], [[2, 'price * cups', 'this.price * this.cups'], [3, 'Total', 'total']], 'Use this inside methods, and names are case-sensitive.'),
     predictTask(['const tea = { dish: "Tea", price: 40 };', 'const big = { ...tea, price: 55 };', 'big.dish = "Big Tea";', 'console.log(tea.dish, big.price);'], 'What does it print?', ['Tea 55', 'Big Tea 55', 'Tea 40', 'Big Tea 40'], 'big is a copy, so changing it leaves tea alone.'),
     arrange(['const tables = [3, 5, 3, 8, 5];', 'const unique = new Set(tables);', 'const count = unique.size;', 'console.log(`Tables served: ${count}`);'], 'list the tables, make a Set, count it, then print', ['Tables served: 3']),

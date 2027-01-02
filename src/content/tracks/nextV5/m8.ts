@@ -260,11 +260,11 @@ export const NX_M8: Lesson[] = [
   ]),
 
   challenge('nx-i-8-ch', 'Module 8 Challenge', { icon: '🗄', name: 'Data Keeper' }, ['Connect safely with environment variables', 'Query and change data with an ORM', 'Check data before saving it'], [
-    mcq(1, 'Where should the database password go?', ['In an environment variable, like DATABASE_URL', 'In page.js', 'In a NEXT_PUBLIC_ variable', 'In public/'], 'Never in code.'),
-    mcq(2, 'What is an ORM?', ['A tool to define tables as models and query them with code', 'A kind of database', 'A CSS library', 'A test tool'], 'Prisma and Drizzle are ORMs.'),
-    mcq(3, 'Which query gets one row by id?', ['findUnique', 'findMany', 'count', 'create'], 'One unique row.', { mono: true }),
-    mcq(4, 'Where do you create, update and delete?', ['In Server Actions or Route Handlers', 'In Client Components', 'In CSS', 'In public/'], 'On the server.'),
-    mcq(5, 'Form values arrive as…', ['Text', 'Numbers', 'Booleans', 'Objects'], 'Turn them into the right type.'),
+    mcq(1, 'Where should the database password go?', ['In an environment variable, like DATABASE_URL', 'In page.js', 'In a NEXT_PUBLIC_ variable', 'In public/'], 'NEXT_PUBLIC_ values are sent to everyone, so never use them for a secret.', { hint: 'It must not be in the code, and not in the browser.' }),
+    mcq(2, 'What is an ORM?', ['A tool that maps code to tables', 'A kind of database', 'A CSS library', 'A test tool'], 'With Prisma or Drizzle you write JavaScript, and they write the SQL.', { hint: 'It stands between your objects and the tables.' }),
+    mcq(3, 'Which query gets one row by id?', ['findUnique', 'findMany', 'count', 'create'], 'It gives one row, or null.', { mono: true, hint: 'An id is unique.' }),
+    mcq(4, 'Where do you create, update and delete?', ['In Server Actions or Route Handlers', 'In Client Components', 'In CSS', 'In public/'], 'Changes must run on the server.', { hint: 'Where are the database and its password?' }),
+    mcq(5, 'Form values arrive as…', ['Text', 'Numbers', 'Booleans', 'Objects'], 'Use Number() and other tools to get the right type.', { hint: 'The user typed them.' }),
     swipe([
       ['NEXT_PUBLIC_ variables are visible to visitors', true, 'They go into the browser code.'],
       ['The database checks that names are long enough', false, 'You must.'],
@@ -272,7 +272,7 @@ export const NX_M8: Lesson[] = [
       ['Each request should open a new database client', false, 'Share one.'],
     ]),
     pairs([['create', 'Add'], ['findMany', 'Read'], ['update', 'Change'], ['delete', 'Remove']], 'CRUD with an ORM.'),
-    pickCode('Which reads veg dishes, cheapest first?', ['db.dish.findMany({ where: { veg: true }, orderBy: { price: "asc" } })', 'db.dish.findMany({ veg: true, sort: "price" })', 'db.dish.create({ where: { veg: true } })', 'SELECT dish WHERE veg'], 'where, then orderBy.'),
+    pickCode('Which reads veg dishes, cheapest first?', ['db.dish.findMany({ where: { veg: true }, orderBy: { price: "asc" } })', 'db.dish.findMany({ veg: true, sort: "price" })', 'db.dish.create({ where: { veg: true } })', 'SELECT dish WHERE veg'], 'where chooses the dishes, and orderBy sorts them.', 'First say which ones, and then in which order.'),
     bugTask(['NEXT_PUBLIC_DATABASE_URL=postgresql://cafe:secret@db/cafe', 'await db.student.delete({ where: { id: formData.get("id") } });'], [[1, 'NEXT_PUBLIC_DATABASE_URL', 'DATABASE_URL'], [2, 'id: formData.get("id")', 'id: Number(formData.get("id"))']], 'Keep the secret server-only, and turn the id into a number.'),
     xray('<div><p class="card">Server sees the database at db.rosascafe.example</p><ul class="err"><li>Fee: a whole number above 0</li></ul><form class="card"><button>Remove</button></form></div>', [
       ['p.card', 'The database host', 'process.env.DATABASE_URL', ['process.env.DATABASE_URL', 'check(data)', 'db.student.delete']],

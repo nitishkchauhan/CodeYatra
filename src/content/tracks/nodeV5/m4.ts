@@ -177,11 +177,11 @@ export const NODE_M4: Lesson[] = [
   ]),
 
   challenge('n-b-4-ch', 'Module 4 Challenge', { icon: '⏳', name: 'Async Ace' }, ['Write asynchronous code with async/await', 'Run jobs in parallel', 'Predict the event loop'], [
-    mcq(1, 'What does await do?', ['Pauses this async function until the promise settles', 'Stops the whole program', 'Makes code synchronous everywhere', 'Retries on error'], 'Others keep running.'),
-    mcq(2, 'In a callback (err, data), what comes first?', ['The error', 'The data', 'The file name', 'The time'], 'Error-first callbacks.'),
-    mcq(3, 'Which waits for every job and reports each result, even failures?', ['Promise.allSettled', 'Promise.all', 'Promise.race', 'Promise.any'], 'all fails fast.', { mono: true }),
-    mcq(4, 'Order: log A; setTimeout(log D, 0); Promise.resolve().then(log C); log B?', ['A B C D', 'A D C B', 'A C B D', 'D C B A'], 'Code, microtasks, timers.'),
-    mcq(5, 'What blocks the event loop?', ['A long synchronous loop', 'await readFile', 'setTimeout', 'A promise'], 'One thread.'),
+    mcq(1, 'What does await do?', ['It pauses this function only', 'It stops the whole program', 'It makes all code synchronous', 'It tries again on errors'], 'The rest of the program goes on while this function waits.', { hint: 'Only one function waits. What do the others do?' }),
+    mcq(2, 'In a callback (err, data), what comes first?', ['The error', 'The data', 'The file name', 'The time'], 'If err is not null, something went wrong.', { hint: 'In Node you look for trouble first.' }),
+    mcq(3, 'Which waits for every job and reports each result, even failures?', ['Promise.allSettled', 'Promise.all', 'Promise.race', 'Promise.any'], 'all stops at the first failure, and this one reports everything.', { mono: true, hint: 'To settle means to be finished, well or badly.' }),
+    mcq(4, 'Order: log A; setTimeout(log D, 0); Promise.resolve().then(log C); log B?', ['A B C D', 'A D C B', 'A C B D', 'D C B A'], 'A and B are normal code, C is a promise, and D is a timer.', { hint: 'First the normal code, then promises, and timers at the very end.' }),
+    mcq(5, 'What blocks the event loop?', ['A long synchronous loop', 'await readFile', 'setTimeout', 'A promise'], 'While the loop runs, nobody else gets an answer.', { hint: 'There is only one cook in the kitchen. What keeps the cook busy?' }),
     swipe([
       ['Top-level await works in ES modules', true, 'In the entry file and others.'],
       ['Promise.all fails if any promise fails', true, 'Use allSettled to keep going.'],
@@ -189,7 +189,7 @@ export const NODE_M4: Lesson[] = [
       ['try/catch catches errors from await', true, 'Inside an async function.'],
     ]),
     pairs([['Callback', 'Called later'], ['Promise', 'A future value'], ['await', 'Wait here'], ['Event loop', 'Runs queued work']], 'Async ideas.'),
-    pickCode('Which reads two files at the same time?', ['const [a, b] = await Promise.all([readFile("a.txt", "utf8"), readFile("b.txt", "utf8")]);', 'const a = await readFile("a.txt"); const b = await readFile("b.txt");', 'const a = readFile("a.txt"); const b = readFile("b.txt");', 'await readFile(["a.txt", "b.txt"]);'], 'Start both, await both.'),
+    pickCode('Which reads two files at the same time?', ['const [a, b] = await Promise.all([readFile("a.txt", "utf8"), readFile("b.txt", "utf8")]);', 'const a = await readFile("a.txt"); const b = await readFile("b.txt");', 'const a = readFile("a.txt"); const b = readFile("b.txt");', 'await readFile(["a.txt", "b.txt"]);'], 'Promise.all waits for both, and you get both texts.', 'Both must be started before you wait.'),
     bugTask(['async function load() {', '  const text = readFile("menu.txt", "utf8");', '  return text.toUpperCase();', '}'], [[2, '= readFile(', '= await readFile(']], 'Await the promise first.'),
     xray('<div class="c">$ node app.js</div><div class="a">A: start</div><div class="b">B: end</div><div class="p">C: promise</div><div class="d">D: timer</div>', [
       ['.p', 'Third line', 'Promise.resolve().then(…)', ['console.log', 'Promise.resolve().then(…)', 'setTimeout(…, 0)']],
@@ -248,11 +248,11 @@ export const NODE_M4: Lesson[] = [
   ]),
 
   challenge('n-b-5-ch', 'Module 5 Challenge', { icon: '📁', name: 'File Keeper' }, ['Read and write text and JSON files', 'Build paths that always work', 'Work with folders'], [
-    mcq(1, 'Which module has await-able file functions?', ['node:fs/promises', 'node:path', 'node:http', 'node:os'], 'readFile, writeFile…', { mono: true }),
-    mcq(2, 'Which adds to the end of a file?', ['appendFile', 'writeFile', 'addFile', 'readFile'], 'writeFile replaces.', { mono: true }),
-    mcq(3, 'What does ENOENT mean?', ['The file or folder doesn’t exist', 'No permission', 'The file is empty', 'The disk is full'], 'Check the path.', { mono: true }),
-    mcq(4, 'What does { recursive: true } do for mkdir?', ['Makes missing parent folders and doesn’t fail if it exists', 'Deletes the folder', 'Copies files', 'Lists the folder'], 'Safe to repeat.', { mono: true }),
-    mcq(5, 'Why avoid relative paths like "./data.json" in servers?', ['They depend on where node was started', 'They are slower', 'They can’t read JSON', 'They are not allowed'], 'Build from the file’s folder.'),
+    mcq(1, 'Which module has await-able file functions?', ['node:fs/promises', 'node:path', 'node:http', 'node:os'], 'With it you can write await readFile(…).', { mono: true, hint: 'It is about files, and about promises.' }),
+    mcq(2, 'Which adds to the end of a file?', ['appendFile', 'writeFile', 'addFile', 'readFile'], 'writeFile would replace the old text.', { mono: true, hint: 'To append means to add at the end.' }),
+    mcq(3, 'What does ENOENT mean?', ['The file or folder doesn’t exist', 'No permission', 'The file is empty', 'The disk is full'], 'Check the path and the spelling.', { mono: true, hint: 'It is short for “error, no entry”.' }),
+    mcq(4, 'What does { recursive: true } do for mkdir?', ['Makes the missing parents too', 'Deletes the folder', 'Copies the files', 'Lists the folder'], 'All the folders on the way are made, and it does not mind if they exist.', { mono: true, hint: 'a/b/c: what if a is not there yet?' }),
+    mcq(5, 'Why avoid relative paths like "./data.json" in servers?', ['They depend on where node was started', 'They are slower', 'They can’t read JSON', 'They are not allowed'], 'Somebody may start the server from another folder. Build the path from the file’s own folder.', { hint: './ means “the folder where I am standing”.' }),
     swipe([
       ['readFile with "utf8" gives a string', true, 'Text.'],
       ['JSON.stringify turns data into text for writing', true, 'Then writeFile.'],
@@ -260,7 +260,7 @@ export const NODE_M4: Lesson[] = [
       ['__dirname works in ES modules', false, 'Use import.meta.dirname.'],
     ]),
     pairs([['readFile', 'Read'], ['writeFile', 'Replace'], ['appendFile', 'Add'], ['readdir', 'List']], 'File functions.'),
-    pickCode('Which saves an array as JSON?', ['await writeFile("menu.json", JSON.stringify(menu, null, 2));', 'await writeFile("menu.json", menu);', 'await readFile("menu.json", menu);', 'JSON.save("menu.json", menu);'], 'Turn it into text first.'),
+    pickCode('Which saves an array as JSON?', ['await writeFile("menu.json", JSON.stringify(menu, null, 2));', 'await writeFile("menu.json", menu);', 'await readFile("menu.json", menu);', 'JSON.save("menu.json", menu);'], 'stringify makes the text, and 2 makes it nice to read.', 'A file holds text, not an array.'),
     bugTask(['const text = await readFile("menu.json");', 'const menu = text;'], [[1, 'readFile("menu.json")', 'readFile("menu.json", "utf8")'], [2, 'const menu = text;', 'const menu = JSON.parse(text);']], 'Read as text, then parse.'),
     xray('<div class="c">$ node app.js</div><div class="l">[ \'monday.txt\', \'tuesday.txt\' ]</div><div class="f">false</div>', [
       ['.l', 'A list of files', 'readdir', ['readdir', 'existsSync', 'mkdir']],
@@ -315,11 +315,11 @@ export const NODE_M4: Lesson[] = [
   ]),
 
   challenge('n-b-6-ch', 'Module 6 Challenge', { icon: '📣', name: 'Event Wrangler' }, ['Emit and listen for events', 'Build classes that emit events', 'Explain streams'], [
-    mcq(1, 'Which method fires an event?', ['emit', 'on', 'once', 'fire'], 'on listens.', { mono: true }),
-    mcq(2, 'What happens to an event nobody listens for?', ['Nothing: it is lost', 'It waits for a listener', 'It throws', 'It repeats'], 'Listen first.'),
-    mcq(3, 'Which stream event gives each piece of data?', ['data', 'end', 'chunk', 'read'], 'end comes last.', { mono: true }),
-    mcq(4, 'Which kind of stream changes data as it passes?', ['Transform', 'Readable', 'Writable', 'Static'], 'Like compression.'),
-    mcq(5, 'Why are streams good for big files?', ['Low memory use', 'They need no code', 'They are always sync', 'They avoid errors'], 'A chunk at a time.'),
+    mcq(1, 'Which method fires an event?', ['emit', 'on', 'once', 'fire'], 'emit calls all listeners of this event.', { mono: true, hint: 'on listens. Which one sends the signal?' }),
+    mcq(2, 'What happens to an event nobody listens for?', ['Nothing: it is lost', 'It waits for a listener', 'It throws', 'It repeats'], 'It is not kept for later, so add the listener first.', { hint: 'Somebody rings, and nobody is at home.' }),
+    mcq(3, 'Which stream event gives each piece of data?', ['data', 'end', 'chunk', 'read'], 'Each data event brings the next piece.', { mono: true, hint: 'end comes at the very end. What comes before it, many times?' }),
+    mcq(4, 'Which kind of stream changes data as it passes?', ['Transform', 'Readable', 'Writable', 'Static'], 'Data goes in on one side and comes out changed, as with compression.', { hint: 'To change the form of something is to …' }),
+    mcq(5, 'Why are streams good for big files?', ['Low memory use', 'They need no code', 'They are always sync', 'They avoid errors'], 'Only a small piece is in memory at any time.', { hint: 'Do you need the whole film in memory to watch it?' }),
     swipe([
       ['Several listeners can listen for one event', true, 'They run in order.'],
       ['once listens forever', false, 'Only the first time.'],
@@ -327,7 +327,7 @@ export const NODE_M4: Lesson[] = [
       ['pipeline handles stream errors for you', true, 'And cleans up.'],
     ]),
     pairs([['on', 'Listen'], ['emit', 'Fire'], ['once', 'Listen once'], ['pipeline', 'Link streams']], 'Events and streams.'),
-    pickCode('Which listens for every "order" event?', ['kitchen.on("order", (dish) => cook(dish));', 'kitchen.emit("order", cook);', 'kitchen.once("order", cook);', 'kitchen.listen("order");'], 'on, every time.'),
+    pickCode('Which listens for every "order" event?', ['kitchen.on("order", (dish) => cook(dish));', 'kitchen.emit("order", cook);', 'kitchen.once("order", cook);', 'kitchen.listen("order");'], 'on hears all of them, and once hears only the first.', 'every, not only the first one.'),
     bugTask(['class Oven {', '  bake(item) { this.emit("done", item); }', '}'], [[1, 'class Oven {', 'class Oven extends EventEmitter {']], 'To emit, the class must extend EventEmitter.'),
     xray('<div class="c">$ node app.js</div><div class="s">Baking Cheese Toast</div><div class="d">Cheese Toast is ready</div>', [
       ['.s', 'Started', 'this.emit("start", item)', ['this.emit("start", item)', 'this.emit("done", item)', 'new Oven()']],

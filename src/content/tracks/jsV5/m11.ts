@@ -28,7 +28,7 @@ export const JS_M11: Lesson[] = [
       ['Handled', ['try {', '  JSON.parse("{bad}");', '} catch (err) {', '  console.log("Couldn’t read the order");', '} finally {', '  console.log("Next customer");', '}'], 'catch runs instead of crashing, and finally runs either way.', ['Couldn’t read the order', 'Next customer']],
     ]),
     predict('Which lines run?', ['let status2 = "start";', 'try {', '  status2 = "trying";', '  JSON.parse("oops");', '  status2 = "parsed";', '} catch (err) {', '  status2 = "caught";', '}', 'console.log(status2);'], [
-      [7, 'JSON.parse failed, so the line after it was skipped. What will status2 be now?', ['"caught"', '"parsed"', '"trying"'], 'Execution jumps straight from the error to catch.', { var: 'status2' }],
+      [7, 'JSON.parse failed, so the line after it was skipped. What will status2 be now?', ['"caught"', '"parsed"', '"trying"'], 'It jumps straight to catch, so the line after the error never runs.', { var: 'status2' }, 'After an error in try, where does the program go?'],
     ]),
     place('Catch it', 'Finish the safety net.', [[{ gap: 0 }, ' {'], ['  JSON.parse("{bad}");'], ['} ', { gap: 1 }, ' (err) {'], ['  console.log("Bad data:", err.name);'], ['}']], ['try', 'catch', 'if', 'else', 'error'], ['try', 'catch'], 'try the risky part; catch handles the error.'),
     check('When does finally run?', ['Always, error or not', 'Only after an error', 'Only when there is no error', 'Never'], 'Good for clean-up, like hiding a loading spinner.', 'Its name is a clue.'),
@@ -48,7 +48,7 @@ export const JS_M11: Lesson[] = [
       ['new Error("…")', 'Always throw an Error object; it carries a name, a message and where it happened.'],
     ]),
     predict('The error travels up', ['function check(cups) {', '  if (cups < 1) throw new Error("Too few");', '  return cups;', '}', 'let msg = "ok";', 'try {', '  check(0);', '} catch (err) {', '  msg = err.message;', '}', 'console.log(msg);'], [
-      [9, 'check(0) threw. What will msg become?', ['"Too few"', '"ok"', '"0"'], 'The throw jumped out of check and into the catch.', { var: 'msg' }],
+      [9, 'check(0) threw. What will msg become?', ['"Too few"', '"ok"', '"0"'], 'err.message holds that text, and msg takes it.', { var: 'msg' }, 'The text that you give to new Error can be read again.'],
     ]),
     tapbug('The error has no message', ['if (cups < 1) {', '  throw "bad";', '}'], [[2, '"bad"', 'new Error("Cups must be 1 or more")']], 'Throw an Error object with a clear message, not a bare string.'),
     check('What happens to the lines after throw in the same function?', ['They are skipped', 'They run first', 'They run twice', 'They become comments'], 'throw leaves the function straight away.', 'Like return, but for errors.'),
@@ -69,7 +69,7 @@ export const JS_M11: Lesson[] = [
       ['4. Breakpoints', 'In a computer browser’s DevTools, click a line number to pause there and look at every variable. The debugger; statement does the same in code.', '⏸'],
     ]),
     predict('Find where it goes wrong', ['const prices = ["40", "60"];', 'let total = 0;', 'for (const p of prices) {', '  total = total + p;', '}', 'console.log(total);'], [
-      [4, 'First round: p is "40", a string. What will total be?', ['"040"', '40', '0'], '0 + "40" joins text! The prices are strings: convert with Number(p).', { var: 'total' }],
+      [4, 'First round: p is "40", a string. What will total be?', ['"040"', '40', '0'], '0 + "40" joins text. Use Number(p) before you add.', { var: 'total' }, 'Is p a number or a piece of text?'],
     ]),
     tapbug('Total: 04060', ['const prices = ["40", "60"];', 'let total = 0;', 'for (const p of prices) total = total + p;'], [[3, 'total + p', 'total + Number(p)']], 'The prices are text. Convert them before adding.'),
     recap([
@@ -133,11 +133,11 @@ export const JS_M11: Lesson[] = [
   ]),
 
   challenge('js-11-ch', 'Module 11 Challenge', { icon: '🐞', name: 'Bug Hunter' }, ['Read error messages and find the line', 'Handle errors with try, catch, finally and throw', 'Debug with the console and avoid common mistakes'], [
-    mcq(1, 'Which error means a name doesn’t exist?', ['ReferenceError', 'TypeError', 'SyntaxError', 'RangeError'], 'Usually a typo.', { mono: true }),
-    mcq(2, 'What runs after an error inside try?', ['The catch block', 'The next line in try', 'Nothing at all', 'The whole try again'], 'The rest of try is skipped.'),
-    mcq(3, 'What should you throw?', ['new Error("clear message")', 'A number', 'Nothing', 'console.log'], 'An Error object with a message.', { mono: true }),
-    mcq(4, 'What does "40" + 60 give?', ['"4060"', '100', 'NaN', '"100"'], 'A string with + joins.', { mono: true }),
-    mcq(5, 'Which loop condition goes one past the end?', ['i <= list.length', 'i < list.length', 'i < list.length - 1', 'i >= 0'], 'The last position is length - 1.', { mono: true }),
+    mcq(1, 'Which error means a name doesn’t exist?', ['ReferenceError', 'TypeError', 'SyntaxError', 'RangeError'], 'Most of the time it is a typing mistake.', { mono: true, hint: 'You refer to a name that is not there.' }),
+    mcq(2, 'What runs after an error inside try?', ['The catch block', 'The next line in try', 'Nothing at all', 'The whole try again'], 'The program goes straight to catch, and then on after it.', { hint: 'The rest of try is skipped.' }),
+    mcq(3, 'What should you throw?', ['new Error("clear message")', 'A number', 'Nothing', 'console.log'], 'An Error object carries your message, and also the place where it happened.', { mono: true, hint: 'The person who reads it must understand what went wrong.' }),
+    mcq(4, 'What does "40" + 60 give?', ['"4060"', '100', 'NaN', '"100"'], 'The number becomes text, and the two are joined.', { mono: true, hint: 'With +, one piece of text is enough to change everything.' }),
+    mcq(5, 'Which loop condition goes one past the end?', ['i <= list.length', 'i < list.length', 'i < list.length - 1', 'i >= 0'], 'The last position is length - 1, so use < and not <=.', { mono: true, hint: 'A list of 3 has the positions 0, 1 and 2. Which test lets 3 in?' }),
     swipe([
       ['SyntaxError means nothing in that script runs', true, 'The code can’t even be read.'],
       ['finally runs only when there is an error', false, 'It always runs.'],
@@ -145,7 +145,7 @@ export const JS_M11: Lesson[] = [
       ['Short names like x make code clearer', false, 'Names should explain.'],
     ]),
     pairs([['TypeError', 'Wrong kind of value'], ['try', 'Attempt something risky'], ['throw', 'Report your own error'], ['debugger;', 'Pause here in DevTools']], 'Error and debugging tools.'),
-    pickCode('Which safely reads JSON that might be broken?', ['try { data = JSON.parse(text); } catch (err) { data = null; }', 'data = JSON.parse(text) || null;', 'if (JSON.parse(text)) data = text;', 'catch { data = JSON.parse(text); }'], 'Parsing can throw, so wrap it in try/catch.'),
+    pickCode('Which safely reads JSON that might be broken?', ['try { data = JSON.parse(text); } catch (err) { data = null; }', 'data = JSON.parse(text) || null;', 'if (JSON.parse(text)) data = text;', 'catch { data = JSON.parse(text); }'], 'If the text is broken, catch sets data to null and the program goes on.', 'JSON.parse may throw. What do you put round such a line?'),
     bugTask(['function bill(cups) {', '  if (cups < 1) throw "bad";', '  cups * 40;', '}', 'console.log(bil(2));'], [[2, '"bad"', 'new Error("Cups must be 1 or more")'], [3, 'cups * 40;', 'return cups * 40;'], [5, 'bil', 'bill']], 'Throw Error objects, return the answer, and spell names right.'),
     predictTask(['let log = "";', 'try {', '  log += "A";', '  JSON.parse("{");', '  log += "B";', '} catch (err) {', '  log += "C";', '} finally {', '  log += "D";', '}', 'console.log(log);'], 'What does it print?', ['ACD', 'ABD', 'ABCD', 'AD'], 'A runs, the parse fails so B is skipped, C catches, D always runs.'),
     arrange(['const typed = "abc";', 'const cups = Number(typed);', 'const ok = Number.isInteger(cups);', 'console.log(ok ? `${cups} cups` : "Please type a number");'], 'take the typed text, convert it, check it, then print a friendly message', ['Please type a number']),

@@ -225,11 +225,11 @@ export const NX_M2: Lesson[] = [
   ]),
 
   challenge('nx-b-2-ch', 'Module 2 Challenge', { icon: '🧭', name: 'Route Master' }, ['Make nested, grouped and dynamic routes', 'Build layouts and link between pages', 'Handle loading, errors and missing pages'], [
-    mcq(1, 'Which file makes /menu/drinks?', ['app/menu/drinks/page.js', 'app/menu/page.js', 'app/drinks/menu.js', 'app/menu-drinks.js'], 'One folder per URL part.', { mono: true }),
-    mcq(2, 'What does a (group) folder do?', ['Groups files without changing the URL', 'Makes a dynamic route', 'Hides the page', 'Adds a layout'], 'Brackets stay out of the address.'),
-    mcq(3, 'In Next.js 16, how do you read id in a page?', ['const { id } = await params;', 'const id = params.id;', 'const id = useParams();', 'const id = props.id;'], 'params is a Promise.', { mono: true }),
-    mcq(4, 'What must the root layout include?', ['<html> and <body>', 'A <Link>', '"use client"', 'A loading.js'], 'It is the whole document.', { mono: true }),
-    mcq(5, 'Which must be a Client Component?', ['error.js', 'loading.js', 'layout.js', 'not-found.js'], 'It handles reset in the browser.', { mono: true }),
+    mcq(1, 'Which file makes /menu/drinks?', ['app/menu/drinks/page.js', 'app/menu/page.js', 'app/drinks/menu.js', 'app/menu-drinks.js'], 'menu, then drinks, and page.js in the last one.', { mono: true, hint: 'One folder for each part of the address.' }),
+    mcq(2, 'What does a (group) folder do?', ['Groups files without changing the URL', 'Makes a dynamic route', 'Hides the page', 'Adds a layout'], 'You can give the pages in it the same layout.', { hint: 'The brackets do not appear in the address.' }),
+    mcq(3, 'In Next.js 16, how do you read id in a page?', ['const { id } = await params;', 'const id = params.id;', 'const id = useParams();', 'const id = props.id;'], 'First wait for params, and then take id out of it.', { mono: true, hint: 'params is a promise now. What do you do with a promise?' }),
+    mcq(4, 'What must the root layout include?', ['<html> and <body>', 'A <Link>', '"use client"', 'A loading.js'], 'The root layout is the whole document.', { mono: true, hint: 'Every page needs two tags that only the root can have.' }),
+    mcq(5, 'Which must be a Client Component?', ['error.js', 'loading.js', 'layout.js', 'not-found.js'], 'The button calls reset, and that works only in the browser.', { mono: true, hint: 'Which one has a “try again” button?' }),
     swipe([
       ['<Link> keeps the layout on screen when you move', true, 'Only the page changes.'],
       ['A folder named _lib becomes /_lib', false, 'Underscore folders are private.'],
@@ -237,7 +237,7 @@ export const NX_M2: Lesson[] = [
       ['notFound() shows error.js', false, 'It shows not-found.js.'],
     ]),
     pairs([['[id]', 'One dynamic part'], ['loading.js', 'While loading'], ['error.js', 'When it breaks'], ['usePathname', 'The current URL']], 'Routing pieces.'),
-    pickCode('Which sends a visitor from /old-menu to /menu on the server?', ['redirect("/menu");', 'router.push("/menu");', '<Link href="/menu" />', 'window.location = "/menu";'], 'redirect() runs on the server.'),
+    pickCode('Which sends a visitor from /old-menu to /menu on the server?', ['redirect("/menu");', 'router.push("/menu");', '<Link href="/menu" />', 'window.location = "/menu";'], 'redirect stops the page, and sends the visitor on.', 'The others need a browser. Which one works on the server?'),
     bugTask(['export default function Dish({ params }) {', '  return <h1>Dish {params.id}</h1>;', '}'], [[1, 'export default function Dish', 'export default async function Dish'], [2, '{params.id}', '{(await params).id}']], 'Make the page async and await params.'),
     xray('<div><header><a href="/">Home</a></header><section class="card"><button id="like">Like (2)</button><h1>Cold Coffee</h1></section></div>', [
       ['header', 'The header on every page', 'app/layout.js', ['app/layout.js', 'app/menu/layout.js', 'app/menu/[id]/page.js']],

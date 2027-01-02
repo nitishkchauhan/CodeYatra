@@ -163,11 +163,11 @@ const step = (n: number, title: string, instructions: string, edit: string, url:
   });
 
 export const NX_PROJECT: Lesson = challenge('nx-project', 'Final: Rosa’s Café online menu', { icon: '🏆', name: 'Next.js Pro' }, ['Build a site from layouts, dynamic pages and an API', 'Take orders with a checked Server Action', 'Protect pages by role and add metadata'], [
-  mcq(1, 'Where does the header shown on every page go?', ['app/layout.js', 'app/page.js', 'app/header/page.js', 'public/header.html'], 'The root layout wraps every page.', { mono: true }),
-  mcq(2, 'How does /menu/2 know which dish to show?', ['It awaits params and reads id', 'It reads window.location', 'It uses useState', 'From a cookie'], 'params from the [id] folder.'),
-  mcq(3, 'Which file gives other apps the menu as JSON?', ['app/api/menu/route.js', 'app/menu/page.js', 'app/menu/layout.js', 'next.config.js'], 'A Route Handler.', { mono: true }),
-  mcq(4, 'Where must the order be checked?', ['In the Server Action, on the server', 'Only in the form', 'In the layout', 'In proxy.js'], 'Anyone can call an action.'),
-  mcq(5, 'A signed-in customer opens /admin. What should happen?', ['They see “owners only”, not the orders', 'They see the orders', 'The site crashes', 'They are signed out'], 'Check the role.'),
+  mcq(1, 'Where does the header shown on every page go?', ['app/layout.js', 'app/page.js', 'app/header/page.js', 'public/header.html'], 'The root layout wraps every page.', { mono: true, hint: 'Which file goes round all the pages?' }),
+  mcq(2, 'How does /menu/2 know which dish to show?', ['It awaits params and reads id', 'It reads window.location', 'It uses useState', 'From a cookie'], 'The value from the address is in params.', { hint: 'The folder is called [id].' }),
+  mcq(3, 'Which file gives other apps the menu as JSON?', ['app/api/menu/route.js', 'app/menu/page.js', 'app/menu/layout.js', 'next.config.js'], 'A Route Handler answers with JSON.', { mono: true, hint: 'It answers a route with data.' }),
+  mcq(4, 'Where must the order be checked?', ['In the Server Action, on the server', 'Only in the form', 'In the layout', 'In proxy.js'], 'The form can be skipped, but the server cannot.', { hint: 'Anyone can send a request without your form.' }),
+  mcq(5, 'A signed-in customer opens /admin. What should happen?', ['They see “owners only”, not the orders', 'They see the orders', 'The site crashes', 'They are signed out'], 'Check the role, and show a clear message.', { hint: 'Being signed in is not enough. What else counts?' }),
   swipe([
     ['notFound() shows a 404 for a missing dish', true, 'And not-found.js if there is one.'],
     ['Server Actions should trust the quantity sent', false, 'Check it is 1 to 10.'],
@@ -175,7 +175,7 @@ export const NX_PROJECT: Lesson = challenge('nx-project', 'Final: Rosa’s Café
     ['The owner check belongs only in the browser', false, 'On the server.'],
   ]),
   pairs([['app/layout.js', 'Header on every page'], ['app/menu/[id]/page.js', 'One dish'], ['app/api/menu/route.js', 'Menu as JSON'], ['app/order/actions.js', 'Place an order']], 'The app’s files.'),
-  pickCode('Which checks the quantity?', ['if (!(Number.isInteger(qty) && qty >= 1 && qty <= 10)) return "Order between 1 and 10.";', 'if (qty) save();', '<input max="10" />', 'qty = Math.min(qty, 10);'], 'On the server, with a clear message.'),
+  pickCode('Which checks the quantity?', ['if (!(Number.isInteger(qty) && qty >= 1 && qty <= 10)) return "Order between 1 and 10.";', 'if (qty) save();', '<input max="10" />', 'qty = Math.min(qty, 10);'], 'It runs on the server, and the user gets a clear message.', 'Whole number, at least 1, at most 10. And where does it run?'),
   bugTask(['const id = params.id;', 'export async function get() {', 'if (user) return <h1>Orders</h1>;'], [[1, 'const id = params.id;', 'const { id } = await params;'], [2, 'function get()', 'function GET()'], [3, 'if (user)', 'if (user?.role === "owner")']], 'Await params, name the method in capitals, and check the role.'),
   xray('<div><header><a href="/menu">Menu</a></header><div class="card"><h1>Cold Coffee</h1></div><form id="order"><button>Place order</button></form></div>', [
     ['header', 'The header', 'app/layout.js', ['app/layout.js', 'app/menu/[id]/page.js', 'app/order/actions.js']],

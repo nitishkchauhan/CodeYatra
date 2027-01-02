@@ -93,11 +93,11 @@ export const R_M4: Lesson[] = [
   ]),
 
   challenge('r-b-4-ch', 'Module 4 Challenge', { icon: '👆', name: 'Event Handler' }, ['Respond to taps with onClick', 'Pass handlers down as props', 'Use the event object and stop form reloads'], [
-    mcq(1, 'Which attaches a tap handler?', ['onClick={add}', 'onclick="add"', 'click={add}', 'onTap={add()}'], 'camelCase, with the function in braces.', { mono: true }),
-    mcq(2, 'What does onClick={add()} do?', ['Runs add while drawing, not on a tap', 'Waits for a tap', 'Nothing', 'Runs add twice'], 'It calls it straight away.'),
-    mcq(3, 'How do you pass a value to a handler?', ['onClick={() => order("Tea")}', 'onClick={order, "Tea"}', 'onClick="order(Tea)"', 'onClick={order}("Tea")'], 'Wrap it in an arrow function.', { mono: true }),
-    mcq(4, 'What is e.target.value in an input’s onChange?', ['What is in the input now', 'The input’s id', 'The old value', 'The label'], 'What was typed.'),
-    mcq(5, 'Which stops a form reloading the page?', ['e.preventDefault()', 'e.stop()', 'return false only', 'e.cancel()'], 'Call it first in onSubmit.', { mono: true }),
+    mcq(1, 'Which attaches a tap handler?', ['onClick={add}', 'onclick="add"', 'click={add}', 'onTap={add()}'], 'You pass the function itself, without calling it.', { mono: true, hint: 'In JSX it has a capital C, and the function is in curly brackets.' }),
+    mcq(2, 'What does onClick={add()} do?', ['Runs add while drawing, not on a tap', 'Waits for a tap', 'Nothing', 'Runs add twice'], 'It is called straight away in every draw. Write onClick={add}.', { hint: 'The brackets () start the function. When does React read this line?' }),
+    mcq(3, 'How do you pass a value to a handler?', ['onClick={() => order("Tea")}', 'onClick={order, "Tea"}', 'onClick="order(Tea)"', 'onClick={order}("Tea")'], 'The arrow function is called on the tap, and only then it calls order.', { mono: true, hint: 'The call must wait. What can you wrap it in?' }),
+    mcq(4, 'What is e.target.value in an input’s onChange?', ['What is in the input now', 'The input’s id', 'The old value', 'The label'], 'It is the text in the box at this moment.', { hint: 'target is the input, and value is …' }),
+    mcq(5, 'Which stops a form reloading the page?', ['e.preventDefault()', 'e.stop()', 'return false only', 'e.cancel()'], 'Call it at the start of onSubmit.', { mono: true, hint: 'The browser wants to reload by default. You prevent that.' }),
     swipe([
       ['React event names are camelCase', true, 'onClick, onChange.'],
       ['onClick={add()} waits for a tap', false, 'It runs straight away.'],
@@ -105,7 +105,7 @@ export const R_M4: Lesson[] = [
       ['Labels use for in JSX', false, 'htmlFor.'],
     ]),
     pairs([['onClick', 'A tap'], ['onChange', 'Typing'], ['onSubmit', 'Sending a form'], ['e.preventDefault()', 'Stop the default']], 'Event tools.'),
-    pickCode('Which button orders a tea when tapped?', ['<button onClick={() => order("Tea")}>Tea</button>', '<button onClick={order("Tea")}>Tea</button>', '<button onclick="order()">Tea</button>', '<button click={order}>Tea</button>'], 'An arrow function that calls order.'),
+    pickCode('Which button orders a tea when tapped?', ['<button onClick={() => order("Tea")}>Tea</button>', '<button onClick={order("Tea")}>Tea</button>', '<button onclick="order()">Tea</button>', '<button click={order}>Tea</button>'], 'Without the arrow, order would run while React draws.', 'It needs an arrow function, so that order waits for the tap.'),
     bugTask(['<button onClick={order("Tea")}>Tea</button>', '<label for="who">Name</label>', '<OrderButton onorder={add} />'], [[1, '{order("Tea")}', '{() => order("Tea")}'], [2, 'for=', 'htmlFor='], [3, 'onorder', 'onOrder']], 'Pass a function, use htmlFor, and match prop names exactly.'),
     xray('<form class="card"><label>Your name</label><input value="Ava"><button>Send</button></form>', [
       ['input', 'The name box', 'onChange={(e) => setName(e.target.value)}', ['onChange={(e) => setName(e.target.value)}', 'onSubmit={send}', 'htmlFor="who"']],
